@@ -53,7 +53,9 @@ export const RenderElement: Story = {
             <StoryExplanation>
                 With a render element, the component renders that element instead of its default tag, whether a tag or a
                 component. The props of both merge: class names, styles and event handlers combine, and the render
-                element&apos;s own props win. The browser&apos;s own styles show which element was rendered.
+                element&apos;s own props win. The browser&apos;s own styles show which element was rendered. It&apos;s
+                SSR safe: renderElement uses no hooks, so a component built on it can stay a Server Component and render
+                on the server.
             </StoryExplanation>
             <ExampleGroup>
                 <LabeledExample label="li">

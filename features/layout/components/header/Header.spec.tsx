@@ -18,13 +18,11 @@ function scrollPageTo(scrollY: number) {
 
 describe('Header', () => {
     beforeEach(() => {
-        vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://example.com');
         Object.defineProperty(document.documentElement, 'scrollHeight', { value: 2000, configurable: true });
         Object.defineProperty(window, 'innerHeight', { value: 800, configurable: true });
     });
 
     afterEach(() => {
-        vi.unstubAllEnvs();
         Object.defineProperty(window, 'scrollY', { value: 0, configurable: true });
     });
 
@@ -34,6 +32,15 @@ describe('Header', () => {
         const header = screen.queryByRole('banner');
 
         expect(header).toBeInTheDocument();
+    });
+
+    it('stays in place on a scroll down with hideOnScroll off', () => {
+        render(<Header hideOnScroll={false} />, { wrapper: LayoutProvider });
+
+        const header = screen.getByRole('banner');
+        scrollPageTo(400);
+
+        expect(header).not.toHaveClass(css.hidden);
     });
 
     it('hides on a scroll down', () => {
