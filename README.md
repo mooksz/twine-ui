@@ -4,8 +4,6 @@ A component library for Next.js sites, built on [Base UI](https://base-ui.com)'s
 
 It isn't a package and never will be: your project always owns the code.
 
-Browse the components in the [Storybook](https://twine-ui.mikehaklan.nl).
-
 ## Table of contents
 
 - [Why I made it](#why-i-made-it)
@@ -112,18 +110,18 @@ pnpm dev                     # the example site, http://localhost:3000
 
 ## Scripts
 
-| Script                 | What it does                                                                                                        |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `pnpm storybook`       | Storybook, where the library is worked on                                                                           |
-| `pnpm build-storybook` | Static Storybook build in `storybook-static/`, what [twine-ui.mikehaklan.nl](https://twine-ui.mikehaklan.nl) serves |
-| `pnpm dev`             | Local dev server (Turbopack) for the example site                                                                   |
-| `pnpm build`           | `next build`                                                                                                        |
-| `pnpm test`            | Vitest, one run (`pnpm test:watch` keeps watching)                                                                  |
-| `pnpm test:coverage`   | Vitest with coverage; fails below 100%                                                                              |
-| `pnpm typecheck`       | `next typegen` + `tsc --noEmit`                                                                                     |
-| `pnpm lint`            | ESLint + stylelint (`pnpm lint:fix` fixes what it can)                                                              |
-| `pnpm knip`            | Unused files, exports, types and dependencies                                                                       |
-| `pnpm format`          | Prettier over the whole repo                                                                                        |
+| Script                 | What it does                                           |
+| ---------------------- | ------------------------------------------------------ |
+| `pnpm storybook`       | Storybook, where the library is worked on              |
+| `pnpm build-storybook` | Static Storybook build in `storybook-static/`          |
+| `pnpm dev`             | Local dev server (Turbopack) for the example site      |
+| `pnpm build`           | `next build`                                           |
+| `pnpm test`            | Vitest, one run (`pnpm test:watch` keeps watching)     |
+| `pnpm test:coverage`   | Vitest with coverage; fails below 100%                 |
+| `pnpm typecheck`       | `next typegen` + `tsc --noEmit`                        |
+| `pnpm lint`            | ESLint + stylelint (`pnpm lint:fix` fixes what it can) |
+| `pnpm knip`            | Unused files, exports, types and dependencies          |
+| `pnpm format`          | Prettier over the whole repo                           |
 
 `typecheck` runs `next typegen` first because route types like `LayoutProps` don't exist until it has run. Bare `tsc` fails on a fresh clone.
 
