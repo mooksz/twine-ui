@@ -20,19 +20,18 @@ Every choice in this repo puts these three first:
 
 More than components: it's the setup I start a project from.
 
-| What                          | Where                                        | For                                                                                                                                                                               |
-| ----------------------------- | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Components**                | `components/atoms/`, `components/molecules/` | Buttons, form fields, dialogs, drawers, toasts, a date picker, navigation and more, each with its CSS module, specs and stories                                                   |
-| **Hooks**                     | `hooks/`                                     | Ones I use in most projects: `useToast`, `useScrollLock`, `useHideOnScroll`, `useLocale`, `useContextOrDie`, `useStopOwnPress`                                                    |
-| **Utils**                     | `utils/`                                     | Typed helpers: `renderElement` (a `render` prop to swap a component's element), `parseUrl`, `isCurrentPage`, `splitAriaProps`, and `Intl` formatters for lists, numbers and dates |
-| **Dictionary**                | `dictionary/`, `features/*/dictionary/`      | All copy in one place, one namespace per file. `dictionary('errors.tooShort', { minLength })` is fully typed: keys and `{placeholders}` are checked                               |
-| **Styles**                    | `styles/`                                    | Cascade layers, a reset, primitive and semantic tokens, fonts, utilities and shared Sass partials                                                                                 |
-| **Layout**                    | `features/layout/`, `providers/`, `app/`     | A minimal site: a Header, Footer and MainNavigation as placeholders to fill in, and the `LayoutProvider` they share state through                                                 |
-| **Storybook**                 | `.storybook/`, `docs/storybook/`             | Every component's docs page, the design tokens, and pages on accessibility, forms and writing stories                                                                             |
-| **Tests**                     | `*.spec.ts(x)`                               | Vitest + React Testing Library, at 100% coverage                                                                                                                                  |
-| **Linting and formatting**    | `eslint.config.mjs`, `stylelint.config.mjs`  | ESLint (with `jsx-a11y` and rules for the style guide), stylelint, Prettier and Knip, run on every commit by husky + lint-staged                                                  |
-| **CI**                        | `.github/workflows/ci.yml`                   | An example GitHub Actions pipeline: typecheck, tests, lint, Knip and build on every PR, each its own status check (see [CI](#ci))                                                 |
-| **Conventions and decisions** | `STYLE_GUIDE.md`, `CONTEXT.md`, `docs/adr/`  | The code conventions, the glossary of the component tiers, and the architecture decisions with why they were made                                                                 |
+| What                          | Where                                       | For                                                                                         |
+| ----------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| **Components**                | `components/`                               | Atoms and Molecules, each with its CSS module, specs and stories                            |
+| **Hooks**                     | `hooks/`                                    | Hooks I use in most projects                                                                |
+| **Utils**                     | `utils/`                                    | Small, typed helpers and formatters                                                         |
+| **Dictionary**                | `dictionary/`                               | All copy in one place, with typed keys and placeholders                                     |
+| **Styles**                    | `styles/`                                   | Cascade layers, a reset, design tokens, fonts and utilities                                 |
+| **Layout**                    | `app/`, `features/layout/`, `providers/`    | A minimal example site to fill in                                                           |
+| **Storybook**                 | `.storybook/`, `docs/storybook/`            | Every component's docs page, the design tokens, and guides on how the library fits together |
+| **Tooling**                   | The root config files                       | Vitest + React Testing Library, ESLint, stylelint, Prettier and Knip, run on every commit   |
+| **CI**                        | `.github/workflows/`                        | An example GitHub Actions pipeline that runs every check on a PR (see [CI](#ci))            |
+| **Conventions and decisions** | `STYLE_GUIDE.md`, `CONTEXT.md`, `docs/adr/` | The code conventions, the glossary and the architecture decisions                           |
 
 **Stack:** Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Sass CSS Modules · [Base UI](https://base-ui.com) · [Lucide](https://lucide.dev) icons · Vitest + React Testing Library · Storybook.
 
@@ -127,13 +126,13 @@ Work on a feature branch off `main` and open a PR into `main`; it's merged once 
 
 ### CI
 
-`.github/workflows/ci.yml` runs the same checks on every PR: `typecheck`, `test:coverage`, `lint`, `knip` and `build`, each as its own status check so a PR shows which one failed. Actions are pinned to commit SHAs, so a moved or compromised tag can't change what runs, and the token is read-only.
+The workflow in `.github/workflows/` runs the checks above, and the build, on every PR, each as its own status check so a PR shows which one failed. Actions are pinned to commit SHAs, so a moved or compromised tag can't change what runs, and the token is read-only.
 
 It's an example to copy and adapt, as GitHub Actions or as the list of checks for another CI:
 
 - **Site URL:** the build reads `NEXT_PUBLIC_SITE_URL` from the repository variable of that name (Settings → Secrets and variables → Actions → Variables), and falls back to `http://localhost:3000`.
 - **Required checks:** to block merging a PR whose checks fail, make them required in a branch protection rule or ruleset for `main`.
-- **Deploying:** there's no deploy workflow, since that depends on your host. Call `ci.yml` from it (`uses: ./.github/workflows/ci.yml`, which `workflow_call` allows) so a deploy runs the same checks as a PR before it ships.
+- **Deploying:** there's no deploy workflow, since that depends on your host. Call the CI workflow from it (`workflow_call` allows this) so a deploy runs the same checks as a PR before it ships.
 
 ## Troubleshooting
 

@@ -28,11 +28,11 @@ Every choice in Twine UI puts these three first:
 
 The repository is the setup I start a project from, and you can take any part of it on its own:
 
-- **Hooks** I use in most projects, like `useToast`, `useScrollLock` and `useHideOnScroll`.
-- **Utils**: typed helpers like `renderElement` (see [Utilities](?path=/docs/utilities-renderelement--docs)), `parseUrl` and `Intl` formatters for lists, numbers and dates.
-- **The dictionary**: all copy in one place, one namespace per file, with typed keys and `{placeholders}`.
+- **Hooks** I use in most projects.
+- **Utils**: small, typed helpers and formatters.
+- **The dictionary**: all copy in one place, with typed keys and placeholders.
 - **Styles**: cascade layers, a reset, design tokens (see Foundations) and utilities.
-- **Tooling**: ESLint (with `jsx-a11y`), stylelint, Prettier and Knip on every commit, Vitest + React Testing Library, and an example GitHub Actions pipeline that runs every check on a PR.
+- **Tooling**: tests, linting and formatting on every commit, and an example GitHub Actions pipeline that runs every check on a PR.
 
 ## Built with Next.js in mind, not tied to it
 
