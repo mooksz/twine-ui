@@ -4,21 +4,15 @@ name: CI
 
 on:
     pull_request:
-    # Lets a deploy workflow run these checks as its gate
-    # (`uses: ./.github/workflows/ci.yml`), so the checks that guard a deploy
-    # are exactly the ones a PR shows.
-    workflow_call:
 
 # Read-only token: these checks never write back to the repo.
 permissions:
     contents: read
 
-# A new push to the same PR supersedes the previous run. When called from
-# another workflow there's no PR number, so group by ref instead, and never
-# cancel: the caller manages its own concurrency.
+# A new push to the same PR supersedes the previous run.
 concurrency:
-    group: ci-${{ github.event.pull_request.number || github.ref }}
-    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    group: ci-${{ github.event.pull_request.number }}
+    cancel-in-progress: true
 
 jobs:
     # One job per check (via the matrix), so each surfaces as its own status
