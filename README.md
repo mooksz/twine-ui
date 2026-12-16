@@ -1,6 +1,6 @@
 # Twine UI
 
-A component library and project starter for Next.js sites, built on [Base UI](https://base-ui.com)'s headless primitives. Like threads twisted into one cord, Twine UI stitches those primitives together into components that work: the markup, the logic, the accessibility and the copy wired up and tested, so a project starts from working components instead of loose parts. Styling is kept light, in a CSS module per component, so it's yours to make your own.
+A component library for Next.js sites, built on [Base UI](https://base-ui.com)'s headless primitives. Like threads twisted into one cord, Twine UI stitches those primitives together into components that work: the markup, the logic, the accessibility and the copy wired up and tested, so a project starts from working components instead of loose parts. Styling is kept light, in a CSS module per component, so it's yours to make your own.
 
 It isn't a package and never will be: your project always owns the code.
 
