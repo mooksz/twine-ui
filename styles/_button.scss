@@ -4,7 +4,6 @@
 
 @layer atoms {
     .button {
-        // Reset button
         margin: 0;
         background: transparent none;
         text-align: inherit;
@@ -12,11 +11,8 @@
         font: inherit;
         appearance: none;
 
-        // Reset link
         text-decoration: none;
 
-        // Button base styling. Every variant has a border, transparent unless the
-        // variant shows it, so all buttons are the same height.
         border: var(--border-width) solid transparent;
         font-weight: var(--font-weight-bold);
         font-size: var(--font-size-body);
@@ -33,7 +29,6 @@
             color var(--duration-fast),
             border-color var(--duration-fast);
 
-        // A ring with a gap of page background between it and the button.
         &:focus-visible {
             outline: var(--focus-ring-width) solid var(--clr-ring);
             outline-offset: var(--focus-ring-offset);
@@ -49,8 +44,6 @@
         cursor: not-allowed;
     }
 
-    // The icon slot: whatever icon is passed fills it. Lucide icons draw in
-    // currentColor, so variants only ever set `color`.
     .icon {
         display: inline-flex;
         flex-shrink: 0;
@@ -72,7 +65,6 @@
         }
     }
 
-    // Outlined: a second action of equal weight next to Primary.
     .secondary {
         border-color: var(--clr-control-border);
         background-color: var(--clr-secondary);
@@ -89,7 +81,6 @@
         background-color: transparent;
     }
 
-    // Ghost: a button's padding and hover surface, without fill or border.
     .tertiary {
         background-color: transparent;
         color: var(--clr-primary);
@@ -117,9 +108,6 @@
         background-color: var(--clr-destructive-soft);
     }
 
-    // Text that acts: no padding, underlined. `link` stands on its own at a
-    // control's size; `inline-link` sits in running text and takes its size and
-    // weight from it.
     .link,
     .inline-link {
         border: 0 none;
@@ -161,8 +149,6 @@
         margin: 0 0.25em 0 0;
     }
 
-    // Square, with the icon centered and no text. The icon's slot is a line tall,
-    // so an icon-only button is as tall as a text button; the icon stays 1em.
     .icon-only {
         justify-content: center;
         aspect-ratio: 1;
