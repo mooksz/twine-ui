@@ -134,7 +134,6 @@ It's what this repo runs, and it works as a base for any TypeScript project: it 
 
 - **Site URL:** the build reads `NEXT_PUBLIC_SITE_URL` from the repository variable of that name (Settings → Secrets and variables → Actions → Variables), and falls back to `http://localhost:3000`.
 - **Required checks:** to block merging a PR whose checks fail, make them required in a branch protection rule or ruleset for `main`.
-- **Deploying:** there's no deploy workflow, since that depends on your host. Call the CI workflow from it (`workflow_call` allows this) so a deploy runs the same checks as a PR before it ships.
 
 ## Troubleshooting
 
