@@ -6,7 +6,7 @@ It isn't a package and never will be: your project always owns the code.
 
 ## Why I made it
 
-I, [mooksz](https://github.com/mooksz), built Twine UI for my own projects, so I don't have to rebuild the same components and logic on top of Base UI every time. Instead, I start from a versatile, ready-to-go set of components with the most common markup, patterns and logic, and the setup around them I'd otherwise copy from my last project. It's public so anyone can use it, for free.
+I built Twine UI for my own projects, so I don't have to rebuild the same components and logic on top of Base UI every time. Instead, I start from a versatile, ready-to-go set of components with the most common markup, patterns and logic, and the setup around them I'd otherwise copy from my last project. It's public so anyone can use it, for free.
 
 ## What it's written for
 
@@ -14,7 +14,7 @@ Every choice in this repo puts these three first:
 
 - **Maintainability.** Every component is a small wrapper with its styles in a CSS module next to it (`Button.module.scss` beside `Button.tsx`), plus its specs and stories. Tests run at 100% coverage, and ESLint, stylelint and Knip enforce the conventions, so the code stays easy to change long after it's copied in.
 - **Clear code.** One [style guide](STYLE_GUIDE.md) for naming, structure, styling and typing, applied everywhere. Descriptive names, no nested `else`, props spread last. Architecture decisions are written down in [`docs/adr/`](docs/adr/), so the _why_ doesn't get lost.
-- **Accessibility.** Base UI handles focus, keyboard and ARIA behaviour; the components add linked labels and errors, visible focus, reduced motion and WCAG AA status colours on top. `eslint-plugin-jsx-a11y` checks the markup. Storybook's [Accessibility](docs/storybook/Accessibility.mdx) page lists what the components guarantee and what the page using them still owes.
+- **Accessibility.** Primitives alone don't make an accessible page: Twine UI stitches them together so it actually works. Labels, descriptions and errors are tied to their controls and read out together, optional fields say so in their label, focus is always visible, overlays hold and return focus, messages are announced, motion respects reduced-motion settings, status colours meet WCAG AA contrast, and the labels the components add themselves come from the dictionary, so they get translated with the rest of the copy. ESLint's `jsx-a11y` rules check the markup. Storybook's [Accessibility](docs/storybook/Accessibility.mdx) page lists what the components guarantee and what the page using them still owes.
 
 ## What's in the repo
 
