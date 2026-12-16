@@ -284,8 +284,6 @@ Global styles live in `styles/` at the root, loaded once from the root layout, i
 
 **Only existing tokens.** A component stylesheet may only use custom properties defined in `variables.css`/`theme.css`, defined in that stylesheet itself, set by its component or one of that component's parts (`MyAtom` and its `my-atom/my-atom-part/` read each other's), or set at runtime by Base UI (e.g. a Select popup's `--anchor-width`) or `next/font`. A typo or a token from another project would silently render as nothing. Missing a value? Add the token (primitive in `variables.css`, semantic in `theme.css`) rather than hard-coding it.
 
-There is a single style only — no dark/light mode, no `[data-theme]` switching. `theme.css` is a static mapping.
-
 Breakpoints are the one exception to "tokens are CSS custom properties": custom properties can't be used inside `@media (min-width: ...)` conditions, so they live as **Sass** variables and mixins instead, in `_breakpoints.scss`. The phone is the unprefixed base style; on top of it come **`phablet`** (576px), **`tablet`** (768px), **`laptop`** (992px) and **`desktop`** (1200px), each a `min-width` mixin, and all four in the `$breakpoints` map for styles generated per breakpoint.
 
 ```scss
