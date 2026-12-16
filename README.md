@@ -15,7 +15,7 @@ Every choice in this repo puts these first:
 - **Maintainability.** Every component is a small wrapper with its styles in a CSS module next to it (`Button.module.scss` beside `Button.tsx`), plus its specs and stories. Tests run at 100% coverage, and ESLint, stylelint and Knip enforce the conventions, so the code stays easy to change long after it's copied in.
 - **Clear code.** One [style guide](STYLE_GUIDE.md) for naming, structure, styling and typing, applied everywhere. Descriptive names, no nested `else`, props spread last. Architecture decisions are written down in [`docs/adr/`](docs/adr/), so the _why_ doesn't get lost.
 - **Consistency.** Small, reusable components that share styles and tokens where it makes sense, so the same thing looks and behaves the same everywhere. The copy works the same way: a message lives in one place, so changing it changes it everywhere it's used.
-- **Accessibility.** Base UI gives the primitives; Twine UI wires them together so the result is actually accessible, from labelled fields to focus handling. Storybook's [Accessibility](docs/storybook/Accessibility.mdx) page lists what's covered and what's still up to the page.
+- **Accessibility.** Base UI's primitives are accessible, but many come as several parts that have to be put together right. Twine UI does that once: one component assembles the parts, so a page gets the accessibility without wiring it up each time. Storybook's [Accessibility](docs/storybook/Accessibility.mdx) page lists what's covered and what's still up to the page.
 
 ## What's in the repo
 
