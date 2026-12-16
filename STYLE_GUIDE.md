@@ -41,8 +41,6 @@ Code, comments and documentation are in **English**. **User-facing** text (UI la
 
 ## 🧭 Project Conventions
 
-To ensure consistency and maintainability, we use a feature-based structure aligned with Next.js App Router.
-
 - **Package manager**: `pnpm`. A `preinstall` check (`scripts/only-pnpm.mjs`) stops an install with npm or yarn.
 - We use these casing conventions:
     - **Directories**: _kebab-case_
@@ -67,6 +65,8 @@ To ensure consistency and maintainability, we use a feature-based structure alig
 - **Typed routes** (`typedRoutes` in `next.config.ts`): internal links (`<Link href>`, `router.push()`, `redirect()`) take a literal path that exists in `app/`, so `pnpm typecheck` catches a typo or a deleted page. Build a dynamic href with a template literal that matches a route (`` `/products/${slug}` ``), and type a href passed around as a prop or variable as `Route` from `next` rather than `string`. External URLs need no changes.
 - **Page titles**: a page's `metadata.title` is just its own name (`'Contact'`). The root layout's title template adds the site name (`Contact | Site Name`); a page without a title gets the site name alone.
 - **Environment variables**: every non-secret value gets a line in `.env.example`; locally, copy it to `.env.local`. `NEXT_PUBLIC_*` values are read at build time. Secrets are never committed.
+
+The project has a feature-based structure, aligned with the Next.js App Router:
 
 ```bash
 my-project/
