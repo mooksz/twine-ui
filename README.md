@@ -21,18 +21,18 @@ Every choice in this repo puts these first:
 
 More than components: everything they're built with comes along, and any part can be taken on its own.
 
-| What                          | Where                                       | For                                                                                         |
-| ----------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| **Components**                | `components/`                               | Atoms and Molecules, each with its CSS module, specs and stories                            |
-| **Hooks**                     | `hooks/`                                    | Hooks the components need, and general ones worth reusing                                   |
-| **Utils**                     | `utils/`                                    | Small, typed helpers and formatters                                                         |
-| **Dictionary**                | `dictionary/`                               | All copy in one place: change a message once and it changes everywhere                      |
-| **Styles**                    | `styles/`                                   | Cascade layers, a reset, design tokens, fonts and utilities                                 |
-| **Layout**                    | `app/`, `features/layout/`, `providers/`    | A minimal example site to fill in                                                           |
-| **Storybook**                 | `.storybook/`, `docs/storybook/`            | Every component's docs page, the design tokens, and guides on how the library fits together |
-| **Tooling**                   | The root config files                       | Vitest + React Testing Library, ESLint, stylelint, Prettier and Knip, run on every commit   |
-| **CI**                        | `.github/workflows/`                        | An example GitHub Actions pipeline that runs every check on a PR (see [CI](#ci))            |
-| **Conventions and decisions** | `STYLE_GUIDE.md`, `CONTEXT.md`, `docs/adr/` | The code conventions, the glossary and the architecture decisions                           |
+| What                          | Where                                       | For                                                                                                                                                  |
+| ----------------------------- | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Components**                | `components/`                               | Atoms and Molecules, each with its CSS module, specs and stories                                                                                     |
+| **Hooks**                     | `hooks/`                                    | Hooks the components need, and general ones worth reusing                                                                                            |
+| **Utils**                     | `utils/`                                    | Small, typed helpers and formatters                                                                                                                  |
+| **Dictionary**                | `dictionary/`                               | All copy in one place: change a message once and it changes everywhere                                                                               |
+| **Styles**                    | `styles/`                                   | Cascade layers, a reset, design tokens, fonts and utilities                                                                                          |
+| **Layout**                    | `app/`, `features/layout/`, `providers/`    | The wiring the mobile navigation needs: the state it shares with Main and the Footer, and a Header, Footer and navigation as placeholders to fill in |
+| **Storybook**                 | `.storybook/`, `docs/storybook/`            | Every component's docs page, the design tokens, and guides on how the library fits together                                                          |
+| **Tooling**                   | The root config files                       | Vitest + React Testing Library, ESLint, stylelint, Prettier and Knip, run on every commit                                                            |
+| **CI**                        | `.github/workflows/`                        | An example GitHub Actions pipeline that runs every check on a PR (see [CI](#ci))                                                                     |
+| **Conventions and decisions** | `STYLE_GUIDE.md`, `CONTEXT.md`, `docs/adr/` | The code conventions, the glossary and the architecture decisions                                                                                    |
 
 **Stack:** Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Sass CSS Modules · [Base UI](https://base-ui.com) · [Lucide](https://lucide.dev) icons · Vitest + React Testing Library · Storybook.
 
