@@ -31,7 +31,7 @@ More than components: everything they're built with comes along, and any part ca
 | **Layout**                    | `app/`, `features/layout/`, `providers/`    | The wiring the mobile navigation needs: the state it shares with Main and the Footer, and a Header, Footer and navigation as placeholders to fill in |
 | **Storybook**                 | `.storybook/`, `docs/storybook/`            | Every component's docs page, the design tokens, and guides on how the library fits together                                                          |
 | **Tooling**                   | The root config files                       | Vitest + React Testing Library, ESLint, stylelint, Prettier and Knip, run on every commit                                                            |
-| **CI**                        | `.github/workflows/`                        | An example GitHub Actions pipeline that runs every check on a PR (see [CI](#ci))                                                                     |
+| **CI**                        | `.github/workflows/`                        | The GitHub Actions pipeline this repo runs on every PR, a base for any Next.js app (see [CI](#ci))                                                   |
 | **Conventions and decisions** | `STYLE_GUIDE.md`, `CONTEXT.md`, `docs/adr/` | The code conventions, the glossary and the architecture decisions                                                                                    |
 
 **Stack:** Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Sass CSS Modules · [Base UI](https://base-ui.com) · [Lucide](https://lucide.dev) icons · Vitest + React Testing Library · Storybook.
@@ -116,7 +116,7 @@ docs/
   adr/                  Architecture decision records
   storybook/            Storybook docs pages (MDX)
 .storybook/             Storybook config and story-only components
-.github/workflows/       An example CI pipeline (GitHub Actions)
+.github/workflows/       The CI pipeline (GitHub Actions)
 ```
 
 ## Development workflow
@@ -129,7 +129,7 @@ Work on a feature branch off `main` and open a PR into `main`; it's merged once 
 
 The workflow in `.github/workflows/` runs the checks above, and the build, on every PR, each as its own status check so a PR shows which one failed. Actions are pinned to commit SHAs, so a moved or compromised tag can't change what runs, and the token is read-only.
 
-It's an example to copy and adapt, as GitHub Actions or as the list of checks for another CI:
+It's what this repo runs, and it works as a base for any Next.js app. To use it in your own project:
 
 - **Site URL:** the build reads `NEXT_PUBLIC_SITE_URL` from the repository variable of that name (Settings → Secrets and variables → Actions → Variables), and falls back to `http://localhost:3000`.
 - **Required checks:** to block merging a PR whose checks fail, make them required in a branch protection rule or ruleset for `main`.

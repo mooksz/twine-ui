@@ -1,5 +1,5 @@
-# An example pipeline: the checks to run before a PR merges. Copy it into
-# your project and adapt it, see README → CI.
+# The checks a PR must pass before it merges. Also a base for any Next.js
+# app's CI: copy it and adapt it, see README → CI.
 name: CI
 
 on:
