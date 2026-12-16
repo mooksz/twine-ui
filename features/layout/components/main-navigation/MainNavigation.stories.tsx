@@ -38,7 +38,8 @@ export const Desktop: Story = {
             <StoryExplanation>
                 MainNavigation is the site&apos;s main menu: one list of links, shown in the way that fits the screen.
                 From Laptop (992px) up it&apos;s the DesktopNavigation: the links in a row, with a dropdown for a group
-                of links. Pick Laptop (992px) or Desktop (1200px) in the toolbar&apos;s viewport menu.
+                of links. It has no links yet: add yours to its items. Pick Laptop (992px) or Desktop (1200px) in the
+                toolbar&apos;s viewport menu.
             </StoryExplanation>
             <HeaderPlaceholder>
                 <MainNavigation />
@@ -58,9 +59,9 @@ export const Mobile: Story = {
         <>
             <StoryExplanation>
                 Below Laptop (992px), the same links are the MobileNavigation: a menu button that opens a panel below
-                the header. It tells LayoutProvider when the panel opens and closes, so the page behind it goes inert.
-                The dashed bar stands in for the header. Pick Phone to Tablet (768px) in the toolbar&apos;s viewport
-                menu and press the menu button.
+                the header, empty until you add links. It tells LayoutProvider when the panel opens and closes, so the
+                page behind it goes inert. The dashed bar stands in for the header. Pick Phone to Tablet (768px) in the
+                toolbar&apos;s viewport menu and press the menu button.
             </StoryExplanation>
             <HeaderPlaceholder>
                 <MainNavigation />

@@ -23,6 +23,7 @@ export function Steps(props: Readonly<StepsProps>) {
         // eslint-disable-next-line jsx-a11y/no-redundant-roles
         <ol role="list" className={clsx(css.steps, className)} {...rest}>
             {steps.map((step, index) => (
+                // The index as key: two steps may share a title.
                 <li key={index}>
                     <StepChip step={index + 1} aria-hidden className={css['step-chip']} />
                     <Heading level={headingLevel} size={5}>
