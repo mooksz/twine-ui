@@ -1,0 +1,8 @@
+.page-box {
+    height: 300vh;
+    margin: var(--spacing-lg);
+    padding: var(--spacing-lg);
+    border: var(--border-width) dashed var(--clr-border);
+    border-radius: var(--radius-sm);
+    color: var(--clr-muted-foreground);
+}

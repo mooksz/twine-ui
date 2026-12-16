@@ -1,0 +1,15 @@
+@layer atoms {
+    .separator {
+        flex-shrink: 0;
+        align-self: stretch;
+        background-color: var(--clr-border);
+    }
+
+    .separator[data-orientation='horizontal'] {
+        height: var(--border-width);
+    }
+
+    .separator[data-orientation='vertical'] {
+        width: var(--border-width);
+    }
+}

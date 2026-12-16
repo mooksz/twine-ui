@@ -1,0 +1,24 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Atoms/Main" />
+
+# Main
+
+The page's main content: a `<main id="main">` landmark around everything that's the page's own, between the header and the footer. Every page has exactly one. It has no styling of its own, so it gets this page instead of stories.
+
+```tsx
+<LayoutProvider>
+    <SkipLink />
+    <Header />
+    <Main>{children}</Main>
+    <Footer />
+</LayoutProvider>
+```
+
+## The skip link's target
+
+The [SkipLink](?path=/docs/atoms-skiplink--docs) links to `#main`. A keyboard user's first Tab on a page shows the skip link. Enter jumps to Main, and the next Tab lands on the first link inside it, past every link in the header.
+
+## Inert while the mobile navigation is open
+
+Main reads [LayoutProvider](?path=/docs/providers-layoutprovider--docs)'s state and is `inert` while the mobile navigation is open: it can't be clicked, focused or read by a screen reader, so Tab and a screen reader stay in the navigation. So Main needs a LayoutProvider around it; without one it throws.

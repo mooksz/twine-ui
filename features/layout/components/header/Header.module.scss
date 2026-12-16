@@ -1,0 +1,59 @@
+@use '../../../../styles/breakpoints' as bp;
+
+@layer organisms {
+    .header {
+        position: sticky;
+        z-index: var(--z-index-header);
+        top: 0;
+        padding: var(--spacing-md) 0;
+        border-bottom: var(--border-width) solid var(--clr-border);
+        background-color: var(--clr-background);
+        transition: translate var(--duration-fast);
+
+        @include bp.laptop {
+            padding: var(--spacing-lg) 0;
+        }
+    }
+
+    // Keyboard focus shows it, so someone tabbing sees the focused link. Click focus doesn't: browsers keep
+    // focus on a clicked link after navigating via the menu, so the header would stay in view on a scroll down.
+    .header.hidden:not(:has(:focus-visible)) {
+        translate: 0 -100%;
+    }
+
+    .content {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-sm);
+
+        @include bp.laptop {
+            gap: var(--spacing-2xl);
+        }
+    }
+
+    .logo-link {
+        margin-right: auto;
+        font-size: var(--font-size-h5);
+        line-height: var(--line-height-h5);
+    }
+
+    .contact-icon-link {
+        @include bp.laptop {
+            display: none;
+        }
+    }
+
+    .contact-link {
+        display: none;
+
+        @include bp.laptop {
+            display: flex;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .header {
+            transition: none;
+        }
+    }
+}

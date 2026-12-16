@@ -1,0 +1,89 @@
+@use '../../../../styles/breakpoints' as bp;
+
+@layer organisms {
+    .footer {
+        padding: var(--spacing-xl) 0;
+        background-color: var(--clr-background);
+
+        @include bp.tablet {
+            padding: var(--spacing-2xl) 0;
+        }
+    }
+
+    .top {
+        padding-bottom: var(--spacing-lg);
+
+        @include bp.tablet {
+            padding-bottom: var(--spacing-xl);
+        }
+    }
+
+    .logo-link {
+        font-size: var(--font-size-h4);
+        line-height: var(--line-height-h4);
+    }
+
+    .socials {
+        display: flex;
+        gap: var(--spacing-lg);
+    }
+
+    .social-link {
+        padding: 0;
+        color: var(--clr-muted-foreground);
+        font-size: var(--font-size-h3);
+
+        &:hover:not([data-disabled]) {
+            color: var(--clr-foreground);
+        }
+    }
+
+    .bottom {
+        padding-top: var(--spacing-lg);
+
+        @include bp.laptop {
+            padding-top: var(--spacing-xl);
+        }
+    }
+
+    .legal-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--spacing-sm) var(--spacing-md);
+
+        @include bp.laptop {
+            gap: var(--spacing-xl);
+        }
+    }
+
+    .legal-link {
+        color: var(--clr-muted-foreground);
+        font-weight: var(--font-weight-regular);
+        font-size: var(--font-size-body);
+        line-height: var(--line-height-body);
+        text-decoration: none;
+
+        &:hover:not([data-disabled]) {
+            color: var(--clr-foreground);
+        }
+    }
+
+    .actions {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-md);
+
+        @include bp.tablet {
+            flex-direction: row;
+        }
+    }
+
+    .action {
+        width: 100%;
+        justify-content: center;
+
+        @include bp.tablet {
+            width: fit-content;
+        }
+    }
+}

@@ -1,0 +1,45 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
+import { dictionary } from '@/dictionary/dictionary';
+import { CloseButton } from './CloseButton';
+import css from './CloseButton.module.scss';
+
+describe('CloseButton', () => {
+    it('renders a button named by the dictionary', () => {
+        render(<CloseButton />);
+
+        const closeButton = screen.getByRole('button', { name: dictionary('closeButton.label') });
+
+        expect(closeButton).toHaveAttribute('type', 'button');
+    });
+
+    it('calls onClick when clicked', async () => {
+        const user = userEvent.setup();
+        const onClick = vi.fn();
+        render(<CloseButton onClick={onClick} />);
+
+        const closeButton = screen.getByRole('button', { name: dictionary('closeButton.label') });
+
+        await user.click(closeButton);
+
+        expect(onClick).toHaveBeenCalledOnce();
+    });
+
+    it('passes its props on to the button', () => {
+        render(<CloseButton id="close-message" className="extra" />);
+
+        const closeButton = screen.getByRole('button', { name: dictionary('closeButton.label') });
+
+        expect(closeButton).toHaveAttribute('id', 'close-message');
+        expect(closeButton).toHaveClass(css['close-button'], 'extra');
+    });
+
+    it('is named by its aria-label', () => {
+        render(<CloseButton aria-label="Close message" />);
+
+        const closeButton = screen.queryByRole('button', { name: 'Close message' });
+
+        expect(closeButton).toBeInTheDocument();
+    });
+});

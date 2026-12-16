@@ -1,0 +1,68 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { TokenTable } from '@/.storybook/components/token-table/TokenTable';
+import * as HeadingStories from '../../components/atoms/heading/Heading.stories';
+import * as TextStories from '../../components/atoms/text/Text.stories';
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+## Fonts
+
+One font, Inter, loaded in `styles/fonts.ts` and used for both families, so a project can give its headings a font of their own:
+
+- **Display**, `--font-family-display`: for headings. Bold only.
+- **Body**, `--font-family-body`: for everything else. Regular and bold, each also in italic.
+
+Two weights exist, the two the fonts load:
+
+<TokenTable tokens={['--font-weight-regular', '--font-weight-bold']} />
+
+## Headings
+
+[Heading](?path=/docs/atoms-heading--docs) has six sizes, one per level. `level` sets the element (`h1` to `h6`), and with it the size. `size` sets a different size for the same level, so the page's outline and its look can differ: a section's `h2` can look like an `h4`.
+
+<Canvas of={HeadingStories.Levels} />
+
+<TokenTable
+    tokens={[
+        '--font-size-h1',
+        '--font-size-h2',
+        '--font-size-h3',
+        '--font-size-h4',
+        '--font-size-h5',
+        '--font-size-h6',
+        '--line-height-h1',
+        '--line-height-h2',
+        '--line-height-h3',
+        '--line-height-h4',
+        '--line-height-h5',
+        '--line-height-h6',
+        '--letter-spacing-h1',
+        '--letter-spacing-h2',
+        '--letter-spacing-h3',
+    ]}
+/>
+
+## Body text
+
+[Text](?path=/docs/atoms-text--docs) has three sizes: `lg`, `md` (the default reading size) and `sm`.
+
+<Canvas of={TextStories.Sizes} />
+
+<TokenTable
+    tokens={[
+        '--font-size-body-lg',
+        '--font-size-body',
+        '--font-size-body-sm',
+        '--line-height-body-lg',
+        '--line-height-body',
+        '--line-height-body-sm',
+    ]}
+/>
+
+## Letter spacing
+
+Uppercase text in an eyebrow or a badge gets extra space between the letters.
+
+<TokenTable tokens={['--letter-spacing-eyebrow', '--letter-spacing-badge']} />

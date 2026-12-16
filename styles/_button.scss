@@ -1,0 +1,177 @@
+// Button's look, shared by the Button and Link Atoms (a Link can look like any
+// Button variant). Each Atom's own module `@use`s this partial, which emits
+// these classes into it.
+
+@layer atoms {
+    .button {
+        // Reset button
+        margin: 0;
+        background: transparent none;
+        text-align: inherit;
+        color: inherit;
+        font: inherit;
+        appearance: none;
+
+        // Reset link
+        text-decoration: none;
+
+        // Button base styling. Every variant has a border, transparent unless the
+        // variant shows it, so all buttons are the same height.
+        border: var(--border-width) solid transparent;
+        font-weight: var(--font-weight-bold);
+        font-size: var(--font-size-body);
+        line-height: var(--line-height-body);
+        border-radius: var(--radius-md);
+        display: flex;
+        width: fit-content;
+        align-items: center;
+        gap: var(--spacing-sm);
+        padding: var(--spacing-sm) var(--spacing-lg);
+        cursor: pointer;
+        transition:
+            background-color var(--duration-fast),
+            color var(--duration-fast),
+            border-color var(--duration-fast);
+
+        // A ring with a gap of page background between it and the button.
+        &:focus-visible {
+            outline: var(--focus-ring-width) solid var(--clr-ring);
+            outline-offset: var(--focus-ring-offset);
+        }
+    }
+
+    // Base UI marks a disabled button with data-disabled, also when it stays
+    // focusable (focusableWhenDisabled), where it uses aria-disabled instead of
+    // the disabled attribute. A Link is disabled through the same attribute.
+    .button[data-disabled] {
+        background-color: var(--clr-disabled);
+        color: var(--clr-disabled-foreground);
+        cursor: not-allowed;
+    }
+
+    // The icon slot: whatever icon is passed fills it. Lucide icons draw in
+    // currentColor, so variants only ever set `color`.
+    .icon {
+        display: inline-flex;
+        flex-shrink: 0;
+        width: 1em;
+        height: 1em;
+    }
+
+    .icon > * {
+        width: 100%;
+        height: 100%;
+    }
+
+    .primary {
+        background-color: var(--clr-primary);
+        color: var(--clr-primary-foreground);
+
+        &:hover:not([data-disabled]) {
+            background-color: var(--clr-primary-hover);
+        }
+    }
+
+    // Outlined: a second action of equal weight next to Primary.
+    .secondary {
+        border-color: var(--clr-control-border);
+        background-color: var(--clr-secondary);
+        color: var(--clr-secondary-foreground);
+
+        &:hover:not([data-disabled]) {
+            border-color: var(--clr-primary);
+            color: var(--clr-primary);
+        }
+    }
+
+    .secondary[data-disabled] {
+        border-color: var(--clr-disabled-control-border);
+        background-color: transparent;
+    }
+
+    // Ghost: a button's padding and hover surface, without fill or border.
+    .tertiary {
+        background-color: transparent;
+        color: var(--clr-primary);
+
+        &:hover:not([data-disabled]) {
+            background-color: var(--clr-primary-soft);
+            color: var(--clr-primary-hover);
+        }
+    }
+
+    .destructive {
+        background-color: var(--clr-destructive);
+        color: var(--clr-destructive-foreground);
+
+        &:hover:not([data-disabled]) {
+            background-color: var(--clr-destructive-hover);
+        }
+
+        &:focus-visible {
+            outline-color: var(--clr-destructive);
+        }
+    }
+
+    .destructive[data-disabled] {
+        background-color: var(--clr-destructive-soft);
+    }
+
+    // Text that acts: no padding, underlined. `link` stands on its own at a
+    // control's size; `inline-link` sits in running text and takes its size and
+    // weight from it.
+    .link,
+    .inline-link {
+        border: 0 none;
+        border-radius: var(--radius-sm);
+        padding: 0;
+        background-color: transparent;
+        color: var(--clr-primary);
+        text-decoration: underline;
+        text-underline-offset: var(--underline-offset);
+
+        &:hover:not([data-disabled]) {
+            color: var(--clr-primary-hover);
+        }
+
+        &:focus-visible {
+            outline-offset: var(--focus-ring-offset-text);
+        }
+    }
+
+    .tertiary[data-disabled],
+    .link[data-disabled],
+    .inline-link[data-disabled] {
+        background-color: transparent;
+        text-decoration: none;
+    }
+
+    .inline-link {
+        display: inline;
+        font-size: inherit;
+        font-weight: inherit;
+        line-height: inherit;
+    }
+
+    .inline-link:has(.icon) {
+        margin: 0 0 0 var(--spacing-xs);
+    }
+
+    .inline-link .icon {
+        margin: 0 0.25em 0 0;
+    }
+
+    // Square, with the icon centered and no text. The icon's slot is a line tall,
+    // so an icon-only button is as tall as a text button; the icon stays 1em.
+    .icon-only {
+        justify-content: center;
+        aspect-ratio: 1;
+        padding: var(--spacing-sm);
+    }
+
+    .icon-only .icon {
+        width: 1lh;
+        height: 1lh;
+        padding: calc((1lh - 1em) / 2);
+    }
+}

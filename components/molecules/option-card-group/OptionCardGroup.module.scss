@@ -1,0 +1,27 @@
+@use '../../../styles/checkable-option-group';
+
+@layer molecules {
+    .option-card-group {
+        @include checkable-option-group.root;
+
+        justify-items: stretch;
+    }
+
+    .group {
+        @include checkable-option-group.group;
+
+        justify-items: stretch;
+    }
+
+    .legend {
+        @include checkable-option-group.legend;
+    }
+
+    .description {
+        @include checkable-option-group.description;
+    }
+
+    .options-and-errors {
+        @include checkable-option-group.options-and-errors;
+    }
+}

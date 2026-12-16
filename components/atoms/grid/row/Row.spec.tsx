@@ -1,0 +1,107 @@
+import { render, screen } from '@testing-library/react';
+import type { ComponentProps } from 'react';
+import { describe, expect, it } from 'vitest';
+import { Row } from './Row';
+import css from './Row.module.scss';
+
+type RowProps = ComponentProps<typeof Row>;
+
+const BREAKPOINTS = [
+    { name: 'base', suffix: '', prefix: '' },
+    { name: 'phablet', suffix: 'Phablet', prefix: 'phablet-' },
+    { name: 'tablet', suffix: 'Tablet', prefix: 'tablet-' },
+    { name: 'laptop', suffix: 'Laptop', prefix: 'laptop-' },
+    { name: 'desktop', suffix: 'Desktop', prefix: 'desktop-' },
+] as const;
+
+// One prop at one breakpoint, e.g. wrapTablet="wrap-reverse".
+function renderRow(props: RowProps) {
+    render(<Row {...props}>Content</Row>);
+
+    return screen.getByText('Content');
+}
+
+// The same modifier at every other breakpoint, e.g. phablet-wrap-wrap-reverse when tablet is set.
+function otherBreakpointClasses(prefix: string, modifier: string) {
+    return BREAKPOINTS.filter(breakpoint => breakpoint.prefix !== prefix).map(
+        breakpoint => css[`${breakpoint.prefix}${modifier}`],
+    );
+}
+
+describe('Row', () => {
+    it('renders its columns in a row', () => {
+        const row = renderRow({});
+
+        expect(row).toHaveClass(css.row);
+    });
+
+    describe.each(BREAKPOINTS)('at $name', ({ suffix, prefix }) => {
+        it('wraps', () => {
+            const row = renderRow({ [`wrap${suffix}`]: 'wrap-reverse' });
+
+            expect(row).toHaveClass(css[`${prefix}wrap-wrap-reverse`]);
+            otherBreakpointClasses(prefix, 'wrap-wrap-reverse').forEach(other => expect(row).not.toHaveClass(other));
+        });
+
+        it('justifies its columns', () => {
+            const row = renderRow({ [`justify${suffix}`]: 'between' });
+
+            expect(row).toHaveClass(css[`${prefix}justify-between`]);
+            otherBreakpointClasses(prefix, 'justify-between').forEach(other => expect(row).not.toHaveClass(other));
+        });
+
+        it('aligns its columns', () => {
+            const row = renderRow({ [`align${suffix}`]: 'baseline' });
+
+            expect(row).toHaveClass(css[`${prefix}align-baseline`]);
+            otherBreakpointClasses(prefix, 'align-baseline').forEach(other => expect(row).not.toHaveClass(other));
+        });
+
+        it('reverses', () => {
+            const row = renderRow({ [`reverse${suffix}`]: true });
+
+            expect(row).toHaveClass(css[`${prefix}reverse`]);
+            expect(row).not.toHaveClass(css[`${prefix}no-reverse`]);
+            otherBreakpointClasses(prefix, 'reverse').forEach(other => expect(row).not.toHaveClass(other));
+        });
+
+        it('adds the no-reverse class for false', () => {
+            const row = renderRow({ [`reverse${suffix}`]: false });
+
+            expect(row).toHaveClass(css[`${prefix}no-reverse`]);
+            expect(row).not.toHaveClass(css[`${prefix}reverse`]);
+            otherBreakpointClasses(prefix, 'no-reverse').forEach(other => expect(row).not.toHaveClass(other));
+        });
+    });
+
+    it('adds no reverse class for a breakpoint it was not given', () => {
+        const row = renderRow({});
+
+        BREAKPOINTS.forEach(({ prefix }) => {
+            expect(row).not.toHaveClass(css[`${prefix}reverse`]);
+            expect(row).not.toHaveClass(css[`${prefix}no-reverse`]);
+        });
+    });
+
+    it("undoes a smaller breakpoint's reverse with false", () => {
+        const row = renderRow({ reverse: true, reverseLaptop: false });
+
+        expect(row).toHaveClass(css.reverse, css['laptop-no-reverse']);
+        expect(row).not.toHaveClass(css['laptop-reverse']);
+    });
+
+    it('renders the render element', () => {
+        const row = renderRow({ render: <ul /> });
+
+        expect(row.tagName).toBe('UL');
+        expect(row).toHaveClass(css.row);
+    });
+
+    it('passes its own props on to the element', () => {
+        const row = renderRow({ id: 'features', 'aria-label': 'Features', className: 'extra' });
+
+        expect(row).toHaveAttribute('id', 'features');
+        expect(row).toHaveAttribute('aria-label', 'Features');
+        expect(row).toHaveClass(css.row, 'extra');
+    });
+});

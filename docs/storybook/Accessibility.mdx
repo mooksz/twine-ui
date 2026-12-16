@@ -1,0 +1,26 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Docs/Accessibility" />
+
+# Accessibility
+
+What every component takes care of, and what's still up to the page that uses it.
+
+## What the components guarantee
+
+- **Labels are linked.** A FormField's label, description and errors are tied to its control, so a screen reader reads them together and the control is announced invalid when it has an error. Checkbox, CheckboxGroup and RadioGroup do the same for their own label (a legend for a group). An optional field's marker is part of its label, so it's read out too.
+- **Keyboard first.** Everything that can be clicked can be reached with Tab and used with the keyboard: Enter and Space on buttons, the arrow keys in a select, a radio group, tabs and the date picker's calendar.
+- **Focus is visible.** A control focused with the keyboard gets a ring in the primary colour (`--clr-ring`); a text field gets a soft halo around its border. Clicking with the mouse doesn't show the ring.
+- **Overlays hold focus.** A Dialog, AlertDialog or Drawer moves focus inside when it opens, keeps Tab inside, closes on Escape and returns focus to what opened it. The page behind it is made inert: it can't be clicked, tabbed to or read by a screen reader until the overlay closes.
+- **Messages are announced.** A Toast is read out when it appears, without moving focus.
+- **Disabled means disabled.** A disabled control can't be used or changed and is announced as such; its colours come from the `--clr-disabled` tokens.
+- **Motion can be reduced.** For a visitor who asks for reduced motion, the mobile navigation and a turning chevron don't animate, and a loading button's spinner turns slower.
+- **Readable status colours.** Text on a solid status colour is white, and every status colour reaches WCAG AA's contrast with it.
+
+## What the page still owes
+
+- **A name for every control.** A control outside a FormField has no label: give it an `aria-label`. The same goes for a Button that only shows an icon.
+- **The words.** Error messages, descriptions and labels are the app's copy. Say what's wrong and how to fix it, not only that something is.
+- **A sensible outline.** Choose a Heading's `level` for the page's structure (one `h1`, then `h2` for sections and so on) and `size` for its look, not the other way round.
+- **A main landmark.** The SkipLink jumps to `#main`, so the page's `<main>` needs `id="main"`.
+- **Language.** Set the page's `lang`, so a screen reader pronounces the copy right.

@@ -1,0 +1,37 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Docs/Tiers" />
+
+# Tiers
+
+Every component in this Storybook belongs to one of three tiers. The tier says how much a component knows: an Atom knows nothing about where it's used, an Organism is a recognizable part of one site.
+
+## Atom
+
+The smallest building block in the design system. Atoms can be combined to create larger components and may import other Atoms, provided those Atoms don't add meaningful context or standalone business significance. Atoms stay generic, reusable and presentation-focused.
+
+Ask: would you find it as a standard component in any UI kit? Then it's an Atom, however many Atoms it uses inside.
+
+Example: [Button](?path=/docs/atoms-button--docs). A FormField, Card or Alert is an Atom too, even though each combines several Atoms: every UI kit ships one.
+
+## Molecule
+
+A composition of multiple Atoms working together to form a more purposeful UI element. A Molecule introduces structure and can contain content or copy, but still represents a single, focused piece of functionality.
+
+Ask: is it a pattern built for this kind of website out of those standard parts, rather than something a UI kit ships? It's a judgement call, not a count of imports or a check for copy.
+
+Example: [SectionHeader](?path=/docs/molecules-sectionheader--docs), [Steps](?path=/docs/molecules-steps--docs), or a dialog for adding a product to an order.
+
+## Organism
+
+A larger composition that combines multiple Molecules (and possibly Atoms) into a meaningful section of a page. Organisms are distinct parts of the user interface that convey clear business context and are recognizable as sections of the website or application.
+
+Example: [Header](?path=/docs/organisms-header--docs), or a product page's hero.
+
+Organisms belong to one site's features, so most aren't in this Storybook. Only an Organism every page renders, like the header and footer, has stories, so its layout can be checked at every viewport.
+
+## Which tier is a new component?
+
+- You'd find it as a standard component in any UI kit: an **Atom**.
+- It's a website pattern built from those standard parts, with or without copy: a **Molecule**.
+- It's a section of a page someone would recognize and name: an **Organism**.

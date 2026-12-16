@@ -1,0 +1,62 @@
+import '@/styles/layers.css';
+import type { Preview } from '@storybook/nextjs';
+import { Controls, Primary, Stories, Subtitle, Title } from '@storybook/addon-docs/blocks';
+import { themes } from 'storybook/theming';
+import { withSitePageStyles } from './decorators/with-site-page-styles';
+import '@/styles/reset.css';
+import '@/styles/variables.css';
+import '@/styles/theme.css';
+import '@/styles/utilities.css';
+import './styles/docs.css';
+
+const preview: Preview = {
+    tags: ['autodocs'],
+    decorators: [withSitePageStyles],
+    parameters: {
+        layout: 'padded',
+        options: {
+            storySort: {
+                order: [
+                    'Docs',
+                    ['Introduction', 'Tiers', 'Forms', 'Accessibility', 'Writing stories'],
+                    'Foundations',
+                    ['Colors', 'Typography', 'Spacing & Breakpoints', 'Scrollbar'],
+                    'Atoms',
+                    'Molecules',
+                    'Organisms',
+                    'Providers',
+                    'Internals',
+                    'Utilities',
+                ],
+            },
+        },
+        /**
+         * The toolbar's viewports: one per breakpoint in styles/_breakpoints.scss,
+         * plus a phone, to check a story at each layout.
+         */
+        viewport: {
+            options: {
+                phone: { name: 'Phone', styles: { width: '375px', height: '740px' } },
+                phablet: { name: 'Phablet (576px)', styles: { width: '576px', height: '900px' } },
+                tablet: { name: 'Tablet (768px)', styles: { width: '768px', height: '1024px' } },
+                laptop: { name: 'Laptop (992px)', styles: { width: '992px', height: '800px' } },
+                desktop: { name: 'Desktop (1200px)', styles: { width: '1200px', height: '900px' } },
+            },
+        },
+        docs: {
+            theme: themes.light,
+            codePanel: true,
+            page: () => (
+                <>
+                    <Title />
+                    <Subtitle />
+                    <Primary />
+                    <Controls />
+                    <Stories includePrimary={false} />
+                </>
+            ),
+        },
+    },
+};
+
+export default preview;

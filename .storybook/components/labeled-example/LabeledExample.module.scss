@@ -1,0 +1,12 @@
+.labeled-example {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.label {
+    color: var(--clr-muted-foreground);
+    font-size: var(--font-size-body-sm);
+    text-align: center;
+}

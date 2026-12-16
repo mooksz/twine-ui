@@ -1,0 +1,8 @@
+@layer atoms {
+    .field {
+        grid-row: 1 / span 3;
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+    }
+}

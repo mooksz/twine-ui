@@ -1,0 +1,61 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Docs/Writing stories" />
+
+# Writing stories
+
+The rules for a component's stories, in short. The [style guide](https://github.com/mooksz/twine-ui/blob/main/STYLE_GUIDE.md)'s Storybook section has them in full.
+
+## What gets stories
+
+- Every **Atom** and **Molecule**, except one with nothing to see, like Main: it gets a docs page instead.
+- An **Organism** every page renders, like the header and footer, so its layout can be checked at every viewport.
+- **Global styles**, under `Foundations/`, next to their stylesheet in `styles/`.
+
+## Where they go and what they're called
+
+- A story file sits next to its component: `MyAtom.stories.tsx` beside `MyAtom.tsx`.
+- Its title is `<Tier>/<Name>` (`Atoms/Button`). No groups or subfolders.
+- A docs page like this one is an MDX file in `docs/storybook/`, titled `Docs/<Name>`, or `Foundations/<Name>` for a page about design tokens. Add a new page to the order in `.storybook/preview.tsx`.
+
+## What a component's stories show
+
+- **`Default`** comes first. It takes its props from `args`, so the controls drive it, and it's tagged `'!dev'`: it shows on the docs page only, not as its own sidebar entry.
+- An arg that holds a React element (like `children`) gets `control: false`: Storybook can't offer an element to edit.
+- The other stories are fixed examples, one state or variant each.
+- **Every state, side by side**: default, hover, focus and disabled, and for a control also filled and invalid. Force hover and focus with `storybook-addon-pseudo-states`; never copy a state's CSS into a story.
+- **Explain the story on the story.** A `StoryExplanation` above it says what it shows and how to try it, and shows on the docs page too. A story that changes with the viewport names the viewport menu's sizes (Phone … Desktop) and says what each should show.
+- No inline styles: lay a story out with the helpers below.
+- A story with a `Form` lays out its fields with `FormFieldRow` and a `FormFieldColumn` per field, so each field is as wide as in a real form.
+
+## The `.storybook/` helpers
+
+Story-only code lives in `.storybook/`, laid out like the project root. It never imports from the component library, so it works for any project's components.
+
+**Layout and captions** (`.storybook/components/`)
+
+- `StoryExplanation`: explains the story below it.
+- `ExampleGroup`: a group of examples, side by side and wrapping, stacked, or stacked at full width.
+- `LabeledExample`: one example, captioned with what it shows, like its state.
+- `InteractionStateExamples`: an example per interaction state, each captioned.
+- `ForcedStateWrapper`: puts `data-state` on a wrapper, for a component that renders no element of its own to put it on.
+- `FormControlWrapper`: makes its content as wide as a form control.
+- `InvalidField`: shows a control in its invalid state.
+- `ColumnBox`: a visible box filling a grid Column.
+- `HeaderPlaceholder`: stands in for a header, so content that hangs below one, like a navigation panel, has something to hang from.
+- `ContainingBlock`: a box that absolutely positioned content is placed in, so it shows there instead of in the page's corner.
+- `PageBox`: a box taller than the screen, so the page can scroll.
+- `ScrollBox`: a box that scrolls its content, to show the scrollbar.
+- `ColorSwatches`, `TokenTable`: design tokens with their values, for the Foundations pages.
+- `Table`: every table on a docs page, instead of a Markdown table.
+
+**Decorators** (`.storybook/decorators/`)
+
+- `withSitePageStyles`: gives every story the site's page and fonts. Applied to all stories.
+- `withField`: renders a story inside a field, for a control that takes its state from the field around it.
+- `withFormControlWrapper`: renders a story as wide as a form control.
+
+**Constants** (`.storybook/consts/`)
+
+- `PSEUDO_STATE_PARAMETERS`: the story parameters that force hover and focus on elements marked `data-state="hover"` or `data-state="focus"`.
+- `INTERACTION_STATES`: the states every control is shown in.

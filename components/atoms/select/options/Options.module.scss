@@ -1,0 +1,24 @@
+@layer atoms {
+    .item {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-sm);
+        padding: var(--spacing-sm);
+        border-radius: var(--radius-sm);
+        font-size: var(--font-size-body);
+        line-height: var(--line-height-body);
+        outline: 0;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    .item[data-highlighted]:not([data-disabled]) {
+        background-color: var(--clr-primary-soft);
+        color: var(--clr-primary);
+    }
+
+    .item[data-disabled] {
+        color: var(--clr-disabled-foreground);
+        cursor: not-allowed;
+    }
+}

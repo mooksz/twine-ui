@@ -1,0 +1,30 @@
+@use '../../../../styles/breakpoints' as bp;
+
+@layer atoms {
+    .pagination {
+        width: fit-content;
+    }
+
+    .list {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--spacing-xs);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .ellipsis {
+        display: flex;
+        align-items: center;
+        padding: 0 var(--spacing-xs);
+        color: var(--clr-muted-foreground);
+    }
+
+    .step-text {
+        display: none;
+
+        @include bp.phablet {
+            display: inline;
+        }
+    }
+}

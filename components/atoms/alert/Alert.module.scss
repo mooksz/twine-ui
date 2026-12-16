@@ -1,0 +1,42 @@
+@use '../../../styles/feedback';
+
+@layer atoms {
+    .alert {
+        display: flex;
+        width: 100%;
+        align-items: flex-start;
+        gap: var(--spacing-md);
+        padding: var(--spacing-md) var(--spacing-lg);
+        border: var(--border-width) solid;
+        border-radius: var(--radius-md);
+        font-size: var(--font-size-body);
+        line-height: var(--line-height-body);
+    }
+
+    @each $type, $role in feedback.$type-roles {
+        .#{$type} {
+            border-color: var(--clr-#{$role}-border);
+            background-color: var(--clr-#{$role}-soft);
+            color: var(--clr-#{$role});
+        }
+    }
+
+    .icon {
+        flex-shrink: 0;
+        width: 1.125rem;
+        height: 1.125rem;
+        position: relative;
+        top: calc(var(--font-size-h5) * var(--line-height-h5) / 2);
+        transform: translateY(-50%);
+    }
+
+    .content {
+        flex: 1;
+    }
+
+    .close {
+        position: relative;
+        top: calc(var(--font-size-h5) * var(--line-height-h5) / 2);
+        transform: translateY(-50%);
+    }
+}

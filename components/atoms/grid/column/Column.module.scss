@@ -1,0 +1,39 @@
+@use '../../../../styles/grid';
+
+@layer atoms {
+    // A Column is --span of the row's 12 columns wide, plus the gaps it covers,
+    // and starts --offset columns (and their gaps) in. The span-auto classes make
+    // it as wide as its content instead. The classes per breakpoint come after the
+    // smaller ones', so a larger breakpoint wins.
+    $span-width: calc(var(--column-width) * var(--span) + var(--grid-gap) * (var(--span) - 1));
+
+    .column {
+        --span: 12;
+        --offset: 0;
+        --column-width: calc((100% - 11 * var(--grid-gap)) / 12);
+
+        flex: 0 0 $span-width;
+        min-width: 0;
+        margin-left: calc((var(--column-width) + var(--grid-gap)) * var(--offset));
+    }
+
+    @include grid.per-breakpoint using ($prefix) {
+        @for $columns from 1 through 12 {
+            .#{$prefix}span-#{$columns} {
+                --span: #{$columns};
+
+                flex-basis: $span-width;
+            }
+        }
+
+        .#{$prefix}span-auto {
+            flex-basis: auto;
+        }
+
+        @for $columns from 0 through 11 {
+            .#{$prefix}offset-#{$columns} {
+                --offset: #{$columns};
+            }
+        }
+    }
+}

@@ -1,0 +1,88 @@
+@use '../../../styles/input';
+
+@layer atoms {
+    .group {
+        display: flex;
+    }
+
+    .input {
+        @include input.base;
+
+        position: relative;
+        width: 4em;
+        border-radius: 0;
+        font-weight: var(--font-weight-bold);
+        text-align: center;
+
+        &:read-only {
+            @include input.read-only;
+        }
+
+        &:disabled {
+            @include input.disabled;
+        }
+
+        &:focus-visible {
+            @include input.focus;
+
+            z-index: 1;
+        }
+    }
+
+    .input[data-invalid] {
+        @include input.invalid;
+    }
+
+    .input[data-invalid]:focus-visible {
+        @include input.focus;
+    }
+
+    .step-button {
+        @include input.base;
+
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        width: auto;
+        color: var(--clr-muted-foreground);
+        transition: color var(--duration-fast);
+
+        &:hover:not([data-disabled], [data-readonly]) {
+            color: var(--clr-primary);
+        }
+    }
+
+    .step-button[data-invalid] {
+        @include input.invalid;
+    }
+
+    .step-button[data-readonly] {
+        @include input.read-only;
+
+        color: var(--clr-disabled-control-icon);
+        cursor: default;
+    }
+
+    .step-button[data-disabled] {
+        @include input.disabled;
+
+        color: var(--clr-disabled-control-icon);
+    }
+
+    .decrement {
+        border-right: none;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+
+    .increment {
+        border-left: none;
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+
+    .icon {
+        width: 1em;
+        height: 1em;
+    }
+}

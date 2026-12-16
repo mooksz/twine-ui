@@ -1,0 +1,101 @@
+@use '../../../styles/checkable-option';
+
+@layer molecules {
+    .option-card {
+        height: 100%;
+        overflow: hidden;
+        background-color: var(--clr-background);
+        color: var(--clr-foreground);
+        transition: border-color var(--duration-fast);
+    }
+
+    .option-card:has(.marker[data-checked]:not([data-disabled], [data-readonly])) {
+        border-color: var(--clr-primary);
+    }
+
+    .option-card:hover:has(.marker:not([data-disabled], [data-readonly], [data-invalid])) {
+        border-color: var(--clr-primary);
+    }
+
+    .option-card:has(.marker[data-invalid]) {
+        border-color: var(--clr-destructive);
+    }
+
+    .option-card:has(.marker:focus-visible) {
+        @include checkable-option.control-focus;
+    }
+
+    .box {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        cursor: pointer;
+    }
+
+    .box:has([data-readonly]) {
+        cursor: default;
+    }
+
+    .box:has([data-disabled]) {
+        cursor: not-allowed;
+    }
+
+    .image-frame {
+        position: relative;
+        display: block;
+        height: 6rem;
+    }
+
+    .image {
+        object-fit: cover;
+    }
+
+    .box:has([data-readonly]) .image,
+    .box:has([data-disabled]) .image {
+        filter: grayscale(1);
+    }
+
+    .body {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--spacing-sm);
+        padding: var(--spacing-md);
+    }
+
+    .marker {
+        margin-left: auto;
+    }
+
+    .text {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-xs);
+    }
+
+    .label {
+        color: var(--clr-surface-foreground);
+        font-size: var(--font-size-body);
+        font-weight: var(--font-weight-bold);
+        line-height: var(--line-height-body);
+    }
+
+    .box:has([data-readonly]) .label,
+    .box:has([data-disabled]) .label {
+        color: var(--clr-disabled-foreground);
+    }
+
+    .box:has([data-readonly]) .badge,
+    .box:has([data-disabled]) .badge {
+        background-color: var(--clr-disabled);
+        color: var(--clr-disabled-foreground);
+    }
+
+    .box:hover .marker:not([data-disabled], [data-readonly], [data-invalid]) {
+        border-color: var(--clr-primary);
+    }
+
+    .option-card .marker:focus-visible {
+        outline: none;
+    }
+}

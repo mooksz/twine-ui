@@ -1,0 +1,33 @@
+@layer atoms {
+    .list-item {
+        --item-bullet: var(--bullet);
+        --item-next-bullet: var(--next-bullet);
+        --item-number: var(--number);
+        --item-next-number: var(--next-number);
+
+        color: var(--clr-foreground);
+    }
+
+    .list-item:not(:last-child) {
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .list-item::marker {
+        color: var(--clr-primary);
+        font-family: var(--font-family-display);
+        font-weight: var(--font-weight-bold);
+    }
+
+    .check {
+        position: relative;
+    }
+
+    .check-icon {
+        position: absolute;
+        top: 0;
+        left: calc(-1 * var(--spacing-xl));
+        width: 1rem;
+        height: 1lh;
+        color: var(--clr-primary);
+    }
+}

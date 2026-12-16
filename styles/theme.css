@@ -1,0 +1,90 @@
+/*
+  Semantic tokens.
+  Maps the raw primitives in variables.css to meaningful names. Atoms and
+  Molecules consume these directly, never the primitives from variables.css.
+  Static mapping only — this is a single committed palette, no light/dark
+  mode.
+
+  Follows shadcn/ui's surface + "-foreground" pairing convention: every
+  background-ish role (surface, popover, accent, destructive, …) gets a
+  matching text color, so a component never has to guess what's readable on
+  top of what. One tier only — no separate per-component (button, field,
+  badge, …) aliases. Add a component-specific override only once a real component
+  needs its own value to actually diverge from the generic token below it;
+  until then it would just be indirection with nothing behind it.
+*/
+
+@layer tokens {
+    :root {
+        /* Page */
+        --clr-background: var(--clr-white);
+        --clr-foreground: var(--clr-gray-950);
+        --clr-muted-foreground: var(--clr-gray-500);
+
+        /* Surface — cards, form panels and form fields */
+        --clr-surface: var(--clr-gray-50);
+        --clr-surface-foreground: var(--clr-gray-950);
+
+        /* Popover / dropdown / overlay surfaces */
+        --clr-popover: var(--clr-white);
+        --clr-popover-foreground: var(--clr-gray-950);
+        /* The dimmed page behind a modal */
+        --clr-backdrop: var(--clr-scrim);
+
+        /* The edge of a card, popover or divider, and the focus ring */
+        --clr-border: var(--clr-gray-200);
+        --clr-ring: var(--clr-blue);
+
+        /* Control — a field, checkbox, radio, pill or secondary button */
+        --clr-control-border: var(--clr-gray-500);
+        /* An icon on a field, and the date picker's month arrows */
+        --clr-control-icon: var(--clr-gray-500);
+
+        /* Primary — the main call to action */
+        --clr-primary: var(--clr-gray-950);
+        --clr-primary-foreground: var(--clr-white);
+        --clr-primary-hover: var(--clr-gray-800);
+        --clr-primary-soft: var(--clr-gray-100);
+
+        /* Disabled — a control that can't be used or changed right now: disabled or read-only */
+        --clr-disabled: var(--clr-gray-100);
+        --clr-disabled-foreground: var(--clr-gray-500);
+        --clr-disabled-control-border: var(--clr-gray-300);
+        --clr-disabled-control-icon: var(--clr-gray-400);
+
+        /* Secondary — the outlined button */
+        --clr-secondary: transparent;
+        --clr-secondary-foreground: var(--clr-gray-950);
+
+        /* Accent — badges, tags and chips */
+        --clr-accent: var(--clr-gray-100);
+        --clr-accent-foreground: var(--clr-gray-950);
+
+        /* Status — functional only, never used for branding/decoration. Text on a
+         solid status color is white: every status primitive reaches at least
+         4.5:1 contrast with it (WCAG AA). */
+        --clr-destructive: var(--clr-status-error);
+        --clr-destructive-foreground: var(--clr-white);
+        --clr-destructive-hover: var(--clr-status-error-dark);
+        --clr-destructive-soft: var(--clr-status-error-soft);
+        --clr-destructive-border: var(--clr-status-error-border);
+
+        --clr-warning: var(--clr-status-warning);
+        --clr-warning-foreground: var(--clr-white);
+        --clr-warning-soft: var(--clr-status-warning-soft);
+        --clr-warning-border: var(--clr-status-warning-border);
+
+        --clr-success: var(--clr-status-success);
+        --clr-success-foreground: var(--clr-white);
+        --clr-success-soft: var(--clr-status-success-soft);
+        --clr-success-border: var(--clr-status-success-border);
+
+        --clr-info: var(--clr-status-info);
+        --clr-info-foreground: var(--clr-white);
+        --clr-info-soft: var(--clr-status-info-soft);
+        --clr-info-border: var(--clr-status-info-border);
+
+        /* Grid — between columns and between wrapped lines */
+        --grid-gap: var(--spacing-lg);
+    }
+}

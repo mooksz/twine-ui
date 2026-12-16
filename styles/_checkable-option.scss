@@ -1,0 +1,37 @@
+// The label and control shared by the checkable options: checkboxes and radio buttons.
+
+@mixin label {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+    color: var(--clr-foreground);
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
+    cursor: pointer;
+}
+
+@mixin label-read-only {
+    color: var(--clr-disabled-foreground);
+    cursor: default;
+}
+
+@mixin label-disabled {
+    color: var(--clr-disabled-foreground);
+    cursor: not-allowed;
+}
+
+@mixin control {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: calc((1lh - 1.25rem) / 2);
+}
+
+@mixin control-focus {
+    outline: var(--focus-ring-width) solid var(--clr-ring);
+    outline-offset: var(--focus-ring-offset);
+}
+
+@mixin control-invalid {
+    border-color: var(--clr-destructive);
+    background-color: var(--clr-destructive-soft);
+}

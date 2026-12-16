@@ -1,0 +1,8 @@
+/* Lists in a docs page's text, not in its stories (.sb-unstyled): the reset removes their markers. */
+:where(.sbdocs-content) ul:where(:not(.sb-unstyled *)) {
+    list-style: disc;
+}
+
+:where(.sbdocs-content) ol:where(:not(.sb-unstyled *)) {
+    list-style: decimal;
+}

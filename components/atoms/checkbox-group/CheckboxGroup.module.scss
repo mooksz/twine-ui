@@ -1,0 +1,35 @@
+@use '../../../styles/checkable-option-group';
+
+@layer atoms {
+    .checkbox-group {
+        @include checkable-option-group.root;
+    }
+
+    .group {
+        @include checkable-option-group.group;
+    }
+
+    .legend {
+        @include checkable-option-group.legend;
+    }
+
+    .description {
+        @include checkable-option-group.description;
+    }
+
+    .options-and-errors {
+        @include checkable-option-group.options-and-errors;
+    }
+
+    .options {
+        @include checkable-option-group.options;
+    }
+
+    .options.vertical {
+        @include checkable-option-group.options-vertical;
+    }
+
+    .options.horizontal {
+        @include checkable-option-group.options-horizontal;
+    }
+}

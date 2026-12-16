@@ -1,0 +1,61 @@
+@layer atoms {
+    .tabs {
+        color: var(--clr-foreground);
+    }
+
+    .list {
+        position: relative;
+        display: flex;
+        gap: var(--spacing-xl);
+        border-bottom: var(--border-width) solid var(--clr-border);
+    }
+
+    .tab {
+        padding: var(--spacing-md) 0;
+        border-bottom: var(--border-width-thick) solid transparent;
+        border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+        color: var(--clr-foreground);
+        font-family: var(--font-family-body);
+        font-size: var(--font-size-body);
+        font-weight: var(--font-weight-bold);
+        line-height: var(--line-height-body);
+        white-space: nowrap;
+        cursor: pointer;
+        transition: border-color var(--duration-fast);
+
+        &:hover:not([data-disabled]) {
+            border-bottom-color: var(--clr-primary);
+        }
+
+        &:focus-visible {
+            outline: var(--focus-ring-width) solid var(--clr-ring);
+            outline-offset: var(--focus-ring-offset-text);
+        }
+    }
+
+    .tab[data-disabled] {
+        color: var(--clr-disabled-foreground);
+        cursor: not-allowed;
+    }
+
+    .indicator {
+        position: absolute;
+        bottom: 0;
+        left: var(--active-tab-left);
+        width: var(--active-tab-width);
+        height: var(--border-width-thick);
+        background-color: var(--clr-primary);
+        transition:
+            left var(--duration-fast),
+            width var(--duration-fast);
+    }
+
+    .panel {
+        padding-top: var(--spacing-lg);
+
+        &:focus-visible {
+            outline: var(--focus-ring-width) solid var(--clr-ring);
+            outline-offset: var(--focus-ring-offset);
+        }
+    }
+}

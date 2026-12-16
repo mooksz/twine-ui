@@ -1,0 +1,45 @@
+@layer atoms {
+    .heading {
+        margin-bottom: var(--spacing-sm);
+        color: var(--clr-foreground);
+        font-family: var(--font-family-display);
+        font-weight: var(--font-weight-bold);
+    }
+
+    .no-margin-bottom {
+        margin-bottom: 0;
+    }
+
+    .size-1 {
+        font-size: var(--font-size-h1);
+        line-height: var(--line-height-h1);
+        letter-spacing: var(--letter-spacing-h1);
+    }
+
+    .size-2 {
+        font-size: var(--font-size-h2);
+        line-height: var(--line-height-h2);
+        letter-spacing: var(--letter-spacing-h2);
+    }
+
+    .size-3 {
+        font-size: var(--font-size-h3);
+        line-height: var(--line-height-h3);
+        letter-spacing: var(--letter-spacing-h3);
+    }
+
+    .size-4 {
+        font-size: var(--font-size-h4);
+        line-height: var(--line-height-h4);
+    }
+
+    .size-5 {
+        font-size: var(--font-size-h5);
+        line-height: var(--line-height-h5);
+    }
+
+    .size-6 {
+        font-size: var(--font-size-h6);
+        line-height: var(--line-height-h6);
+    }
+}

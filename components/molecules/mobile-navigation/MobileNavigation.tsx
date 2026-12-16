@@ -1,0 +1,83 @@
+'use client';
+
+import { Collapsible } from '@base-ui/react/collapsible';
+import { Menu, X } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import type { RefObject } from 'react';
+import { Button } from '@/components/atoms/button/Button';
+import { Link } from '@/components/atoms/link/Link';
+import { Separator } from '@/components/atoms/separator/Separator';
+import { dictionary } from '@/dictionary/dictionary';
+import { useContextOrDie } from '@/hooks/use-context-or-die/use-context-or-die';
+import { LayoutContext } from '@/providers/layout-provider/layout-context';
+import type { NavigationItem } from '@/types/navigation';
+import { isCurrentPage } from '@/utils/is-current-page';
+import css from './MobileNavigation.module.scss';
+import { useMobileNavigation } from './use-mobile-navigation/use-mobile-navigation';
+
+type MobileNavigationProps = {
+    label: string;
+    items: NavigationItem[];
+    /** The element it sits in, e.g. the Header: a click or focus inside it doesn't close the navigation. */
+    containerRef?: RefObject<HTMLElement | null>;
+    open?: boolean;
+    defaultOpen?: boolean;
+    onOpenChange?: (open: boolean) => void;
+    className?: string;
+};
+
+export function MobileNavigation(props: Readonly<MobileNavigationProps>) {
+    const { label, items, className, onOpenChange, ...options } = props;
+    const pathname = usePathname();
+    const { setMobileNavigationOpen } = useContextOrDie(LayoutContext);
+    const { open, setOpen, triggerRef, navigationRef } = useMobileNavigation({
+        ...options,
+        onOpenChange: nextOpen => {
+            setMobileNavigationOpen(nextOpen);
+            onOpenChange?.(nextOpen);
+        },
+    });
+
+    const links = items.flatMap(item => ('items' in item ? item.items : [item]));
+
+    return (
+        <Collapsible.Root open={open} onOpenChange={setOpen} className={className}>
+            <Collapsible.Trigger
+                ref={triggerRef}
+                className={css.trigger}
+                render={
+                    <Button
+                        variant="secondary"
+                        iconOnly
+                        icon={
+                            <span className={css.icons}>
+                                <Menu className={css['menu-icon']} />
+                                <X className={css['close-icon']} />
+                            </span>
+                        }
+                        aria-label={dictionary('mobileNavigation.menu')}
+                    />
+                }
+            />
+            <Collapsible.Panel className={css.panel}>
+                <nav ref={navigationRef} aria-label={label} className={css.navigation}>
+                    <ul>
+                        {links.map((link, index) => (
+                            <li key={link.href}>
+                                {index > 0 && <Separator />}
+                                <Link
+                                    href={link.href}
+                                    variant="link"
+                                    aria-current={isCurrentPage({ item: link, pathname }) ? 'page' : undefined}
+                                    className={css.link}
+                                >
+                                    {link.label}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
+            </Collapsible.Panel>
+        </Collapsible.Root>
+    );
+}

@@ -1,0 +1,23 @@
+@use '../../../styles/checkable-option';
+
+@layer atoms {
+    .checkbox-item {
+        display: flex;
+    }
+
+    .label {
+        @include checkable-option.label;
+    }
+
+    .label:has([data-readonly]) {
+        @include checkable-option.label-read-only;
+    }
+
+    .label:has([data-disabled]) {
+        @include checkable-option.label-disabled;
+    }
+
+    .marker {
+        margin-top: calc((1lh - 1.25rem) / 2);
+    }
+}

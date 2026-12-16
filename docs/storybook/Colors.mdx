@@ -1,0 +1,129 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { ColorSwatches } from '@/.storybook/components/color-swatches/ColorSwatches';
+
+<Meta title="Foundations/Colors" />
+
+# Colors
+
+Colours come in two layers. The **palette** (`styles/variables.css`) holds the raw values. The **theme** (`styles/theme.css`) gives each a role, like the page's background or an error. Components only use the theme's tokens, never the palette's, so a colour can change in one place.
+
+Every background role has a matching `-foreground`: the text colour that's readable on it.
+
+## Theme
+
+### Page
+
+<ColorSwatches tokens={['--clr-background', '--clr-foreground', '--clr-muted-foreground']} />
+
+### Surface
+
+Cards, form panels and form fields.
+
+<ColorSwatches tokens={['--clr-surface', '--clr-surface-foreground']} />
+
+### Popover
+
+Dropdowns, dialogs and other surfaces on top of the page, and the dimmed page behind a modal.
+
+<ColorSwatches tokens={['--clr-popover', '--clr-popover-foreground', '--clr-backdrop']} />
+
+### Border and focus
+
+The edge of a card, popover or divider, and the focus ring.
+
+<ColorSwatches tokens={['--clr-border', '--clr-ring']} />
+
+### Control
+
+A field, checkbox, radio, pill or secondary button, and the icon on a field.
+
+<ColorSwatches tokens={['--clr-control-border', '--clr-control-icon']} />
+
+### Primary
+
+The main call to action, with `-foreground` for the text on it.
+
+<ColorSwatches tokens={['--clr-primary', '--clr-primary-foreground', '--clr-primary-hover', '--clr-primary-soft']} />
+
+### Secondary
+
+The outlined button.
+
+<ColorSwatches tokens={['--clr-secondary', '--clr-secondary-foreground']} />
+
+### Accent
+
+Badges, tags and chips.
+
+<ColorSwatches tokens={['--clr-accent', '--clr-accent-foreground']} />
+
+### Disabled
+
+A control that can't be used or changed right now: disabled or read-only.
+
+<ColorSwatches
+    tokens={[
+        '--clr-disabled',
+        '--clr-disabled-foreground',
+        '--clr-disabled-control-border',
+        '--clr-disabled-control-icon',
+    ]}
+/>
+
+### Status
+
+Only for what a status means (an error, a warning, a success, information), never for decoration. Text on a solid status colour is `-foreground`, which is white: every status colour reaches at least 4.5:1 contrast with it.
+
+<ColorSwatches
+    tokens={[
+        '--clr-destructive',
+        '--clr-destructive-foreground',
+        '--clr-destructive-hover',
+        '--clr-destructive-soft',
+        '--clr-destructive-border',
+    ]}
+/>
+
+<ColorSwatches tokens={['--clr-warning', '--clr-warning-foreground', '--clr-warning-soft', '--clr-warning-border']} />
+
+<ColorSwatches tokens={['--clr-success', '--clr-success-foreground', '--clr-success-soft', '--clr-success-border']} />
+
+<ColorSwatches tokens={['--clr-info', '--clr-info-foreground', '--clr-info-soft', '--clr-info-border']} />
+
+## Palette
+
+The raw values behind the theme. Components don't use these directly.
+
+<ColorSwatches
+    tokens={[
+        '--clr-white',
+        '--clr-gray-50',
+        '--clr-gray-100',
+        '--clr-gray-200',
+        '--clr-gray-300',
+        '--clr-gray-400',
+        '--clr-gray-500',
+        '--clr-gray-800',
+        '--clr-gray-950',
+        '--clr-blue',
+        '--clr-scrim',
+    ]}
+/>
+
+<ColorSwatches
+    tokens={[
+        '--clr-status-error',
+        '--clr-status-error-dark',
+        '--clr-status-error-soft',
+        '--clr-status-error-border',
+        '--clr-status-warning',
+        '--clr-status-warning-soft',
+        '--clr-status-warning-border',
+        '--clr-status-success',
+        '--clr-status-success-soft',
+        '--clr-status-success-border',
+        '--clr-status-info',
+        '--clr-status-info-soft',
+        '--clr-status-info-border',
+    ]}
+/>

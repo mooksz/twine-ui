@@ -1,0 +1,17 @@
+@use '../../../../styles/breakpoints' as bp;
+
+@layer organisms {
+    .desktop-navigation {
+        display: none;
+
+        @include bp.laptop {
+            display: block;
+        }
+    }
+
+    .mobile-navigation {
+        @include bp.laptop {
+            display: none;
+        }
+    }
+}

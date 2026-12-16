@@ -1,0 +1,7 @@
+.containing-block {
+    position: relative;
+    width: 100%;
+    height: 4rem;
+    border: var(--border-width) dashed var(--clr-border);
+    border-radius: var(--radius-sm);
+}

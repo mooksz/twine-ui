@@ -1,0 +1,25 @@
+@layer atoms {
+    .surface {
+        border: var(--border-width) solid var(--clr-border);
+        border-radius: var(--radius-lg);
+        background-color: var(--clr-surface);
+        color: var(--clr-surface-foreground);
+        list-style-type: none;
+    }
+
+    .padding-sm {
+        padding: var(--spacing-lg);
+    }
+
+    .padding-md {
+        padding: var(--spacing-xl);
+    }
+
+    .padding-lg {
+        padding: var(--spacing-2xl);
+    }
+
+    .padding-none {
+        padding: 0;
+    }
+}

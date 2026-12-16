@@ -1,0 +1,63 @@
+@use 'breakpoints' as bp;
+
+@mixin backdrop {
+    position: fixed;
+    z-index: var(--z-index-overlay);
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: var(--clr-backdrop);
+    transition: opacity var(--duration-fast);
+}
+
+@mixin popup {
+    position: fixed;
+    z-index: var(--z-index-modal);
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    width: calc(100% - 2 * var(--spacing-lg));
+    max-height: calc(100dvh - 2 * var(--spacing-lg));
+    padding: var(--spacing-xl);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: var(--border-width) solid var(--clr-border);
+    border-radius: var(--radius-lg);
+    background-color: var(--clr-popover);
+    color: var(--clr-popover-foreground);
+    box-shadow: var(--shadow-popup);
+    outline: none;
+    transform: translate(-50%, -50%);
+    transition: opacity var(--duration-fast);
+}
+
+@mixin size-md {
+    max-width: 28rem;
+
+    @include bp.desktop {
+        max-width: 34rem;
+    }
+}
+
+@mixin size-lg {
+    max-width: 40rem;
+
+    @include bp.desktop {
+        max-width: 48rem;
+    }
+}
+
+@mixin content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+@mixin actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--spacing-sm);
+}

@@ -1,0 +1,50 @@
+@use '../../../../styles/feedback';
+
+@layer atoms {
+    .toast {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--spacing-sm);
+        padding: var(--spacing-md);
+        border: var(--border-width) solid var(--clr-border);
+        border-radius: var(--radius-lg);
+        background-color: var(--clr-surface);
+        color: var(--clr-surface-foreground);
+        box-shadow: var(--shadow-popup);
+        transition: opacity var(--duration-fast);
+    }
+
+    .toast[data-starting-style],
+    .toast[data-ending-style] {
+        opacity: 0;
+    }
+
+    .toast[data-limited] {
+        display: none;
+    }
+
+    @each $type, $role in feedback.$type-roles {
+        .#{$type} .icon {
+            color: var(--clr-#{$role});
+        }
+    }
+
+    .icon {
+        flex-shrink: 0;
+        width: 1.125rem;
+        height: 1.125rem;
+        position: relative;
+        top: calc(var(--font-size-h5) * var(--line-height-h5) / 2);
+        transform: translateY(-50%);
+    }
+
+    .content {
+        flex: 1;
+    }
+
+    .close {
+        position: relative;
+        top: calc(var(--font-size-h5) * var(--line-height-h5) / 2);
+        transform: translateY(-50%);
+    }
+}

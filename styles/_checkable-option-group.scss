@@ -1,0 +1,47 @@
+// The layout shared by the checkable option groups: checkbox groups and radio button groups.
+
+// subgrid takes a FormFieldColumn's three rows; without a parent grid it acts as normal rows.
+@mixin root {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    justify-items: start;
+    min-width: 0;
+}
+
+@mixin group {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    justify-items: start;
+}
+
+@mixin legend {
+    grid-row: 1;
+    margin-bottom: var(--spacing-sm);
+}
+
+@mixin description {
+    grid-row: 2;
+    margin-top: calc(1em - 1lh);
+    margin-bottom: var(--spacing-sm);
+}
+
+@mixin options-and-errors {
+    grid-row: 3;
+}
+
+@mixin options {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+@mixin options-vertical {
+    flex-direction: column;
+    align-items: start;
+}
+
+@mixin options-horizontal {
+    flex-wrap: wrap;
+    column-gap: var(--spacing-xl);
+}

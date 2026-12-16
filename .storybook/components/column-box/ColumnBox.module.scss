@@ -1,0 +1,11 @@
+.column-box {
+    height: 100%;
+    padding: var(--spacing-md);
+    border: var(--border-width) solid var(--clr-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--clr-surface);
+    color: var(--clr-muted-foreground);
+    font-size: var(--font-size-body-sm);
+    line-height: var(--line-height-body-sm);
+    text-align: center;
+}

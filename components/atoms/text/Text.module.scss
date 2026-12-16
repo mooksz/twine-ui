@@ -1,0 +1,40 @@
+@layer atoms {
+    .text {
+        margin-bottom: var(--spacing-lg);
+        color: var(--clr-foreground);
+        font-family: var(--font-family-body);
+        font-weight: var(--font-weight-regular);
+    }
+
+    .text:last-child {
+        margin-bottom: 0;
+    }
+
+    .text:empty {
+        display: none;
+    }
+
+    .no-margin-bottom {
+        margin-bottom: 0;
+    }
+
+    .size-lg {
+        font-size: var(--font-size-body-lg);
+        line-height: var(--line-height-body-lg);
+    }
+
+    .size-md {
+        font-size: var(--font-size-body);
+        line-height: var(--line-height-body);
+    }
+
+    .size-sm {
+        color: var(--clr-muted-foreground);
+        font-size: var(--font-size-body-sm);
+        line-height: var(--line-height-body-sm);
+    }
+
+    .muted {
+        color: var(--clr-muted-foreground);
+    }
+}

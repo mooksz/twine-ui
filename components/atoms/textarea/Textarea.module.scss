@@ -1,0 +1,48 @@
+@use '../../../styles/input';
+
+@layer atoms {
+    .textarea {
+        @include input.base;
+
+        field-sizing: content;
+        resize: vertical;
+        min-height: 8em;
+        max-height: 13em;
+
+        &:read-only {
+            @include input.read-only;
+        }
+
+        &:disabled {
+            @include input.disabled;
+        }
+
+        &:focus-visible {
+            @include input.focus;
+        }
+    }
+
+    .textarea::placeholder {
+        @include input.placeholder;
+    }
+
+    .textarea:read-only::placeholder {
+        color: var(--clr-disabled-foreground);
+    }
+
+    .textarea[data-invalid] {
+        @include input.invalid;
+    }
+
+    .textarea[data-invalid]:focus-visible {
+        @include input.focus;
+    }
+
+    .character-count.over-limit {
+        color: var(--clr-destructive);
+    }
+
+    .character-count.disabled {
+        color: var(--clr-disabled-foreground);
+    }
+}

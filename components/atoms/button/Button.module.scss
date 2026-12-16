@@ -1,0 +1,21 @@
+@use '../../../styles/button';
+
+@layer atoms {
+    // Shown in the icon slot while a Button is loading.
+    .spinner {
+        animation: spin var(--duration-spin) linear infinite;
+    }
+
+    @keyframes spin {
+        to {
+            transform: rotate(1turn);
+        }
+    }
+
+    // The spinner says the button is busy, so it keeps turning, just slower.
+    @media (prefers-reduced-motion: reduce) {
+        .spinner {
+            animation-duration: calc(var(--duration-spin) * 3);
+        }
+    }
+}

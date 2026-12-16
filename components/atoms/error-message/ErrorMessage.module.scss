@@ -1,0 +1,17 @@
+@layer atoms {
+    .error-message {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--spacing-xs);
+        color: var(--clr-destructive);
+        font-size: var(--font-size-body-sm);
+        line-height: var(--line-height-body-sm);
+    }
+
+    // As tall as a line of the message, so the icon centers on its first line.
+    .icon {
+        flex-shrink: 0;
+        width: 1em;
+        height: calc(var(--line-height-body-sm) * 1em);
+    }
+}

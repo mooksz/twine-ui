@@ -1,0 +1,19 @@
+@layer atoms {
+    .count {
+        color: var(--clr-muted-foreground);
+        font-size: var(--font-size-body);
+        transition: color var(--duration-fast);
+    }
+
+    .filter-pill:hover:not([data-disabled], [data-pressed]) .count {
+        color: var(--clr-primary);
+    }
+
+    .filter-pill[data-pressed] .count {
+        color: var(--clr-primary-foreground);
+    }
+
+    .filter-pill[data-disabled] .count {
+        color: var(--clr-disabled-foreground);
+    }
+}

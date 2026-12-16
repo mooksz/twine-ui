@@ -1,0 +1,18 @@
+@layer atoms {
+    .label {
+        color: var(--clr-foreground);
+        font-size: var(--font-size-body);
+        font-weight: var(--font-weight-bold);
+        line-height: var(--line-height-body-sm);
+    }
+
+    // Base UI's Field.Label and Fieldset.Legend carry data-disabled when their field or fieldset is disabled.
+    .label.read-only,
+    .label[data-disabled] {
+        color: var(--clr-disabled-foreground);
+    }
+
+    .optional-marker {
+        font-weight: var(--font-weight-regular);
+    }
+}

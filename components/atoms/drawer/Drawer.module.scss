@@ -1,0 +1,102 @@
+@use '../../../styles/dialog';
+
+@layer atoms {
+    .backdrop {
+        @include dialog.backdrop;
+    }
+
+    .backdrop[data-starting-style],
+    .backdrop[data-ending-style] {
+        opacity: 0;
+    }
+
+    .popup {
+        position: fixed;
+        z-index: var(--z-index-modal);
+        display: flex;
+        flex-direction: column;
+        padding: var(--spacing-xl) var(--spacing-lg);
+        overflow-y: auto;
+        border: 0 solid var(--clr-border);
+        background-color: var(--clr-popover);
+        color: var(--clr-popover-foreground);
+        transition: transform var(--duration-fast);
+    }
+
+    .left,
+    .right {
+        top: 0;
+        bottom: 0;
+        width: calc(100% - var(--spacing-4xl));
+        max-width: 20rem;
+        transform: translateX(var(--drawer-swipe-movement-x));
+    }
+
+    .top,
+    .bottom {
+        right: 0;
+        left: 0;
+        max-height: calc(100% - var(--spacing-4xl));
+        transform: translateY(var(--drawer-swipe-movement-y));
+    }
+
+    .left {
+        left: 0;
+        border-right-width: var(--border-width);
+    }
+
+    .right {
+        right: 0;
+        border-left-width: var(--border-width);
+    }
+
+    .top {
+        top: 0;
+        border-bottom-width: var(--border-width);
+    }
+
+    .bottom {
+        bottom: 0;
+        border-top-width: var(--border-width);
+    }
+
+    .left[data-starting-style],
+    .left[data-ending-style] {
+        transform: translateX(-100%);
+    }
+
+    .right[data-starting-style],
+    .right[data-ending-style] {
+        transform: translateX(100%);
+    }
+
+    .top[data-starting-style],
+    .top[data-ending-style] {
+        transform: translateY(-100%);
+    }
+
+    .bottom[data-starting-style],
+    .bottom[data-ending-style] {
+        transform: translateY(100%);
+    }
+
+    .popup[data-swiping] {
+        transition: none;
+    }
+
+    .header {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-md);
+        margin-bottom: var(--spacing-lg);
+    }
+
+    .close {
+        margin-left: auto;
+    }
+
+    .content {
+        display: flex;
+        flex-direction: column;
+    }
+}

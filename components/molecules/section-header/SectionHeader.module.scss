@@ -1,0 +1,28 @@
+@use '../../../styles/breakpoints' as bp;
+
+@layer molecules {
+    .section-header {
+        display: grid;
+        gap: var(--spacing-lg);
+        margin-bottom: var(--spacing-2xl);
+        color: var(--clr-foreground);
+
+        @include bp.tablet {
+            grid-template-columns: 1fr auto;
+            align-items: end;
+            column-gap: var(--spacing-xl);
+        }
+    }
+
+    .badge {
+        margin-bottom: var(--spacing-lg);
+    }
+
+    .intro {
+        max-width: 40rem;
+    }
+
+    .action {
+        white-space: nowrap;
+    }
+}

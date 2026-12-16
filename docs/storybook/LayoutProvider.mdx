@@ -1,0 +1,38 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Providers/LayoutProvider" />
+
+# LayoutProvider
+
+Holds the state the page's layout shares: whether the mobile navigation is open. It has no UI of its own, so it gets this page instead of stories.
+
+## Where it goes
+
+The root layout wraps the whole page in it, so every part of the layout can read the state:
+
+```tsx
+<LayoutProvider>
+    <SkipLink />
+    <Header />
+    <Main>{children}</Main>
+    <Footer />
+</LayoutProvider>
+```
+
+## Main and the mobile navigation
+
+While the mobile navigation is open, a backdrop hides the page behind it. The page should be out of reach for the keyboard and screen readers too.
+
+1. The [MobileNavigation](?path=/docs/molecules-mobilenavigation--docs) sets `mobileNavigationOpen` itself when it opens and closes, so it needs a LayoutProvider around it. Its `onOpenChange` is only for your own code.
+2. [Main](?path=/docs/atoms-main--docs) reads `mobileNavigationOpen` and is `inert` while the navigation is open: it can't be clicked, focused or read by a screen reader. The footer does the same. Any other part around Main can too: read the state and set `inert` while it's open.
+3. The header that holds the navigation stays usable, so its close button and other buttons keep working.
+
+### Why not a modal panel
+
+It's a design choice: the header holds more calls to action than the menu button, and they stay within reach while the navigation is open. If you'd rather not have that, a mobile navigation built on the [Drawer](?path=/docs/atoms-drawer--docs) is easy: a modal panel that makes everything else inert itself, with no LayoutProvider needed.
+
+A modal panel makes everything outside it inert, the header included, so the close button couldn't stay in the header in place of the menu button. Instead, the navigation opens below the header like a disclosure, and the layout decides what else goes inert. The navigation can't decide that itself, because it doesn't know the page's layout. Making everything but the header inert doesn't work either: notifications render at the end of the page, and a screen reader doesn't announce a notification inside an inert part.
+
+## Reading the state
+
+`useContextOrDie(LayoutContext)` gives `{ mobileNavigationOpen, setMobileNavigationOpen }`. It throws outside a LayoutProvider, so a component that reads the state can't silently miss it.

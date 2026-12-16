@@ -1,0 +1,116 @@
+import { Field } from '@base-ui/react/field';
+import { Fieldset } from '@base-ui/react/fieldset';
+import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group';
+import css from './RadioGroup.module.scss';
+import type { ReactNode } from 'react';
+import { clsx } from 'clsx';
+import { FieldDescription } from '../field-description/FieldDescription';
+import { FormFieldErrors } from '../form-field-errors/FormFieldErrors';
+import { Radio } from './radio/Radio';
+import { Label } from '../label/Label';
+import { resolveStateClassName } from '@/utils/resolve-state-class-name';
+
+type RadioGroupOption = {
+    value: string;
+    label: ReactNode;
+    disabled?: boolean;
+};
+
+type RadioGroupBaseUIProps = Pick<
+    BaseRadioGroup.Props<string>,
+    'value' | 'defaultValue' | 'onValueChange' | 'readOnly' | 'inputRef'
+> &
+    Pick<
+        Field.Root.Props,
+        | 'name'
+        | 'validationMode'
+        | 'validationDebounceTime'
+        | 'invalid'
+        | 'disabled'
+        | 'dirty'
+        | 'touched'
+        | 'actionsRef'
+        | 'className'
+    >;
+
+type RadioGroupProps = RadioGroupBaseUIProps & {
+    legend: ReactNode;
+    required?: boolean;
+    description?: ReactNode;
+    options: RadioGroupOption[];
+    error?: string | string[];
+    orientation?: 'vertical' | 'horizontal';
+};
+
+export function RadioGroup(props: Readonly<RadioGroupProps>) {
+    const {
+        legend,
+        required,
+        description,
+        options,
+        error,
+        orientation = 'vertical',
+        className,
+        value,
+        defaultValue,
+        onValueChange,
+        readOnly,
+        inputRef,
+        invalid,
+        disabled,
+        ...rest
+    } = props;
+
+    return (
+        <Field.Root
+            invalid={invalid || !!error?.length}
+            disabled={disabled}
+            className={state => clsx(css['radio-group'], resolveStateClassName({ className, state }))}
+            {...rest}
+        >
+            <Fieldset.Root
+                className={css.group}
+                disabled={disabled}
+                render={
+                    <BaseRadioGroup
+                        value={value}
+                        defaultValue={defaultValue}
+                        onValueChange={onValueChange}
+                        required={required}
+                        readOnly={readOnly}
+                        inputRef={inputRef}
+                    />
+                }
+            >
+                <Fieldset.Legend
+                    render={
+                        <Label asFieldsetLabel className={css.legend} required={required} readOnly={readOnly}>
+                            {legend}
+                        </Label>
+                    }
+                />
+
+                {description && (
+                    <Field.Description
+                        render={<FieldDescription className={css.description}>{description}</FieldDescription>}
+                    />
+                )}
+
+                <div className={css['options-and-errors']}>
+                    <div className={clsx(css.options, css[orientation])}>
+                        {options.map(option => (
+                            <Radio
+                                key={option.value}
+                                label={option.label}
+                                value={option.value}
+                                disabled={option.disabled}
+                            />
+                        ))}
+                    </div>
+
+                    <FormFieldErrors error={error} />
+                </div>
+            </Fieldset.Root>
+        </Field.Root>
+    );
+}

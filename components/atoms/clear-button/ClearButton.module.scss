@@ -1,0 +1,29 @@
+@layer atoms {
+    .clear-button {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border: 0;
+        border-radius: var(--radius-sm);
+        background-color: transparent;
+        color: var(--clr-muted-foreground);
+        cursor: pointer;
+        transition: color var(--duration-fast);
+
+        &:hover {
+            color: var(--clr-primary);
+        }
+
+        &:focus-visible {
+            outline: var(--focus-ring-width) solid var(--clr-ring);
+            outline-offset: var(--focus-ring-offset-text);
+        }
+    }
+
+    .icon {
+        width: 1em;
+        height: 1em;
+    }
+}

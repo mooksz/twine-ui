@@ -1,0 +1,23 @@
+@use '../../../styles/breakpoints' as bp;
+
+@layer atoms {
+    .viewport {
+        position: fixed;
+        z-index: var(--z-index-toast);
+        right: var(--spacing-lg);
+        bottom: var(--spacing-lg);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: var(--spacing-sm);
+        max-width: calc(100% - 2 * var(--spacing-lg));
+
+        @include bp.tablet {
+            max-width: 28rem;
+        }
+
+        @include bp.desktop {
+            max-width: 36rem;
+        }
+    }
+}

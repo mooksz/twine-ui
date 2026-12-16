@@ -1,0 +1,90 @@
+@layer molecules {
+    .trigger[data-panel-open] {
+        color: var(--clr-primary);
+    }
+
+    .icons {
+        display: grid;
+    }
+
+    .menu-icon,
+    .close-icon {
+        grid-area: 1 / 1;
+        width: 100%;
+        height: 100%;
+        transition:
+            opacity var(--duration-fast),
+            rotate var(--duration-fast);
+    }
+
+    .trigger[data-panel-open] .menu-icon,
+    .trigger:not([data-panel-open]) .close-icon {
+        opacity: 0;
+        rotate: 90deg;
+    }
+
+    .panel {
+        position: absolute;
+        z-index: var(--z-index-overlay);
+        top: 100%;
+        right: 0;
+        left: 0;
+        height: calc(100dvh - 100%);
+        overflow: hidden;
+        background-color: var(--clr-backdrop);
+        transition: background-color var(--duration-fast);
+    }
+
+    .panel[data-starting-style],
+    .panel[data-ending-style] {
+        background-color: transparent;
+    }
+
+    .navigation {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: calc(100% - var(--spacing-4xl));
+        max-width: 20rem;
+        padding: var(--spacing-lg);
+        overflow-y: auto;
+        border-left: var(--border-width) solid var(--clr-border);
+        background-color: var(--clr-popover);
+        color: var(--clr-popover-foreground);
+        transition: transform var(--duration-fast);
+    }
+
+    .panel[data-starting-style] .navigation,
+    .panel[data-ending-style] .navigation {
+        transform: translateX(100%);
+    }
+
+    .link {
+        display: block;
+        padding: var(--spacing-md) var(--spacing-xs);
+        color: var(--clr-popover-foreground);
+        font-size: var(--font-size-body);
+        font-weight: var(--font-weight-bold);
+        line-height: var(--line-height-body);
+        text-decoration: none;
+        transition: color var(--duration-fast);
+
+        &:hover:not([data-disabled]) {
+            color: var(--clr-primary);
+        }
+    }
+
+    .link[aria-current='page'] {
+        color: var(--clr-primary);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .panel,
+        .navigation,
+        .menu-icon,
+        .close-icon {
+            transition: none;
+        }
+    }
+}

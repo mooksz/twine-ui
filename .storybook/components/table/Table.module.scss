@@ -1,0 +1,11 @@
+.table {
+    margin-bottom: var(--spacing-xl);
+    border-collapse: collapse;
+    font-size: var(--font-size-body-sm);
+}
+
+.cell {
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-bottom: var(--border-width) solid var(--clr-border);
+    text-align: left;
+}

@@ -1,0 +1,32 @@
+@layer atoms {
+    // subgrid takes a FormFieldColumn's three rows; without a parent grid it acts as normal rows.
+    .form-field {
+        display: grid;
+        grid-row: span 3;
+        grid-template-rows: subgrid;
+        min-width: 0;
+    }
+
+    .label {
+        grid-row: 1;
+        justify-self: start;
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .description {
+        grid-row: 2;
+        margin-top: calc(1em - 1lh);
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .control-and-errors {
+        grid-row: 3;
+    }
+
+    .control {
+        display: flex;
+        flex-direction: column;
+        align-items: start;
+        gap: var(--spacing-sm);
+    }
+}

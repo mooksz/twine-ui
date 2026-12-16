@@ -1,0 +1,13 @@
+@layer molecules {
+    .steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+        gap: var(--grid-gap);
+        color: var(--clr-foreground);
+        list-style-type: none;
+    }
+
+    .step-chip {
+        margin-bottom: var(--spacing-md);
+    }
+}

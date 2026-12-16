@@ -1,0 +1,20 @@
+@layer atoms {
+    .rating {
+        display: inline-flex;
+        gap: 0.125em;
+        color: var(--clr-primary);
+    }
+
+    .star {
+        width: 1em;
+        height: 1em;
+        fill: none;
+        stroke: var(--clr-muted-foreground);
+        stroke-width: 1.5;
+    }
+
+    .filled {
+        fill: currentColor;
+        stroke: currentColor;
+    }
+}

@@ -1,0 +1,18 @@
+@layer atoms {
+    .step-chip {
+        display: flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: 2.125rem;
+        height: 2.125rem;
+        border-radius: var(--radius-full);
+        background-color: var(--clr-accent);
+        color: var(--clr-accent-foreground);
+        font-family: var(--font-family-display);
+        font-size: var(--font-size-body-sm);
+        font-weight: var(--font-weight-bold);
+        line-height: var(--line-height-body-sm);
+        user-select: none;
+    }
+}

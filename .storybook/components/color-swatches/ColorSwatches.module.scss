@@ -1,0 +1,30 @@
+.color-swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+    padding: 0;
+    list-style: none;
+}
+
+.color-swatch {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.swatch {
+    height: 4rem;
+    border: var(--border-width) solid var(--clr-border);
+    border-radius: var(--radius-md);
+}
+
+.name {
+    color: var(--clr-foreground);
+    font-size: var(--font-size-body-sm);
+}
+
+.value {
+    color: var(--clr-muted-foreground);
+    font-size: var(--font-size-body-sm);
+}

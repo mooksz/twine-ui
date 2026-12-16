@@ -1,0 +1,56 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Docs/Introduction" />
+
+# Introduction
+
+This Storybook documents **Twine UI**, the component library: the shared building blocks every page of the site is made of. Like threads twisted into one cord, Twine UI combines Base UI's primitives and the site's styling into finished components. It's generic, so the same components can serve other projects too.
+
+## Using Twine UI
+
+Twine UI was made for personal use. I, [mooksz](https://github.com/mooksz), built it for my own projects, so I don't have to rebuild the same components and logic on top of Base UI every time. Instead, I start from a versatile, ready-to-go set of components with the most common markup, patterns and logic. It's public so anyone can use it, for free.
+
+It isn't a package and never will be: your project always owns the code. There's no sync between Twine UI and a project and no version record: once the code is in, it's yours to change, and components added to Twine UI later only reach your project if you copy them in. A project gets the code one of three ways:
+
+1. **Copy** the components into an existing project that needs better components. Take the components you want, plus the shared files they need (`features/layout`, `providers/`, `hooks/`, `utils/`, `types/`, `consts/`, the dictionary namespaces, `styles/`) if your project doesn't have them yet. [The repository](https://github.com/mooksz/twine-ui)'s README lists them.
+2. **Pull them in** when a new project is scaffolded, from a setup that offers the component library as an option.
+3. **Fork** [the repository](https://github.com/mooksz/twine-ui) and grow a new project from just the library: it runs as a site with `pnpm dev`.
+
+Every component is a small, readable wrapper with its styles in an SCSS module next to it (`Button.module.scss` beside `Button.tsx`), so it's easy to change to fit your project and to keep maintaining.
+
+## Built for Next.js
+
+Twine UI is built with Next.js in mind. Components use Next.js where it helps: its `Link` for links, `next/image` for images, and its navigation hooks (`usePathname`, `useSearchParams`). Each of these sits in a few components, so moving to another framework or router is a small change: swap them for React Router's or your framework's equivalents.
+
+## Running it
+
+Run `pnpm storybook` and open the address it prints. A change to a component or its stories shows straight away.
+
+## Conventions
+
+The [style guide](https://github.com/mooksz/twine-ui/blob/main/STYLE_GUIDE.md) holds the conventions this code is written with: the stack, the folder layout, naming, styling, testing and linting. Once the code is in your project, it's yours, and so is the style guide. Use it to keep your code clean and consistent, apply it to the rest of your project, or change it to your own taste.
+
+## The sidebar
+
+The sidebar has one folder per group, in this order:
+
+- **Docs**: these pages, on how the library fits together.
+- **Foundations**: the design tokens (colours, type, spacing and breakpoints) and the global styles.
+- **Atoms**, **Molecules** and **Organisms**: the components, one folder per tier (see [Tiers](?path=/docs/docs-tiers--docs)). A story's title is `<Tier>/<Name>`, so every component is one click away: there are no subfolders, and a component made of parts sits alongside the rest (`Atoms/Row`, not `Atoms/Grid/Row`).
+- **Providers**: components that hold state the page shares, like whether the mobile navigation is open. A provider has no UI, so each gets a docs page on what its state changes.
+- **Internals**: parts that are only used inside another component, shown on their own so their states can be checked. Don't use them directly.
+- **Utilities**: helpers for building components, not components themselves.
+
+## A component's docs page
+
+Every component has a docs page, the first entry under its name. From top to bottom it shows:
+
+1. **The live example**: the component with its default props. The controls below it change those props, so you can try every option.
+2. **The props table**: every prop, its type, its default and what it does.
+3. **The fixed examples**: every other story, each showing one state or variant, often with a short explanation above it saying what to look at or try.
+
+The other entries under a component are those same fixed examples, each on its own page.
+
+## Viewports
+
+The toolbar's viewport menu sets the preview to one of the site's layout sizes: **Phone**, **Phablet (576px)**, **Tablet (768px)**, **Laptop (992px)** and **Desktop (1200px)**. Each size from Phablet up is a breakpoint, where the layout may change (see [Spacing & Breakpoints](?path=/docs/foundations-spacing-breakpoints--docs)). A story that changes with the viewport says what each size should show.

@@ -1,0 +1,66 @@
+@use '../../../styles/checkable-option';
+
+@layer atoms {
+    .marker {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        border: var(--border-width) solid var(--clr-control-border);
+        border-radius: var(--radius-sm);
+        color: transparent;
+        transition: border-color var(--duration-fast);
+
+        &:focus-visible {
+            @include checkable-option.control-focus;
+        }
+    }
+
+    .marker:hover,
+    :hover > .marker {
+        border-color: var(--clr-primary);
+    }
+
+    .size-md {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+
+    .size-sm {
+        width: 1rem;
+        height: 1rem;
+    }
+
+    .marker[data-invalid] {
+        @include checkable-option.control-invalid;
+    }
+
+    .marker[data-checked],
+    .marker[data-selected] {
+        border-color: var(--clr-primary);
+        background-color: var(--clr-primary);
+        color: var(--clr-primary-foreground);
+    }
+
+    .marker[data-readonly],
+    [data-readonly] .marker,
+    .marker[data-disabled],
+    [data-disabled] .marker {
+        border-color: var(--clr-disabled-control-border);
+        background-color: var(--clr-background);
+    }
+
+    .marker[data-readonly][data-checked],
+    [data-readonly] .marker[data-selected],
+    .marker[data-disabled][data-checked],
+    [data-disabled] .marker[data-selected] {
+        background-color: var(--clr-disabled);
+        color: var(--clr-disabled-foreground);
+    }
+
+    .check-icon {
+        width: 70%;
+        height: 70%;
+        stroke-width: 3;
+    }
+}

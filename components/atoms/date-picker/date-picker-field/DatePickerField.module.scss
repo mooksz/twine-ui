@@ -1,0 +1,272 @@
+@use '../../../../styles/input';
+
+@layer atoms {
+    .control {
+        position: relative;
+        width: 100%;
+    }
+
+    .control:has(.trigger:disabled) {
+        cursor: not-allowed;
+    }
+
+    .trigger {
+        @include input.base;
+
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-sm);
+        text-align: left;
+        cursor: pointer;
+
+        &:disabled {
+            @include input.disabled;
+
+            pointer-events: none;
+            user-select: text;
+        }
+    }
+
+    .trigger[data-readonly] {
+        @include input.read-only;
+
+        cursor: text;
+        user-select: text;
+    }
+
+    .trigger:focus-visible {
+        @include input.focus;
+    }
+
+    .trigger.has-clear-button {
+        padding-right: calc(var(--spacing-md) + 1em + var(--spacing-sm));
+    }
+
+    .clear-button {
+        position: absolute;
+        top: 50%;
+        right: var(--spacing-md);
+        translate: 0 -50%;
+    }
+
+    .trigger[data-popup-open] {
+        @include input.focus;
+    }
+
+    .trigger[data-invalid] {
+        @include input.invalid;
+    }
+
+    .trigger[data-invalid]:focus-visible,
+    .trigger[data-invalid][data-popup-open] {
+        @include input.focus;
+    }
+
+    .icon {
+        flex-shrink: 0;
+        width: 1em;
+        height: 1em;
+        color: var(--clr-control-icon);
+    }
+
+    .trigger:disabled .icon,
+    .trigger[data-readonly] .icon {
+        color: var(--clr-disabled-control-icon);
+    }
+
+    .value {
+        text-overflow: ellipsis;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+    .placeholder {
+        @include input.placeholder;
+    }
+
+    .trigger:disabled .placeholder,
+    .trigger[data-readonly] .placeholder {
+        color: var(--clr-disabled-foreground);
+    }
+
+    .positioner {
+        z-index: var(--z-index-dropdown);
+        outline: none;
+    }
+
+    .popup {
+        outline: 0;
+        padding: var(--spacing-md);
+        border: var(--border-width) solid var(--clr-border);
+        border-radius: var(--radius-md);
+        background-color: var(--clr-popover);
+        color: var(--clr-popover-foreground);
+        box-shadow: var(--shadow-popup);
+    }
+
+    .calendar {
+        color: var(--clr-popover-foreground);
+        font-size: var(--font-size-body);
+        line-height: var(--line-height-body);
+    }
+
+    .months {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--spacing-lg);
+    }
+
+    .month {
+        display: grid;
+        grid-template-columns: 2.5rem 1fr 2.5rem;
+        align-items: center;
+        row-gap: var(--spacing-sm);
+    }
+
+    .month-caption {
+        grid-column: 2;
+        text-align: center;
+    }
+
+    .caption-label {
+        font-weight: var(--font-weight-bold);
+    }
+
+    .month-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        padding: 0;
+        border: 0;
+        border-radius: var(--radius-md);
+        background-color: transparent;
+        color: var(--clr-control-icon);
+        cursor: pointer;
+
+        &:hover:not([aria-disabled]) {
+            background-color: var(--clr-primary-soft);
+            color: var(--clr-primary);
+        }
+
+        &:focus-visible {
+            outline: var(--focus-ring-width) solid var(--clr-ring);
+            outline-offset: var(--focus-ring-offset-text);
+        }
+    }
+
+    .month-button[aria-disabled] {
+        color: var(--clr-disabled-control-icon);
+        cursor: not-allowed;
+    }
+
+    .month-button .chevron {
+        color: inherit;
+    }
+
+    .month-grid {
+        grid-column: 1 / -1;
+        border-collapse: collapse;
+    }
+
+    .week-number-header,
+    .week-number {
+        width: 2.5rem;
+        padding: 0;
+        color: var(--clr-muted-foreground);
+        font-size: var(--font-size-body-sm);
+        font-weight: var(--font-weight-regular);
+        text-align: center;
+    }
+
+    .weekday {
+        padding-top: var(--spacing-xs);
+        padding-bottom: var(--spacing-xs);
+        color: var(--clr-muted-foreground);
+        font-size: var(--font-size-body-sm);
+        font-weight: var(--font-weight-bold);
+        text-align: center;
+    }
+
+    .day {
+        padding: 0;
+        text-align: center;
+    }
+
+    .outside .day-button {
+        color: var(--clr-muted-foreground);
+    }
+
+    .day-button {
+        width: 2.5rem;
+        height: 2.5rem;
+        padding: 0;
+        border: var(--border-width) solid transparent;
+        border-radius: var(--radius-full);
+        background-color: transparent;
+        color: var(--clr-popover-foreground);
+        font: inherit;
+        cursor: pointer;
+
+        &:hover:not(:disabled) {
+            background-color: var(--clr-primary-soft);
+            color: var(--clr-primary);
+        }
+
+        &:focus-visible {
+            position: relative;
+            z-index: 1;
+            outline: var(--focus-ring-width) solid var(--clr-ring);
+            outline-offset: var(--focus-ring-offset-text);
+        }
+
+        &:disabled {
+            color: var(--clr-disabled-foreground);
+            cursor: not-allowed;
+        }
+    }
+
+    .today .day-button {
+        border-color: var(--clr-primary);
+    }
+
+    .selected .day-button,
+    .selected .day-button:hover:not(:disabled) {
+        background-color: var(--clr-primary);
+        color: var(--clr-primary-foreground);
+    }
+
+    .range-start .day-button {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+
+    .range-middle .day-button {
+        border-radius: 0;
+    }
+
+    .range-end .day-button {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+
+    .range-start.range-end .day-button {
+        border-radius: var(--radius-full);
+    }
+
+    .selected.range-middle .day-button,
+    .selected.range-middle .day-button:hover:not(:disabled) {
+        background-color: var(--clr-primary-soft);
+        color: var(--clr-primary);
+    }
+
+    .footer {
+        margin-top: var(--spacing-sm);
+        font-size: var(--font-size-body-sm);
+    }
+
+    .hidden {
+        visibility: hidden;
+    }
+}

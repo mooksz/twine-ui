@@ -1,0 +1,56 @@
+@use '../../../../styles/grid';
+
+@layer atoms {
+    .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--grid-gap);
+    }
+
+    $wraps: (wrap, nowrap, wrap-reverse);
+
+    $justifies: (
+        start: flex-start,
+        center: center,
+        end: flex-end,
+        between: space-between,
+        around: space-around,
+        evenly: space-evenly,
+    );
+
+    $aligns: (
+        start: flex-start,
+        center: center,
+        end: flex-end,
+        stretch: stretch,
+        baseline: baseline,
+    );
+
+    @include grid.per-breakpoint using ($prefix) {
+        @each $wrap in $wraps {
+            .#{$prefix}wrap-#{$wrap} {
+                flex-wrap: $wrap;
+            }
+        }
+
+        .#{$prefix}reverse {
+            flex-direction: row-reverse;
+        }
+
+        .#{$prefix}no-reverse {
+            flex-direction: row;
+        }
+
+        @each $name, $value in $justifies {
+            .#{$prefix}justify-#{$name} {
+                justify-content: $value;
+            }
+        }
+
+        @each $name, $value in $aligns {
+            .#{$prefix}align-#{$name} {
+                align-items: $value;
+            }
+        }
+    }
+}

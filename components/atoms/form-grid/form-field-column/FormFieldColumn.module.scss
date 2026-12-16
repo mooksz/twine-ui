@@ -1,0 +1,21 @@
+@use '../../../../styles/grid';
+
+@layer atoms {
+    // subgrid makes these three rows the FormFieldRow's, and hands them on to the field in it.
+    .form-field-column {
+        grid-row: span 3;
+        display: grid;
+        grid-template-rows: subgrid;
+        row-gap: 0;
+        min-width: 0;
+        margin-bottom: var(--grid-gap);
+    }
+
+    @include grid.per-breakpoint using ($prefix) {
+        @for $columns from 1 through 12 {
+            .#{$prefix}span-#{$columns} {
+                grid-column: span #{$columns};
+            }
+        }
+    }
+}

@@ -1,0 +1,194 @@
+import { act, renderHook } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { useMobileNavigation } from './use-mobile-navigation';
+
+const navigation = vi.hoisted(() => ({ pathname: '/' }));
+
+vi.mock('next/navigation', () => ({ usePathname: () => navigation.pathname }));
+
+function appendElement(tagName: string) {
+    const element = document.createElement(tagName);
+    element.tabIndex = 0;
+    document.body.append(element);
+
+    return element;
+}
+
+function renderOpenMobileNavigation(options: Parameters<typeof useMobileNavigation>[0] = {}) {
+    const hook = renderHook(() => useMobileNavigation({ defaultOpen: true, ...options }));
+    const trigger = appendElement('button') as HTMLButtonElement;
+    const navigationElement = appendElement('nav');
+    hook.result.current.triggerRef.current = trigger;
+    hook.result.current.navigationRef.current = navigationElement;
+
+    return { ...hook, trigger, navigationElement };
+}
+
+describe('useMobileNavigation', () => {
+    afterEach(() => {
+        navigation.pathname = '/';
+        document.body.replaceChildren();
+        document.documentElement.style.overflow = '';
+    });
+
+    it('is closed by default', () => {
+        const { result } = renderHook(() => useMobileNavigation({}));
+
+        expect(result.current.open).toBe(false);
+    });
+
+    it('is open with defaultOpen', () => {
+        const { result } = renderHook(() => useMobileNavigation({ defaultOpen: true }));
+
+        expect(result.current.open).toBe(true);
+    });
+
+    it('opens through setOpen', () => {
+        const { result } = renderHook(() => useMobileNavigation({}));
+
+        act(() => result.current.setOpen(true));
+
+        expect(result.current.open).toBe(true);
+    });
+
+    it('reports setOpen to onOpenChange', () => {
+        const onOpenChange = vi.fn();
+        const { result } = renderHook(() => useMobileNavigation({ onOpenChange }));
+
+        act(() => result.current.setOpen(true));
+
+        expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(true);
+    });
+
+    it('follows its open prop over setOpen', () => {
+        const { result } = renderHook(() => useMobileNavigation({ open: false }));
+
+        act(() => result.current.setOpen(true));
+
+        expect(result.current.open).toBe(false);
+    });
+
+    it('locks the page scroll while open', () => {
+        renderHook(() => useMobileNavigation({ defaultOpen: true }));
+
+        expect(document.documentElement).toHaveStyle({ overflow: 'hidden' });
+    });
+
+    it('closes on a pointer down outside it', async () => {
+        const user = userEvent.setup();
+        const { result } = renderOpenMobileNavigation();
+        const outside = appendElement('div');
+
+        await user.pointer({ keys: '[MouseLeft>]', target: outside });
+
+        expect(result.current.open).toBe(false);
+    });
+
+    it('stays open on a pointer down on its trigger', async () => {
+        const user = userEvent.setup();
+        const { result, trigger } = renderOpenMobileNavigation();
+
+        await user.pointer({ keys: '[MouseLeft>]', target: trigger });
+
+        expect(result.current.open).toBe(true);
+    });
+
+    it('stays open on a pointer down inside its navigation', async () => {
+        const user = userEvent.setup();
+        const { result, navigationElement } = renderOpenMobileNavigation();
+
+        await user.pointer({ keys: '[MouseLeft>]', target: navigationElement });
+
+        expect(result.current.open).toBe(true);
+    });
+
+    it('stays open on a pointer down inside its containerRef', async () => {
+        const user = userEvent.setup();
+        const container = appendElement('header');
+        const { result } = renderOpenMobileNavigation({ containerRef: { current: container } });
+
+        await user.pointer({ keys: '[MouseLeft>]', target: container });
+
+        expect(result.current.open).toBe(true);
+    });
+
+    it('closes when focus moves outside it', () => {
+        const { result } = renderOpenMobileNavigation();
+        const outside = appendElement('div');
+
+        act(() => outside.focus());
+
+        expect(result.current.open).toBe(false);
+    });
+
+    it('stays open when focus moves inside its navigation', () => {
+        const { result, navigationElement } = renderOpenMobileNavigation();
+
+        act(() => navigationElement.focus());
+
+        expect(result.current.open).toBe(true);
+    });
+
+    it('stays open when focus moves inside its containerRef', () => {
+        const container = appendElement('header');
+        const { result } = renderOpenMobileNavigation({ containerRef: { current: container } });
+
+        act(() => container.focus());
+
+        expect(result.current.open).toBe(true);
+    });
+
+    it('closes on Escape', async () => {
+        const user = userEvent.setup();
+        const { result } = renderOpenMobileNavigation();
+
+        await user.keyboard('{Escape}');
+
+        expect(result.current.open).toBe(false);
+    });
+
+    it('moves focus to its trigger on Escape', async () => {
+        const user = userEvent.setup();
+        const { trigger } = renderOpenMobileNavigation();
+
+        await user.keyboard('{Escape}');
+
+        expect(trigger).toHaveFocus();
+    });
+
+    it('closes when the current page changes', () => {
+        const { result, rerender } = renderHook(() => useMobileNavigation({ defaultOpen: true }));
+
+        navigation.pathname = '/other';
+        rerender();
+
+        expect(result.current.open).toBe(false);
+    });
+
+    it('stays closed when the current page changes while closed', () => {
+        const onOpenChange = vi.fn();
+        const { rerender } = renderHook(() => useMobileNavigation({ onOpenChange }));
+
+        navigation.pathname = '/other';
+        rerender();
+
+        expect(onOpenChange).not.toHaveBeenCalled();
+    });
+
+    it('reports true to onOpenChange when mounted open', () => {
+        const onOpenChange = vi.fn();
+        renderHook(() => useMobileNavigation({ open: true, onOpenChange }));
+
+        expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(true);
+    });
+
+    it('reports false to onOpenChange when removed while open', () => {
+        const onOpenChange = vi.fn();
+        const { unmount } = renderHook(() => useMobileNavigation({ open: true, onOpenChange }));
+
+        unmount();
+
+        expect(onOpenChange).toHaveBeenLastCalledWith(false);
+    });
+});

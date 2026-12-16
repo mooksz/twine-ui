@@ -1,0 +1,16 @@
+allowBuilds:
+    sharp: false
+    unrs-resolver: false
+    '@parcel/watcher': true # sass's optional native FS watcher for fast rebuilds
+    esbuild: true # vite's optional peer (vite is here for vitest) — still used for TS/JSX transforms post-Vite-8's move to Rolldown. Also reachable via @storybook/nextjs's webpack chain, but unused there: storybook compiles with SWC, not esbuild.
+    core-js-pure: false # postinstall is just a sponsorship notice, no functional script
+
+# Supply-chain safety: don't resolve a package version until it's been
+# published for at least 3 days (4320 minutes). Blocks installing a version
+# in the window right after a maintainer account compromise, before the
+# community/registry has had a chance to catch and yank it.
+minimumReleaseAge: 4320
+
+# Fail install rather than warn when the local Node version doesn't satisfy
+# package.json's "engines" field.
+engineStrict: true

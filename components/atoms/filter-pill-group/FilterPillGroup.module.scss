@@ -1,0 +1,7 @@
+@layer atoms {
+    .filter-pill-group {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--spacing-sm);
+    }
+}

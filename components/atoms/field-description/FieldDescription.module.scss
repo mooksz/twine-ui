@@ -1,0 +1,23 @@
+@layer atoms {
+    .field-description {
+        width: 100%;
+        color: var(--clr-muted-foreground);
+    }
+
+    .field-description.small {
+        font-size: var(--font-size-body-sm);
+        line-height: var(--line-height-body-sm);
+    }
+
+    .field-description.start {
+        text-align: left;
+    }
+
+    .field-description.center {
+        text-align: center;
+    }
+
+    .field-description.end {
+        text-align: right;
+    }
+}

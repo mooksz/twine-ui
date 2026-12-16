@@ -1,0 +1,46 @@
+// The field box shared by the text-like controls (Input, Textarea, Select's
+// trigger).
+
+@mixin base {
+    width: 100%;
+    max-width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: var(--border-width) solid var(--clr-control-border);
+    border-radius: var(--radius-md);
+    background-color: var(--clr-surface);
+    color: var(--clr-surface-foreground);
+    // 16px at least: iOS zooms the page into a field with smaller text.
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
+    transition:
+        border-color var(--duration-fast),
+        box-shadow var(--duration-fast);
+}
+
+@mixin placeholder {
+    color: var(--clr-muted-foreground);
+}
+
+@mixin focus {
+    outline: none;
+    border-color: var(--clr-ring);
+    box-shadow: 0 0 0 var(--focus-halo-width) var(--clr-primary-soft);
+}
+
+@mixin invalid {
+    border-color: var(--clr-destructive);
+    background-color: var(--clr-destructive-soft);
+}
+
+// The disabled look, without its not-allowed cursor.
+@mixin read-only {
+    border-color: var(--clr-disabled-control-border);
+    background-color: var(--clr-background);
+    color: var(--clr-disabled-foreground);
+}
+
+@mixin disabled {
+    @include read-only;
+
+    cursor: not-allowed;
+}

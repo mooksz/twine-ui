@@ -1,0 +1,128 @@
+/*
+  Primitive design tokens.
+  Raw values only — colors, spacing, radii, borders, typography, motion,
+  z-index. Colors are the exception components never use directly: they go
+  through the semantic tokens in theme.css. The rest has no semantic layer,
+  so components use it straight from here.
+
+  A light, neutral default theme: white page, near-black text, grey borders
+  and surfaces. Replace the colors and fonts with the project's own; spacing,
+  radii, the type scale and z-index are a generic starting scale.
+*/
+
+@layer tokens {
+    :root {
+        /* Color */
+        --clr-white: #ffffff;
+        --clr-gray-50: #fafafa;
+        --clr-gray-100: #f4f4f5;
+        --clr-gray-200: #e4e4e7;
+        --clr-gray-300: #d4d4d8;
+        --clr-gray-400: #a1a1aa;
+        --clr-gray-500: #71717a;
+        --clr-gray-800: #27272a;
+        --clr-gray-950: #09090b;
+        --clr-blue: #2563eb;
+        /* Dims the page behind a modal. */
+        --clr-scrim: rgb(0 0 0 / 40%);
+
+        /* Status colors — primitives, distinctly named from their theme.css
+         semantic aliases to avoid a self-referencing var() cycle. */
+        --clr-status-error: #c81e1e;
+        --clr-status-error-dark: #9b1c1c;
+        --clr-status-error-soft: #fef2f2;
+        --clr-status-error-border: #fecaca;
+        --clr-status-warning: #b45309;
+        --clr-status-warning-soft: #fffbeb;
+        --clr-status-warning-border: #fde68a;
+        --clr-status-success: #15803d;
+        --clr-status-success-soft: #f0fdf4;
+        --clr-status-success-border: #bbf7d0;
+        --clr-status-info: #1d4ed8;
+        --clr-status-info-soft: #eff6ff;
+        --clr-status-info-border: #bfdbfe;
+
+        /* Spacing */
+        --spacing-xs: 0.25rem; /* 4px */
+        --spacing-sm: 0.5rem; /* 8px */
+        --spacing-md: 0.75rem; /* 12px */
+        --spacing-lg: 1rem; /* 16px */
+        --spacing-xl: 1.5rem; /* 24px */
+        --spacing-2xl: 2rem; /* 32px */
+        --spacing-3xl: 3rem; /* 48px */
+        --spacing-4xl: 4rem; /* 64px */
+
+        /* Borders */
+        --border-width: 1px;
+        --border-width-thick: 3px;
+
+        /* Focus — a keyboard-focused button gets a ring with a gap between it and
+         the button; a focused text control gets a soft halo around its border. */
+        --focus-ring-width: 2px;
+        --focus-ring-offset: 3px;
+        --focus-ring-offset-text: 2px; /* around text that acts, e.g. a link */
+        --focus-halo-width: 3px;
+
+        /* Gap between a link's text and its underline. */
+        --underline-offset: 2px;
+
+        /* Layout — the widest a page's content gets, its side padding included. */
+        --container-max-width: 70rem; /* 1120px */
+
+        /* Radii */
+        --radius-sm: 4px;
+        --radius-md: 6px;
+        --radius-lg: 10px;
+        --radius-full: 999px;
+
+        /* Typography */
+        --font-family-display: var(--font-inter), sans-serif;
+        --font-family-body: var(--font-inter), sans-serif;
+
+        /* Two weights only, the ones styles/fonts.ts loads. */
+        --font-weight-regular: 400;
+        --font-weight-bold: 700;
+
+        --font-size-h1: 2.875rem; /* 46px */
+        --font-size-h2: 2.125rem; /* 34px */
+        --font-size-h3: 1.625rem; /* 26px */
+        --font-size-h4: 1.25rem; /* 20px */
+        --font-size-h5: 1.0625rem; /* 17px */
+        --font-size-h6: 0.875rem; /* 14px */
+        --font-size-body-lg: 1.125rem; /* 18px */
+        --font-size-body: 1rem; /* 16px — default reading size */
+        --font-size-body-sm: 0.875rem; /* 14px */
+
+        --line-height-h1: 1.1;
+        --line-height-h2: 1.15;
+        --line-height-h3: 1.2;
+        --line-height-h4: 1.25;
+        --line-height-h5: 1.3;
+        --line-height-h6: 1.35;
+        --line-height-body-lg: 1.6;
+        --line-height-body: 1.6;
+        --line-height-body-sm: 1.5;
+
+        --letter-spacing-h1: -0.015em;
+        --letter-spacing-h2: -0.01em;
+        --letter-spacing-h3: -0.005em;
+        --letter-spacing-eyebrow: 0.06em;
+        --letter-spacing-badge: 0.04em;
+
+        /* Shadows — a popup lifted off the page. */
+        --shadow-popup: 0 8px 24px rgb(0 0 0 / 12%);
+
+        /* Motion — short UI transitions (hover, focus, color changes). */
+        --duration-fast: 150ms;
+        /* One full turn of a loading spinner. */
+        --duration-spin: 1s;
+
+        /* Z-index */
+        --z-index-header: 5;
+        --z-index-dropdown: 10;
+        --z-index-overlay: 20;
+        --z-index-modal: 30;
+        --z-index-toast: 40;
+        --z-index-skip-link: 50;
+    }
+}

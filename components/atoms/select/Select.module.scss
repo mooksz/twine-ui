@@ -1,0 +1,143 @@
+@use '../../../styles/input';
+
+@layer atoms {
+    .value {
+        flex-grow: 1;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+
+    // The trigger reports its states as Base UI data attributes (it isn't
+    // always a native button, so :disabled can't be relied on).
+    .select {
+        @include input.base;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--spacing-sm);
+        text-align: left;
+        cursor: pointer;
+    }
+
+    .select[data-readonly] {
+        @include input.read-only;
+
+        cursor: default;
+        user-select: text;
+    }
+
+    .select:focus-visible,
+    .select[data-popup-open] {
+        @include input.focus;
+    }
+
+    .select[data-placeholder] {
+        @include input.placeholder;
+    }
+
+    .select[data-invalid] {
+        @include input.invalid;
+    }
+
+    .select[data-invalid]:focus-visible,
+    .select[data-invalid][data-popup-open] {
+        @include input.focus;
+    }
+
+    .select[data-disabled] {
+        @include input.disabled;
+
+        pointer-events: none;
+        user-select: text;
+    }
+
+    .icon {
+        display: inline-flex;
+        flex-shrink: 0;
+        width: 1em;
+        height: 1em;
+        color: var(--clr-control-icon);
+    }
+
+    .icon > * {
+        width: 100%;
+        height: 100%;
+    }
+
+    .select .chevron {
+        color: var(--clr-control-icon);
+    }
+
+    .select[data-readonly] .icon,
+    .select[data-readonly] .chevron,
+    .select[data-disabled] .icon,
+    .select[data-disabled] .chevron {
+        color: var(--clr-disabled-control-icon);
+    }
+
+    .chevron-icon {
+        display: inline-flex;
+        flex-shrink: 0;
+    }
+
+    .chevron-icon[data-popup-open] .chevron {
+        color: var(--clr-primary);
+    }
+
+    .positioner {
+        outline: none;
+        z-index: var(--z-index-dropdown);
+        user-select: none;
+        isolation: isolate;
+    }
+
+    .popup {
+        position: relative;
+        outline: 0;
+        isolation: isolate;
+        z-index: var(--z-index-dropdown);
+        overflow: hidden;
+        width: var(--anchor-width);
+        padding: var(--spacing-xs);
+        border: var(--border-width) solid var(--clr-border);
+        border-radius: var(--radius-md);
+        background-color: var(--clr-popover);
+        color: var(--clr-popover-foreground);
+        box-shadow: var(--shadow-popup);
+    }
+
+    .list {
+        max-height: min(var(--available-height), 20rem);
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .no-options {
+        padding: var(--spacing-sm);
+        color: var(--clr-muted-foreground);
+        font-size: var(--font-size-body);
+        line-height: var(--line-height-body);
+    }
+
+    .control {
+        position: relative;
+        width: 100%;
+    }
+
+    .control:has(.select[data-disabled]) {
+        cursor: not-allowed;
+    }
+
+    .has-clear-button .chevron-icon {
+        margin-left: calc(1em + var(--spacing-sm));
+    }
+
+    .clear-button {
+        position: absolute;
+        top: 50%;
+        right: calc(var(--spacing-md) + 0.6em + var(--spacing-sm));
+        translate: 0 -50%;
+    }
+}

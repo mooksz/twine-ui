@@ -1,0 +1,60 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { Table } from '@/.storybook/components/table/Table';
+import { TokenTable } from '@/.storybook/components/token-table/TokenTable';
+import * as ColumnStories from '../../components/atoms/grid/column/Column.stories';
+
+<Meta title="Foundations/Spacing & Breakpoints" />
+
+# Spacing & Breakpoints
+
+## Spacing
+
+Every margin, padding and gap comes from this scale, so the space between things stays consistent.
+
+<TokenTable
+    tokens={[
+        '--spacing-xs',
+        '--spacing-sm',
+        '--spacing-md',
+        '--spacing-lg',
+        '--spacing-xl',
+        '--spacing-2xl',
+        '--spacing-3xl',
+        '--spacing-4xl',
+    ]}
+/>
+
+## Radii and borders
+
+<TokenTable
+    tokens={['--radius-sm', '--radius-md', '--radius-lg', '--radius-full', '--border-width', '--border-width-thick']}
+/>
+
+## Breakpoints
+
+The layout is built for a phone first. Each breakpoint is a minimum width from which a larger layout takes over, up to the next one. They're Sass variables in `styles/_breakpoints.scss`, not custom properties, because a media query can't read a custom property. A stylesheet uses them through its mixins: `@include bp.tablet { … }`.
+
+<Table
+    headers={['Breakpoint', 'From', 'Viewport menu']}
+    rows={[
+        ['(base)', '0', 'Phone'],
+        [<code>phablet</code>, '576px', 'Phablet (576px)'],
+        [<code>tablet</code>, '768px', 'Tablet (768px)'],
+        [<code>laptop</code>, '992px', 'Laptop (992px)'],
+        [<code>desktop</code>, '1200px', 'Desktop (1200px)'],
+    ]}
+/>
+
+Pick a size in the toolbar's viewport menu to see a story at that breakpoint.
+
+## The grid
+
+Three Atoms lay out a page with the breakpoints:
+
+- [Container](?path=/docs/atoms-container--docs) centres the content, at most `--container-max-width` wide, with `--spacing-lg` on either side.
+- [Row](?path=/docs/atoms-row--docs) lays its columns out side by side, with `--grid-gap` between them and between wrapped lines.
+- [Column](?path=/docs/atoms-column--docs) spans 1 to 12 of the row's twelve columns, or `auto`. Each breakpoint has its own prop (`span`, `spanPhablet`, `spanTablet`, `spanLaptop`, `spanDesktop`), and a value holds from its breakpoint until a larger one's takes over. `offset` works the same way.
+
+<TokenTable tokens={['--container-max-width', '--grid-gap']} />
+
+<Canvas of={ColumnStories.Responsive} />

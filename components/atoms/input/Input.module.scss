@@ -1,0 +1,88 @@
+@use '../../../styles/input';
+
+@layer atoms {
+    .wrapper {
+        --icon-size: 1em;
+        --icon-inset: var(--spacing-md);
+
+        width: 100%;
+        position: relative;
+    }
+
+    .input {
+        @include input.base;
+
+        &:read-only {
+            @include input.read-only;
+        }
+
+        &:disabled {
+            @include input.disabled;
+        }
+
+        &:focus-visible {
+            @include input.focus;
+        }
+    }
+
+    .input::placeholder {
+        @include input.placeholder;
+    }
+
+    .input:is(:disabled, [readonly])::placeholder {
+        color: var(--clr-disabled-foreground);
+    }
+
+    .input[data-invalid] {
+        @include input.invalid;
+    }
+
+    .input[data-invalid]:focus-visible {
+        @include input.focus;
+    }
+
+    .input.with-icon {
+        position: relative;
+        z-index: 1;
+    }
+
+    .input.with-icon-start {
+        padding-left: calc((var(--icon-inset) * 2) + var(--icon-size));
+    }
+
+    .input.with-icon-end {
+        padding-right: calc((var(--icon-inset) * 2) + var(--icon-size));
+    }
+
+    // The icon slot: icons fill this box. Lucide icons draw in currentColor.
+    .icon {
+        position: absolute;
+        z-index: 2;
+        top: 50%;
+        display: inline-flex;
+        width: var(--icon-size);
+        height: var(--icon-size);
+        color: var(--clr-control-icon);
+        font-size: var(--font-size-body);
+        transform: translateY(-50%);
+        pointer-events: none;
+        user-select: none;
+    }
+
+    .icon > * {
+        width: 100%;
+        height: 100%;
+    }
+
+    .icon.start {
+        left: var(--icon-inset);
+    }
+
+    .icon.end {
+        right: var(--icon-inset);
+    }
+
+    .input:is(:disabled, [readonly]) ~ .icon {
+        color: var(--clr-disabled-control-icon);
+    }
+}

@@ -1,0 +1,14 @@
+@use 'breakpoints' as bp;
+
+// Generates `<prefix><name>-<value>` classes for every breakpoint: the base
+// ones first, then each breakpoint's in a media query, so a larger one wins.
+// Includes the block with $prefix ('' or e.g. 'tablet-').
+@mixin per-breakpoint {
+    @content ('');
+
+    @each $breakpoint, $min-width in bp.$breakpoints {
+        @media (min-width: $min-width) {
+            @content ('#{$breakpoint}-');
+        }
+    }
+}

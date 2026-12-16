@@ -1,0 +1,106 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import { Table } from '@/.storybook/components/table/Table';
+import * as FormStories from '../../components/atoms/form/Form.stories';
+
+<Meta title="Docs/Forms" />
+
+# Forms
+
+How the form Atoms work together: what wraps what, where an error message comes from, and what a submit gives you.
+
+## Form, FormField and a bare control
+
+- **[Form](?path=/docs/atoms-form--docs)** is the `<form>`. It checks every field on submit and hands errors to its fields by name.
+- **[FormField](?path=/docs/atoms-formfield--docs)** is one question: a label, its control, an optional description and the field's errors, linked together so a screen reader reads them with the control. Lay a form's fields out with `FormFieldRow` and a `FormFieldColumn` per field.
+- **A bare control**, like an `Input` without a FormField, has no label, description or errors of its own. Give it a name with `aria-label`, or put it in a FormField.
+- **Checkbox, CheckboxGroup and RadioGroup carry their own label and errors, so they don't go in a FormField.**
+
+Form's `errors` reaches a control only through the field it's in (a FormField, or Base UI's `Field.Root`), matched by the control's `name`. A bare control in a Form never shows Form's errors. Checkbox, CheckboxGroup and RadioGroup are the exception: they show both an `error` passed to them and Form's errors.
+
+## Where an error comes from
+
+A field shows a message from three sources, all set by the app or by the control itself:
+
+1. **Form's `errors[name]`**: `<Form errors={{ email: '…' }}>` reaches the field whose control has `name="email"`. It's cleared as soon as the visitor edits that field, so it suits errors from the server.
+2. **FormField's `error`**: a message, or a list of them, passed straight to the field. It needs no Form and no `name`, and it stays until the app clears it, so it suits validation the app runs itself.
+3. **The control's own error**: a check only the control can make, in the control's own words. A DatePicker reports a chosen day that's one of its `disabledDays`. It stays until the control clears it, and in a FormField it blocks the submit. Outside a FormField a control shows no error of its own: `onErrorChange` gives it to you, to show where you want, with `aria-describedby` on the control. A component that wraps a DatePicker passes `onErrorChange` on to it, so a FormField around it still gets the error.
+
+Checkbox, CheckboxGroup and RadioGroup are a field of their own: they take `error` and read Form's errors themselves, the same way a FormField does.
+
+When a field has several, all show: the field's `error`, the control's own, then Form's. Duplicates are merged, so the same text shows once.
+
+<Canvas of={FormStories.WithFormErrors} />
+
+<Canvas of={FormStories.WithFieldErrors} />
+
+<Canvas of={FormStories.WithFieldAndFormError} />
+
+## Required fields and native checks
+
+Fields are required by default, so a required field doesn't say so. Give every required control `required`. A field whose control has no `required` adds an "optional" marker to its label; `hideOptionalMarker` leaves it out of a field that isn't a question, like a search input. A CheckboxGroup can't be required natively ("at least one" is the app's rule), and a lone Checkbox never shows the marker.
+
+A failed native check (`required`, `type="email"`, `minLength`, …) blocks the submit and marks the field invalid, but shows **no message**: the browser's own message isn't in the site's words or language. So only add a native check where the app's validation checks the same thing, and let that validation's message explain it.
+
+<Canvas of={FormStories.WithFailedNativeCheck} />
+
+## Disabled
+
+- **`disabled` on a FormField or on its control** disables the whole field: its label dims with the control.
+
+Either way, a disabled control submits nothing and isn't checked: a required, empty one doesn't block the submit. Its errors still show.
+
+## What a submit gives you
+
+A Form can be read in two ways, or three when its controls are controlled.
+
+**The native submit** (`onSubmit`, or a form `action`) sends `FormData`: one entry per control, under its `name`, as text. A DatePicker sends its date as `YYYY-MM-DD`; with `mode="multiple"` one entry per date under the same name; with `mode="range"` two entries, `<name>-from` and `<name>-to`. An empty text field sends an empty value, and so does a DatePicker without a date; an unchecked checkbox sends nothing.
+
+**Form's `onFormSubmit`** only runs when every field passes, and gets an object of values by `name`, each in the control's own shape:
+
+<Table
+    headers={['Control', 'Value']}
+    rows={[
+        ['Input, EmailInput, PhoneInput, SearchInput, Textarea', 'the text'],
+        [
+            'Checkbox',
+            <>
+                <code>true</code> when checked
+            </>,
+        ],
+        ['CheckboxGroup', 'the checked values, as an array'],
+        ['RadioGroup, Select', "the chosen option's value"],
+        ['NumberInput', 'the number'],
+        [
+            'TimeInput',
+            <>
+                the time, <code>HH:mm</code>
+            </>,
+        ],
+        [
+            'DatePicker',
+            <>
+                the date, <code>YYYY-MM-DD</code>
+            </>,
+        ],
+        [
+            <>
+                DatePicker, <code>mode="multiple"</code>
+            </>,
+            'the dates, as an array',
+        ],
+        [
+            <>
+                DatePicker, <code>mode="range"</code>
+            </>,
+            <>
+                <code>{'{ from, to }'}</code>, with <code>''</code> for a date not chosen yet
+            </>,
+        ],
+    ]}
+/>
+
+**The app's own state**: a controlled control's value is already in the app, so it can be read at any time, not only on submit (see Controlled and uncontrolled below).
+
+## Controlled and uncontrolled
+
+A control is uncontrolled by default: give it a `defaultValue` (or `defaultChecked`) and it keeps its own value, which the submit reads. To hold the value in the app, pass `value` (or `checked`) and update it from the control's change callback. Use one or the other, never both.

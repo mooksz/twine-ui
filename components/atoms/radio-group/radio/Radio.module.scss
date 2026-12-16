@@ -1,0 +1,65 @@
+@use '../../../../styles/checkable-option';
+
+@layer atoms {
+    .radio {
+        @include checkable-option.label;
+    }
+
+    .radio:has([data-readonly]) {
+        @include checkable-option.label-read-only;
+    }
+
+    .radio:has([data-disabled]) {
+        @include checkable-option.label-disabled;
+    }
+
+    .circle {
+        @include checkable-option.control;
+
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        border: var(--border-width) solid var(--clr-control-border);
+        border-radius: var(--radius-full);
+        transition: border-color var(--duration-fast);
+
+        &:focus-visible {
+            @include checkable-option.control-focus;
+        }
+    }
+
+    .circle:hover,
+    :hover > .circle {
+        border-color: var(--clr-primary);
+    }
+
+    .circle[data-invalid] {
+        @include checkable-option.control-invalid;
+    }
+
+    .circle[data-checked] {
+        border-color: var(--clr-primary);
+    }
+
+    .circle[data-readonly],
+    .circle[data-disabled] {
+        border-color: var(--clr-disabled-control-border);
+        background-color: var(--clr-background);
+    }
+
+    .dot {
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: var(--radius-full);
+    }
+
+    .dot[data-checked] {
+        background-color: var(--clr-primary);
+    }
+
+    .dot[data-readonly][data-checked],
+    .dot[data-disabled][data-checked] {
+        background-color: var(--clr-disabled);
+    }
+}

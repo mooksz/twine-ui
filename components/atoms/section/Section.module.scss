@@ -1,0 +1,17 @@
+@use '../../../styles/breakpoints' as bp;
+
+@layer atoms {
+    .section {
+        padding-top: var(--spacing-3xl);
+        padding-bottom: var(--spacing-3xl);
+
+        @include bp.laptop {
+            padding-top: var(--spacing-4xl);
+            padding-bottom: var(--spacing-4xl);
+        }
+    }
+
+    .no-padding-top {
+        padding-top: 0;
+    }
+}

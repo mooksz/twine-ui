@@ -1,0 +1,59 @@
+@use '../../../styles/grid';
+
+@layer atoms {
+    // Makes this element the container the masonry rows measure with cqi.
+    .masonry-container {
+        container-type: inline-size;
+    }
+
+    .grid {
+        --columns: 1;
+
+        display: grid;
+        grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+        gap: var(--grid-gap);
+    }
+
+    .masonry {
+        --columns: 1;
+
+        display: grid;
+        grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+        // Each image spans as many rows as its height needs (getMasonryRowSpan).
+        // dense places each image at the topmost free spot: the shortest column, the leftmost on a tie.
+        grid-auto-flow: dense;
+        // 100cqi is .masonry-container's width: without the gaps, divided by the columns × 100 rows,
+        // so a row is 1/100 of a column's width.
+        grid-auto-rows: calc((100cqi - (var(--columns) - 1) * var(--grid-gap)) / (var(--columns) * 100));
+        column-gap: var(--grid-gap);
+        margin-bottom: calc(-1 * var(--grid-gap));
+    }
+
+    // The classes per breakpoint come after the smaller ones', so a larger breakpoint wins.
+    @include grid.per-breakpoint using ($prefix) {
+        @for $columns from 1 through 4 {
+            .#{$prefix}columns-#{$columns} {
+                --columns: #{$columns};
+            }
+        }
+    }
+
+    .masonry-item {
+        padding-bottom: var(--grid-gap);
+    }
+
+    .grid-image {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 5 / 3;
+        border-radius: var(--radius-lg);
+        object-fit: cover;
+    }
+
+    .masonry-image {
+        width: 100%;
+        height: 100%;
+        border-radius: var(--radius-lg);
+        object-fit: cover;
+    }
+}

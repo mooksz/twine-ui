@@ -1,0 +1,43 @@
+import { Toast } from '@base-ui/react/toast';
+import css from './ToastList.module.scss';
+import { clsx } from 'clsx';
+import { CircleAlert, CircleCheckBig, Info, TriangleAlert } from 'lucide-react';
+import type { ToastType } from '@/hooks/use-toast/use-toast';
+import { dictionary } from '@/dictionary/dictionary';
+import { CloseButton } from '../../close-button/CloseButton';
+import { Heading } from '../../heading/Heading';
+import { Text } from '../../text/Text';
+
+const ICONS = {
+    info: Info,
+    warning: TriangleAlert,
+    success: CircleCheckBig,
+    error: CircleAlert,
+};
+
+export function ToastList() {
+    const { toasts } = Toast.useToastManager();
+
+    return toasts.map(toast => {
+        const { id, type, title, description } = toast;
+        const toastType = type as ToastType;
+        const Icon = ICONS[toastType];
+
+        return (
+            <Toast.Root key={id} toast={toast} className={clsx(css.toast, css[toastType])}>
+                <Icon className={css.icon} />
+                <div className={css.content}>
+                    <Toast.Title
+                        render={
+                            <Heading level={2} size={5} noMarginBottom={!description}>
+                                {title}
+                            </Heading>
+                        }
+                    />
+                    {description && <Toast.Description render={<Text muted>{description}</Text>} />}
+                </div>
+                <Toast.Close render={<CloseButton aria-label={dictionary('toast.close')} className={css.close} />} />
+            </Toast.Root>
+        );
+    });
+}
