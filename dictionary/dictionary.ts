@@ -9,7 +9,7 @@ type MessageKey<T> = {
 
 /**
  * The message at a dot-notation key: MessageAt<typeof MESSAGES, 'errors.tooShort'> is
- * 'Gebruik minimaal {minLength} tekens.', so its placeholders can be read from the type.
+ * 'Use at least {minLength} characters.', so its placeholders can be read from the type.
  */
 type MessageAt<T, Key> = Key extends `${infer Head}.${infer Rest}`
     ? Head extends keyof T
@@ -54,6 +54,6 @@ export function createDictionary<const Messages extends MessageTree>(messages: M
 
 /**
  * The message for a key, with its {placeholders} filled in:
- * dictionary('errors.tooShort', { minLength: 10 }) → 'Gebruik minimaal 10 tekens.'
+ * dictionary('errors.tooShort', { minLength: 10 }) → 'Use at least 10 characters.'
  */
 export const dictionary = createDictionary(MESSAGES);

@@ -21,36 +21,6 @@
         translate: 0 -100%;
     }
 
-    .content {
-        display: flex;
-        align-items: center;
-        gap: var(--spacing-sm);
-
-        @include bp.laptop {
-            gap: var(--spacing-2xl);
-        }
-    }
-
-    .logo-link {
-        margin-right: auto;
-        font-size: var(--font-size-h5);
-        line-height: var(--line-height-h5);
-    }
-
-    .contact-icon-link {
-        @include bp.laptop {
-            display: none;
-        }
-    }
-
-    .contact-link {
-        display: none;
-
-        @include bp.laptop {
-            display: flex;
-        }
-    }
-
     @media (prefers-reduced-motion: reduce) {
         .header {
             transition: none;
