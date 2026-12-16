@@ -12,15 +12,31 @@ Twine UI was made for personal use. I, [mooksz](https://github.com/mooksz), buil
 
 It isn't a package and never will be: your project always owns the code. There's no sync between Twine UI and a project and no version record: once the code is in, it's yours to change, and components added to Twine UI later only reach your project if you copy them in. A project gets the code one of three ways:
 
-1. **Copy** the components into an existing project that needs better components. Take the components you want, plus the shared files they need (`features/layout`, `providers/`, `hooks/`, `utils/`, `types/`, `consts/`, the dictionary namespaces, `styles/`) if your project doesn't have them yet. [The repository](https://github.com/mooksz/twine-ui)'s README lists them.
+1. **Copy** the components into an existing project that needs better components. Take the components you want, plus the shared files they need (`features/layout`, `providers/`, `hooks/`, `utils/`, `types/`, `consts/`, the dictionary namespaces, `styles/`) if your project doesn't have them yet. Or take only the parts you want: a hook, a util, the dictionary or the CI workflow. [The repository](https://github.com/mooksz/twine-ui)'s README lists them.
 2. **Pull them in** when a new project is scaffolded, from a setup that offers the component library as an option.
 3. **Fork** [the repository](https://github.com/mooksz/twine-ui) and grow a new project from just the library: it runs as a site with `pnpm dev`.
 
-Every component is a small, readable wrapper with its styles in an SCSS module next to it (`Button.module.scss` beside `Button.tsx`), so it's easy to change to fit your project and to keep maintaining.
+## What it's written for
 
-## Built for Next.js
+Every choice in Twine UI puts these three first:
 
-Twine UI is built with Next.js in mind. Components use Next.js where it helps: its `Link` for links, `next/image` for images, and its navigation hooks (`usePathname`, `useSearchParams`). Each of these sits in a few components, so moving to another framework or router is a small change: swap them for React Router's or your framework's equivalents.
+- **Maintainability.** Every component is a small, readable wrapper with its styles in an SCSS module next to it (`Button.module.scss` beside `Button.tsx`), plus its specs and stories. Tests run at 100% coverage, and the linters enforce the conventions, so it's easy to change to fit your project and to keep maintaining.
+- **Clear code.** One style guide for naming, structure, styling and typing, applied everywhere, and architecture decisions written down with why they were made.
+- **Accessibility.** Base UI handles focus, keyboard and ARIA behaviour; the components add linked labels and errors, visible focus, reduced motion and readable status colours on top. [Accessibility](?path=/docs/docs-accessibility--docs) lists what the components guarantee and what the page using them still owes.
+
+## More than components
+
+The repository is the setup I start a project from, and you can take any part of it on its own:
+
+- **Hooks** I use in most projects, like `useToast`, `useScrollLock` and `useHideOnScroll`.
+- **Utils**: typed helpers like `renderElement` (see [Utilities](?path=/docs/utilities-renderelement--docs)), `parseUrl` and `Intl` formatters for lists, numbers and dates.
+- **The dictionary**: all copy in one place, one namespace per file, with typed keys and `{placeholders}`.
+- **Styles**: cascade layers, a reset, design tokens (see Foundations) and utilities.
+- **Tooling**: ESLint (with `jsx-a11y`), stylelint, Prettier and Knip on every commit, Vitest + React Testing Library, and an example GitHub Actions pipeline that runs every check on a PR.
+
+## Built with Next.js in mind, not tied to it
+
+Twine UI is built for Next.js, but made so you can swap the framework or take only the parts you need. Components use Next.js where it helps: its `Link` for links, `next/image` for images, and its navigation hooks (`usePathname`, `useSearchParams`). Each of these sits in a few components, so moving to another framework or router is a small change: swap them for React Router's or your framework's equivalents. The hooks, utils, dictionary, styles and lint setup work in any React project.
 
 ## Running it
 
