@@ -73,6 +73,12 @@ Most of the rest doesn't depend on Next.js at all: the hooks, the utils, the dic
 - **Node.js** matching `package.json` `engines`: `^22.22.2 || ^24.15.0 || >=26.0.0`. Engine checks are strict (`engineStrict` in `pnpm-workspace.yaml`), so a wrong Node version makes `pnpm install` fail.
 - **pnpm**, version pinned by `packageManager` in `package.json`. On Node 22/24, `corepack enable` sets it up. Corepack isn't bundled with Node 26, so there install pnpm yourself (e.g. `npm install -g pnpm`); pnpm then switches to the pinned version on its own.
 
+### Why pnpm
+
+The repo only installs with pnpm: a `preinstall` script (`scripts/only-pnpm.mjs`) stops npm or yarn. That's because `pnpm-workspace.yaml` covers part of the supply-chain risk. It skips package versions published less than 3 days ago, only lets packages on an allowlist run install scripts, and fails the install on a wrong Node version.
+
+To use another package manager, delete the `preinstall` script and `scripts/only-pnpm.mjs`. I recommend setting up your package manager's equivalent of these settings, so you keep the same protection.
+
 ### Setup
 
 ```bash
