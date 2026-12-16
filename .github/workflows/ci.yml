@@ -1,0 +1,46 @@
+# The checks a PR must pass before it merges. Also a base for any TypeScript
+# project's CI: copy it and adapt it, see README → CI.
+name: CI
+
+on:
+    pull_request:
+
+# Read-only token: these checks never write back to the repo.
+permissions:
+    contents: read
+
+# A new push to the same PR supersedes the previous run.
+concurrency:
+    group: ci-${{ github.event.pull_request.number }}
+    cancel-in-progress: true
+
+jobs:
+    # One job per check (via the matrix), so each surfaces as its own status
+    # check on the PR. The check name is the matrix value, so renaming one
+    # renames the check.
+    check:
+        name: ${{ matrix.check }}
+        runs-on: ubuntu-latest
+        strategy:
+            # Report every failing check, not just the first.
+            fail-fast: false
+            matrix:
+                check: [typecheck, test:coverage, lint, knip, build]
+        # Actions are pinned to commit SHAs (tag in the trailing comment) so a
+        # moved or compromised tag can't change what runs here.
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            # pnpm version comes from package.json "packageManager".
+            - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+            - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+              with:
+                  # Must satisfy package.json "engines" (engineStrict is on).
+                  node-version: 24
+                  cache: pnpm
+            - run: pnpm install --frozen-lockfile
+            - run: pnpm ${{ matrix.check }}
+              env:
+                  # NEXT_PUBLIC_* is inlined and pages are prerendered at
+                  # build time, so the build needs it too. Set the repository
+                  # variable to your production URL; without it, the local one.
+                  NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000' }}

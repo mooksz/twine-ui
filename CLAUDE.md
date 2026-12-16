@@ -4,4 +4,4 @@ Before writing or reviewing any code, read `STYLE_GUIDE.md` at the repo root —
 
 ## Branches & pull requests
 
-Branch off `main` and open every PR against `main`. See `STYLE_GUIDE.md` → _Pull Requests_.
+Branch off `main` and open every PR against `main`.
