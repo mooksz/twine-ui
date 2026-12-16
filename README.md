@@ -4,6 +4,24 @@ A component library for Next.js sites, built on [Base UI](https://base-ui.com)'s
 
 It isn't a package and never will be: your project always owns the code.
 
+## Table of contents
+
+- [Why I made it](#why-i-made-it)
+- [What it's written for](#what-its-written-for)
+- [What's in the repo](#whats-in-the-repo)
+- [Ways to use it](#ways-to-use-it)
+    - [What to copy](#what-to-copy)
+    - [Built with Next.js in mind, not tied to it](#built-with-nextjs-in-mind-not-tied-to-it)
+- [Getting started](#getting-started)
+    - [Prerequisites](#prerequisites)
+    - [Why pnpm](#why-pnpm)
+    - [Setup](#setup)
+- [Scripts](#scripts)
+- [Repo layout](#repo-layout)
+- [Development workflow](#development-workflow)
+    - [CI](#ci)
+- [Troubleshooting](#troubleshooting)
+
 ## Why I made it
 
 I built Twine UI for my own projects, so I don't have to rebuild the same components and logic on top of Base UI every time. Instead, I start from a versatile, ready-to-go set of components with the most common markup, patterns and logic, and the setup around them I'd otherwise copy from my last project. It's public so anyone can use it, for free.
