@@ -9,7 +9,7 @@ This guide provides guidelines to ensure a consistent and readable codebase. By 
 - [🧪 Testing](#-testing)
 - [📖 Storybook](#-storybook)
 - [🛠 Linting \& Formatting](#-linting--formatting)
-- [📋 Forms \& State Management](#-forms--state-management)
+- [📋 Forms](#-forms)
 - [📦 Exporting](#-exporting)
     - [Exception](#exception)
 - [🧠 Naming: Components, Functions \& Types](#-naming-components-functions--types)
@@ -17,7 +17,6 @@ This guide provides guidelines to ensure a consistent and readable codebase. By 
 - [🌿 Git Branch Naming \& Commit Rules](#-git-branch-naming--commit-rules)
     - [Branch Naming](#branch-naming)
     - [Commit Message Rules](#commit-message-rules)
-    - [Pull Requests](#pull-requests)
 - [🧱 Styling Foundation](#-styling-foundation)
 - [🎨 CSS Class Naming \& Utility Function](#-css-class-naming--utility-function)
 - [🎯 Avoid CSS Element Selectors](#-avoid-css-element-selectors)
@@ -46,7 +45,7 @@ Code, comments and documentation are in **English**. **User-facing** text (UI la
     - **Directories**: _kebab-case_
     - **Next.js framework files (e.g., page.tsx, error.tsx, loading.tsx)**: _kebab-case_
     - **Component files and their CSS modules**: _PascalCase_, matching the component's exported name (e.g., `MyComponent.tsx`, `MyComponent.module.scss`)
-    - **All other TS/JS files (hooks, services, utils, types, consts)**: _kebab-case_
+    - **All other TS/JS files (hooks, utils, types, consts)**: _kebab-case_
     - **Test files**: Match the casing of their associated file (`MyComponent.spec.tsx`, `my-service-fn-1.spec.ts`)
     - Enforced by ESLint (`check-file`) for directories and TS/JS files. A CSS module's name isn't checked: ESLint doesn't read `.scss` files.
 - Every **component** lives in its **own directory** with its **own CSS module and tests**.
@@ -54,16 +53,15 @@ Code, comments and documentation are in **English**. **User-facing** text (UI la
 - We **do not** use barrel files. ESLint (`check-file/filename-blocklist`) rejects an `index` file.
 - Shared consts, components, hooks etc live in the root dir following the same conventions as the feature scoped directories. See below.
 - **Shared types** (used by more than one component or feature) live in the root **`types/`** directory and are imported as `@/types/...`. Never give it an `@types/...` alias: that would collide with npm's `@types` packages.
-- Group constants, services, types and utils into subdirectories once a directory gets crowded.
+- Group constants, types and utils into subdirectories once a directory gets crowded.
 - **Shared components** (root `components/`) are organized by component-library tier — `atoms/`, `molecules/` (see `CONTEXT.md`'s Design System vocabulary for what qualifies as each). **Feature-scoped components** (`features/*/components`) stay flat — a feature component isn't part of the shared library, so the tier split doesn't apply to it.
 - **Providers** (a component that holds shared state and the React context it fills) live in the root **`providers/`**, one directory per provider with its context next to it: `providers/my-provider/MyProvider.tsx` and `my-context.ts`. They're outside the component library's tiers, so an Atom may read a provider's context. Named in _PascalCase_, like components. A provider has no UI, so it gets a docs page instead of stories.
 - **Build an Atom on [Base UI](https://base-ui.com)** (headless, unstyled primitives) when it has a primitive for it, styled with our CSS Modules: the Atom gets its accessibility from Base UI.
 - Base UI's compound components (e.g. `Select.Root` / `Select.Trigger` / `Select.Value` / ...) are **wrapped and flattened** into a single Atom exporting one component with one `{ComponentName}Props` type (e.g. `<Select options={...} value={...} onValueChange={...} />`), rather than re-exporting the compound parts. Keeps every Atom a single importable component regardless of what it's built on underneath, and isolates a future swap of the underlying primitive library to the Atom's internals.
 - **Icons** come from **[Lucide](https://lucide.dev)** (`lucide-react`), imported per icon (`import { ExternalLink } from 'lucide-react'`). They draw in `currentColor`, so a component colors an icon through `color`, never a literal `fill` or `stroke` color, and they're `aria-hidden` unless given an `aria-label`. No hand-drawn SVGs or second icon set: if Lucide lacks a shape, adapt the nearest icon. The one exception is a **brand logo** (a social network, a messaging app), which Lucide doesn't carry: it's an inline SVG of the brand's outline on Lucide's 24px grid, drawn in `currentColor` and `aria-hidden` like a Lucide icon.
-- **Copy lives in a `dictionary/`**, not in components or schemas: the shared copy in the root `dictionary/`, a feature's in `features/*/dictionary/`. Each file is one namespace, a typed `as const` object of strings (`ERRORS` in `errors.ts`). Values go in `{placeholders}`, not functions: `'Use at least {minLength} characters.'`. A message is only the text to translate: what frames it in the UI (parentheses, a separator, a colon after a label) goes in the component, so `'optional'`, not `'(optional)'`. Every namespace is registered in `dictionary/messages.ts`, the only root file that imports from features. Read a message with the one `dictionary()` function, by its dot-notation key: `dictionary('errors.tooShort', { minLength: 10 })`. TypeScript rejects a key without a message and a missing or extra placeholder value. It works anywhere: Server and Client Components, Zod schemas, specs.
+- **Copy lives in a `dictionary/`**, not in components: the shared copy in the root `dictionary/`, a feature's in `features/*/dictionary/`. Each file is one namespace, a typed `as const` object of strings (`ERRORS` in `errors.ts`). Values go in `{placeholders}`, not functions: `'Use at least {minLength} characters.'`. A message is only the text to translate: what frames it in the UI (parentheses, a separator, a colon after a label) goes in the component, so `'optional'`, not `'(optional)'`. Every namespace is registered in `dictionary/messages.ts`, the only root file that imports from features. Read a message with the one `dictionary()` function, by its dot-notation key: `dictionary('errors.tooShort', { minLength: 10 })`. TypeScript rejects a key without a message and a missing or extra placeholder value. It works anywhere: Server and Client Components and specs.
 - **Copy used once is written where it's used**, not in a const that's mapped into elements: a story with five paragraphs has five `<Text>`s. A const of plain text used once gives no context and nothing to extend, so it's only an abstraction. A const earns its place when it's reused, or when its name says what's looped over and makes the list easy to extend, like a story's `LEVELS = [1, 2, 3, 4, 5, 6]`.
 - **Typed routes** (`typedRoutes` in `next.config.ts`): internal links (`<Link href>`, `router.push()`, `redirect()`) take a literal path that exists in `app/`, so `pnpm typecheck` catches a typo or a deleted page. Build a dynamic href with a template literal that matches a route (`` `/products/${slug}` ``), and type a href passed around as a prop or variable as `Route` from `next` rather than `string`. External URLs need no changes.
-- **Page titles**: a page's `metadata.title` is just its own name (`'Contact'`). The root layout's title template adds the site name (`Contact | Site Name`); a page without a title gets the site name alone.
 - **Environment variables**: every non-secret value gets a line in `.env.example`; locally, copy it to `.env.local`. `NEXT_PUBLIC_*` values are read at build time. Secrets are never committed.
 
 The project has a feature-based structure, aligned with the Next.js App Router:
@@ -72,16 +70,9 @@ The project has a feature-based structure, aligned with the Next.js App Router:
 my-project/
 └── app/
     ├── layout.tsx
+    ├── layout.spec.tsx
     ├── page.tsx
     └── page.spec.tsx
-    └── my-page/
-        ├── page.tsx
-        └── page.spec.tsx
-└── dictionary/
-    ├── dictionary.ts
-    ├── dictionary.spec.ts
-    ├── messages.ts
-    └── errors.ts
 └── components/
     ├── atoms/
     │   └── my-atom/
@@ -95,51 +86,38 @@ my-project/
             ├── MyMolecule.spec.tsx
             ├── MyMolecule.stories.tsx
             └── MyMolecule.module.scss
+└── consts/
+    └── my-relevantly-grouped-consts.ts
+└── dictionary/
+    ├── dictionary.ts
+    ├── dictionary.spec.ts
+    ├── messages.ts
+    └── errors.ts
+└── features/
+    └── my-feature/
+        └── components/
+            └── my-organism/
+                ├── MyOrganism.tsx
+                ├── MyOrganism.spec.tsx
+                ├── MyOrganism.stories.tsx
+                └── MyOrganism.module.scss
+        └── dictionary/
+            └── my-feature.ts
+└── hooks/
+    └── use-my-hook/
+        ├── use-my-hook.ts
+        └── use-my-hook.spec.ts
 └── providers/
     └── my-provider/
         ├── MyProvider.tsx
         ├── MyProvider.spec.tsx
         └── my-context.ts
-└── features/
-    └── feature-1/
-        └── consts/
-            ├── my-relevantly-grouped-consts-1.ts
-            └── my-relevantly-grouped-consts-2.ts
-        └── dictionary/
-            └── feature-1.ts
-        └── components/
-            └── my-component/
-                ├── MyComponent.tsx
-                ├── MyComponent.spec.tsx
-                └── MyComponent.module.scss
-            └── my-component-2/
-                ├── MyComponent2.tsx
-                ├── MyComponent2.spec.tsx
-                └── MyComponent2.module.scss
-        └── context/
-            └── my-feature-context.ts
-        └── hooks/
-            └── use-my-hook-1/
-                ├── use-my-hook-1.ts
-                └── use-my-hook-1.spec.ts
-            └── use-my-hook-2/
-                ├── use-my-hook-2.ts
-                └── use-my-hook-2.spec.ts
-        └── services/
-            ├── my-service-fn-1.ts
-            ├── my-service-fn-1.spec.ts
-            ├── my-service-fn-2.ts
-            └── my-service-fn-2.spec.ts
-        └── types/
-            ├── my-relevantly-grouped-types-1.ts
-            └── my-relevantly-grouped-types-2.ts
-        └── utils/
-            ├── my-util-1.ts
-            ├── my-util-1.spec.ts
-            ├── my-util-2.ts
-            └── my-util-2.spec.ts
+└── styles/
 └── types/
     └── my-shared-types.ts
+└── utils/
+    ├── my-util.ts
+    └── my-util.spec.ts
 ```
 
 ## 🧪 Testing
@@ -187,13 +165,11 @@ expect(emailInput).toHaveAttribute('data-disabled');
 - Enforced via a pre-commit hook (husky + lint-staged) — never rely on code review to catch something a linter could.
 - Rules that aren't mechanically checkable (e.g. descriptive naming) stay code-review-enforced.
 
-## 📋 Forms & State Management
+## 📋 Forms
 
-- **React Hook Form + Zod** for forms — schema-driven validation, minimal re-renders across multi-step flows.
 - **A field only shows the app's own messages**: FormField's `error` (e.g. `errors.email?.message`), `<Form errors>` for its control's `name`, or a control's own error for a check only it can make (a DatePicker's chosen date on a disabled day). A failed native check shows no message, so keep `required`, `type="email"`, `minLength` etc. only where the schema checks the same thing (see [ADR 0001](docs/adr/0001-field-messages-are-controlled.md)).
 - **Fields are required by default, optional ones say so.** Give every field the schema requires `required`, a RadioGroup too: its `required` is a native check like a control's. A FormField or RadioGroup without it adds the optional marker to its label or legend: the dictionary's `label.optional` in parentheses. No asterisks. A CheckboxGroup has no `required` and never shows the marker: a group of checkboxes can't be required natively. `hideOptionalMarker` leaves the marker out of a field that isn't a form question, like a search input (see [ADR 0002](docs/adr/0002-fields-are-required-by-default.md)).
 - **General error messages** (a required field, an invalid e-mail address, a failed submit) are the dictionary's `errors` namespace (`dictionary/errors.ts`). Reuse one before writing a new message, so the same problem reads the same everywhere.
-- **Every form handles a failed submit**: offline, a network error or a non-2xx response keeps what the visitor typed and shows an error with a way to retry.
 
 ## 📦 Exporting
 
@@ -291,10 +267,6 @@ feat(checkout): add address step
 fix(checkout): correct shipping price rounding
 chore(deps): bump next to 15.1
 ```
-
-### Pull Requests
-
-**Branch off `main`** and **open the PR against `main`**. A PR is merged once it's approved.
 
 ## 🧱 Styling Foundation
 
