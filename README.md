@@ -10,11 +10,12 @@ I built Twine UI for my own projects, so I don't have to rebuild the same compon
 
 ## What it's written for
 
-Every choice in this repo puts these three first:
+Every choice in this repo puts these first:
 
 - **Maintainability.** Every component is a small wrapper with its styles in a CSS module next to it (`Button.module.scss` beside `Button.tsx`), plus its specs and stories. Tests run at 100% coverage, and ESLint, stylelint and Knip enforce the conventions, so the code stays easy to change long after it's copied in.
 - **Clear code.** One [style guide](STYLE_GUIDE.md) for naming, structure, styling and typing, applied everywhere. Descriptive names, no nested `else`, props spread last. Architecture decisions are written down in [`docs/adr/`](docs/adr/), so the _why_ doesn't get lost.
-- **Accessibility.** Primitives alone don't make an accessible page: Twine UI stitches them together so it actually works. Labels, descriptions and errors are tied to their controls and read out together, optional fields say so in their label, focus is always visible, overlays hold and return focus, messages are announced, motion respects reduced-motion settings, status colours meet WCAG AA contrast, and the labels the components add themselves come from the dictionary, so they get translated with the rest of the copy. ESLint's `jsx-a11y` rules check the markup. Storybook's [Accessibility](docs/storybook/Accessibility.mdx) page lists what the components guarantee and what the page using them still owes.
+- **Consistency.** Small, reusable components that share styles and tokens where it makes sense, so the same thing looks and behaves the same everywhere. The copy works the same way: a message lives in one place, so changing it changes it everywhere it's used.
+- **Accessibility.** Base UI gives the primitives; Twine UI wires them together so the result is actually accessible, from labelled fields to focus handling. Storybook's [Accessibility](docs/storybook/Accessibility.mdx) page lists what's covered and what's still up to the page.
 
 ## What's in the repo
 
@@ -25,7 +26,7 @@ More than components: it's the setup I start a project from.
 | **Components**                | `components/`                               | Atoms and Molecules, each with its CSS module, specs and stories                            |
 | **Hooks**                     | `hooks/`                                    | Hooks I use in most projects                                                                |
 | **Utils**                     | `utils/`                                    | Small, typed helpers and formatters                                                         |
-| **Dictionary**                | `dictionary/`                               | All copy in one place, with typed keys and placeholders                                     |
+| **Dictionary**                | `dictionary/`                               | All copy in one place: change a message once and it changes everywhere                      |
 | **Styles**                    | `styles/`                                   | Cascade layers, a reset, design tokens, fonts and utilities                                 |
 | **Layout**                    | `app/`, `features/layout/`, `providers/`    | A minimal example site to fill in                                                           |
 | **Storybook**                 | `.storybook/`, `docs/storybook/`            | Every component's docs page, the design tokens, and guides on how the library fits together |

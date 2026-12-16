@@ -18,11 +18,12 @@ It isn't a package and never will be: your project always owns the code. There's
 
 ## What it's written for
 
-Every choice in Twine UI puts these three first:
+Every choice in Twine UI puts these first:
 
 - **Maintainability.** Every component is a small, readable wrapper with its styles in an SCSS module next to it (`Button.module.scss` beside `Button.tsx`), plus its specs and stories. Tests run at 100% coverage, and the linters enforce the conventions, so it's easy to change to fit your project and to keep maintaining.
 - **Clear code.** One style guide for naming, structure, styling and typing, applied everywhere, and architecture decisions written down with why they were made.
-- **Accessibility.** Primitives alone don't make an accessible page: Twine UI stitches them together so it actually works. Labels, descriptions and errors are tied to their controls and read out together, optional fields say so in their label, focus is always visible, overlays hold and return focus, messages are announced, motion respects reduced-motion settings, status colours meet WCAG AA contrast, and the labels the components add themselves come from the dictionary, so they get translated with the rest of the copy. ESLint's `jsx-a11y` rules check the markup. [Accessibility](?path=/docs/docs-accessibility--docs) lists what the components guarantee and what the page using them still owes.
+- **Consistency.** Small, reusable components that share styles and tokens where it makes sense, so the same thing looks and behaves the same everywhere. The copy works the same way: a message lives in one place, so changing it changes it everywhere it's used.
+- **Accessibility.** Base UI gives the primitives; Twine UI wires them together so the result is actually accessible, from labelled fields to focus handling. [Accessibility](?path=/docs/docs-accessibility--docs) lists what's covered and what's still up to the page.
 
 ## More than components
 
@@ -30,7 +31,7 @@ The repository is the setup I start a project from, and you can take any part of
 
 - **Hooks** I use in most projects.
 - **Utils**: small, typed helpers and formatters.
-- **The dictionary**: all copy in one place, with typed keys and placeholders.
+- **The dictionary**: all copy in one place: change a message once and it changes everywhere.
 - **Styles**: cascade layers, a reset, design tokens (see Foundations) and utilities.
 - **Tooling**: tests, linting and formatting on every commit, and an example GitHub Actions pipeline that runs every check on a PR.
 
