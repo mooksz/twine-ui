@@ -24,7 +24,7 @@ More than components: it's the setup I start a project from.
 | What                          | Where                                       | For                                                                                         |
 | ----------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------- |
 | **Components**                | `components/`                               | Atoms and Molecules, each with its CSS module, specs and stories                            |
-| **Hooks**                     | `hooks/`                                    | Hooks I use in most projects                                                                |
+| **Hooks**                     | `hooks/`                                    | Hooks the components need, and general ones worth reusing                                   |
 | **Utils**                     | `utils/`                                    | Small, typed helpers and formatters                                                         |
 | **Dictionary**                | `dictionary/`                               | All copy in one place: change a message once and it changes everywhere                      |
 | **Styles**                    | `styles/`                                   | Cascade layers, a reset, design tokens, fonts and utilities                                 |
