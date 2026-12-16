@@ -1,4 +1,4 @@
-# The checks a PR must pass before it merges. Also a base for any JavaScript
+# The checks a PR must pass before it merges. Also a base for any TypeScript
 # project's CI: copy it and adapt it, see README → CI.
 name: CI
 
