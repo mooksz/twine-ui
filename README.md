@@ -19,7 +19,7 @@ Every choice in this repo puts these first:
 
 ## What's in the repo
 
-More than components: it's the setup I start a project from.
+More than components: everything they're built with comes along, and any part can be taken on its own.
 
 | What                          | Where                                       | For                                                                                         |
 | ----------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------- |
@@ -41,7 +41,7 @@ More than components: it's the setup I start a project from.
 There's no sync between Twine UI and a project, and no version record. Once the code is in, it's yours: change it to fit. Components added to Twine UI later only reach your project if you copy them in.
 
 1. **Copy** the components into an existing project that needs better components, or only the parts you want: a hook, a util, the dictionary, the CI workflow or the lint setup.
-2. **Pull them in** when a new project is scaffolded, from a setup that offers the component library as an option.
+2. **Pull them in** when a new project is scaffolded, with [the project starter](TODO-link-to-skill), which offers the component library as an option. That's where new projects start; Twine UI is the library.
 3. **Fork** this repository and grow a new project from just the library. It runs as a site: see [Getting started](#getting-started).
 
 ### What to copy
