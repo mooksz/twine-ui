@@ -4,6 +4,7 @@ import nextTs from 'eslint-config-next/typescript';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 import reactYouMightNotNeedAnEffect from 'eslint-plugin-react-you-might-not-need-an-effect';
 import vitest from '@vitest/eslint-plugin';
+import jest from 'eslint-plugin-jest';
 import prettier from 'eslint-config-prettier';
 import checkFile from 'eslint-plugin-check-file';
 
@@ -203,11 +204,22 @@ const eslintConfig = defineConfig([
         },
     },
     reactYouMightNotNeedAnEffect.configs.recommended,
+    // The Vitest specs.
     {
         files: ['**/*.spec.{ts,tsx}'],
+        ignores: ['**/*.jest.spec.{ts,tsx}'],
         plugins: { vitest },
+        rules: vitest.configs.recommended.rules,
+    },
+    // Their Jest copies (scripts/generate-jest-specs.mjs).
+    {
+        files: ['**/*.jest.spec.{ts,tsx}'],
+        plugins: { jest },
+        rules: jest.configs['flat/recommended'].rules,
+    },
+    {
+        files: ['**/*.spec.{ts,tsx}'],
         rules: {
-            ...vitest.configs.recommended.rules,
             /**
              * STYLE_GUIDE.md → Testing: query into a variable, never inline
              * (a screen query passed straight into expect, toBe, user.*, …).
