@@ -66,13 +66,13 @@
     }
 
     .secondary {
-        border-color: var(--clr-secondary-border);
+        border-color: var(--clr-control-border);
         background-color: var(--clr-secondary);
         color: var(--clr-secondary-foreground);
 
         &:hover:not([data-disabled]) {
-            border-color: var(--clr-secondary-hover);
-            color: var(--clr-secondary-hover);
+            border-color: var(--clr-primary);
+            color: var(--clr-primary);
         }
     }
 
