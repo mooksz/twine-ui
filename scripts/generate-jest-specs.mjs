@@ -1,6 +1,9 @@
 /*
- * STYLE_GUIDE.md → Testing: every Vitest spec has a Jest copy next to it
- * (`Button.spec.tsx` → `Button.jest.spec.tsx`), generated from it by this script.
+ * Twine UI ships every spec for Vitest and for Jest. The Vitest spec is the
+ * one you write; this script generates its Jest copy next to it
+ * (`Button.spec.tsx` → `Button.jest.spec.tsx`), changing only what Jest needs.
+ * Specs use what both runners have (`toHaveBeenCalledTimes(1)`, not
+ * `toHaveBeenCalledOnce()`), so neither runner needs glue to run them.
  *
  *   node scripts/generate-jest-specs.mjs           writes every copy, deletes a copy without an original
  *   node scripts/generate-jest-specs.mjs --check   writes nothing, fails if a copy is missing, stale or orphaned
@@ -178,6 +181,6 @@ for (const orphan of specs.filter(spec => JEST_SUFFIX.test(spec) && !expectedJes
 
 if (problems.length > 0) {
     console.error(`The Jest copies are out of sync with their Vitest specs:\n  ${problems.join('\n  ')}`);
-    console.error('Run `pnpm jest:sync` (STYLE_GUIDE.md → Testing).');
+    console.error('Run `pnpm jest:sync` to regenerate them (scripts/generate-jest-specs.mjs).');
     process.exit(1);
 }

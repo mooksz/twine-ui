@@ -45,7 +45,7 @@ More than components: everything they're built with comes along, and any part ca
 
 | What                          | Where                                       | For                                                                                                                                                  |
 | ----------------------------- | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Components**                | `components/`                               | Atoms and Molecules, each with its CSS module, specs (a Vitest and a Jest version) and stories                                                       |
+| **Components**                | `components/`                               | Atoms and Molecules, each with its CSS module, specs and stories                                                                                     |
 | **Hooks**                     | `hooks/`                                    | Hooks the components need, and general ones worth reusing                                                                                            |
 | **Utils**                     | `utils/`                                    | Small, typed helpers and formatters                                                                                                                  |
 | **Dictionary**                | `dictionary/`                               | All copy in one place: change a message once and it changes everywhere                                                                               |
@@ -82,16 +82,9 @@ Take the components you want from `components/atoms/` and `components/molecules/
 
 The components import each other and these files through the `@/` alias (`tsconfig.json`'s `paths`), and their stylesheets sit in the cascade layers declared in `styles/layers.css`, which the root layout imports first. Links read `NEXT_PUBLIC_SITE_URL` to tell internal links from external ones, so add it to your environment (see `.env.example`). The copy is English: translate the dictionary namespaces into your site's language, and set the locale in `consts/locales.ts`.
 
-#### Specs for Vitest or Jest
+#### Vitest or Jest
 
-Every spec comes in two versions with the same tests: `Button.spec.tsx` for Vitest and `Button.jest.spec.tsx` for Jest. Copy the version for the runner your project uses, along with that runner's setup:
-
-| Runner | Specs                                   | Config and setup                                         |
-| ------ | --------------------------------------- | -------------------------------------------------------- |
-| Vitest | `*.spec.{ts,tsx}`, not the `.jest` ones | `vitest.config.ts`, `vitest.setup.ts`                    |
-| Jest   | `*.jest.spec.{ts,tsx}`                  | `jest.config.ts`, `jest.setup.ts`, `jest.environment.ts` |
-
-In this repo the Vitest spec is the original and the Jest one is generated from it, so they never drift apart: see `STYLE_GUIDE.md` → [Testing](STYLE_GUIDE.md#-testing).
+The specs come for both Vitest and Jest. After you fork or copy Twine UI, a setup script you run once keeps the runner your project uses and removes the other, so what's left is a plain Vitest or Jest setup ([#6](https://github.com/mooksz/twine-ui/issues/6)).
 
 ### Built with Next.js in mind, not tied to it
 
@@ -125,22 +118,18 @@ pnpm dev                     # the example site, http://localhost:3000
 
 ## Scripts
 
-| Script                    | What it does                                           |
-| ------------------------- | ------------------------------------------------------ |
-| `pnpm storybook`          | Storybook, where the library is worked on              |
-| `pnpm build-storybook`    | Static Storybook build in `storybook-static/`          |
-| `pnpm dev`                | Local dev server (Turbopack) for the example site      |
-| `pnpm build`              | `next build`                                           |
-| `pnpm test`               | Vitest, one run (`pnpm test:watch` keeps watching)     |
-| `pnpm test:coverage`      | Vitest with coverage; fails below 100%                 |
-| `pnpm test:jest`          | Jest, one run of the Jest copies of the specs          |
-| `pnpm test:jest:coverage` | Jest with coverage; fails below 100%                   |
-| `pnpm jest:sync`          | Generates the Jest copy of every spec                  |
-| `pnpm jest:check`         | Fails if a Jest copy is missing or out of date         |
-| `pnpm typecheck`          | `next typegen` + `tsc --noEmit`                        |
-| `pnpm lint`               | ESLint + stylelint (`pnpm lint:fix` fixes what it can) |
-| `pnpm knip`               | Unused files, exports, types and dependencies          |
-| `pnpm format`             | Prettier over the whole repo                           |
+| Script                 | What it does                                               |
+| ---------------------- | ---------------------------------------------------------- |
+| `pnpm storybook`       | Storybook, where the library is worked on                  |
+| `pnpm build-storybook` | Static Storybook build in `storybook-static/`              |
+| `pnpm dev`             | Local dev server (Turbopack) for the example site          |
+| `pnpm build`           | `next build`                                               |
+| `pnpm test`            | Vitest or Jest, one run (`pnpm test:watch` keeps watching) |
+| `pnpm test:coverage`   | The tests with coverage; fails below 100%                  |
+| `pnpm typecheck`       | `next typegen` + `tsc --noEmit`                            |
+| `pnpm lint`            | ESLint + stylelint (`pnpm lint:fix` fixes what it can)     |
+| `pnpm knip`            | Unused files, exports, types and dependencies              |
+| `pnpm format`          | Prettier over the whole repo                               |
 
 `typecheck` runs `next typegen` first because route types like `LayoutProps` don't exist until it has run. Bare `tsc` fails on a fresh clone.
 
@@ -168,7 +157,7 @@ docs/
 
 How you work in your own project is your call. This is how Twine UI itself is worked on, a setup you can keep, change or drop.
 
-Work on a feature branch off `main` and open a PR into `main`; it's merged once it's approved. A pre-commit hook (husky + lint-staged) lints and formats the staged files. Before a PR, run `pnpm typecheck`, `pnpm test:coverage`, `pnpm test:jest:coverage`, `pnpm jest:check`, `pnpm lint` and `pnpm knip`. See `STYLE_GUIDE.md` → [Git Branch Naming & Commit Rules](STYLE_GUIDE.md#-git-branch-naming--commit-rules).
+Work on a feature branch off `main` and open a PR into `main`; it's merged once it's approved. A pre-commit hook (husky + lint-staged) lints and formats the staged files. Before a PR, run `pnpm typecheck`, `pnpm test:coverage`, `pnpm lint` and `pnpm knip`. See `STYLE_GUIDE.md` → [Git Branch Naming & Commit Rules](STYLE_GUIDE.md#-git-branch-naming--commit-rules).
 
 ### CI
 

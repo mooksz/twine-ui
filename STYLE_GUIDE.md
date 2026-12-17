@@ -7,6 +7,8 @@ This guide provides guidelines to ensure a consistent and readable codebase. By 
 - [🌏 Language Guidelines](#-language-guidelines)
 - [🧭 Project Conventions](#-project-conventions)
 - [🧪 Testing](#-testing)
+    - [If you chose Vitest](#if-you-chose-vitest)
+    - [If you chose Jest](#if-you-chose-jest)
 - [📖 Storybook](#-storybook)
 - [🛠 Linting \& Formatting](#-linting--formatting)
 - [📋 Forms](#-forms)
@@ -122,11 +124,10 @@ my-project/
 
 ## 🧪 Testing
 
-- **Vitest** is the test runner the specs are written for, **React Testing Library** for component tests. Jest runs a generated copy of each (see the next point).
-- **Every spec has a Jest copy**, so the library can go into a project on either runner. It sits next to the Vitest spec with `.jest` before `.spec`: `Button.jest.spec.tsx` beside `Button.spec.tsx`, `use-my-hook.jest.spec.ts` beside `use-my-hook.spec.ts`. The Vitest spec is the one you write. `pnpm jest:sync` generates its copy, which changes only what Jest needs: no `vitest` import (Jest's test functions are globals), `jest.*` instead of `vi.*`, and Jest's own APIs in place of `vi.hoisted` and `vi.stubEnv`. Each runner stays plain: nothing makes Jest act like Vitest or the other way round, so a project keeps only one of them without any glue left behind. Specs therefore stick to what both runners have, e.g. `toHaveBeenCalledTimes(1)` instead of Vitest's `toHaveBeenCalledOnce()`. Don't edit a copy: change the Vitest spec and run `pnpm jest:sync`. `pnpm jest:check` fails when a copy is missing or out of date, in CI and in the pre-commit hook. Use a Vitest API it can't translate and the generator fails, naming it; use what both runners have, or add a rewrite to `scripts/generate-jest-specs.mjs` when Jest has its own equivalent. Vitest runs `*.spec.*` except the copies; Jest (`jest.config.ts`, `jest.setup.ts`, and `jest.environment.ts`, which runs Jest on jsdom 30 because `jest-environment-jsdom` still ships jsdom 26, without the `PointerEvent` Base UI 1.7+ needs) runs only `*.jest.spec.*`.
+- **Vitest** or **Jest** is the test runner, whichever your project kept (see the README), with **React Testing Library** for component tests. Where the two differ, see [If you chose Vitest](#if-you-chose-vitest) and [If you chose Jest](#if-you-chose-jest).
 - **Interact through `userEvent`, never `fireEvent`.** `@testing-library/user-event` acts like a person: a click focuses, presses and releases; typing fires every key and input event. `fireEvent` dispatches one synthetic event, so it skips what a real interaction triggers and can pass where a user would fail. Create the user with `const user = userEvent.setup()` at the start of the test and `await` every interaction. ESLint rejects a `fireEvent` import in spec files.
-- **Coverage stays at 100%** (statements, branches, functions, lines) on both runners: `pnpm test:coverage` (Vitest) and `pnpm test:jest:coverage` (Jest) fail below it. Cover a gap with a spec at the public interface, remove code that can't be reached, or, for a file that isn't meant to be tested (config, story-only data), add it to `coverage.exclude` in `vitest.config.ts` and to `collectCoverageFrom` in `jest.config.ts`. Jest counts coverage on the compiled code, so it's the stricter of the two: it also flags a branch or an export that no spec reaches.
-- Tests are colocated with the file they cover (`MyComponent.spec.tsx` and `MyComponent.jest.spec.tsx` next to `MyComponent.tsx`), per the casing rules above.
+- **Coverage stays at 100%** (statements, branches, functions, lines): `pnpm test:coverage` fails below it. Cover a gap with a spec at the public interface, remove code that can't be reached, or, for a file that isn't meant to be tested (config, story-only data), add it to the runner's coverage excludes.
+- Tests are colocated with the file they cover (`MyComponent.spec.tsx` next to `MyComponent.tsx`), per the casing rules above.
 - **Query into a variable, never inline.** Store every queried element in a `const` named after what it is, and pass that const to `expect`, `toBe` and `user.*`. Don't put a `screen.getBy…`/`findBy…` inside an assertion or interaction, not even once (ESLint flags it in spec files):
 
 ```tsx
@@ -140,6 +141,19 @@ const emailInput = screen.getByLabelText('Email');
 expect(emailInput).toBeDisabled();
 expect(emailInput).toHaveAttribute('data-disabled');
 ```
+
+### If you chose Vitest
+
+- Config and setup: `vitest.config.ts` and `vitest.setup.ts`. The setup cleans up the rendered components after each test and mocks `next/font`, which Vitest can't run.
+- A spec imports its test functions from `vitest` (`import { describe, expect, it, vi } from 'vitest'`).
+- A file that isn't meant to be tested goes in `coverage.exclude` in `vitest.config.ts`.
+
+### If you chose Jest
+
+- Config and setup: `jest.config.ts` (built with `next/jest`, which compiles with Next's SWC, maps CSS Modules and mocks `next/font`), `jest.setup.ts` (jest-dom's matchers) and `jest.environment.ts`.
+- `jest.environment.ts` runs Jest on the project's own jsdom: `jest-environment-jsdom` still bundles jsdom 26, which has no `PointerEvent` (Base UI 1.7+ clicks a Checkbox's or Radio's input with one) and adds stray spaces to accessible names. Delete it and set `testEnvironment: 'jsdom'` once `jest-environment-jsdom` ships a jsdom with both fixed.
+- A spec uses Jest's globals (`describe`, `it`, `expect`, `jest`), typed by `@types/jest`, without importing them.
+- A file that isn't meant to be tested goes in `collectCoverageFrom` in `jest.config.ts`, as a `!` pattern.
 
 ## 📖 Storybook
 
@@ -187,7 +201,7 @@ A default export is allowed only where a framework or tool reads one, and ESLint
 
 - Next.js's files in `app/` (`page.tsx`, `layout.tsx`, `error.tsx`, `robots.ts`, …)
 - stories (`*.stories.tsx`)
-- config files: the root `*.config.*` files, `jest.environment.ts` (Jest reads the environment class from its default export) and `.storybook/`'s `main.ts` and `preview.tsx`
+- config files: the root `*.config.*` files, `jest.environment.ts` with Jest, and `.storybook/`'s `main.ts` and `preview.tsx`
 
 ## 🧠 Naming: Components, Functions & Types
 
@@ -281,7 +295,7 @@ Global styles live in `styles/` at the root, loaded once from the root layout, i
 
 **Text is never smaller than 14px.** Every `font-size` comes from the type scale in `variables.css` (or is `inherit`), and the scale's smallest step, `--font-size-body-sm`, is 14px. Form fields use at least `--font-size-body` (16px): iOS zooms the page into a field with smaller text. A new size goes into the scale with the same naming pattern, never as a literal; stylelint (`declaration-property-value-allowed-list`) rejects any other `font-size`.
 
-**Fonts** are self-hosted with **`next/font/google`** in `styles/fonts.ts`, loading only the weights the type scale uses. Each font sets a CSS variable on `<html>` (the root layout, and Storybook's preview); `variables.css` builds the `--font-family-*` tokens on those variables, and components use the tokens. Vitest can't run `next/font`, so `vitest.setup.ts` mocks it; under Jest, next/jest mocks it.
+**Fonts** are self-hosted with **`next/font/google`** in `styles/fonts.ts`, loading only the weights the type scale uses. Each font sets a CSS variable on `<html>` (the root layout, and Storybook's preview); `variables.css` builds the `--font-family-*` tokens on those variables, and components use the tokens. The test runner can't run `next/font`, so it's mocked in tests (see Testing).
 
 **Only existing tokens.** A component stylesheet may only use custom properties defined in `variables.css`/`theme.css`, defined in that stylesheet itself, set by its component or one of that component's parts (`MyAtom` and its `my-atom/my-atom-part/` read each other's), or set at runtime by Base UI (e.g. a Select popup's `--anchor-width`) or `next/font`. A typo or a token from another project would silently render as nothing. Missing a value? Add the token (primitive in `variables.css`, semantic in `theme.css`) rather than hard-coding it.
 
