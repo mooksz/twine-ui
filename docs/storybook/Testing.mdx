@@ -6,6 +6,14 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 How the code is tested, in short. The [style guide](https://github.com/mooksz/twine-ui/blob/main/STYLE_GUIDE.md)'s Testing section has the rules in full.
 
+## Vitest or Jest: your pick
+
+Every spec ships for both runners, so the tests come along whichever one your project uses. No porting specs, no rewriting `vi.fn()` into `jest.fn()`.
+
+- **One set of tests, two runners.** `Button.spec.tsx` runs on Vitest; its Jest copy, `Button.jest.spec.tsx`, holds the same tests. `pnpm jest:sync` generates it from the Vitest spec, so you only ever write one.
+- **Both held to the same bar.** Each runner has its own config and setup, and CI runs every spec on both at 100% coverage.
+- **Pick once, then forget the other.** Run `pnpm setup:testing` once, in your fork or in a clone before you copy from it. It keeps the runner you pick, names specs `.spec` or `.test` as you like, removes everything about the other runner, and leaves this page about yours only.
+
 ## Specs and stories
 
 Specs cover behaviour, stories cover the look. Neither replaces the other: a spec can't see a broken layout, and a story won't notice a broken handler.
@@ -18,10 +26,6 @@ Specs cover behaviour, stories cover the look. Neither replaces the other: a spe
 - **`userEvent`, not `fireEvent`**: `const user = userEvent.setup()`, and `await` every interaction. ESLint rejects a `fireEvent` import.
 - **Variants and states by class**: compare against the imported CSS module (`toHaveClass(css.primary)`).
 - **Mock only what jsdom can't run**: `next/font` is mocked in `vitest.setup.ts` with Vitest and by `next/jest` with Jest; a spec that needs the router mocks `next/navigation` itself.
-
-## Vitest or Jest
-
-Every spec comes for both runners, with the same tests: `Button.spec.tsx` for Vitest, and its Jest copy `Button.jest.spec.tsx`, generated from it by `pnpm jest:sync`, so you only write the Vitest one. A project only needs one runner: run `pnpm setup:testing` once, in your fork or in a clone before you copy from it. It keeps the runner you pick, removes the other, and leaves this page about that runner only.
 
 ## Coverage
 
