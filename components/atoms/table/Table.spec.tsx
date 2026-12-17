@@ -21,8 +21,8 @@ describe('Table', () => {
                 rowKey="id"
                 rows={PEOPLE}
                 columns={[
-                    { label: 'Name', cellRenderer: person => person.name },
-                    { label: 'Age', cellRenderer: person => person.age },
+                    { label: 'Name', cellRenderer: ({ row }) => row.name },
+                    { label: 'Age', cellRenderer: ({ row }) => row.age },
                 ]}
             />,
         );
@@ -44,7 +44,7 @@ describe('Table', () => {
                 caption="People"
                 rowKey="id"
                 rows={PEOPLE}
-                columns={[{ label: 'Name', cellRenderer: person => person.name }]}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -61,7 +61,7 @@ describe('Table', () => {
                 showCaption
                 rowKey="id"
                 rows={PEOPLE}
-                columns={[{ label: 'Name', cellRenderer: person => person.name }]}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -78,8 +78,8 @@ describe('Table', () => {
                 rowKey="id"
                 rows={NOBODY}
                 columns={[
-                    { label: 'Name', cellRenderer: person => person.name },
-                    { label: 'Age', cellRenderer: person => person.age },
+                    { label: 'Name', cellRenderer: ({ row }) => row.name },
+                    { label: 'Age', cellRenderer: ({ row }) => row.age },
                 ]}
             />,
         );
@@ -96,7 +96,7 @@ describe('Table', () => {
                 rowKey="id"
                 rows={NOBODY}
                 noDataText="Nobody here yet."
-                columns={[{ label: 'Name', cellRenderer: person => person.name }]}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -112,7 +112,7 @@ describe('Table', () => {
                 tableAttributes={{ id: 'people' }}
                 rowKey="id"
                 rows={PEOPLE}
-                columns={[{ label: 'Name', cellRenderer: person => person.name }]}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -129,7 +129,7 @@ describe('Table', () => {
                 bodyAttributes={{ id: 'people-body' }}
                 rowKey="id"
                 rows={PEOPLE}
-                columns={[{ label: 'Name', cellRenderer: person => person.name }]}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -147,7 +147,7 @@ describe('Table', () => {
                 tableAttributes={{ className: 'extra' }}
                 rowKey="id"
                 rows={PEOPLE}
-                columns={[{ label: 'Name', cellRenderer: person => person.name }]}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -163,7 +163,7 @@ describe('Table', () => {
                 wrapperAttributes={{ id: 'people-wrapper' }}
                 rowKey="id"
                 rows={PEOPLE}
-                columns={[{ label: 'Name', cellRenderer: person => person.name }]}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -179,7 +179,7 @@ describe('Table', () => {
                 wrapperAttributes={{ className: 'extra' }}
                 rowKey="id"
                 rows={PEOPLE}
-                columns={[{ label: 'Name', cellRenderer: person => person.name }]}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
             />,
         );
 

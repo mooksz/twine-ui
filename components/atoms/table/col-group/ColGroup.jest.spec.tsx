@@ -10,8 +10,8 @@ describe('ColGroup', () => {
             <table>
                 <ColGroup<Person>
                     columns={[
-                        { label: 'Name', width: '30%', cellRenderer: person => person.name },
-                        { label: 'Age', cellRenderer: person => person.age },
+                        { label: 'Name', width: '30%', cellRenderer: ({ row }) => row.name },
+                        { label: 'Age', cellRenderer: ({ row }) => row.age },
                     ]}
                 />
             </table>,

@@ -11,8 +11,8 @@ describe('HeadRow', () => {
                 <thead>
                     <HeadRow<Person>
                         columns={[
-                            { label: 'Name', cellRenderer: person => person.name },
-                            { label: 'Age', cellRenderer: person => person.age },
+                            { label: 'Name', cellRenderer: ({ row }) => row.name },
+                            { label: 'Age', cellRenderer: ({ row }) => row.age },
                         ]}
                     />
                 </thead>

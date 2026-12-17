@@ -20,11 +20,11 @@ const meta = {
         rowKey: 'id',
         rows: ORDERS,
         columns: [
-            { label: 'Order', cellRenderer: order => order.number },
-            { label: 'Customer', cellRenderer: order => order.customer },
-            { label: 'Date', cellRenderer: order => order.date },
-            { label: 'Status', cellRenderer: order => order.status },
-            { label: 'Total', cellRenderer: order => order.total },
+            { label: 'Order', cellRenderer: ({ row }) => row.number },
+            { label: 'Customer', cellRenderer: ({ row }) => row.customer },
+            { label: 'Date', cellRenderer: ({ row }) => row.date },
+            { label: 'Status', cellRenderer: ({ row }) => row.status },
+            { label: 'Total', cellRenderer: ({ row }) => row.total },
         ],
     },
     argTypes: {
@@ -56,11 +56,11 @@ export const VisibleCaption: Story = {
 export const WiderThanItsContainer: Story = {
     args: {
         columns: [
-            { label: 'Order', minWidth: '8rem', cellRenderer: order => order.number },
-            { label: 'Customer', minWidth: '12rem', cellRenderer: order => order.customer },
-            { label: 'Date', minWidth: '10rem', cellRenderer: order => order.date },
-            { label: 'Status', minWidth: '10rem', cellRenderer: order => order.status },
-            { label: 'Total', minWidth: '8rem', cellRenderer: order => order.total },
+            { label: 'Order', minWidth: '8rem', cellRenderer: ({ row }) => row.number },
+            { label: 'Customer', minWidth: '12rem', cellRenderer: ({ row }) => row.customer },
+            { label: 'Date', minWidth: '10rem', cellRenderer: ({ row }) => row.date },
+            { label: 'Status', minWidth: '10rem', cellRenderer: ({ row }) => row.status },
+            { label: 'Total', minWidth: '8rem', cellRenderer: ({ row }) => row.total },
         ],
     },
     render: args => (

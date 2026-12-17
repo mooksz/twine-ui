@@ -11,7 +11,7 @@ describe('HeadCell', () => {
             <table>
                 <thead>
                     <tr>
-                        <HeadCell<Person> column={{ label: 'Name', cellRenderer: person => person.name }} />
+                        <HeadCell<Person> column={{ label: 'Name', cellRenderer: ({ row }) => row.name }} />
                     </tr>
                 </thead>
             </table>,
@@ -28,7 +28,7 @@ describe('HeadCell', () => {
                 <thead>
                     <tr>
                         <HeadCell<Person>
-                            column={{ label: 'Name', labelSrOnly: true, cellRenderer: person => person.name }}
+                            column={{ label: 'Name', labelSrOnly: true, cellRenderer: ({ row }) => row.name }}
                         />
                     </tr>
                 </thead>
@@ -50,7 +50,7 @@ describe('HeadCell', () => {
                             column={{
                                 label: 'Name',
                                 headerCellAttributes: { id: 'name-header', className: 'name' },
-                                cellRenderer: person => person.name,
+                                cellRenderer: ({ row }) => row.name,
                             }}
                         />
                     </tr>

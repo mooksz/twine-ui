@@ -11,7 +11,7 @@ export type TableColumn<R extends Row> = {
     width?: string;
     minWidth?: string;
     headerCellAttributes?: ComponentProps<'th'>;
-    cellRenderer: (row: R, rowIndex: number) => ReactNode;
-    cellAttributes?: TableCellAttributes<R> | ((row: R, rowIndex: number) => TableCellAttributes<R>);
+    cellRenderer: (state: TableRowState<R>) => ReactNode;
+    cellAttributes?: TableCellAttributes<R> | ((state: TableRowState<R>) => TableCellAttributes<R>);
     alternativeKey?: string;
 };

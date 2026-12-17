@@ -14,11 +14,11 @@ export function BodyCell<R extends Row>(props: Readonly<BodyCellProps<R>>) {
     const { row, rowIndex, column } = props;
     const { cellRenderer, cellAttributes } = column;
     const { className, ...attributes } =
-        (typeof cellAttributes === 'function' ? cellAttributes(row, rowIndex) : cellAttributes) ?? {};
+        (typeof cellAttributes === 'function' ? cellAttributes({ row, rowIndex }) : cellAttributes) ?? {};
 
     return (
         <td className={clsx(css.cell, resolveStateClassName({ className, state: { row, rowIndex } }))} {...attributes}>
-            {cellRenderer(row, rowIndex)}
+            {cellRenderer({ row, rowIndex })}
         </td>
     );
 }
