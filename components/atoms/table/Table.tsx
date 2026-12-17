@@ -44,12 +44,16 @@ export function Table<R extends Row>(props: Readonly<TableProps<R>>) {
         <div className={css.wrapper} {...wrapperAttributes}>
             <table className={clsx(css.table, className)} {...tableElementAttributes}>
                 <caption className={clsx(!showCaption && 'sr-only')}>{caption}</caption>
+
                 <ColGroup columns={columns} />
+
                 <thead {...headAttributes}>
                     <HeadRow columns={columns} />
                 </thead>
+
                 <tbody {...bodyAttributes}>
                     {!rows.length && <EmptyRow columnCount={columns.length} text={noDataText} />}
+
                     {rows.map((row, rowIndex) => (
                         <BodyRow
                             key={String(row[rowKey])}
