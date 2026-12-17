@@ -60,6 +60,21 @@ const READONLY_PROPS = {
     message: 'Wrap the props type in Readonly (STYLE_GUIDE.md → Props & Component Typing).',
 };
 
+// Vitest's recommended rules for specs.
+const VITEST_SPEC_RULES = {
+    files: ['**/*.spec.{ts,tsx}'],
+    ignores: ['**/*.jest.spec.{ts,tsx}'],
+    plugins: { vitest },
+    rules: vitest.configs.recommended.rules,
+};
+
+// Jest's recommended rules for specs.
+const JEST_SPEC_RULES = {
+    files: ['**/*.jest.spec.{ts,tsx}'],
+    plugins: { jest },
+    rules: jest.configs['flat/recommended'].rules,
+};
+
 const eslintConfig = defineConfig([
     ...nextVitals,
     ...nextTs,
@@ -204,19 +219,8 @@ const eslintConfig = defineConfig([
         },
     },
     reactYouMightNotNeedAnEffect.configs.recommended,
-    // The Vitest specs.
-    {
-        files: ['**/*.spec.{ts,tsx}'],
-        ignores: ['**/*.jest.spec.{ts,tsx}'],
-        plugins: { vitest },
-        rules: vitest.configs.recommended.rules,
-    },
-    // Their Jest copies (scripts/generate-jest-specs.mjs).
-    {
-        files: ['**/*.jest.spec.{ts,tsx}'],
-        plugins: { jest },
-        rules: jest.configs['flat/recommended'].rules,
-    },
+    VITEST_SPEC_RULES,
+    JEST_SPEC_RULES,
     {
         files: ['**/*.spec.{ts,tsx}'],
         rules: {

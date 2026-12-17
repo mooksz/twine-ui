@@ -126,6 +126,8 @@ pnpm setup:testing
 
 It asks which runner to keep, Vitest or Jest, and whether specs end in `.spec` or `.test`. Then it removes the other runner (its specs, config, setup files, dependencies, scripts, CI check and docs), renames the specs to match, and deletes itself. Commit first, so you can see what it changed. To skip the questions: `pnpm setup:testing --runner jest --suffix test`.
 
+`pnpm setup:testing:check` is a dry run: it works out every edit for each runner and suffix, changes nothing, and fails if a file no longer holds the text the script expects to edit. CI runs it on every PR, so a change that would break the setup fails there.
+
 ## Scripts
 
 | Script                 | What it does                                               |
