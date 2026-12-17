@@ -91,7 +91,7 @@ Every spec comes in two versions with the same tests: `Button.spec.tsx` for Vite
 | Vitest | `*.spec.{ts,tsx}`, not the `.jest` ones | `vitest.config.ts`, `vitest.setup.ts`                    |
 | Jest   | `*.jest.spec.{ts,tsx}`                  | `jest.config.ts`, `jest.setup.ts`, `jest.environment.ts` |
 
-`stylelint.config.spec.ts` has no Jest version: it tests the stylelint config, not the components. In this repo the Vitest spec is the original and the Jest one is generated from it, so they never drift apart: see `STYLE_GUIDE.md` → [Testing](STYLE_GUIDE.md#-testing).
+In this repo the Vitest spec is the original and the Jest one is generated from it, so they never drift apart: see `STYLE_GUIDE.md` → [Testing](STYLE_GUIDE.md#-testing).
 
 ### Built with Next.js in mind, not tied to it
 
