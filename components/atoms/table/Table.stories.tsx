@@ -17,6 +17,7 @@ const meta = {
     component: Table<Order>,
     args: {
         caption: 'Orders',
+        rowKey: 'id',
         rows: ORDERS,
         columns: [
             { label: 'Order', cellRenderer: order => order.number },

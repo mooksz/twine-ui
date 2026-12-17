@@ -10,8 +10,8 @@ export function ColGroup<R extends Row>(props: Readonly<ColGroupProps<R>>) {
 
     return (
         <colgroup>
-            {columns.map(column => (
-                <col key={column.alternativeKey ?? column.label} style={{ width: column.width }} />
+            {columns.map((column, columnIndex) => (
+                <col key={columnIndex} style={{ width: column.width }} />
             ))}
         </colgroup>
     );

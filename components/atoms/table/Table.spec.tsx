@@ -18,6 +18,7 @@ describe('Table', () => {
         render(
             <Table
                 caption="People"
+                rowKey="id"
                 rows={PEOPLE}
                 columns={[
                     { label: 'Name', cellRenderer: person => person.name },
@@ -39,7 +40,12 @@ describe('Table', () => {
 
     it('names the table by its caption, hidden visually by default', () => {
         render(
-            <Table caption="People" rows={PEOPLE} columns={[{ label: 'Name', cellRenderer: person => person.name }]} />,
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                columns={[{ label: 'Name', cellRenderer: person => person.name }]}
+            />,
         );
 
         const table = screen.getByRole('table', { name: 'People' });
@@ -53,6 +59,7 @@ describe('Table', () => {
             <Table
                 caption="People"
                 showCaption
+                rowKey="id"
                 rows={PEOPLE}
                 columns={[{ label: 'Name', cellRenderer: person => person.name }]}
             />,
@@ -68,6 +75,7 @@ describe('Table', () => {
         render(
             <Table
                 caption="People"
+                rowKey="id"
                 rows={NOBODY}
                 columns={[
                     { label: 'Name', cellRenderer: person => person.name },
@@ -85,6 +93,7 @@ describe('Table', () => {
         render(
             <Table
                 caption="People"
+                rowKey="id"
                 rows={NOBODY}
                 noDataText="Nobody here yet."
                 columns={[{ label: 'Name', cellRenderer: person => person.name }]}
@@ -101,6 +110,7 @@ describe('Table', () => {
             <Table
                 caption="People"
                 id="people"
+                rowKey="id"
                 rows={PEOPLE}
                 columns={[{ label: 'Name', cellRenderer: person => person.name }]}
             />,
@@ -117,6 +127,7 @@ describe('Table', () => {
                 caption="People"
                 headAttributes={{ id: 'people-head' }}
                 bodyAttributes={{ id: 'people-body' }}
+                rowKey="id"
                 rows={PEOPLE}
                 columns={[{ label: 'Name', cellRenderer: person => person.name }]}
             />,
@@ -134,6 +145,7 @@ describe('Table', () => {
             <Table
                 caption="People"
                 className="extra"
+                rowKey="id"
                 rows={PEOPLE}
                 columns={[{ label: 'Name', cellRenderer: person => person.name }]}
             />,
@@ -149,6 +161,7 @@ describe('Table', () => {
             <Table
                 caption="People"
                 wrapperAttributes={{ id: 'people-wrapper' }}
+                rowKey="id"
                 rows={PEOPLE}
                 columns={[{ label: 'Name', cellRenderer: person => person.name }]}
             />,

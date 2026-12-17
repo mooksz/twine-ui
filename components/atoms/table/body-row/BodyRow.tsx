@@ -21,8 +21,8 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
             className={clsx(css.row, typeof className === 'function' ? className(row, rowIndex) : className)}
             {...attributes}
         >
-            {columns.map(column => (
-                <BodyCell key={column.alternativeKey ?? column.label} row={row} rowIndex={rowIndex} column={column} />
+            {columns.map((column, columnIndex) => (
+                <BodyCell key={columnIndex} row={row} rowIndex={rowIndex} column={column} />
             ))}
         </tr>
     );
