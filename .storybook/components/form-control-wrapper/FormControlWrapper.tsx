@@ -9,5 +9,9 @@ type FormControlWrapperProps = {
 export function FormControlWrapper(props: Readonly<FormControlWrapperProps>) {
     const { children } = props;
 
-    return <div className={css['form-control-wrapper']}>{children}</div>;
+    return (
+        <div className={css['form-control-wrapper']} data-story-helper="unwrap">
+            {children}
+        </div>
+    );
 }

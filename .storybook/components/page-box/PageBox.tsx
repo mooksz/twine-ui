@@ -9,5 +9,9 @@ type PageBoxProps = {
 export function PageBox(props: Readonly<PageBoxProps>) {
     const { children } = props;
 
-    return <div className={css['page-box']}>{children}</div>;
+    return (
+        <div className={css['page-box']} data-story-helper="unwrap">
+            {children}
+        </div>
+    );
 }

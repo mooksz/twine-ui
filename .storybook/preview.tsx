@@ -3,6 +3,7 @@ import type { Preview } from '@storybook/nextjs';
 import { Controls, Primary, Stories, Subtitle, Title } from '@storybook/addon-docs/blocks';
 import { themes } from 'storybook/theming';
 import { withSitePageStyles } from './decorators/with-site-page-styles';
+import { stripStoryHelpers } from './utils/strip-story-helpers';
 import '@/styles/reset.css';
 import '@/styles/variables.css';
 import '@/styles/theme.css';
@@ -42,6 +43,11 @@ const preview: Preview = {
                 laptop: { name: 'Laptop (992px)', styles: { width: '992px', height: '800px' } },
                 desktop: { name: 'Desktop (1200px)', styles: { width: '1200px', height: '900px' } },
             },
+        },
+        /** The HTML panel shows the component's markup, without Storybook's own helpers; see stripStoryHelpers. */
+        html: {
+            transform: stripStoryHelpers,
+            removeEmptyComments: true,
         },
         docs: {
             theme: themes.light,

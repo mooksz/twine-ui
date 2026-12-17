@@ -9,5 +9,9 @@ type ColumnBoxProps = {
 export function ColumnBox(props: Readonly<ColumnBoxProps>) {
     const { children } = props;
 
-    return <div className={css['column-box']}>{children}</div>;
+    return (
+        <div className={css['column-box']} data-story-helper="unwrap">
+            {children}
+        </div>
+    );
 }

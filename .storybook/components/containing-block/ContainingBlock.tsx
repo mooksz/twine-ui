@@ -9,5 +9,9 @@ type ContainingBlockProps = {
 export function ContainingBlock(props: Readonly<ContainingBlockProps>) {
     const { children } = props;
 
-    return <div className={css['containing-block']}>{children}</div>;
+    return (
+        <div className={css['containing-block']} data-story-helper="unwrap">
+            {children}
+        </div>
+    );
 }

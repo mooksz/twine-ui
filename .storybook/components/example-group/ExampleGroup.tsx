@@ -16,9 +16,15 @@ export function ExampleGroup(props: Readonly<ExampleGroupProps>) {
     const { title, layout = 'side-by-side', children } = props;
 
     return (
-        <section className={css['example-group']}>
-            {title && <h2 className={css.title}>{title}</h2>}
-            <div className={clsx(css.examples, css[layout])}>{children}</div>
+        <section className={css['example-group']} data-story-helper="unwrap">
+            {title && (
+                <h2 className={css.title} data-story-helper="omit">
+                    {title}
+                </h2>
+            )}
+            <div className={clsx(css.examples, css[layout])} data-story-helper="unwrap">
+                {children}
+            </div>
         </section>
     );
 }

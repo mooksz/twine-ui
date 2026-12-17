@@ -49,6 +49,8 @@ Story-only code lives in `.storybook/`, laid out like the project root. It never
 - `ColorSwatches`, `TokenTable`: design tokens with their values, for the Foundations pages.
 - `Table`: every table on a docs page, instead of a Markdown table.
 
+A helper's element carries `data-story-helper`, so the HTML panel shows only the component's own markup: `omit` hides the element with its content (an explanation, a caption), `unwrap` hides only the element and keeps its content (a box, a group). Give a new helper one too.
+
 **Decorators** (`.storybook/decorators/`)
 
 - `withSitePageStyles`: gives every story the site's page and fonts. Applied to all stories.

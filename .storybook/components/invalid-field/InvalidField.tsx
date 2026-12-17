@@ -9,5 +9,9 @@ type InvalidFieldProps = {
 export function InvalidField(props: Readonly<InvalidFieldProps>) {
     const { children } = props;
 
-    return <Field.Root invalid>{children}</Field.Root>;
+    return (
+        <Field.Root invalid data-story-helper="unwrap">
+            {children}
+        </Field.Root>
+    );
 }

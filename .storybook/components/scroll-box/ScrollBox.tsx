@@ -9,5 +9,9 @@ type ScrollBoxProps = {
 export function ScrollBox(props: Readonly<ScrollBoxProps>) {
     const { children } = props;
 
-    return <div className={css['scroll-box']}>{children}</div>;
+    return (
+        <div className={css['scroll-box']} data-story-helper="unwrap">
+            {children}
+        </div>
+    );
 }
