@@ -6,6 +6,7 @@
     .table {
         width: 100%;
         border-collapse: collapse;
+        caption-side: bottom;
         color: var(--clr-foreground);
     }
 }
