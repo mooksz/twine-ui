@@ -20,6 +20,8 @@ It isn't a package and never will be: your project always owns the code. There's
    {/* Until the project starter skill is published: 2. **Pull them in** when a new project is scaffolded, with [the project starter](TODO-link-to-skill), which offers the component library as an option. That's where new projects start; Twine UI is the library. */}
 2. **Fork** [the repository](https://github.com/mooksz/twine-ui) and grow a new project from just the library: it runs as a site with `pnpm dev`.
 
+Whichever way you pick, always run `pnpm setup:testing` once first, in your fork or in a clone before you copy from it. Every spec comes for both Vitest and Jest: the script keeps the runner your project uses and removes the other. The README's Getting started has the details.
+
 ## What it's written for
 
 Every choice in Twine UI puts these first:

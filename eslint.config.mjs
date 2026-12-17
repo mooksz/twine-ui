@@ -4,6 +4,7 @@ import nextTs from 'eslint-config-next/typescript';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 import reactYouMightNotNeedAnEffect from 'eslint-plugin-react-you-might-not-need-an-effect';
 import vitest from '@vitest/eslint-plugin';
+import jest from 'eslint-plugin-jest';
 import prettier from 'eslint-config-prettier';
 import checkFile from 'eslint-plugin-check-file';
 
@@ -57,6 +58,21 @@ const READONLY_PROPS = {
     selector:
         'FunctionDeclaration[id.name=/^[A-Z]/] > Identifier.params > TSTypeAnnotation > TSTypeReference[typeName.name=/Props$/]',
     message: 'Wrap the props type in Readonly (STYLE_GUIDE.md → Props & Component Typing).',
+};
+
+// Vitest's recommended rules for specs.
+const VITEST_SPEC_RULES = {
+    files: ['**/*.spec.{ts,tsx}'],
+    ignores: ['**/*.jest.spec.{ts,tsx}'],
+    plugins: { vitest },
+    rules: vitest.configs.recommended.rules,
+};
+
+// Jest's recommended rules for specs.
+const JEST_SPEC_RULES = {
+    files: ['**/*.jest.spec.{ts,tsx}'],
+    plugins: { jest },
+    rules: jest.configs['flat/recommended'].rules,
 };
 
 const eslintConfig = defineConfig([
@@ -203,11 +219,11 @@ const eslintConfig = defineConfig([
         },
     },
     reactYouMightNotNeedAnEffect.configs.recommended,
+    VITEST_SPEC_RULES,
+    JEST_SPEC_RULES,
     {
         files: ['**/*.spec.{ts,tsx}'],
-        plugins: { vitest },
         rules: {
-            ...vitest.configs.recommended.rules,
             /**
              * STYLE_GUIDE.md → Testing: query into a variable, never inline
              * (a screen query passed straight into expect, toBe, user.*, …).

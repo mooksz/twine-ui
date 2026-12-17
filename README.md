@@ -84,7 +84,7 @@ The components import each other and these files through the `@/` alias (`tsconf
 
 #### Vitest or Jest
 
-The specs come for both Vitest and Jest. After you fork or copy Twine UI, a setup script you run once keeps the runner your project uses and removes the other, so what's left is a plain Vitest or Jest setup ([#6](https://github.com/mooksz/twine-ui/issues/6)).
+The specs come for both Vitest and Jest. After you fork Twine UI, or before you copy from it, run the setup script once (see [Choose a test runner](#choose-a-test-runner)): it keeps the runner your project uses and removes the other, so what you copy is a plain Vitest or Jest setup.
 
 ### Built with Next.js in mind, not tied to it
 
@@ -115,6 +115,16 @@ pnpm dev                     # the example site, http://localhost:3000
 ```
 
 `.env.example` is the committed template; Next reads your git-ignored `.env.local` copy. Links read `NEXT_PUBLIC_SITE_URL` from it to tell internal links from external ones.
+
+### Choose a test runner
+
+Every spec comes for Vitest (`Button.spec.tsx`) and for Jest (`Button.jest.spec.tsx`, generated from the Vitest one). A project only needs one, so after you fork Twine UI, or in a clone of it before you copy from it, run this once:
+
+```bash
+pnpm setup:testing
+```
+
+It asks which runner to keep, Vitest or Jest, and whether specs end in `.spec` or `.test`. Then it removes the other runner (its specs, config, setup files, dependencies, scripts, CI check and docs), renames the specs to match, and deletes itself. Commit first, so you can see what it changed. To skip the questions: `pnpm setup:testing --runner jest --suffix test`.
 
 ## Scripts
 
