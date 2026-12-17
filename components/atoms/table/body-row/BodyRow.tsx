@@ -1,4 +1,5 @@
 import { clsx } from 'clsx';
+import { resolveStateClassName } from '@/utils/resolve-state-class-name';
 import type { TableColumn } from '../types/table-column';
 import type { Row, TableRowAttributes } from '../types/row';
 import { BodyCell } from './body-cell/BodyCell';
@@ -17,10 +18,7 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
         (typeof rowAttributes === 'function' ? rowAttributes(row, rowIndex) : rowAttributes) ?? {};
 
     return (
-        <tr
-            className={clsx(css.row, typeof className === 'function' ? className(row, rowIndex) : className)}
-            {...attributes}
-        >
+        <tr className={clsx(css.row, resolveStateClassName({ className, state: { row, rowIndex } }))} {...attributes}>
             {columns.map(column => (
                 <BodyCell key={column.alternativeKey ?? column.label} row={row} rowIndex={rowIndex} column={column} />
             ))}

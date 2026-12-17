@@ -95,7 +95,7 @@ describe('BodyRow', () => {
                     <BodyRow
                         row={JANE}
                         rowIndex={0}
-                        rowAttributes={{ className: person => (person.age > 30 ? 'senior' : undefined) }}
+                        rowAttributes={{ className: ({ row }) => (row.age > 30 ? 'senior' : undefined) }}
                         columns={[{ label: 'Name', cellRenderer: person => person.name }]}
                     />
                 </tbody>

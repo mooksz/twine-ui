@@ -115,7 +115,7 @@ describe('BodyCell', () => {
                             rowIndex={0}
                             column={{
                                 label: 'Age',
-                                cellAttributes: { className: person => (person.age > 30 ? 'senior' : undefined) },
+                                cellAttributes: { className: ({ row }) => (row.age > 30 ? 'senior' : undefined) },
                                 cellRenderer: person => person.age,
                             }}
                         />
