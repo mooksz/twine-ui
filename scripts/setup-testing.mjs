@@ -1,5 +1,5 @@
 /*
- * Run once after forking or copying Twine UI. Every spec comes for Vitest
+ * Run once after forking Twine UI, or in a clone of it before copying from it. Every spec comes for Vitest
  * (`Button.spec.tsx`) and as a Jest copy (`Button.jest.spec.tsx`); this keeps
  * one runner and one spec suffix and leaves the project as if it had only ever
  * had those: the other runner's specs, config, setup files, dependencies,
@@ -16,6 +16,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, globSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { stdin, stdout } from 'node:process';
 import { createInterface } from 'node:readline/promises';
+import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
@@ -47,6 +48,25 @@ const SUFFIXES = ['spec', 'test'];
  * this one's own.
  */
 const SIDE_BY_SIDE_SCRIPTS = ['test:jest', 'test:jest:coverage', 'jest:sync', 'jest:check', 'setup:testing'];
+
+/**
+ * The ESLint blocks for the Vitest specs and their Jest copies, which become
+ * one block for the kept runner.
+ */
+const SIDE_BY_SIDE_SPEC_LINT = `    // The Vitest specs.
+    {
+        files: ['**/*.spec.{ts,tsx}'],
+        ignores: ['**/*.jest.spec.{ts,tsx}'],
+        plugins: { vitest },
+        rules: vitest.configs.recommended.rules,
+    },
+    // Their Jest copies (scripts/generate-jest-specs.mjs).
+    {
+        files: ['**/*.jest.spec.{ts,tsx}'],
+        plugins: { jest },
+        rules: jest.configs['flat/recommended'].rules,
+    },
+`;
 
 const JEST_SCRIPTS = { test: 'jest', 'test:watch': 'jest --watch', 'test:coverage': 'jest --coverage' };
 
@@ -86,10 +106,8 @@ function findFiles() {
  */
 async function ask(options) {
     const { question, answers, flag, answerLines } = options;
-    if (flag !== undefined) {
-        if (answers.includes(flag)) return flag;
-        throw new Error(`"${flag}" isn't one of: ${answers.join(', ')}`);
-    }
+    if (answers.includes(flag)) return flag;
+    if (flag !== undefined) throw new Error(`"${flag}" isn't one of: ${answers.join(', ')}`);
 
     for (;;) {
         stdout.write(`${question} (${answers.join('/')}) `);
@@ -149,7 +167,8 @@ function createPlan() {
     };
 }
 
-function planPackageJson(plan, runner) {
+function planPackageJson(setup) {
+    const { plan, runner } = setup;
     const packageJson = JSON.parse(plan.read('package.json'));
     for (const script of SIDE_BY_SIDE_SCRIPTS) delete packageJson.scripts[script];
     if (runner === 'jest') Object.assign(packageJson.scripts, JEST_SCRIPTS);
@@ -203,20 +222,7 @@ function planVitestConfig(plan) {
     );
     plan.replace(
         'eslint.config.mjs',
-        `    // The Vitest specs.
-    {
-        files: ['**/*.spec.{ts,tsx}'],
-        ignores: ['**/*.jest.spec.{ts,tsx}'],
-        plugins: { vitest },
-        rules: vitest.configs.recommended.rules,
-    },
-    // Their Jest copies (scripts/generate-jest-specs.mjs).
-    {
-        files: ['**/*.jest.spec.{ts,tsx}'],
-        plugins: { jest },
-        rules: jest.configs['flat/recommended'].rules,
-    },
-`,
+        SIDE_BY_SIDE_SPEC_LINT,
         `    // Vitest's recommended rules for specs.
     {
         files: ['**/*.spec.{ts,tsx}'],
@@ -249,20 +255,7 @@ function planJestConfig(plan) {
     plan.replace('eslint.config.mjs', "import vitest from '@vitest/eslint-plugin';\n", '');
     plan.replace(
         'eslint.config.mjs',
-        `    // The Vitest specs.
-    {
-        files: ['**/*.spec.{ts,tsx}'],
-        ignores: ['**/*.jest.spec.{ts,tsx}'],
-        plugins: { vitest },
-        rules: vitest.configs.recommended.rules,
-    },
-    // Their Jest copies (scripts/generate-jest-specs.mjs).
-    {
-        files: ['**/*.jest.spec.{ts,tsx}'],
-        plugins: { jest },
-        rules: jest.configs['flat/recommended'].rules,
-    },
-`,
+        SIDE_BY_SIDE_SPEC_LINT,
         `    // Jest's recommended rules for specs.
     {
         files: ['**/*.spec.{ts,tsx}'],
@@ -299,7 +292,8 @@ function planJestConfig(plan) {
  * Folds the kept runner's section of the style guide's Testing into Testing
  * itself, and drops the other's.
  */
-function planStyleGuide(plan, runner) {
+function planStyleGuide(setup) {
+    const { plan, runner } = setup;
     const path = 'STYLE_GUIDE.md';
     const { name } = RUNNERS[runner];
     const sections =
@@ -335,7 +329,8 @@ function planStyleGuide(plan, runner) {
     plan.replace(path, '`jest.environment.ts` with Jest, ', runner === 'jest' ? '`jest.environment.ts`, ' : '');
 }
 
-function planReadme(plan, runner) {
+function planReadme(setup) {
+    const { plan, runner } = setup;
     const path = 'README.md';
     const { name } = RUNNERS[runner];
     const source = plan.read(path);
@@ -359,7 +354,7 @@ function planReadme(plan, runner) {
     plan.replace(
         'docs/storybook/Introduction.mdx',
         `
-Either way, the specs come for both Vitest and Jest. Run \`pnpm setup:testing\` once, before you copy anything or change a spec: it keeps the runner your project uses and removes the other. The README's Getting started has the details.
+Either way, the specs come for both Vitest and Jest. Run \`pnpm setup:testing\` once, after you fork or before you copy, and before you change a spec: it keeps the runner your project uses and removes the other. The README's Getting started has the details.
 `,
         '',
     );
@@ -369,8 +364,8 @@ Either way, the specs come for both Vitest and Jest. Run \`pnpm setup:testing\` 
  * Deletes the other runner's specs and gives the kept ones the chosen suffix:
  * a Jest copy also loses `.jest` and its "Generated from" line.
  */
-function planSpecs(plan, files, options) {
-    const { runner, suffix } = options;
+function planSpecs(setup) {
+    const { plan, files, runner, suffix } = setup;
     const keptSpec = runner === 'jest' ? JEST_COPY : VITEST_SPEC;
     const droppedSpec = runner === 'jest' ? VITEST_SPEC : JEST_COPY;
 
@@ -391,7 +386,8 @@ function planSpecs(plan, files, options) {
  * `.spec` → `.test` in everything that names a spec or globs for them: the
  * test config, its coverage excludes, the ESLint rules for specs, the docs.
  */
-function planTestSuffixReferences(plan, files) {
+function planTestSuffixReferences(setup) {
+    const { plan, files } = setup;
     const keptFiles = files
         .filter(file => !plan.deletions.has(file) && !plan.renames.has(file))
         .concat([...plan.renames.values()]);
@@ -411,7 +407,7 @@ function applyPlan(plan) {
     for (const [path, source] of plan.contents) writeFileSync(path, source);
 }
 
-function run(command, args) {
+function runCommand(command, args) {
     execFileSync(command, args, { stdio: 'inherit' });
 }
 
@@ -436,22 +432,24 @@ const suffix = await ask({
 prompt.close();
 const droppedRunner = runner === 'vitest' ? 'jest' : 'vitest';
 
-const files = findFiles().filter(file => file !== 'scripts/setup-testing.mjs');
+const files = findFiles().filter(file => resolve(file) !== SELF);
 const plan = createPlan();
 
-planPackageJson(plan, runner);
+const setup = { plan, files, runner, suffix };
+
+planPackageJson(setup);
 planSideBySideConfig(plan);
 if (runner === 'vitest') planVitestConfig(plan);
 if (runner === 'jest') planJestConfig(plan);
-planStyleGuide(plan, runner);
-planReadme(plan, runner);
+planStyleGuide(setup);
+planReadme(setup);
 for (const file of RUNNERS[droppedRunner].files) plan.remove(file);
-planSpecs(plan, files, { runner, suffix });
-if (suffix === 'test') planTestSuffixReferences(plan, files);
+planSpecs(setup);
+if (suffix === 'test') planTestSuffixReferences(setup);
 
 applyPlan(plan);
-run('pnpm', ['remove', ...RUNNER_DEPENDENCIES[droppedRunner]]);
-run('pnpm', ['exec', 'prettier', '--write', '--ignore-unknown', '--log-level', 'warn', ...plan.contents.keys()]);
+runCommand('pnpm', ['remove', ...RUNNER_DEPENDENCIES[droppedRunner]]);
+runCommand('pnpm', ['exec', 'prettier', '--write', '--ignore-unknown', '--log-level', 'warn', ...plan.contents.keys()]);
 rmSync(SELF);
 
 console.log(`\nTwine UI now tests with ${RUNNERS[runner].name}, in *.${suffix}.{ts,tsx} files. Check it with:`);

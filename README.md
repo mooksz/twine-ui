@@ -84,7 +84,7 @@ The components import each other and these files through the `@/` alias (`tsconf
 
 #### Vitest or Jest
 
-The specs come for both Vitest and Jest. Before you copy anything, run the setup script once (see [Choose a test runner](#choose-a-test-runner)): it keeps the runner your project uses and removes the other, so what you copy is a plain Vitest or Jest setup.
+The specs come for both Vitest and Jest. After you fork Twine UI, or before you copy from it, run the setup script once (see [Choose a test runner](#choose-a-test-runner)): it keeps the runner your project uses and removes the other, so what you copy is a plain Vitest or Jest setup.
 
 ### Built with Next.js in mind, not tied to it
 
@@ -118,7 +118,7 @@ pnpm dev                     # the example site, http://localhost:3000
 
 ### Choose a test runner
 
-Every spec comes for Vitest (`Button.spec.tsx`) and for Jest (`Button.jest.spec.tsx`, generated from the Vitest one). A project only needs one, so after you fork or copy Twine UI, run this once:
+Every spec comes for Vitest (`Button.spec.tsx`) and for Jest (`Button.jest.spec.tsx`, generated from the Vitest one). A project only needs one, so after you fork Twine UI, or in a clone of it before you copy from it, run this once:
 
 ```bash
 pnpm setup:testing
