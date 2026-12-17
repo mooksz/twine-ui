@@ -1,6 +1,5 @@
 import { render, screen } from '@testing-library/react';
 import { Truck } from 'lucide-react';
-import { describe, expect, it } from 'vitest';
 import { IconChip } from './IconChip';
 import css from './IconChip.module.scss';
 

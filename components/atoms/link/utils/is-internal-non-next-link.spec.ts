@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { isInternalNonNextLink } from './is-internal-non-next-link';
 
 describe('isInternalNonNextLink', () => {

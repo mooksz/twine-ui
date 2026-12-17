@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { longDateFormatter } from './long-date-formatter';
 
 describe('longDateFormatter', () => {

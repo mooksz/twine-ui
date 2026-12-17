@@ -1,5 +1,4 @@
 import { act, renderHook } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
 import { dateMatchModifiers } from 'react-day-picker';
 import { dictionary } from '@/dictionary/dictionary';
 import { useDatePickerMultiple } from './use-date-picker-multiple';
@@ -117,7 +116,7 @@ describe('useDatePickerMultiple', () => {
     });
 
     it('reports the dates the calendar chooses', () => {
-        const onValueChange = vi.fn();
+        const onValueChange = jest.fn();
         const { result } = renderHook(() => useDatePickerMultiple({ ...OPTIONS, onValueChange }));
 
         act(() => result.current.dayPickerProps.onSelect?.([JUNE_10_2030] as never, JUNE_10_2030, {}, {} as never));
@@ -127,7 +126,7 @@ describe('useDatePickerMultiple', () => {
     });
 
     it('reports an empty list when the calendar empties the dates', () => {
-        const onValueChange = vi.fn();
+        const onValueChange = jest.fn();
         const { result } = renderHook(() =>
             useDatePickerMultiple({ ...OPTIONS, defaultValue: [JUNE_10_2030], onValueChange }),
         );
@@ -175,7 +174,7 @@ describe('useDatePickerMultiple', () => {
     });
 
     it('reports an error when one of the chosen dates is a disabled day', () => {
-        const onErrorChange = vi.fn();
+        const onErrorChange = jest.fn();
         renderHook(() =>
             useDatePickerMultiple({
                 ...OPTIONS,
@@ -189,7 +188,7 @@ describe('useDatePickerMultiple', () => {
     });
 
     it('reports no error when every chosen date is available', () => {
-        const onErrorChange = vi.fn();
+        const onErrorChange = jest.fn();
         renderHook(() =>
             useDatePickerMultiple({
                 ...OPTIONS,

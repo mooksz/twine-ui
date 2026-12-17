@@ -1,7 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { FormEvent } from 'react';
-import { describe, expect, it, vi } from 'vitest';
 import { Checkbox } from './Checkbox';
 import css from './Checkbox.module.scss';
 import { Button } from '../button/Button';
@@ -54,7 +53,7 @@ describe('Checkbox', () => {
 
     it('reports the new state to onCheckedChange', async () => {
         const user = userEvent.setup();
-        const onCheckedChange = vi.fn();
+        const onCheckedChange = jest.fn();
         render(<Checkbox label={LABEL} defaultChecked onCheckedChange={onCheckedChange} />);
 
         const checkbox = screen.getByRole('checkbox', { name: LABEL });
@@ -67,7 +66,7 @@ describe('Checkbox', () => {
 
     it('submits its value under its name in a Form', async () => {
         const user = userEvent.setup();
-        const onSubmit = vi.fn((event: FormEvent<HTMLFormElement>) => {
+        const onSubmit = jest.fn((event: FormEvent<HTMLFormElement>) => {
             event.preventDefault();
 
             return Object.fromEntries(new FormData(event.currentTarget));

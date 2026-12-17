@@ -1,6 +1,5 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
 import { dictionary } from '@/dictionary/dictionary';
 import { ClearButton } from './ClearButton';
 import css from './ClearButton.module.scss';
@@ -24,7 +23,7 @@ describe('ClearButton', () => {
 
     it('calls onClick when clicked', async () => {
         const user = userEvent.setup();
-        const onClick = vi.fn();
+        const onClick = jest.fn();
         render(<ClearButton onClick={onClick} />);
 
         const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });

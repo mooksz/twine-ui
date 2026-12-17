@@ -1,6 +1,5 @@
 import { render, screen } from '@testing-library/react';
 import { Mail, Send, Truck } from 'lucide-react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import headingCss from '@/components/atoms/heading/Heading.module.scss';
 import iconChipCss from '@/components/atoms/icon-chip/IconChip.module.scss';
 import linkCss from '@/components/atoms/link/Link.module.scss';
@@ -16,11 +15,11 @@ const ACTION_LABEL = 'Email us';
 
 describe('FeatureCard', () => {
     beforeEach(() => {
-        vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://example.com');
+        jest.replaceProperty(process, 'env', { ...process.env, NEXT_PUBLIC_SITE_URL: 'https://example.com' });
     });
 
     afterEach(() => {
-        vi.unstubAllEnvs();
+        jest.restoreAllMocks();
     });
 
     it('renders its title as an h3 by default', () => {

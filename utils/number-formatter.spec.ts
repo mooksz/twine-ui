@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { numberFormatter } from './number-formatter';
 
 describe('numberFormatter', () => {

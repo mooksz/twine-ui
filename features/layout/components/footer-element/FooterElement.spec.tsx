@@ -1,5 +1,4 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
 import { LayoutContext } from '@/providers/layout-provider/layout-context';
 import { LayoutProvider } from '@/providers/layout-provider/LayoutProvider';
 import { FooterElement } from './FooterElement';

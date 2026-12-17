@@ -1,6 +1,5 @@
 import { screen } from '@testing-library/react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { WEB_APP } from '@consts/web-app';
 import { dictionary } from '@/dictionary/dictionary';
 import RootLayout, { metadata, viewport } from './layout';
@@ -17,11 +16,11 @@ describe('RootLayout metadata', () => {
 
 describe('RootLayout', () => {
     beforeEach(() => {
-        vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://example.com');
+        jest.replaceProperty(process, 'env', { ...process.env, NEXT_PUBLIC_SITE_URL: 'https://example.com' });
     });
 
     afterEach(() => {
-        vi.unstubAllEnvs();
+        jest.restoreAllMocks();
         document.body.innerHTML = '';
     });
 

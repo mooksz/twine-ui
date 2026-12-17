@@ -1,6 +1,5 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
 import { dictionary } from '@/dictionary/dictionary';
 import { DatePicker } from './DatePicker';
 import { Form } from '../form/Form';
@@ -158,7 +157,7 @@ describe('DatePicker', () => {
 
     it("doesn't choose a disabled day that is clicked", async () => {
         const user = userEvent.setup();
-        const onValueChange = vi.fn();
+        const onValueChange = jest.fn();
         render(
             <DatePicker
                 aria-label={LABEL}
@@ -416,8 +415,8 @@ describe('DatePicker', () => {
 
     it('calls its own onFocus and onBlur', async () => {
         const user = userEvent.setup();
-        const onFocus = vi.fn();
-        const onBlur = vi.fn();
+        const onFocus = jest.fn();
+        const onBlur = jest.fn();
         render(<DatePicker aria-label={LABEL} onFocus={onFocus} onBlur={onBlur} />);
 
         await user.tab();
@@ -463,7 +462,7 @@ describe('DatePicker', () => {
 
     it('sets the day that is chosen', async () => {
         const user = userEvent.setup();
-        const onValueChange = vi.fn();
+        const onValueChange = jest.fn();
         render(<DatePicker aria-label={LABEL} defaultValue={JUNE_15_2030} onValueChange={onValueChange} />);
 
         const trigger = screen.getByRole('button', { name: LABEL });
@@ -532,7 +531,7 @@ describe('DatePicker', () => {
 
         it('chooses a day with the arrow keys and Enter', async () => {
             const user = userEvent.setup();
-            const onValueChange = vi.fn();
+            const onValueChange = jest.fn();
             render(<DatePicker aria-label={LABEL} defaultValue={JUNE_15_2030} onValueChange={onValueChange} />);
 
             await user.tab();
@@ -631,7 +630,7 @@ describe('DatePicker', () => {
 
         it('reports null when the clear button is clicked', async () => {
             const user = userEvent.setup();
-            const onValueChange = vi.fn();
+            const onValueChange = jest.fn();
             render(<DatePicker aria-label={LABEL} defaultValue={JUNE_15_2030} onValueChange={onValueChange} />);
 
             const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });
@@ -665,7 +664,7 @@ describe('DatePicker', () => {
 
         it('reports null when the chosen day is clicked again', async () => {
             const user = userEvent.setup();
-            const onValueChange = vi.fn();
+            const onValueChange = jest.fn();
             render(<DatePicker aria-label={LABEL} defaultValue={JUNE_15_2030} onValueChange={onValueChange} />);
 
             const trigger = screen.getByRole('button', { name: LABEL });
@@ -679,7 +678,7 @@ describe('DatePicker', () => {
 
         it('keeps the chosen day when it is clicked again and not clearable', async () => {
             const user = userEvent.setup();
-            const onValueChange = vi.fn();
+            const onValueChange = jest.fn();
             render(
                 <DatePicker
                     aria-label={LABEL}
@@ -758,7 +757,7 @@ describe('DatePicker', () => {
         });
 
         it('reports the unavailable date with onErrorChange', () => {
-            const onErrorChange = vi.fn();
+            const onErrorChange = jest.fn();
             render(
                 <DatePicker
                     aria-label={LABEL}
@@ -773,7 +772,7 @@ describe('DatePicker', () => {
 
         it('reports no error with onErrorChange once the date is cleared', async () => {
             const user = userEvent.setup();
-            const onErrorChange = vi.fn();
+            const onErrorChange = jest.fn();
             render(
                 <DatePicker
                     aria-label={LABEL}
@@ -790,7 +789,7 @@ describe('DatePicker', () => {
         });
 
         it('reports no error with onErrorChange once it unmounts', () => {
-            const onErrorChange = vi.fn();
+            const onErrorChange = jest.fn();
             const { unmount } = render(
                 <DatePicker
                     aria-label={LABEL}
@@ -853,7 +852,7 @@ describe('DatePicker', () => {
 
         it('blocks the submit of its Form', async () => {
             const user = userEvent.setup();
-            const onFormSubmit = vi.fn();
+            const onFormSubmit = jest.fn();
             render(
                 <Form onFormSubmit={onFormSubmit}>
                     <FormField
@@ -891,7 +890,7 @@ describe('DatePicker', () => {
 
         it('submits its Form once an available day is chosen', async () => {
             const user = userEvent.setup();
-            const onFormSubmit = vi.fn();
+            const onFormSubmit = jest.fn();
             render(
                 <Form onFormSubmit={onFormSubmit}>
                     <FormField
@@ -950,7 +949,7 @@ describe('DatePicker', () => {
     describe('in a clickable parent', () => {
         it("doesn't pass a click on the disabled control to a parent's listener", async () => {
             const user = userEvent.setup();
-            const onClickCard = vi.fn();
+            const onClickCard = jest.fn();
             render(
                 <section aria-label="Card">
                     <DatePicker aria-label={LABEL} disabled />
@@ -968,7 +967,7 @@ describe('DatePicker', () => {
 
         it("doesn't pass a mousedown on the disabled control to a parent's listener", async () => {
             const user = userEvent.setup();
-            const onMouseDownCard = vi.fn();
+            const onMouseDownCard = jest.fn();
             render(
                 <section aria-label="Card">
                     <DatePicker aria-label={LABEL} disabled />
@@ -986,7 +985,7 @@ describe('DatePicker', () => {
 
         it("passes a pointerdown on the disabled control to a parent's listener, like a native disabled button", async () => {
             const user = userEvent.setup();
-            const onPointerDownCard = vi.fn();
+            const onPointerDownCard = jest.fn();
             render(
                 <section aria-label="Card">
                     <DatePicker aria-label={LABEL} disabled />
@@ -1004,7 +1003,7 @@ describe('DatePicker', () => {
 
         it("doesn't pass a click on the disabled control to a parent's onClick", async () => {
             const user = userEvent.setup();
-            const onClickCard = vi.fn();
+            const onClickCard = jest.fn();
             render(
                 <div role="presentation" onClick={onClickCard}>
                     <DatePicker aria-label={LABEL} disabled />
@@ -1020,7 +1019,7 @@ describe('DatePicker', () => {
 
         it("doesn't pass a mousedown on the disabled control to a parent's onMouseDown", async () => {
             const user = userEvent.setup();
-            const onMouseDownCard = vi.fn();
+            const onMouseDownCard = jest.fn();
             render(
                 <div role="presentation" onMouseDown={onMouseDownCard}>
                     <DatePicker aria-label={LABEL} disabled />
@@ -1036,7 +1035,7 @@ describe('DatePicker', () => {
 
         it("passes a click on the enabled trigger to a parent's listener", async () => {
             const user = userEvent.setup();
-            const onClickCard = vi.fn();
+            const onClickCard = jest.fn();
             render(
                 <section aria-label="Card">
                     <DatePicker aria-label={LABEL} />
@@ -1053,7 +1052,7 @@ describe('DatePicker', () => {
 
         it("passes a mousedown on the enabled trigger to a parent's listener", async () => {
             const user = userEvent.setup();
-            const onMouseDownCard = vi.fn();
+            const onMouseDownCard = jest.fn();
             render(
                 <section aria-label="Card">
                     <DatePicker aria-label={LABEL} />
@@ -1113,7 +1112,7 @@ describe('DatePicker', () => {
 
         it("doesn't choose a disabled day that is clicked", async () => {
             const user = userEvent.setup();
-            const onValueChange = vi.fn();
+            const onValueChange = jest.fn();
             render(
                 <DatePicker
                     mode="range"
@@ -1156,7 +1155,7 @@ describe('DatePicker', () => {
 
         it('lets the range span a disabled day', async () => {
             const user = userEvent.setup();
-            const onValueChange = vi.fn();
+            const onValueChange = jest.fn();
             render(
                 <DatePicker
                     mode="range"
@@ -1178,7 +1177,7 @@ describe('DatePicker', () => {
 
         it('starts a new range on a click past a disabled day with excludeDisabled', async () => {
             const user = userEvent.setup();
-            const onValueChange = vi.fn();
+            const onValueChange = jest.fn();
             render(
                 <DatePicker
                     mode="range"
@@ -1214,7 +1213,7 @@ describe('DatePicker', () => {
 
         it('reports a range of maxDays', async () => {
             const user = userEvent.setup();
-            const onValueChange = vi.fn();
+            const onValueChange = jest.fn();
             render(
                 <DatePicker
                     mode="range"
@@ -1249,7 +1248,7 @@ describe('DatePicker', () => {
 
         it('reports a range of minDays', async () => {
             const user = userEvent.setup();
-            const onValueChange = vi.fn();
+            const onValueChange = jest.fn();
             render(
                 <DatePicker
                     mode="range"
@@ -1271,7 +1270,7 @@ describe('DatePicker', () => {
 
         it('reports a two-day range with a minDays of 2', async () => {
             const user = userEvent.setup();
-            const onValueChange = vi.fn();
+            const onValueChange = jest.fn();
             render(
                 <DatePicker
                     mode="range"
@@ -1293,7 +1292,7 @@ describe('DatePicker', () => {
 
         it("doesn't make a one-day range when the start date is clicked again with minDays", async () => {
             const user = userEvent.setup();
-            const onValueChange = vi.fn();
+            const onValueChange = jest.fn();
             render(
                 <DatePicker
                     mode="range"
@@ -1315,7 +1314,7 @@ describe('DatePicker', () => {
 
         it('starts a new range on a click on a complete range with maxDays', async () => {
             const user = userEvent.setup();
-            const onValueChange = vi.fn();
+            const onValueChange = jest.fn();
             render(
                 <DatePicker
                     mode="range"
@@ -1337,7 +1336,7 @@ describe('DatePicker', () => {
 
         it('reports the range when two days are chosen', async () => {
             const user = userEvent.setup();
-            const onValueChange = vi.fn();
+            const onValueChange = jest.fn();
             render(
                 <DatePicker
                     mode="range"
@@ -1371,7 +1370,7 @@ describe('DatePicker', () => {
 
         it('reports null when the clear button is clicked', async () => {
             const user = userEvent.setup();
-            const onValueChange = vi.fn();
+            const onValueChange = jest.fn();
             render(
                 <DatePicker
                     mode="range"
@@ -1405,7 +1404,7 @@ describe('DatePicker', () => {
 
         it('reports null when a one-day range is clicked again', async () => {
             const user = userEvent.setup();
-            const onValueChange = vi.fn();
+            const onValueChange = jest.fn();
             render(
                 <DatePicker
                     mode="range"
@@ -1504,7 +1503,7 @@ describe('DatePicker', () => {
 
         it("gives its Form's onFormSubmit the start and end date", async () => {
             const user = userEvent.setup();
-            const onFormSubmit = vi.fn();
+            const onFormSubmit = jest.fn();
             render(
                 <Form onFormSubmit={onFormSubmit}>
                     <FormField
@@ -1533,7 +1532,7 @@ describe('DatePicker', () => {
 
         it("gives its Form's onFormSubmit an empty start and end without a range", async () => {
             const user = userEvent.setup();
-            const onFormSubmit = vi.fn();
+            const onFormSubmit = jest.fn();
             render(
                 <Form onFormSubmit={onFormSubmit}>
                     <FormField label={LABEL} control={<DatePicker mode="range" name="date" />} />
@@ -1550,7 +1549,7 @@ describe('DatePicker', () => {
 
         it("gives its Form's onFormSubmit an empty end with only a start date", async () => {
             const user = userEvent.setup();
-            const onFormSubmit = vi.fn();
+            const onFormSubmit = jest.fn();
             render(
                 <Form onFormSubmit={onFormSubmit}>
                     <FormField
@@ -1570,7 +1569,7 @@ describe('DatePicker', () => {
 
         it("gives its Form's onFormSubmit the range chosen after the first render", async () => {
             const user = userEvent.setup();
-            const onFormSubmit = vi.fn();
+            const onFormSubmit = jest.fn();
             render(
                 <Form onFormSubmit={onFormSubmit}>
                     <FormField
@@ -1598,7 +1597,7 @@ describe('DatePicker', () => {
 
         it("doesn't call its Form's onFormSubmit while required with only a start date", async () => {
             const user = userEvent.setup();
-            const onFormSubmit = vi.fn();
+            const onFormSubmit = jest.fn();
             render(
                 <Form onFormSubmit={onFormSubmit}>
                     <FormField
@@ -1755,7 +1754,7 @@ describe('DatePicker', () => {
 
         it("gives its Form's onFormSubmit the chosen dates as an array", async () => {
             const user = userEvent.setup();
-            const onFormSubmit = vi.fn();
+            const onFormSubmit = jest.fn();
             render(
                 <Form onFormSubmit={onFormSubmit}>
                     <FormField
@@ -1775,7 +1774,7 @@ describe('DatePicker', () => {
 
         it("gives its Form's onFormSubmit an empty array without dates", async () => {
             const user = userEvent.setup();
-            const onFormSubmit = vi.fn();
+            const onFormSubmit = jest.fn();
             render(
                 <Form onFormSubmit={onFormSubmit}>
                     <FormField label={LABEL} control={<DatePicker mode="multiple" name="date" />} />
@@ -1792,7 +1791,7 @@ describe('DatePicker', () => {
 
         it("gives its Form's onFormSubmit the dates chosen after the first render", async () => {
             const user = userEvent.setup();
-            const onFormSubmit = vi.fn();
+            const onFormSubmit = jest.fn();
             render(
                 <Form onFormSubmit={onFormSubmit}>
                     <FormField
@@ -1837,7 +1836,7 @@ describe('DatePicker', () => {
 
         it("doesn't choose a disabled day that is clicked", async () => {
             const user = userEvent.setup();
-            const onValueChange = vi.fn();
+            const onValueChange = jest.fn();
             render(
                 <DatePicker
                     mode="multiple"
@@ -1920,7 +1919,7 @@ describe('DatePicker', () => {
 
         it("doesn't take a date off below minDays", async () => {
             const user = userEvent.setup();
-            const onValueChange = vi.fn();
+            const onValueChange = jest.fn();
             render(
                 <DatePicker
                     mode="multiple"
@@ -1941,7 +1940,7 @@ describe('DatePicker', () => {
 
         it('adds a chosen day to the dates', async () => {
             const user = userEvent.setup();
-            const onValueChange = vi.fn();
+            const onValueChange = jest.fn();
             render(
                 <DatePicker
                     mode="multiple"
@@ -1975,7 +1974,7 @@ describe('DatePicker', () => {
 
         it('reports an empty list when the last chosen day is clicked again', async () => {
             const user = userEvent.setup();
-            const onValueChange = vi.fn();
+            const onValueChange = jest.fn();
             render(
                 <DatePicker
                     mode="multiple"
@@ -1996,7 +1995,7 @@ describe('DatePicker', () => {
 
         it('keeps the last chosen day when it is clicked again and not clearable', async () => {
             const user = userEvent.setup();
-            const onValueChange = vi.fn();
+            const onValueChange = jest.fn();
             render(
                 <DatePicker
                     mode="multiple"
@@ -2017,7 +2016,7 @@ describe('DatePicker', () => {
 
         it('reports an empty list when the clear button is clicked', async () => {
             const user = userEvent.setup();
-            const onValueChange = vi.fn();
+            const onValueChange = jest.fn();
             render(
                 <DatePicker
                     mode="multiple"

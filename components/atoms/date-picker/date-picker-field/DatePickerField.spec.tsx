@@ -1,7 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { type ComponentProps, createRef } from 'react';
-import { describe, expect, it, vi } from 'vitest';
 import { dictionary } from '@/dictionary/dictionary';
 import { DatePickerField } from './DatePickerField';
 import css from './DatePickerField.module.scss';
@@ -18,10 +17,10 @@ function TestField(props: Readonly<TestFieldProps>) {
     return (
         <DatePickerField
             open={false}
-            onOpenChange={vi.fn()}
+            onOpenChange={jest.fn()}
             triggerRef={createRef()}
             showClearButton={false}
-            onClear={vi.fn()}
+            onClear={jest.fn()}
             defaultMonth={JUNE_15_2030}
             disabledDays={[]}
             dayPickerProps={{ mode: 'single', selected: undefined }}
@@ -141,7 +140,7 @@ describe('DatePickerField', () => {
 
     it('calls onClear when the clear button is clicked', async () => {
         const user = userEvent.setup();
-        const onClear = vi.fn();
+        const onClear = jest.fn();
         render(<TestField showClearButton onClear={onClear} />);
 
         const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });
@@ -160,7 +159,7 @@ describe('DatePickerField', () => {
 
     it('calls onOpenChange when the trigger is clicked', async () => {
         const user = userEvent.setup();
-        const onOpenChange = vi.fn();
+        const onOpenChange = jest.fn();
         render(<TestField onOpenChange={onOpenChange} />);
 
         const trigger = screen.getByRole('button', { name: LABEL });

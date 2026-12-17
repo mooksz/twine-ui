@@ -1,6 +1,5 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
 import type { ComponentProps } from 'react';
 import type { ButtonVariant } from '@/types/button';
 import { Button } from './Button';
@@ -72,7 +71,7 @@ describe('Button', () => {
 
     it('keeps a disabled button from being clicked', async () => {
         const user = userEvent.setup();
-        const onClick = vi.fn();
+        const onClick = jest.fn();
 
         render(
             <Button disabled onClick={onClick}>
@@ -135,7 +134,7 @@ describe('Button', () => {
     });
 
     it('renders through the render prop, leaving the call to Base UI', () => {
-        const renderDiv = vi.fn((props: ComponentProps<'div'>) => <div {...props} />);
+        const renderDiv = jest.fn((props: ComponentProps<'div'>) => <div {...props} />);
 
         render(
             <Button render={renderDiv} nativeButton={false}>
@@ -190,7 +189,7 @@ describe('Button', () => {
     describe('loading', () => {
         it('stays focusable but cannot be clicked', async () => {
             const user = userEvent.setup();
-            const onClick = vi.fn();
+            const onClick = jest.fn();
 
             render(
                 <Button loading onClick={onClick}>
@@ -244,7 +243,7 @@ describe('Button', () => {
 
         it('leaves disabled to the consumer when they set it', async () => {
             const user = userEvent.setup();
-            const onClick = vi.fn();
+            const onClick = jest.fn();
 
             render(
                 <Button loading disabled={false} onClick={onClick}>

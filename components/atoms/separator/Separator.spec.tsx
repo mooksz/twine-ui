@@ -1,5 +1,4 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
 import { Separator } from './Separator';
 import css from './Separator.module.scss';
 

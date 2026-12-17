@@ -1,7 +1,6 @@
 import { Select as BaseSelect } from '@base-ui/react/select';
 import { render, screen } from '@testing-library/react';
 import type { ComponentProps } from 'react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Option } from '../types/options';
 import { Options } from './Options';
 
@@ -43,7 +42,7 @@ function Select(props: Readonly<SelectProps>) {
 
 describe('Options', () => {
     afterEach(() => {
-        vi.restoreAllMocks();
+        jest.restoreAllMocks();
     });
 
     it('renders an option per item, named by its label', async () => {
@@ -65,7 +64,7 @@ describe('Options', () => {
     });
 
     it('renders every option without a key clash when labels repeat', async () => {
-        const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+        const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
         render(<Select options={DUPLICATE_LABEL_OPTIONS} />);
 
         const options = await screen.findAllByRole('option', { name: 'Other' });

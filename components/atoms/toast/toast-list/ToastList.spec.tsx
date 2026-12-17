@@ -1,6 +1,5 @@
 import { act, render, screen } from '@testing-library/react';
 import { Toast } from '@base-ui/react/toast';
-import { describe, expect, it } from 'vitest';
 import { dictionary } from '@/dictionary/dictionary';
 import headingCss from '../../heading/Heading.module.scss';
 import { ToastList } from './ToastList';

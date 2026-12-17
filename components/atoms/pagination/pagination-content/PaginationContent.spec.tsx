@@ -1,20 +1,20 @@
 import { render, screen } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { dictionary } from '@/dictionary/dictionary';
 import { PaginationContent } from './PaginationContent';
 
-vi.mock('next/navigation', () => ({
+jest.mock('next/navigation', () => ({
+    __esModule: true,
     usePathname: () => '/products',
     useSearchParams: () => new URLSearchParams('page=2'),
 }));
 
 describe('PaginationContent', () => {
     beforeEach(() => {
-        vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://example.com');
+        jest.replaceProperty(process, 'env', { ...process.env, NEXT_PUBLIC_SITE_URL: 'https://example.com' });
     });
 
     afterEach(() => {
-        vi.unstubAllEnvs();
+        jest.restoreAllMocks();
     });
 
     it('marks the page in the URL as the current one', () => {

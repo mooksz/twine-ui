@@ -1,7 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ComponentProps } from 'react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { dictionary } from '@/dictionary/dictionary';
 import { Link } from './Link';
 import css from './Link.module.scss';
@@ -11,7 +10,8 @@ import css from './Link.module.scss';
  * it apart. This stand-in marks the <a> it renders, so a spec can see which one
  * Link chose.
  */
-vi.mock('next/link', () => ({
+jest.mock('next/link', () => ({
+    __esModule: true,
     default: ({ children, ...props }: ComponentProps<'a'>) => (
         <a data-next-link="" {...props}>
             {children}
@@ -21,11 +21,11 @@ vi.mock('next/link', () => ({
 
 describe('Link', () => {
     beforeEach(() => {
-        vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://example.com');
+        jest.replaceProperty(process, 'env', { ...process.env, NEXT_PUBLIC_SITE_URL: 'https://example.com' });
     });
 
     afterEach(() => {
-        vi.unstubAllEnvs();
+        jest.restoreAllMocks();
     });
 
     describe('internal', () => {
@@ -238,7 +238,7 @@ describe('Link', () => {
 
         it('ignores clicks', async () => {
             const user = userEvent.setup();
-            const onClick = vi.fn();
+            const onClick = jest.fn();
             render(
                 <Link href="/" disabled onClick={onClick}>
                     Home

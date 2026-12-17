@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { getPaginationItems } from './get-pagination-items';
 
 describe('getPaginationItems', () => {

@@ -1,5 +1,4 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
 import { StepChip } from './StepChip';
 import css from './StepChip.module.scss';
 

@@ -1,7 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { Send } from 'lucide-react';
 import type { Route } from 'next';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import badgeCss from '@/components/atoms/badge/Badge.module.scss';
 import eyebrowCss from '@/components/atoms/eyebrow/Eyebrow.module.scss';
 import headingCss from '@/components/atoms/heading/Heading.module.scss';
@@ -150,11 +149,11 @@ describe('SectionHeader', () => {
 
     describe('action', () => {
         beforeEach(() => {
-            vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://example.com');
+            jest.replaceProperty(process, 'env', { ...process.env, NEXT_PUBLIC_SITE_URL: 'https://example.com' });
         });
 
         afterEach(() => {
-            vi.unstubAllEnvs();
+            jest.restoreAllMocks();
         });
 
         it('links to href, named by actionLabel', () => {

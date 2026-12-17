@@ -1,6 +1,5 @@
 import path from 'node:path';
 import { compileString } from 'sass';
-import { describe, expect, it } from 'vitest';
 import { getColumnSizes } from './get-column-sizes';
 
 function getSassBreakpoints() {

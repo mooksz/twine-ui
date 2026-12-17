@@ -1,5 +1,4 @@
 import { act, renderHook } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
 import { dateMatchModifiers } from 'react-day-picker';
 import { dictionary } from '@/dictionary/dictionary';
 import { useDatePickerRange } from './use-date-picker-range';
@@ -133,7 +132,7 @@ describe('useDatePickerRange', () => {
     });
 
     it('reports null when the calendar empties the range', () => {
-        const onValueChange = vi.fn();
+        const onValueChange = jest.fn();
         const { result } = renderHook(() =>
             useDatePickerRange({ ...OPTIONS, defaultValue: { from: JUNE_10_2030 }, onValueChange }),
         );
@@ -182,7 +181,7 @@ describe('useDatePickerRange', () => {
     });
 
     it('reports an error when the start date is a disabled day', () => {
-        const onErrorChange = vi.fn();
+        const onErrorChange = jest.fn();
         renderHook(() =>
             useDatePickerRange({
                 ...OPTIONS,
@@ -196,7 +195,7 @@ describe('useDatePickerRange', () => {
     });
 
     it('reports an error when the end date is a disabled day', () => {
-        const onErrorChange = vi.fn();
+        const onErrorChange = jest.fn();
         renderHook(() =>
             useDatePickerRange({
                 ...OPTIONS,
@@ -210,7 +209,7 @@ describe('useDatePickerRange', () => {
     });
 
     it('reports no error for a disabled day between the start and end date', () => {
-        const onErrorChange = vi.fn();
+        const onErrorChange = jest.fn();
         renderHook(() =>
             useDatePickerRange({
                 ...OPTIONS,
@@ -224,7 +223,7 @@ describe('useDatePickerRange', () => {
     });
 
     it('reports an error when the start date alone is a disabled day', () => {
-        const onErrorChange = vi.fn();
+        const onErrorChange = jest.fn();
         renderHook(() =>
             useDatePickerRange({
                 ...OPTIONS,
@@ -352,7 +351,7 @@ describe('useDatePickerRange', () => {
         });
 
         it("doesn't count the days for their length as unavailable", () => {
-            const onErrorChange = vi.fn();
+            const onErrorChange = jest.fn();
             renderHook(() =>
                 useDatePickerRange({ ...OPTIONS, onErrorChange, defaultValue: { from: JUNE_10_2030 }, minDays: 3 }),
             );

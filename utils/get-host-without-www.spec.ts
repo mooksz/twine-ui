@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { getHostWithoutWww } from './get-host-without-www';
 
 describe('getHostWithoutWww', () => {

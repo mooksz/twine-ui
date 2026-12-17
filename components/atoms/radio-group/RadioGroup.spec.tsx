@@ -2,7 +2,6 @@ import { Field } from '@base-ui/react/field';
 import { render, screen } from '@testing-library/react';
 import { createRef } from 'react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
 import { RadioGroup } from './RadioGroup';
 import css from './RadioGroup.module.scss';
 import { Button } from '../button/Button';
@@ -52,7 +51,7 @@ describe('RadioGroup', () => {
 
     it("doesn't submit a required radio group's Form with no option chosen, and marks it invalid", async () => {
         const user = userEvent.setup();
-        const onFormSubmit = vi.fn();
+        const onFormSubmit = jest.fn();
         render(
             <Form onFormSubmit={onFormSubmit}>
                 <RadioGroup legend={LEGEND} required name="delivery" options={OPTIONS} />
@@ -74,7 +73,7 @@ describe('RadioGroup', () => {
 
     it("submits an optional radio group's Form with no option chosen", async () => {
         const user = userEvent.setup();
-        const onFormSubmit = vi.fn();
+        const onFormSubmit = jest.fn();
         render(
             <Form onFormSubmit={onFormSubmit}>
                 <RadioGroup legend={LEGEND} name="delivery" options={OPTIONS} />
@@ -221,7 +220,7 @@ describe('RadioGroup', () => {
 
     it('reports the chosen value to onValueChange', async () => {
         const user = userEvent.setup();
-        const onValueChange = vi.fn();
+        const onValueChange = jest.fn();
         render(<RadioGroup legend={LEGEND} required options={OPTIONS} onValueChange={onValueChange} />);
 
         const pickupRadio = screen.getByRole('radio', { name: 'Pick up in store' });
@@ -234,7 +233,7 @@ describe('RadioGroup', () => {
 
     it('submits the chosen value under its name in a Form', async () => {
         const user = userEvent.setup();
-        const onFormSubmit = vi.fn();
+        const onFormSubmit = jest.fn();
         render(
             <Form onFormSubmit={onFormSubmit}>
                 <RadioGroup legend={LEGEND} required name="delivery" options={OPTIONS} />

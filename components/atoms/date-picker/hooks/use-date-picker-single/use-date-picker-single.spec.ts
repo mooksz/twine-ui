@@ -1,5 +1,4 @@
 import { act, renderHook } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
 import { dictionary } from '@/dictionary/dictionary';
 import { useDatePickerSingle } from './use-date-picker-single';
 
@@ -80,7 +79,7 @@ describe('useDatePickerSingle', () => {
     });
 
     it('reports null when the chosen day is taken off', () => {
-        const onValueChange = vi.fn();
+        const onValueChange = jest.fn();
         const { result } = renderHook(() =>
             useDatePickerSingle({ ...OPTIONS, defaultValue: JUNE_15_2030, onValueChange }),
         );
@@ -112,7 +111,7 @@ describe('useDatePickerSingle', () => {
     });
 
     it('reports an error when the chosen date is a disabled day', () => {
-        const onErrorChange = vi.fn();
+        const onErrorChange = jest.fn();
         renderHook(() =>
             useDatePickerSingle({ ...OPTIONS, onErrorChange, defaultValue: JUNE_15_2030, disabledDays: JUNE_15_2030 }),
         );
@@ -121,7 +120,7 @@ describe('useDatePickerSingle', () => {
     });
 
     it('reports no error when the chosen date is available', () => {
-        const onErrorChange = vi.fn();
+        const onErrorChange = jest.fn();
         renderHook(() =>
             useDatePickerSingle({ ...OPTIONS, onErrorChange, defaultValue: JUNE_15_2030, disabledDays: JUNE_20_2030 }),
         );

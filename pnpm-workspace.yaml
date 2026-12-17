@@ -2,7 +2,7 @@ allowBuilds:
     sharp: false
     unrs-resolver: false
     '@parcel/watcher': true # sass's optional native FS watcher for fast rebuilds
-    esbuild: true # vite's optional peer (vite is here for vitest) — still used for TS/JSX transforms post-Vite-8's move to Rolldown. Also reachable via @storybook/nextjs's webpack chain, but unused there: storybook compiles with SWC, not esbuild.
+    esbuild: true # reachable via @storybook/nextjs's webpack chain, but unused there: storybook compiles with SWC, not esbuild.
     core-js-pure: false # postinstall is just a sponsorship notice, no functional script
 
 # Supply-chain safety: don't resolve a package version until it's been

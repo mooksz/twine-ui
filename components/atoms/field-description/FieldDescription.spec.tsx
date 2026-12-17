@@ -1,5 +1,4 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
 import { FieldDescription } from './FieldDescription';
 import css from './FieldDescription.module.scss';
 

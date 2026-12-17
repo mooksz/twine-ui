@@ -1,5 +1,4 @@
 import { act, renderHook } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
 import { dictionary } from '@/dictionary/dictionary';
 import { useDatePicker } from './use-date-picker';
 
@@ -47,7 +46,7 @@ describe('useDatePicker', () => {
     });
 
     it('reports a selected value to onValueChange', () => {
-        const onValueChange = vi.fn();
+        const onValueChange = jest.fn();
         const { result } = renderHook(() => useDatePicker({ ...OPTIONS, onValueChange }));
 
         act(() => result.current.select(JUNE_15_2030));
@@ -65,7 +64,7 @@ describe('useDatePicker', () => {
     });
 
     it('reports the empty value to onValueChange on clear', () => {
-        const onValueChange = vi.fn();
+        const onValueChange = jest.fn();
         const { result } = renderHook(() => useDatePicker({ ...OPTIONS, defaultValue: JUNE_15_2030, onValueChange }));
 
         act(() => result.current.clear());
@@ -159,7 +158,7 @@ describe('useDatePicker', () => {
     });
 
     it('reports an error when a chosen date is a disabled day', () => {
-        const onErrorChange = vi.fn();
+        const onErrorChange = jest.fn();
         renderHook(() =>
             useDatePicker({ ...OPTIONS, onErrorChange, defaultValue: JUNE_15_2030, disabledDays: JUNE_15_2030 }),
         );
@@ -168,7 +167,7 @@ describe('useDatePicker', () => {
     });
 
     it('reports an error when a chosen date is before minDate', () => {
-        const onErrorChange = vi.fn();
+        const onErrorChange = jest.fn();
         renderHook(() =>
             useDatePicker({ ...OPTIONS, onErrorChange, defaultValue: JUNE_10_2030, minDate: JUNE_15_2030 }),
         );
@@ -177,7 +176,7 @@ describe('useDatePicker', () => {
     });
 
     it('reports no error when the chosen dates are available', () => {
-        const onErrorChange = vi.fn();
+        const onErrorChange = jest.fn();
         renderHook(() =>
             useDatePicker({ ...OPTIONS, onErrorChange, defaultValue: JUNE_15_2030, disabledDays: JUNE_20_2030 }),
         );
@@ -186,7 +185,7 @@ describe('useDatePicker', () => {
     });
 
     it('reports no error without a chosen date', () => {
-        const onErrorChange = vi.fn();
+        const onErrorChange = jest.fn();
         renderHook(() => useDatePicker({ ...OPTIONS, onErrorChange, disabledDays: JUNE_20_2030 }));
 
         expect(onErrorChange).toHaveBeenLastCalledWith(undefined);

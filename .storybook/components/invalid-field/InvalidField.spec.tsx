@@ -1,6 +1,5 @@
 import { Field } from '@base-ui/react/field';
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
 import { InvalidField } from './InvalidField';
 
 describe('InvalidField', () => {

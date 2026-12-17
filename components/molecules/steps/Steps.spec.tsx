@@ -1,5 +1,4 @@
 import { render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
 import headingCss from '@/components/atoms/heading/Heading.module.scss';
 import stepChipCss from '@/components/atoms/step-chip/StepChip.module.scss';
 import textCss from '@/components/atoms/text/Text.module.scss';

@@ -1,6 +1,5 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it, vi } from 'vitest';
 import { dictionary } from '@/dictionary/dictionary';
 import { TimeInput } from './TimeInput';
 
@@ -12,7 +11,7 @@ function getOptionNames(options: HTMLElement[]) {
 
 describe('TimeInput', () => {
     afterEach(() => {
-        vi.restoreAllMocks();
+        jest.restoreAllMocks();
     });
 
     it('shows the dictionary placeholder without one of its own', () => {
@@ -78,7 +77,7 @@ describe('TimeInput', () => {
 
     it('sets the chosen time as HH:mm', async () => {
         const user = userEvent.setup();
-        const onValueChange = vi.fn();
+        const onValueChange = jest.fn();
         render(<TimeInput placeholder={PLACEHOLDER} min="09:00" max="11:00" step={30} onValueChange={onValueChange} />);
 
         const trigger = screen.getByRole('combobox');
@@ -105,7 +104,7 @@ describe('TimeInput', () => {
 
     it.each([0, -30])('throws for a step of %i', step => {
         // React logs the error it rethrows; keep the test output clean.
-        vi.spyOn(console, 'error').mockImplementation(() => {});
+        jest.spyOn(console, 'error').mockImplementation(() => {});
 
         const renderTimeInput = () => render(<TimeInput placeholder={PLACEHOLDER} step={step} />);
 
@@ -124,7 +123,7 @@ describe('TimeInput', () => {
     describe('in a clickable parent', () => {
         it("doesn't pass a click on the disabled control to a parent's listener", async () => {
             const user = userEvent.setup();
-            const onClickCard = vi.fn();
+            const onClickCard = jest.fn();
             render(
                 <section aria-label="Card">
                     <TimeInput placeholder={PLACEHOLDER} disabled />
@@ -142,7 +141,7 @@ describe('TimeInput', () => {
 
         it("doesn't pass a mousedown on the disabled control to a parent's listener", async () => {
             const user = userEvent.setup();
-            const onMouseDownCard = vi.fn();
+            const onMouseDownCard = jest.fn();
             render(
                 <section aria-label="Card">
                     <TimeInput placeholder={PLACEHOLDER} disabled />
@@ -160,7 +159,7 @@ describe('TimeInput', () => {
 
         it("passes a pointerdown on the disabled control to a parent's listener, like a native disabled button", async () => {
             const user = userEvent.setup();
-            const onPointerDownCard = vi.fn();
+            const onPointerDownCard = jest.fn();
             render(
                 <section aria-label="Card">
                     <TimeInput placeholder={PLACEHOLDER} disabled />
@@ -178,7 +177,7 @@ describe('TimeInput', () => {
 
         it("doesn't pass a click on the disabled control to a parent's onClick", async () => {
             const user = userEvent.setup();
-            const onClickCard = vi.fn();
+            const onClickCard = jest.fn();
             render(
                 <div role="presentation" onClick={onClickCard}>
                     <TimeInput placeholder={PLACEHOLDER} disabled />
@@ -194,7 +193,7 @@ describe('TimeInput', () => {
 
         it("doesn't pass a mousedown on the disabled control to a parent's onMouseDown", async () => {
             const user = userEvent.setup();
-            const onMouseDownCard = vi.fn();
+            const onMouseDownCard = jest.fn();
             render(
                 <div role="presentation" onMouseDown={onMouseDownCard}>
                     <TimeInput placeholder={PLACEHOLDER} disabled />
@@ -210,7 +209,7 @@ describe('TimeInput', () => {
 
         it("passes a click on the enabled trigger to a parent's listener", async () => {
             const user = userEvent.setup();
-            const onClickCard = vi.fn();
+            const onClickCard = jest.fn();
             render(
                 <section aria-label="Card">
                     <TimeInput placeholder={PLACEHOLDER} />
@@ -227,7 +226,7 @@ describe('TimeInput', () => {
 
         it("passes a mousedown on the enabled trigger to a parent's listener", async () => {
             const user = userEvent.setup();
-            const onMouseDownCard = vi.fn();
+            const onMouseDownCard = jest.fn();
             render(
                 <section aria-label="Card">
                     <TimeInput placeholder={PLACEHOLDER} />

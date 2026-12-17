@@ -1,7 +1,6 @@
 import { ToggleGroup } from '@base-ui/react/toggle-group';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
 import { Pill } from './Pill';
 import css from './Pill.module.scss';
 
@@ -63,7 +62,7 @@ describe('Pill', () => {
 
     it('reports the new state to onPressedChange', async () => {
         const user = userEvent.setup();
-        const onPressedChange = vi.fn();
+        const onPressedChange = jest.fn();
         render(
             <Pill defaultPressed onPressedChange={onPressedChange}>
                 {LABEL}
@@ -80,7 +79,7 @@ describe('Pill', () => {
 
     it("can't be toggled while disabled", async () => {
         const user = userEvent.setup();
-        const onPressedChange = vi.fn();
+        const onPressedChange = jest.fn();
         render(
             <Pill disabled onPressedChange={onPressedChange}>
                 {LABEL}
@@ -110,7 +109,7 @@ describe('Pill', () => {
 
     it("adds its value to a ToggleGroup's value", async () => {
         const user = userEvent.setup();
-        const onValueChange = vi.fn();
+        const onValueChange = jest.fn();
         render(
             <ToggleGroup multiple defaultValue={['indoor']} onValueChange={onValueChange}>
                 <Pill value="indoor">Indoor</Pill>

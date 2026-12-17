@@ -1,5 +1,4 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
 import { ScrollBox } from './ScrollBox';
 import css from './ScrollBox.module.scss';
 

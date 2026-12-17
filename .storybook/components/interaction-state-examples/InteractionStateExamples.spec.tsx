@@ -1,5 +1,4 @@
 import { render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
 import { INTERACTION_STATES } from '../../consts/interaction-states';
 import { InteractionStateExamples } from './InteractionStateExamples';
 

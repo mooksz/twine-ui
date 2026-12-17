@@ -1,6 +1,5 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
 import { dictionary } from '@/dictionary/dictionary';
 import { Drawer } from './Drawer';
 import css from './Drawer.module.scss';
@@ -159,7 +158,7 @@ describe('Drawer', () => {
 
     it('calls onOpenChangeComplete once it has closed', async () => {
         const user = userEvent.setup();
-        const onOpenChangeComplete = vi.fn();
+        const onOpenChangeComplete = jest.fn();
         render(<Drawer title={TITLE} defaultOpen onOpenChangeComplete={onOpenChangeComplete} />);
 
         const closeButton = screen.getByRole('button', { name: dictionary('drawer.close') });

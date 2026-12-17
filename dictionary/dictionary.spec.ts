@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { createDictionary } from './dictionary';
 
 // Its own messages, so the spec doesn't change with the site's copy.

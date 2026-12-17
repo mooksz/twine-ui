@@ -1,6 +1,5 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
 import { Form } from './Form';
 import { Button } from '../button/Button';
 import { FormField } from '../form-field/FormField';
@@ -70,7 +69,7 @@ describe('Form', () => {
 
     it("submits the fields' values", async () => {
         const user = userEvent.setup();
-        const handleFormSubmit = vi.fn();
+        const handleFormSubmit = jest.fn();
         render(
             <Form onFormSubmit={handleFormSubmit}>
                 <FormField label={EMAIL_LABEL} control={<Input name="email" required />} />
@@ -90,7 +89,7 @@ describe('Form', () => {
 
     it("doesn't submit while a field is invalid", async () => {
         const user = userEvent.setup();
-        const handleFormSubmit = vi.fn();
+        const handleFormSubmit = jest.fn();
         render(
             <Form onFormSubmit={handleFormSubmit}>
                 <FormField label={EMAIL_LABEL} control={<Input name="email" required />} />

@@ -1,6 +1,5 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
 import { dictionary } from '@/dictionary/dictionary';
 import { Alert } from './Alert';
 import textCss from '../text/Text.module.scss';
@@ -91,7 +90,7 @@ describe('Alert', () => {
 
     it('calls onClose when its close button is clicked', async () => {
         const user = userEvent.setup();
-        const onClose = vi.fn();
+        const onClose = jest.fn();
         render(<Alert title={TITLE} onClose={onClose} description={DESCRIPTION} />);
 
         const closeButton = screen.getByRole('button', { name: dictionary('alert.close') });

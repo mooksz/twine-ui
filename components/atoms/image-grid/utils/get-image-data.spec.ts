@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { getImageData } from './get-image-data';
 
 const STATIC_IMAGE = { src: '/images/static.jpg', width: 600, height: 900 };

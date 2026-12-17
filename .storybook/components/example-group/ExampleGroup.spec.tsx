@@ -1,5 +1,4 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
 import { ExampleGroup } from './ExampleGroup';
 import css from './ExampleGroup.module.scss';
 

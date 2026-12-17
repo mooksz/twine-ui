@@ -1,7 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef, type ComponentProps } from 'react';
-import { describe, expect, it, vi } from 'vitest';
 import { renderElement, type RenderElementProps } from './render-element';
 
 function Box(props: Readonly<RenderElementProps<'div'>>) {
@@ -123,8 +122,8 @@ describe('renderElement', () => {
 
     it('calls both event handlers', async () => {
         const user = userEvent.setup();
-        const onClickOwn = vi.fn();
-        const onClickRendered = vi.fn();
+        const onClickOwn = jest.fn();
+        const onClickRendered = jest.fn();
 
         render(
             <Box render={<button type="button" onClick={onClickRendered} />} onClick={onClickOwn}>
@@ -199,8 +198,8 @@ describe('renderElement', () => {
     });
 
     it('calls both callback refs with the element', () => {
-        const ownRef = vi.fn();
-        const renderedRef = vi.fn();
+        const ownRef = jest.fn();
+        const renderedRef = jest.fn();
 
         render(
             <ul>
@@ -217,7 +216,7 @@ describe('renderElement', () => {
     });
 
     it('calls a callback ref with null once removed', () => {
-        const ownRef = vi.fn();
+        const ownRef = jest.fn();
         const renderedRef = createRef<HTMLLIElement>();
         const { unmount } = render(
             <ul>
@@ -233,8 +232,8 @@ describe('renderElement', () => {
     });
 
     it("calls a callback ref's own cleanup once removed", () => {
-        const cleanup = vi.fn();
-        const ownRef = vi.fn(() => cleanup);
+        const cleanup = jest.fn();
+        const ownRef = jest.fn(() => cleanup);
         const renderedRef = createRef<HTMLLIElement>();
         const { unmount } = render(
             <ul>

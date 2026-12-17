@@ -1,5 +1,4 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
 import { ImageGrid } from './ImageGrid';
 import css from './ImageGrid.module.scss';
 

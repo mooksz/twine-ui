@@ -1,7 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
-import { describe, expect, it, vi } from 'vitest';
 import type { BaseUIEvent } from '@base-ui/react/types';
 import { Textarea } from './Textarea';
 import css from './Textarea.module.scss';
@@ -186,8 +185,8 @@ describe('Textarea', () => {
 
     it('reports a change through onChange and onValueChange', async () => {
         const user = userEvent.setup();
-        const onChange = vi.fn();
-        const onValueChange = vi.fn();
+        const onChange = jest.fn();
+        const onValueChange = jest.fn();
         render(
             <FormField
                 label={LABEL}
@@ -207,7 +206,7 @@ describe('Textarea', () => {
 
     it("skips Base UI's change handling when onChange prevents it", async () => {
         const user = userEvent.setup();
-        const onValueChange = vi.fn();
+        const onValueChange = jest.fn();
         render(
             <Textarea
                 onChange={event => (event as BaseUIEvent<typeof event>).preventBaseUIHandler()}
@@ -404,8 +403,8 @@ describe('Textarea', () => {
 
     it('calls its own onFocus and onBlur', async () => {
         const user = userEvent.setup();
-        const onFocus = vi.fn();
-        const onBlur = vi.fn();
+        const onFocus = jest.fn();
+        const onBlur = jest.fn();
         render(<Textarea onFocus={onFocus} onBlur={onBlur} />);
 
         await user.tab();

@@ -1,5 +1,4 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
 import { FONT_VARIABLES } from '@/styles/fonts';
 import { SitePageStyles } from './SitePageStyles';
 import css from './SitePageStyles.module.scss';

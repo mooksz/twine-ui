@@ -1,6 +1,5 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
 import { dictionary } from '@/dictionary/dictionary';
 import { useToast, type ShowToastOptions } from '@/hooks/use-toast/use-toast';
 import { ToastProvider } from './ToastProvider';
@@ -123,7 +122,7 @@ describe('ToastProvider', () => {
 
     it('passes the other options on to the toast', async () => {
         const user = userEvent.setup();
-        const onClose = vi.fn();
+        const onClose = jest.fn();
         render(
             <ToastProvider>
                 <ShowToastButton toast={{ type: 'success', title: TITLE, onClose }} />

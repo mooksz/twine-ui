@@ -1,5 +1,4 @@
 import { render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
 import { Blockquote } from './Blockquote';
 import css from './Blockquote.module.scss';
 

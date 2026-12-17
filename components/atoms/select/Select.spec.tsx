@@ -1,6 +1,5 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it, vi } from 'vitest';
 import { dictionary } from '@/dictionary/dictionary';
 import { Select } from './Select';
 import css from './Select.module.scss';
@@ -52,13 +51,13 @@ const DUPLICATE_LABEL_OPTIONS = [
 
 describe('Select', () => {
     afterEach(() => {
-        vi.restoreAllMocks();
+        jest.restoreAllMocks();
     });
 
     describe('with a pointer', () => {
         it('opens the list and selects the clicked option', async () => {
             const user = userEvent.setup();
-            const onValueChange = vi.fn();
+            const onValueChange = jest.fn();
             render(<Select options={OPTIONS} placeholder={PLACEHOLDER} onValueChange={onValueChange} />);
 
             const trigger = screen.getByRole('combobox');
@@ -81,7 +80,7 @@ describe('Select', () => {
 
         it('stays closed when onOpenChange cancels opening', async () => {
             const user = userEvent.setup();
-            const onOpenChange = vi.fn((_open: boolean, eventDetails: { cancel: () => void }) => {
+            const onOpenChange = jest.fn((_open: boolean, eventDetails: { cancel: () => void }) => {
                 eventDetails.cancel();
             });
             render(<Select options={OPTIONS} onOpenChange={onOpenChange} />);
@@ -97,7 +96,7 @@ describe('Select', () => {
     describe('with a keyboard', () => {
         it('opens the list and selects the highlighted option', async () => {
             const user = userEvent.setup();
-            const onValueChange = vi.fn();
+            const onValueChange = jest.fn();
             render(<Select options={OPTIONS} placeholder={PLACEHOLDER} onValueChange={onValueChange} />);
 
             const trigger = screen.getByRole('combobox');
@@ -159,7 +158,7 @@ describe('Select', () => {
 
         it('selects an option from a group', async () => {
             const user = userEvent.setup();
-            const onValueChange = vi.fn();
+            const onValueChange = jest.fn();
             render(<Select options={GROUPED_OPTIONS} placeholder={PLACEHOLDER} onValueChange={onValueChange} />);
 
             const trigger = screen.getByRole('combobox');
@@ -179,7 +178,7 @@ describe('Select', () => {
     describe('with a disabled option', () => {
         it('marks the option disabled and ignores a click on it', async () => {
             const user = userEvent.setup();
-            const onValueChange = vi.fn();
+            const onValueChange = jest.fn();
             render(
                 <Select
                     options={OPTIONS_WITH_DISABLED_BANANA}
@@ -211,7 +210,7 @@ describe('Select', () => {
          */
         it('ignores Enter on the option and selects the next one', async () => {
             const user = userEvent.setup();
-            const onValueChange = vi.fn();
+            const onValueChange = jest.fn();
             render(
                 <Select
                     options={OPTIONS_WITH_DISABLED_BANANA}
@@ -343,7 +342,7 @@ describe('Select', () => {
     describe('with options that share a label', () => {
         it('selects the option that was picked', async () => {
             const user = userEvent.setup();
-            const onValueChange = vi.fn();
+            const onValueChange = jest.fn();
             render(
                 <Select options={DUPLICATE_LABEL_OPTIONS} placeholder={PLACEHOLDER} onValueChange={onValueChange} />,
             );
@@ -562,7 +561,7 @@ describe('Select', () => {
 
         it("doesn't report opening to onOpenChange", async () => {
             const user = userEvent.setup();
-            const onOpenChange = vi.fn();
+            const onOpenChange = jest.fn();
             render(<Select options={OPTIONS} defaultValue="apple" readOnly onOpenChange={onOpenChange} />);
 
             const trigger = screen.getByRole('combobox');
@@ -636,7 +635,7 @@ describe('Select', () => {
 
     it("doesn't call its onBlur when focus moves into its popup", async () => {
         const user = userEvent.setup();
-        const onBlur = vi.fn();
+        const onBlur = jest.fn();
         render(<Select options={OPTIONS} onBlur={onBlur} />);
 
         const trigger = screen.getByRole('combobox');
@@ -655,8 +654,8 @@ describe('Select', () => {
 
     it('calls its own onFocus and onBlur', async () => {
         const user = userEvent.setup();
-        const onFocus = vi.fn();
-        const onBlur = vi.fn();
+        const onFocus = jest.fn();
+        const onBlur = jest.fn();
         render(<Select options={OPTIONS} onFocus={onFocus} onBlur={onBlur} />);
 
         await user.tab();
@@ -712,7 +711,7 @@ describe('Select', () => {
 
         it('reports null to onValueChange when clicked', async () => {
             const user = userEvent.setup();
-            const onValueChange = vi.fn();
+            const onValueChange = jest.fn();
             render(<Select options={OPTIONS} defaultValue="apple" onValueChange={onValueChange} />);
 
             const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });
@@ -724,7 +723,7 @@ describe('Select', () => {
 
         it('reports an empty list to onValueChange when clicked with multiple', async () => {
             const user = userEvent.setup();
-            const onValueChange = vi.fn();
+            const onValueChange = jest.fn();
             render(<Select multiple options={OPTIONS} defaultValue={['apple']} onValueChange={onValueChange} />);
 
             const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });
@@ -747,7 +746,7 @@ describe('Select', () => {
 
         it('reports null for a controlled value when clicked', async () => {
             const user = userEvent.setup();
-            const onValueChange = vi.fn();
+            const onValueChange = jest.fn();
             render(<Select options={OPTIONS} value="apple" onValueChange={onValueChange} />);
 
             const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });
@@ -797,7 +796,7 @@ describe('Select', () => {
     describe('in a clickable parent', () => {
         it("doesn't pass a click on the disabled control to a parent's listener", async () => {
             const user = userEvent.setup();
-            const onClickCard = vi.fn();
+            const onClickCard = jest.fn();
             render(
                 <section aria-label="Card">
                     <Select options={OPTIONS} disabled />
@@ -815,7 +814,7 @@ describe('Select', () => {
 
         it("doesn't pass a mousedown on the disabled control to a parent's listener", async () => {
             const user = userEvent.setup();
-            const onMouseDownCard = vi.fn();
+            const onMouseDownCard = jest.fn();
             render(
                 <section aria-label="Card">
                     <Select options={OPTIONS} disabled />
@@ -833,7 +832,7 @@ describe('Select', () => {
 
         it("passes a pointerdown on the disabled control to a parent's listener, like a native disabled button", async () => {
             const user = userEvent.setup();
-            const onPointerDownCard = vi.fn();
+            const onPointerDownCard = jest.fn();
             render(
                 <section aria-label="Card">
                     <Select options={OPTIONS} disabled />
@@ -851,7 +850,7 @@ describe('Select', () => {
 
         it("doesn't pass a click on the disabled control to a parent's onClick", async () => {
             const user = userEvent.setup();
-            const onClickCard = vi.fn();
+            const onClickCard = jest.fn();
             render(
                 <div role="presentation" onClick={onClickCard}>
                     <Select options={OPTIONS} disabled />
@@ -867,7 +866,7 @@ describe('Select', () => {
 
         it("doesn't pass a mousedown on the disabled control to a parent's onMouseDown", async () => {
             const user = userEvent.setup();
-            const onMouseDownCard = vi.fn();
+            const onMouseDownCard = jest.fn();
             render(
                 <div role="presentation" onMouseDown={onMouseDownCard}>
                     <Select options={OPTIONS} disabled />
@@ -883,7 +882,7 @@ describe('Select', () => {
 
         it("passes a click on the enabled trigger to a parent's listener", async () => {
             const user = userEvent.setup();
-            const onClickCard = vi.fn();
+            const onClickCard = jest.fn();
             render(
                 <section aria-label="Card">
                     <Select options={OPTIONS} />
@@ -900,7 +899,7 @@ describe('Select', () => {
 
         it("passes a mousedown on the enabled trigger to a parent's listener", async () => {
             const user = userEvent.setup();
-            const onMouseDownCard = vi.fn();
+            const onMouseDownCard = jest.fn();
             render(
                 <section aria-label="Card">
                     <Select options={OPTIONS} />

@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { toMinutes } from './to-minutes';
 
 describe('toMinutes', () => {

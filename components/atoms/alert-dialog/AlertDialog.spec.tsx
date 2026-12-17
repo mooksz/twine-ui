@@ -1,7 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ReactNode } from 'react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { DialogSize } from '@/types/dialog';
 import { AlertDialog } from './AlertDialog';
 import css from './AlertDialog.module.scss';
@@ -27,7 +26,7 @@ async function openAlertDialog(options: OpenAlertDialogOptions = {}) {
         size,
         description,
         children,
-        onConfirm = vi.fn(),
+        onConfirm = jest.fn(),
         confirmLoading,
         confirmLoadingLabel,
         confirmDisabled,
@@ -59,13 +58,13 @@ async function openAlertDialog(options: OpenAlertDialogOptions = {}) {
 }
 
 function fakeOverflowingContent() {
-    vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockReturnValue(1000);
-    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(500);
+    jest.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockReturnValue(1000);
+    jest.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(500);
 }
 
 describe('AlertDialog', () => {
     afterEach(() => {
-        vi.restoreAllMocks();
+        jest.restoreAllMocks();
     });
 
     it('opens from its trigger as an alert dialog named by its title', async () => {
@@ -156,7 +155,7 @@ describe('AlertDialog', () => {
     });
 
     it('does not confirm when closed with Escape', async () => {
-        const onConfirm = vi.fn();
+        const onConfirm = jest.fn();
         const { user } = await openAlertDialog({ onConfirm });
 
         await user.keyboard('{Escape}');
@@ -177,7 +176,7 @@ describe('AlertDialog', () => {
     });
 
     it('does not confirm when closed with its cancel button', async () => {
-        const onConfirm = vi.fn();
+        const onConfirm = jest.fn();
         const { user } = await openAlertDialog({ onConfirm });
 
         const cancelButton = screen.getByRole('button', { name: CANCEL });
@@ -188,7 +187,7 @@ describe('AlertDialog', () => {
     });
 
     it('calls onConfirm when its confirm button is clicked', async () => {
-        const onConfirm = vi.fn();
+        const onConfirm = jest.fn();
         const { user } = await openAlertDialog({ onConfirm });
 
         const confirmButton = screen.getByRole('button', { name: CONFIRM });
@@ -274,7 +273,7 @@ describe('AlertDialog', () => {
     });
 
     it('calls onOpenChange with false when its confirm button is clicked while controlled', async () => {
-        const onOpenChange = vi.fn();
+        const onOpenChange = jest.fn();
         const user = userEvent.setup();
         render(
             <AlertDialog
@@ -284,7 +283,7 @@ describe('AlertDialog', () => {
                 title={TITLE}
                 cancelLabel={CANCEL}
                 confirmLabel={CONFIRM}
-                onConfirm={vi.fn()}
+                onConfirm={jest.fn()}
             />,
         );
 
@@ -296,7 +295,7 @@ describe('AlertDialog', () => {
     });
 
     it('calls onOpenChangeComplete once it has closed', async () => {
-        const onOpenChangeComplete = vi.fn();
+        const onOpenChangeComplete = jest.fn();
         const user = userEvent.setup();
         render(
             <AlertDialog
@@ -306,7 +305,7 @@ describe('AlertDialog', () => {
                 title={TITLE}
                 cancelLabel={CANCEL}
                 confirmLabel={CONFIRM}
-                onConfirm={vi.fn()}
+                onConfirm={jest.fn()}
             />,
         );
 

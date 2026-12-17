@@ -1,24 +1,24 @@
 import { render, screen } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { dictionary } from '@/dictionary/dictionary';
 import { Pagination } from './Pagination';
 import css from './pagination-content/PaginationContent.module.scss';
 
-const navigation = vi.hoisted(() => ({ pathname: '/products', search: '' }));
+const navigation = { pathname: '/products', search: '' };
 
-vi.mock('next/navigation', () => ({
+jest.mock('next/navigation', () => ({
+    __esModule: true,
     usePathname: () => navigation.pathname,
     useSearchParams: () => new URLSearchParams(navigation.search),
 }));
 
 describe('Pagination', () => {
     beforeEach(() => {
-        vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://example.com');
+        jest.replaceProperty(process, 'env', { ...process.env, NEXT_PUBLIC_SITE_URL: 'https://example.com' });
         navigation.search = '';
     });
 
     afterEach(() => {
-        vi.unstubAllEnvs();
+        jest.restoreAllMocks();
     });
 
     it('is a navigation landmark named by the dictionary', () => {

@@ -1,6 +1,5 @@
 import { Select as BaseSelect } from '@base-ui/react/select';
 import { render, screen, within } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { GroupOptions, Option } from '../types/options';
 import { GroupedOptions } from './GroupedOptions';
 
@@ -51,7 +50,7 @@ function Select(props: Readonly<SelectProps>) {
 
 describe('GroupedOptions', () => {
     afterEach(() => {
-        vi.restoreAllMocks();
+        jest.restoreAllMocks();
     });
 
     it("puts each group's options under its label", async () => {
@@ -79,7 +78,7 @@ describe('GroupedOptions', () => {
     });
 
     it('renders groups that share a label without a key clash', async () => {
-        const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+        const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
         render(
             <Select
                 groups={[

@@ -1,5 +1,4 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
 import { PageBox } from './PageBox';
 import css from './PageBox.module.scss';
 

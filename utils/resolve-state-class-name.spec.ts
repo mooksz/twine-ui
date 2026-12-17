@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { resolveStateClassName } from './resolve-state-class-name';
 
 type State = { pressed: boolean };

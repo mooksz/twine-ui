@@ -1,6 +1,5 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
 import { Form } from '@/components/atoms/form/Form';
 import { OptionCardGroup } from './OptionCardGroup';
 import labelCss from '@/components/atoms/label/Label.module.scss';
@@ -47,7 +46,7 @@ describe('OptionCardGroup', () => {
 
     it('submits the checked values under its name', async () => {
         const user = userEvent.setup();
-        const onFormSubmit = vi.fn();
+        const onFormSubmit = jest.fn();
         render(
             <Form onFormSubmit={onFormSubmit}>
                 <OptionCardGroup legend={LEGEND} name="extras" options={OPTIONS} />

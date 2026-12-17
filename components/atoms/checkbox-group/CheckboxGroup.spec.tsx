@@ -1,7 +1,6 @@
 import { Field } from '@base-ui/react/field';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
 import { CheckboxGroup } from './CheckboxGroup';
 import css from './CheckboxGroup.module.scss';
 import { Form } from '../form/Form';
@@ -39,7 +38,7 @@ describe('CheckboxGroup', () => {
 
     it('submits its Form with no option checked', async () => {
         const user = userEvent.setup();
-        const onFormSubmit = vi.fn();
+        const onFormSubmit = jest.fn();
         render(
             <Form onFormSubmit={onFormSubmit}>
                 <CheckboxGroup legend={LEGEND} name="extras" options={OPTIONS} />
@@ -88,7 +87,7 @@ describe('CheckboxGroup', () => {
 
     it('reports the checked values to onValueChange', async () => {
         const user = userEvent.setup();
-        const onValueChange = vi.fn();
+        const onValueChange = jest.fn();
         render(<CheckboxGroup legend={LEGEND} options={OPTIONS} onValueChange={onValueChange} />);
 
         const giftWrapCheckbox = screen.getByRole('checkbox', { name: 'Gift wrap' });
@@ -102,7 +101,7 @@ describe('CheckboxGroup', () => {
 
     it('submits the checked values under its name in a Form', async () => {
         const user = userEvent.setup();
-        const onFormSubmit = vi.fn();
+        const onFormSubmit = jest.fn();
         render(
             <Form onFormSubmit={onFormSubmit}>
                 <CheckboxGroup legend={LEGEND} name="extras" options={OPTIONS} defaultValue={['card']} />

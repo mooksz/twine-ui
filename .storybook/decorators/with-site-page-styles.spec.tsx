@@ -1,6 +1,5 @@
 import { render, screen } from '@testing-library/react';
 import type { StoryContext } from '@storybook/nextjs';
-import { describe, expect, it } from 'vitest';
 import css from '../components/site-page-styles/SitePageStyles.module.scss';
 import { withSitePageStyles } from './with-site-page-styles';
 

@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { getMasonryRowSpan } from './get-masonry-row-span';
 
 describe('getMasonryRowSpan', () => {

@@ -1,5 +1,4 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
 import { StoryExplanation } from './StoryExplanation';
 import css from './StoryExplanation.module.scss';
 

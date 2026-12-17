@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { toIsoDate } from './to-iso-date';
 
 describe('toIsoDate', () => {

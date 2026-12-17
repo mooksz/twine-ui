@@ -1,14 +1,13 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { Route } from 'next';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { NavigationItem } from '@/types/navigation';
 import { DesktopNavigation } from './DesktopNavigation';
 import css from './DesktopNavigation.module.scss';
 
-const navigation = vi.hoisted(() => ({ pathname: '/' }));
+const navigation = { pathname: '/' };
 
-vi.mock('next/navigation', () => ({ usePathname: () => navigation.pathname }));
+jest.mock('next/navigation', () => ({ __esModule: true, usePathname: () => navigation.pathname }));
 
 const ITEMS: NavigationItem[] = [
     {
@@ -26,11 +25,11 @@ const ITEMS: NavigationItem[] = [
 describe('DesktopNavigation', () => {
     beforeEach(() => {
         navigation.pathname = '/';
-        vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://example.com');
+        jest.replaceProperty(process, 'env', { ...process.env, NEXT_PUBLIC_SITE_URL: 'https://example.com' });
     });
 
     afterEach(() => {
-        vi.unstubAllEnvs();
+        jest.restoreAllMocks();
     });
 
     it('is a navigation landmark named by its label, with a link per item', () => {

@@ -1,13 +1,12 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { isExternalLink } from './is-external-link';
 
 describe('isExternalLink', () => {
     beforeEach(() => {
-        vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://example.com');
+        jest.replaceProperty(process, 'env', { ...process.env, NEXT_PUBLIC_SITE_URL: 'https://example.com' });
     });
 
     afterEach(() => {
-        vi.unstubAllEnvs();
+        jest.restoreAllMocks();
     });
 
     it('treats an absolute URL to our own site as internal', () => {
@@ -26,7 +25,7 @@ describe('isExternalLink', () => {
     );
 
     it('treats our own URL as internal when the site URL is the www one', () => {
-        vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://www.example.com');
+        jest.replaceProperty(process, 'env', { ...process.env, NEXT_PUBLIC_SITE_URL: 'https://www.example.com' });
 
         expect(isExternalLink('https://example.com/contact')).toBe(false);
     });
@@ -48,19 +47,19 @@ describe('isExternalLink', () => {
     });
 
     it('treats an absolute URL to the test site as internal on the test site', () => {
-        vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://test.example.com');
+        jest.replaceProperty(process, 'env', { ...process.env, NEXT_PUBLIC_SITE_URL: 'https://test.example.com' });
 
         expect(isExternalLink('https://test.example.com/contact')).toBe(false);
     });
 
     it('treats an absolute URL to production as external on the test site', () => {
-        vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://test.example.com');
+        jest.replaceProperty(process, 'env', { ...process.env, NEXT_PUBLIC_SITE_URL: 'https://test.example.com' });
 
         expect(isExternalLink('https://example.com/contact')).toBe(true);
     });
 
     it('names the missing variable when the site URL is not set', () => {
-        vi.stubEnv('NEXT_PUBLIC_SITE_URL', undefined);
+        jest.replaceProperty(process, 'env', { ...process.env, NEXT_PUBLIC_SITE_URL: undefined });
 
         expect(() => isExternalLink('/about')).toThrow('NEXT_PUBLIC_SITE_URL is not set');
     });
@@ -70,7 +69,7 @@ describe('isExternalLink', () => {
     });
 
     it('names the variable when the site URL is not a valid URL', () => {
-        vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'example.com');
+        jest.replaceProperty(process, 'env', { ...process.env, NEXT_PUBLIC_SITE_URL: 'example.com' });
 
         expect(() => isExternalLink('/about')).toThrow('NEXT_PUBLIC_SITE_URL "example.com" is not a valid URL');
     });

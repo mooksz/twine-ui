@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { parseUrl } from './parse-url';
 
 describe('parseUrl', () => {

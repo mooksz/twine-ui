@@ -1,5 +1,4 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
 import { Rating } from './Rating';
 import css from './Rating.module.scss';
 

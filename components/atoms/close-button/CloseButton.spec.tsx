@@ -1,6 +1,5 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
 import { dictionary } from '@/dictionary/dictionary';
 import { CloseButton } from './CloseButton';
 import css from './CloseButton.module.scss';
@@ -16,7 +15,7 @@ describe('CloseButton', () => {
 
     it('calls onClick when clicked', async () => {
         const user = userEvent.setup();
-        const onClick = vi.fn();
+        const onClick = jest.fn();
         render(<CloseButton onClick={onClick} />);
 
         const closeButton = screen.getByRole('button', { name: dictionary('closeButton.label') });

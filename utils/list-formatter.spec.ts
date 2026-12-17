@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { listFormatter } from './list-formatter';
 
 describe('listFormatter', () => {

@@ -1,5 +1,4 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
 import { EmailInput } from './EmailInput';
 import inputCss from '../input/Input.module.scss';
 

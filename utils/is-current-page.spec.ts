@@ -1,5 +1,4 @@
 import type { Route } from 'next';
-import { describe, expect, it } from 'vitest';
 import type { NavigationGroup } from '@/types/navigation';
 import { isCurrentPage } from './is-current-page';
 

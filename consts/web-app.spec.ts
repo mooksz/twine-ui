@@ -1,10 +1,10 @@
-// @vitest-environment node
+/** @jest-environment node */
+import { pathToFileURL } from 'node:url';
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
 import { WEB_APP } from './web-app';
 
-const themeCss = readFileSync(new URL('../styles/theme.css', import.meta.url), 'utf8');
-const variablesCss = readFileSync(new URL('../styles/variables.css', import.meta.url), 'utf8');
+const themeCss = readFileSync(new URL('../styles/theme.css', pathToFileURL(__filename).href), 'utf8');
+const variablesCss = readFileSync(new URL('../styles/variables.css', pathToFileURL(__filename).href), 'utf8');
 
 /**
  * Follows a semantic token in theme.css (`--clr-background: var(--clr-…)`)

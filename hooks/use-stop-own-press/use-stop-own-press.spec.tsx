@@ -1,6 +1,5 @@
 import { render, renderHook, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
 import { useStopOwnPress } from './use-stop-own-press';
 
 function Wrapper() {
@@ -17,7 +16,7 @@ function Wrapper() {
 describe('useStopOwnPress', () => {
     it.each(['mousedown', 'click'])("doesn't pass a %s on the element itself to a parent", async eventName => {
         const user = userEvent.setup();
-        const onPressCard = vi.fn();
+        const onPressCard = jest.fn();
         render(
             <section aria-label="Card">
                 <Wrapper />
@@ -34,7 +33,7 @@ describe('useStopOwnPress', () => {
 
     it.each(['mousedown', 'click'])('passes a %s on a child to a parent', async eventName => {
         const user = userEvent.setup();
-        const onPressCard = vi.fn();
+        const onPressCard = jest.fn();
         render(
             <section aria-label="Card">
                 <Wrapper />
@@ -51,7 +50,7 @@ describe('useStopOwnPress', () => {
 
     it('passes a pointerdown on the element itself to a parent, like a native disabled button', async () => {
         const user = userEvent.setup();
-        const onPointerDownCard = vi.fn();
+        const onPointerDownCard = jest.fn();
         render(
             <section aria-label="Card">
                 <Wrapper />

@@ -1,7 +1,6 @@
 import { Input as BaseInput } from '@base-ui/react/input';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
 import { Input } from './Input';
 import css from './Input.module.scss';
 
@@ -79,8 +78,8 @@ describe('Input', () => {
 
         it('reports a change through onChange and onValueChange', async () => {
             const user = userEvent.setup();
-            const onChange = vi.fn();
-            const onValueChange = vi.fn();
+            const onChange = jest.fn();
+            const onValueChange = jest.fn();
             render(<Input aria-label={LABEL} onChange={onChange} onValueChange={onValueChange} />);
 
             const input = screen.getByRole('textbox', { name: LABEL });
@@ -187,8 +186,8 @@ describe('Input', () => {
 
     it('calls its own onFocus and onBlur', async () => {
         const user = userEvent.setup();
-        const onFocus = vi.fn();
-        const onBlur = vi.fn();
+        const onFocus = jest.fn();
+        const onBlur = jest.fn();
         render(<Input onFocus={onFocus} onBlur={onBlur} />);
 
         await user.tab();

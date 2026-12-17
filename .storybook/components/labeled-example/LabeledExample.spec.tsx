@@ -1,5 +1,4 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
 import { LabeledExample } from './LabeledExample';
 import css from '../form-control-wrapper/FormControlWrapper.module.scss';
 

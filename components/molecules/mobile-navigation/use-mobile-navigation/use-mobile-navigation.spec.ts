@@ -1,11 +1,10 @@
 import { act, renderHook } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useMobileNavigation } from './use-mobile-navigation';
 
-const navigation = vi.hoisted(() => ({ pathname: '/' }));
+const navigation = { pathname: '/' };
 
-vi.mock('next/navigation', () => ({ usePathname: () => navigation.pathname }));
+jest.mock('next/navigation', () => ({ __esModule: true, usePathname: () => navigation.pathname }));
 
 function appendElement(tagName: string) {
     const element = document.createElement(tagName);
@@ -53,7 +52,7 @@ describe('useMobileNavigation', () => {
     });
 
     it('reports setOpen to onOpenChange', () => {
-        const onOpenChange = vi.fn();
+        const onOpenChange = jest.fn();
         const { result } = renderHook(() => useMobileNavigation({ onOpenChange }));
 
         act(() => result.current.setOpen(true));
@@ -168,7 +167,7 @@ describe('useMobileNavigation', () => {
     });
 
     it('stays closed when the current page changes while closed', () => {
-        const onOpenChange = vi.fn();
+        const onOpenChange = jest.fn();
         const { rerender } = renderHook(() => useMobileNavigation({ onOpenChange }));
 
         navigation.pathname = '/other';
@@ -178,7 +177,7 @@ describe('useMobileNavigation', () => {
     });
 
     it('reports true to onOpenChange when mounted open', () => {
-        const onOpenChange = vi.fn();
+        const onOpenChange = jest.fn();
         renderHook(() => useMobileNavigation({ open: true, onOpenChange }));
 
         expect(onOpenChange).toHaveBeenCalledTimes(1);
@@ -186,7 +185,7 @@ describe('useMobileNavigation', () => {
     });
 
     it('reports false to onOpenChange when removed while open', () => {
-        const onOpenChange = vi.fn();
+        const onOpenChange = jest.fn();
         const { unmount } = renderHook(() => useMobileNavigation({ open: true, onOpenChange }));
 
         unmount();

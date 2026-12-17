@@ -2,7 +2,6 @@ import { CheckboxGroup } from '@base-ui/react/checkbox-group';
 import { Field } from '@base-ui/react/field';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
 import { CheckboxItem } from './CheckboxItem';
 import css from './CheckboxItem.module.scss';
 
@@ -70,7 +69,7 @@ describe('CheckboxItem', () => {
 
     it('reports its value to the checkbox group around it', async () => {
         const user = userEvent.setup();
-        const onValueChange = vi.fn();
+        const onValueChange = jest.fn();
         render(
             <Field.Root>
                 <CheckboxGroup onValueChange={onValueChange}>

@@ -9,14 +9,13 @@ import nextJest from 'next/jest.js';
 const createJestConfig = nextJest({ dir: './' });
 
 /**
- * Runs the Jest copy of every spec (`*.jest.spec.{ts,tsx}`), generated from
- * its Vitest original by `pnpm jest:sync`. Mirrors `vitest.config.ts`: the
- * same environment, setup and 100% coverage threshold.
+ * Runs every spec in jsdom with jest-dom's matchers, and fails below 100%
+ * coverage.
  */
 const config: Config = {
     testEnvironment: '<rootDir>/jest.environment.ts',
     setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
-    testMatch: ['<rootDir>/**/*.jest.spec.{ts,tsx}'],
+    testMatch: ['<rootDir>/**/*.spec.{ts,tsx}'],
     testPathIgnorePatterns: ['/node_modules/', '<rootDir>/.next/'],
     // A run that finds no specs, e.g. in a new project, passes instead of failing.
     passWithNoTests: true,
@@ -32,7 +31,6 @@ const config: Config = {
         '!**/*.spec.{ts,tsx}',
         '!**/*.stories.tsx',
         '!*.config.{ts,mjs,js}',
-        '!vitest.setup.ts',
         '!jest.setup.ts',
         '!jest.environment.ts',
         '!.storybook/main.ts',

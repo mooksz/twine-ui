@@ -1,7 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { cloneElement, type ComponentProps, type FormEvent, type ReactElement } from 'react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
 import { FormField } from './FormField';
 import css from './FormField.module.scss';
 import { Form } from '../form/Form';
@@ -154,7 +153,7 @@ const JUNE_15_2030 = new Date(2030, 5, 15);
 
 describe('FormField', () => {
     afterEach(() => {
-        vi.restoreAllMocks();
+        jest.restoreAllMocks();
     });
 
     describe.each(CONTROLS)('with a $name', ({ control, optionalControl, value, role }) => {
@@ -290,7 +289,7 @@ describe('FormField', () => {
 
         it('blocks the submit and is marked invalid while required and empty', async () => {
             const user = userEvent.setup();
-            const onSubmit = vi.fn((event: FormEvent) => event.preventDefault());
+            const onSubmit = jest.fn((event: FormEvent) => event.preventDefault());
             render(
                 <Form onSubmit={onSubmit}>
                     <FormField label={LABEL} control={control} />
@@ -308,7 +307,7 @@ describe('FormField', () => {
 
         it("doesn't block the submit while required and empty in a disabled field", async () => {
             const user = userEvent.setup();
-            const onSubmit = vi.fn((event: FormEvent) => event.preventDefault());
+            const onSubmit = jest.fn((event: FormEvent) => event.preventDefault());
             render(
                 <Form onSubmit={onSubmit}>
                     <FormField label={LABEL} disabled control={control} />
@@ -386,8 +385,8 @@ describe('FormField', () => {
 
         it("calls the control's own onFocus and onBlur and still marks it touched", async () => {
             const user = userEvent.setup();
-            const onFocus = vi.fn();
-            const onBlur = vi.fn();
+            const onFocus = jest.fn();
+            const onBlur = jest.fn();
             render(<FormField label={LABEL} control={cloneElement(control, { onFocus, onBlur })} />);
 
             const controlByRole = screen.getByRole(role);
@@ -441,7 +440,7 @@ describe('FormField', () => {
         { name: 'a custom component', control: <TestInput /> },
     ])('throws for $name as the control', ({ control }) => {
         // React logs the error it rethrows; keep the test output clean.
-        vi.spyOn(console, 'error').mockImplementation(() => {});
+        jest.spyOn(console, 'error').mockImplementation(() => {});
 
         const renderField = () => render(<FormField label={LABEL} control={control} />);
 
@@ -452,7 +451,7 @@ describe('FormField', () => {
 
     it('throws for a Checkbox as the control', () => {
         // React logs the error it rethrows; keep the test output clean.
-        vi.spyOn(console, 'error').mockImplementation(() => {});
+        jest.spyOn(console, 'error').mockImplementation(() => {});
 
         const renderField = () => render(<FormField label={LABEL} control={<Checkbox label={LABEL} />} />);
 
@@ -833,7 +832,7 @@ describe('FormField', () => {
         });
 
         it("still calls the control's own onErrorChange", () => {
-            const onErrorChange = vi.fn();
+            const onErrorChange = jest.fn();
             render(
                 <FormField
                     label={LABEL}
@@ -875,7 +874,7 @@ describe('FormField', () => {
 
         it('blocks the submit of its Form', async () => {
             const user = userEvent.setup();
-            const onFormSubmit = vi.fn();
+            const onFormSubmit = jest.fn();
             render(
                 <Form onFormSubmit={onFormSubmit}>
                     <FormField

@@ -1,6 +1,5 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
 import { Tabs } from './Tabs';
 
 const TABS = [
@@ -55,7 +54,7 @@ describe('Tabs', () => {
 
     it('calls onValueChange with the value of the selected tab', async () => {
         const user = userEvent.setup();
-        const onValueChange = vi.fn();
+        const onValueChange = jest.fn();
         render(<Tabs tabs={TABS} value="overview" onValueChange={onValueChange} />);
 
         const reviewsTab = screen.getByRole('tab', { name: 'Reviews' });

@@ -1,13 +1,12 @@
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { dictionary } from '@/dictionary/dictionary';
 import { LayoutProvider } from '@/providers/layout-provider/LayoutProvider';
 import { MainNavigation } from '../main-navigation/MainNavigation';
 import { Header } from './Header';
 import css from './Header.module.scss';
 
-vi.mock('next/navigation', () => ({ usePathname: () => '/' }));
+jest.mock('next/navigation', () => ({ __esModule: true, usePathname: () => '/' }));
 
 function scrollPageTo(scrollY: number) {
     Object.defineProperty(window, 'scrollY', { value: scrollY, configurable: true });

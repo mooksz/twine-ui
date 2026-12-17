@@ -1,6 +1,5 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it, vi } from 'vitest';
 import { dictionary } from '@/dictionary/dictionary';
 import headingCss from '../heading/Heading.module.scss';
 import { Dialog } from './Dialog';
@@ -12,13 +11,13 @@ const CANCEL = 'Cancel';
 const CONFIRM = 'Skip';
 
 function fakeOverflowingContent() {
-    vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockReturnValue(1000);
-    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(500);
+    jest.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockReturnValue(1000);
+    jest.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(500);
 }
 
 describe('Dialog', () => {
     afterEach(() => {
-        vi.restoreAllMocks();
+        jest.restoreAllMocks();
     });
 
     it('opens from its trigger, named by its title', async () => {
@@ -159,7 +158,7 @@ describe('Dialog', () => {
 
     it('calls onOpenChangeComplete once it has closed', async () => {
         const user = userEvent.setup();
-        const onOpenChangeComplete = vi.fn();
+        const onOpenChangeComplete = jest.fn();
         render(<Dialog title={TITLE} defaultOpen onOpenChangeComplete={onOpenChangeComplete} />);
 
         const closeButton = screen.getByRole('button', { name: dictionary('dialog.close') });

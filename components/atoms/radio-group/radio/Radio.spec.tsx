@@ -2,7 +2,6 @@ import { Field } from '@base-ui/react/field';
 import { RadioGroup } from '@base-ui/react/radio-group';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
 import { Radio } from './Radio';
 
 const LABEL = 'Express';

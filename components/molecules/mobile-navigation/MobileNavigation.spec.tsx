@@ -2,16 +2,15 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { Route } from 'next';
 import { useRef } from 'react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { dictionary } from '@/dictionary/dictionary';
 import type { NavigationItem } from '@/types/navigation';
 import { LayoutContext } from '@/providers/layout-provider/layout-context';
 import { LayoutProvider } from '@/providers/layout-provider/LayoutProvider';
 import { MobileNavigation } from './MobileNavigation';
 
-const navigation = vi.hoisted(() => ({ pathname: '/' }));
+const navigation = { pathname: '/' };
 
-vi.mock('next/navigation', () => ({ usePathname: () => navigation.pathname }));
+jest.mock('next/navigation', () => ({ __esModule: true, usePathname: () => navigation.pathname }));
 
 const ITEMS: NavigationItem[] = [
     {
@@ -28,11 +27,11 @@ const ITEMS: NavigationItem[] = [
 describe('MobileNavigation', () => {
     beforeEach(() => {
         navigation.pathname = '/';
-        vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://example.com');
+        jest.replaceProperty(process, 'env', { ...process.env, NEXT_PUBLIC_SITE_URL: 'https://example.com' });
     });
 
     afterEach(() => {
-        vi.unstubAllEnvs();
+        jest.restoreAllMocks();
     });
 
     it('has a collapsed trigger named from the dictionary', () => {
@@ -175,7 +174,7 @@ describe('MobileNavigation', () => {
 
     it('reports true to onOpenChange once open', async () => {
         const user = userEvent.setup();
-        const onOpenChange = vi.fn();
+        const onOpenChange = jest.fn();
         render(<MobileNavigation label="Main" items={ITEMS} onOpenChange={onOpenChange} />, {
             wrapper: LayoutProvider,
         });
@@ -189,7 +188,7 @@ describe('MobileNavigation', () => {
 
     it('reports false to onOpenChange once closed', async () => {
         const user = userEvent.setup();
-        const onOpenChange = vi.fn();
+        const onOpenChange = jest.fn();
         render(<MobileNavigation label="Main" items={ITEMS} onOpenChange={onOpenChange} />, {
             wrapper: LayoutProvider,
         });
@@ -361,7 +360,7 @@ describe('MobileNavigation', () => {
 
     it('reports true to onOpenChange on a click while its open prop is false', async () => {
         const user = userEvent.setup();
-        const onOpenChange = vi.fn();
+        const onOpenChange = jest.fn();
         render(<MobileNavigation label="Main" items={ITEMS} open={false} onOpenChange={onOpenChange} />, {
             wrapper: LayoutProvider,
         });
@@ -374,7 +373,7 @@ describe('MobileNavigation', () => {
     });
 
     it('reports false to onOpenChange when the current page changes while its open prop is true', () => {
-        const onOpenChange = vi.fn();
+        const onOpenChange = jest.fn();
         const { rerender } = render(<MobileNavigation label="Main" items={ITEMS} open onOpenChange={onOpenChange} />, {
             wrapper: LayoutProvider,
         });
@@ -386,7 +385,7 @@ describe('MobileNavigation', () => {
     });
 
     it('reports false to onOpenChange when removed while open', () => {
-        const onOpenChange = vi.fn();
+        const onOpenChange = jest.fn();
         const { unmount } = render(
             <MobileNavigation label="Main" items={ITEMS} defaultOpen onOpenChange={onOpenChange} />,
             { wrapper: LayoutProvider },
@@ -409,7 +408,7 @@ describe('MobileNavigation', () => {
 
     it('tells LayoutProvider it opened', async () => {
         const user = userEvent.setup();
-        const setMobileNavigationOpen = vi.fn();
+        const setMobileNavigationOpen = jest.fn();
         render(
             <LayoutContext value={{ mobileNavigationOpen: false, setMobileNavigationOpen }}>
                 <MobileNavigation label="Main" items={ITEMS} />

@@ -1,4 +1,3 @@
-import { describe, expect, it } from 'vitest';
 import { splitAriaProps } from './split-aria-props';
 
 describe('splitAriaProps', () => {

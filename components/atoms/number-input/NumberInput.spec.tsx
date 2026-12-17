@@ -2,7 +2,6 @@ import { NumberField } from '@base-ui/react/number-field';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ComponentProps } from 'react';
-import { describe, expect, it, vi } from 'vitest';
 import { dictionary } from '@/dictionary/dictionary';
 import { NumberInput } from './NumberInput';
 
@@ -123,7 +122,7 @@ describe('NumberInput', () => {
 
     it('reports the new number to onValueChange', async () => {
         const user = userEvent.setup();
-        const onValueChange = vi.fn();
+        const onValueChange = jest.fn();
         renderNumberInput({ defaultValue: 4, onValueChange });
 
         const incrementButton = screen.getByRole('button', { name: dictionary('numberInput.increment') });
@@ -261,8 +260,8 @@ describe('NumberInput', () => {
 
     it('calls its own onFocus and onBlur', async () => {
         const user = userEvent.setup();
-        const onFocus = vi.fn();
-        const onBlur = vi.fn();
+        const onFocus = jest.fn();
+        const onBlur = jest.fn();
         render(<NumberInput onFocus={onFocus} onBlur={onBlur} />);
 
         await user.tab();

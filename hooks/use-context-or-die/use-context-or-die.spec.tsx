@@ -1,6 +1,5 @@
 import { renderHook } from '@testing-library/react';
 import { createContext, type ReactNode } from 'react';
-import { describe, expect, it, vi } from 'vitest';
 import { useContextOrDie } from './use-context-or-die';
 
 const ExampleContext = createContext<string | null>(null);
@@ -19,7 +18,7 @@ describe('useContextOrDie', () => {
     });
 
     it('throws outside a provider, naming the context', () => {
-        vi.spyOn(console, 'error').mockImplementation(() => {});
+        jest.spyOn(console, 'error').mockImplementation(() => {});
 
         const renderOutsideProvider = () => renderHook(() => useContextOrDie(ExampleContext));
 
@@ -27,7 +26,7 @@ describe('useContextOrDie', () => {
     });
 
     it("names a context without a displayName 'Context' in its error", () => {
-        vi.spyOn(console, 'error').mockImplementation(() => {});
+        jest.spyOn(console, 'error').mockImplementation(() => {});
 
         const renderOutsideProvider = () => renderHook(() => useContextOrDie(UnnamedContext));
 

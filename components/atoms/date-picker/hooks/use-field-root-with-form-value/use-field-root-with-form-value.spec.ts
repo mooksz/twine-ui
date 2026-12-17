@@ -1,7 +1,6 @@
 import { renderHook } from '@testing-library/react';
 import { FieldRootContext, type FieldRootContextType } from '@base-ui/react/internals/field-root-context';
 import { createElement, type ReactNode } from 'react';
-import { describe, expect, it, vi } from 'vitest';
 import { useFieldRootWithFormValue } from './use-field-root-with-form-value';
 
 const SOURCE = Symbol('control');
@@ -14,7 +13,7 @@ const REGISTRATION = {
 };
 
 function renderWithFieldRoot(formValue: string[]) {
-    const registerFieldControl = vi.fn();
+    const registerFieldControl = jest.fn();
     const fieldRootContext = { registerFieldControl, validation: VALIDATION } as unknown as FieldRootContextType;
     const wrapper = ({ children }: { children: ReactNode }) =>
         createElement(FieldRootContext, { value: fieldRootContext }, children);

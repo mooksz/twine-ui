@@ -1,5 +1,4 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
 import { HeaderPlaceholder } from './HeaderPlaceholder';
 import css from './HeaderPlaceholder.module.scss';
 
