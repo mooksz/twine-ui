@@ -33,7 +33,7 @@
 
         /* The edge of a card, popover or divider, and the focus ring */
         --clr-border: var(--clr-gray-200);
-        --clr-ring: var(--clr-blue-600);
+        --clr-ring: var(--clr-green-700);
 
         /* Control — a field, checkbox, radio, pill or secondary button */
         --clr-control-border: var(--clr-gray-500);
@@ -41,10 +41,10 @@
         --clr-control-icon: var(--clr-gray-500);
 
         /* Primary — the main call to action */
-        --clr-primary: var(--clr-blue-600);
+        --clr-primary: var(--clr-green-700);
         --clr-primary-foreground: var(--clr-white);
-        --clr-primary-hover: var(--clr-blue-700);
-        --clr-primary-soft: var(--clr-blue-50);
+        --clr-primary-hover: var(--clr-green-800);
+        --clr-primary-soft: var(--clr-green-50);
 
         /* Disabled — a control that can't be used or changed right now: disabled or read-only */
         --clr-disabled: var(--clr-gray-100);
@@ -57,8 +57,8 @@
         --clr-secondary-foreground: var(--clr-gray-950);
 
         /* Accent — badges, tags and chips */
-        --clr-accent: var(--clr-blue-100);
-        --clr-accent-foreground: var(--clr-blue-800);
+        --clr-accent: var(--clr-green-100);
+        --clr-accent-foreground: var(--clr-green-800);
 
         /* Status — functional only, never used for branding/decoration. Text on a
          solid status color is white: every status primitive reaches at least
