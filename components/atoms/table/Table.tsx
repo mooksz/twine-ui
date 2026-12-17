@@ -51,13 +51,13 @@ export function Table<Row extends TableRow>(props: Readonly<TableProps<Row>>) {
             <table className={clsx(css.table, className)} {...rest}>
                 <caption className={clsx(!showCaption && 'sr-only')}>{caption}</caption>
                 <colgroup>
-                    {columns.map(column => (
-                        <col key={column.label} style={{ width: column.width }} />
+                    {columns.map((column, columnIndex) => (
+                        <col key={columnIndex} style={{ width: column.width }} />
                     ))}
                 </colgroup>
                 <thead {...headAttributes}>
                     <tr>
-                        {columns.map(column => {
+                        {columns.map((column, columnIndex) => {
                             const {
                                 className: headerCellClassName,
                                 style,
@@ -66,7 +66,7 @@ export function Table<Row extends TableRow>(props: Readonly<TableProps<Row>>) {
 
                             return (
                                 <th
-                                    key={column.label}
+                                    key={columnIndex}
                                     scope="col"
                                     className={clsx(css['header-cell'], headerCellClassName)}
                                     style={{ minWidth: column.minWidth, ...style }}
@@ -92,9 +92,9 @@ export function Table<Row extends TableRow>(props: Readonly<TableProps<Row>>) {
                             className={clsx(css.row, resolveForRow({ value: rowClassName, row, rowIndex }))}
                             {...resolveForRow({ value: rowAttributes, row, rowIndex })}
                         >
-                            {columns.map(column => (
+                            {columns.map((column, columnIndex) => (
                                 <td
-                                    key={column.label}
+                                    key={columnIndex}
                                     className={clsx(
                                         css.cell,
                                         resolveForRow({ value: column.cellClassName, row, rowIndex }),

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs';
+import { StoryExplanation } from '@/.storybook/components/story-explanation/StoryExplanation';
 import { Table } from './Table';
 
 type Order = { id: number; number: string; customer: string; date: string; status: string; total: string };
@@ -61,11 +62,14 @@ export const WiderThanItsContainer: Story = {
             { label: 'Total', minWidth: '8rem', cellRenderer: order => order.total },
         ],
     },
-    decorators: [
-        Story => (
-            <div style={{ maxWidth: '24rem' }}>
-                <Story />
-            </div>
-        ),
-    ],
+    render: args => (
+        <>
+            <StoryExplanation>
+                The columns are wider together than a phone. Test it with the viewport menu in the toolbar (the one that
+                lists Phone, Phablet, Tablet, Laptop and Desktop): on a Phone the table scrolls sideways in its own box,
+                and the page around it doesn&apos;t.
+            </StoryExplanation>
+            <Table {...args} />
+        </>
+    ),
 };

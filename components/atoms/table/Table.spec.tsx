@@ -26,17 +26,15 @@ describe('Table', () => {
             />,
         );
 
-        const [headerRow, firstRow, secondRow] = screen.getAllByRole('row');
-        const [nameHeader, ageHeader] = within(headerRow).getAllByRole('columnheader');
-        const [firstName, firstAge] = within(firstRow).getAllByRole('cell');
-        const [secondName, secondAge] = within(secondRow).getAllByRole('cell');
+        const nameHeader = screen.getByRole('columnheader', { name: 'Name' });
+        const ageHeader = screen.getByRole('columnheader', { name: 'Age' });
+        const janeRow = screen.getByRole('row', { name: 'Jane Doe 34' });
+        const johnRow = screen.getByRole('row', { name: 'John Smith 27' });
 
-        expect(nameHeader).toHaveTextContent('Name');
-        expect(ageHeader).toHaveTextContent('Age');
-        expect(firstName).toHaveTextContent('Jane Doe');
-        expect(firstAge).toHaveTextContent('34');
-        expect(secondName).toHaveTextContent('John Smith');
-        expect(secondAge).toHaveTextContent('27');
+        expect(nameHeader).toBeInTheDocument();
+        expect(ageHeader).toBeInTheDocument();
+        expect(janeRow).toBeInTheDocument();
+        expect(johnRow).toBeInTheDocument();
     });
 
     it('hides a column label visually, keeping it for screen readers', () => {
@@ -49,8 +47,9 @@ describe('Table', () => {
         );
 
         const header = screen.getByRole('columnheader', { name: 'Name' });
+        const label = within(header).getByText('Name');
 
-        expect(within(header).getByText('Name')).toHaveClass('sr-only');
+        expect(label).toHaveClass('sr-only');
     });
 
     it('names the table by its caption, hidden visually by default', () => {
@@ -59,8 +58,9 @@ describe('Table', () => {
         );
 
         const table = screen.getByRole('table', { name: 'People' });
+        const caption = within(table).getByText('People');
 
-        expect(within(table).getByText('People')).toHaveClass('sr-only');
+        expect(caption).toHaveClass('sr-only');
     });
 
     it('shows the caption with showCaption', () => {
@@ -74,8 +74,9 @@ describe('Table', () => {
         );
 
         const table = screen.getByRole('table', { name: 'People' });
+        const caption = within(table).getByText('People');
 
-        expect(within(table).getByText('People')).not.toHaveClass('sr-only');
+        expect(caption).not.toHaveClass('sr-only');
     });
 
     it('shows one row spanning every column when there are no rows', () => {
@@ -90,11 +91,9 @@ describe('Table', () => {
             />,
         );
 
-        const [, emptyRow] = screen.getAllByRole('row');
-        const cell = within(emptyRow).getByRole('cell');
+        const emptyCell = screen.getByRole('cell', { name: dictionary('table.noResults') });
 
-        expect(cell).toHaveTextContent(dictionary('table.noResults'));
-        expect(cell).toHaveAttribute('colspan', '2');
+        expect(emptyCell).toHaveAttribute('colspan', '2');
     });
 
     it('replaces the empty message with noDataText', () => {
@@ -107,9 +106,9 @@ describe('Table', () => {
             />,
         );
 
-        const [, emptyRow] = screen.getAllByRole('row');
+        const emptyCell = screen.getByRole('cell', { name: 'Nobody here yet.' });
 
-        expect(within(emptyRow).getByRole('cell')).toHaveTextContent('Nobody here yet.');
+        expect(emptyCell).toBeInTheDocument();
     });
 
     it('passes its other props on to the table', () => {
@@ -138,7 +137,8 @@ describe('Table', () => {
             />,
         );
 
-        const [head, body] = screen.getAllByRole('rowgroup');
+        const head = screen.getByRole('row', { name: 'Name' }).parentElement;
+        const body = screen.getByRole('row', { name: 'Jane Doe' }).parentElement;
 
         expect(head).toHaveAttribute('id', 'people-head');
         expect(body).toHaveAttribute('id', 'people-body');
@@ -154,7 +154,8 @@ describe('Table', () => {
             />,
         );
 
-        const [, firstRow, secondRow] = screen.getAllByRole('row');
+        const firstRow = screen.getByRole('row', { name: 'Jane Doe' });
+        const secondRow = screen.getByRole('row', { name: 'John Smith' });
 
         expect(firstRow).toHaveAttribute('aria-describedby', 'people-help');
         expect(secondRow).toHaveAttribute('aria-describedby', 'people-help');
@@ -170,7 +171,8 @@ describe('Table', () => {
             />,
         );
 
-        const [, firstRow, secondRow] = screen.getAllByRole('row');
+        const firstRow = screen.getByRole('row', { name: 'Jane Doe' });
+        const secondRow = screen.getByRole('row', { name: 'John Smith' });
 
         expect(firstRow).toHaveAttribute('id', 'person-1-0');
         expect(secondRow).toHaveAttribute('id', 'person-2-1');
@@ -257,7 +259,8 @@ describe('Table', () => {
             />,
         );
 
-        const [, firstRow, secondRow] = screen.getAllByRole('row');
+        const firstRow = screen.getByRole('row', { name: 'Jane Doe' });
+        const secondRow = screen.getByRole('row', { name: 'John Smith' });
 
         expect(firstRow).toHaveClass(css.row, 'highlighted');
         expect(secondRow).toHaveClass(css.row, 'highlighted');
@@ -273,7 +276,8 @@ describe('Table', () => {
             />,
         );
 
-        const [, firstRow, secondRow] = screen.getAllByRole('row');
+        const firstRow = screen.getByRole('row', { name: 'Jane Doe' });
+        const secondRow = screen.getByRole('row', { name: 'John Smith' });
 
         expect(firstRow).toHaveClass('senior');
         expect(secondRow).not.toHaveClass('senior');
