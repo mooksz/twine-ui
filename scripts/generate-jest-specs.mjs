@@ -48,6 +48,46 @@ function rewriteVitestImport(source) {
 }
 
 /**
+ * `vi.stubEnv('NAME', value)` → Jest has no `stubEnv`: it replaces
+ * `process.env` with a copy holding the stubbed value, and `restoreAllMocks`
+ * puts the original back.
+ */
+function rewriteStubEnv(source) {
+    return source.replace(/vi\.stubEnv\(([^,]+), (.+)\);$/gm, (_match, name, value) => {
+        const key = /^'(\w+)'$/.exec(name)?.[1] ?? `[${name}]`;
+
+        return `jest.replaceProperty(process, 'env', { ...process.env, ${key}: ${value} });`;
+    });
+}
+
+/**
+ * Jest compiles specs to CommonJS, which reads a mocked module's default
+ * export as the whole module unless the mock is marked as an ES module. Only
+ * a factory returning an object literal is rewritten: any other `vi.mock`
+ * fails the generator rather than slip through as a plain `jest.mock`.
+ */
+function rewriteMocks(source) {
+    const rewritten = source.replace(/vi\.mock\(([^,]+), \(\) => \(\{/g, 'jest.mock($1, () => ({ __esModule: true,');
+    if (rewritten.includes('vi.mock(')) {
+        throw new Error(
+            'a vi.mock factory that returns no object literal: rewrite it in scripts/generate-jest-specs.mjs',
+        );
+    }
+
+    return rewritten;
+}
+
+/**
+ * Jest compiles specs to CommonJS, which has no `import.meta`: the file's URL
+ * comes from `__filename`.
+ */
+function rewriteImportMetaUrl(source) {
+    if (!source.includes('import.meta.url')) return source;
+
+    return `import { pathToFileURL } from 'node:url';\n${source.replaceAll('import.meta.url', 'pathToFileURL(__filename).href')}`;
+}
+
+/**
  * The rewrites from Vitest to Jest, in order. Each only changes what Jest
  * can't run as it is.
  */
@@ -60,33 +100,15 @@ const REWRITES = [
      * so a value it reads only has to exist by the time the mock is called.
      */
     [/vi\.hoisted\(\(\) => (.+)\);$/gm, '$1;'],
+    rewriteStubEnv,
     /*
-     * Jest has no `stubEnv`: it replaces `process.env` with a copy holding the
-     * stubbed value, and `restoreAllMocks` puts the original back.
+     * Also restores any spy, which Vitest's `unstubAllEnvs` leaves alone: the
+     * specs only call it in an `afterEach`, where every spy is done.
      */
-    [
-        /vi\.stubEnv\(([^,]+), (.+)\);$/gm,
-        (_match, name, value) => {
-            const key = /^'(\w+)'$/.exec(name)?.[1] ?? `[${name}]`;
-
-            return `jest.replaceProperty(process, 'env', { ...process.env, ${key}: ${value} });`;
-        },
-    ],
     [/vi\.unstubAllEnvs\(\)/g, 'jest.restoreAllMocks()'],
-    /*
-     * Jest compiles specs to CommonJS, which reads a mocked module's default
-     * export as the whole module unless the mock is marked as an ES module.
-     */
-    [/vi\.mock\(([^,]+), \(\) => \(\{/g, 'jest.mock($1, () => ({ __esModule: true,'],
+    rewriteMocks,
     [/\bvi\./g, 'jest.'],
-    /*
-     * Jest compiles specs to CommonJS, which has no `import.meta`: the file's
-     * URL comes from `__filename`.
-     */
-    source =>
-        source.includes('import.meta.url')
-            ? `import { pathToFileURL } from 'node:url';\n${source.replaceAll('import.meta.url', 'pathToFileURL(__filename).href')}`
-            : source,
+    rewriteImportMetaUrl,
 ];
 
 /**
@@ -105,10 +127,15 @@ function hoistDocblock(source) {
  */
 async function generateJestSpec(vitestPath) {
     const vitestSource = readFileSync(vitestPath, 'utf8');
-    const rewritten = REWRITES.reduce(
-        (source, rewrite) => (typeof rewrite === 'function' ? rewrite(source) : source.replace(...rewrite)),
-        vitestSource,
-    );
+    let rewritten;
+    try {
+        rewritten = REWRITES.reduce(
+            (source, rewrite) => (typeof rewrite === 'function' ? rewrite(source) : source.replace(...rewrite)),
+            vitestSource,
+        );
+    } catch (error) {
+        throw new Error(`${vitestPath}: ${error.message}`, { cause: error });
+    }
     const header = `// Generated from ${basename(vitestPath)} by \`pnpm jest:sync\`: edit that file, not this one.\n`;
     const jestSource = hoistDocblock(header + rewritten);
 
@@ -131,12 +158,12 @@ const problems = [];
 for (const vitestPath of vitestSpecs) {
     const jestPath = toJestPath(vitestPath);
     const jestSource = await generateJestSpec(vitestPath);
-    const current = existsSync(jestPath) ? readFileSync(jestPath, 'utf8') : undefined;
+    const currentJestSource = existsSync(jestPath) ? readFileSync(jestPath, 'utf8') : undefined;
 
-    if (current === jestSource) continue;
+    if (currentJestSource === jestSource) continue;
 
     if (isCheck) {
-        problems.push(`${current === undefined ? 'missing' : 'stale'}: ${jestPath}`);
+        problems.push(`${currentJestSource === undefined ? 'missing' : 'stale'}: ${jestPath}`);
         continue;
     }
 
