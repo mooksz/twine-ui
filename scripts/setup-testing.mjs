@@ -1,0 +1,458 @@
+/*
+ * Run once after forking or copying Twine UI. Every spec comes for Vitest
+ * (`Button.spec.tsx`) and as a Jest copy (`Button.jest.spec.tsx`); this keeps
+ * one runner and one spec suffix and leaves the project as if it had only ever
+ * had those: the other runner's specs, config, setup files, dependencies,
+ * scripts, CI check and docs go, the specs are renamed, and the script
+ * deletes itself.
+ *
+ *   pnpm setup:testing                                asks which runner and suffix
+ *   pnpm setup:testing --runner jest --suffix test    asks nothing
+ *
+ * Every text edit is checked before anything changes: if a file no longer
+ * holds what an edit expects, the script stops and changes nothing.
+ */
+import { execFileSync } from 'node:child_process';
+import { existsSync, globSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { stdin, stdout } from 'node:process';
+import { createInterface } from 'node:readline/promises';
+import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
+
+const RUNNERS = {
+    vitest: { name: 'Vitest', files: ['vitest.config.ts', 'vitest.setup.ts'] },
+    jest: { name: 'Jest', files: ['jest.config.ts', 'jest.setup.ts', 'jest.environment.ts'] },
+};
+
+/**
+ * The dependencies only one runner uses. Everything else (Testing Library,
+ * jest-dom, jsdom) both use.
+ */
+const RUNNER_DEPENDENCIES = {
+    vitest: ['vitest', '@vitest/coverage-v8', '@vitest/eslint-plugin', '@vitejs/plugin-react'],
+    jest: [
+        'jest',
+        '@jest/environment',
+        '@jest/environment-jsdom-abstract',
+        '@types/jest',
+        '@types/jsdom',
+        'eslint-plugin-jest',
+    ],
+};
+
+const SUFFIXES = ['spec', 'test'];
+
+/**
+ * The scripts that only exist because both runners live side by side, and
+ * this one's own.
+ */
+const SIDE_BY_SIDE_SCRIPTS = ['test:jest', 'test:jest:coverage', 'jest:sync', 'jest:check', 'setup:testing'];
+
+const JEST_SCRIPTS = { test: 'jest', 'test:watch': 'jest --watch', 'test:coverage': 'jest --coverage' };
+
+const GENERATOR = 'scripts/generate-jest-specs.mjs';
+const SELF = fileURLToPath(import.meta.url);
+
+const IGNORED_DIRECTORIES = new Set(['node_modules', '.next', 'coverage', 'storybook-static', '.git']);
+const TEXT_FILE = /\.(tsx?|mjs|js|json|mdx?|ya?ml|s?css)$/;
+const JEST_COPY = /\.jest\.spec\.(tsx?)$/;
+const VITEST_SPEC = /(?<!\.jest)\.spec\.(tsx?)$/;
+const GENERATED_HEADER = /^\/\/ Generated from .+ by `pnpm jest:sync`: edit that file, not this one\.\n/m;
+
+/**
+ * A spec file name, or a glob for them, in config and docs: `Button.spec.tsx`,
+ * `*.spec.{ts,tsx}`.
+ */
+const SPEC_SUFFIX_REFERENCE = /\.spec\.(tsx?\b|\{ts,tsx\})/g;
+
+function isIgnored(path) {
+    return path.split(/[\\/]/).some(segment => IGNORED_DIRECTORIES.has(segment));
+}
+
+/**
+ * Every file in the project, dot-directories included (a `**` glob skips
+ * them).
+ */
+function findFiles() {
+    const paths = globSync(['**/*', '.storybook/**/*', '.github/**/*'], { exclude: isIgnored });
+
+    return [...new Set(paths)].filter(path => !isIgnored(path) && statSync(path).isFile()).sort();
+}
+
+/**
+ * Asks until the answer is one of `answers`, unless the flag already gave
+ * one. Reads every answer from one line iterator, so answers piped in all
+ * arrive.
+ */
+async function ask(options) {
+    const { question, answers, flag, answerLines } = options;
+    if (flag !== undefined) {
+        if (answers.includes(flag)) return flag;
+        throw new Error(`"${flag}" isn't one of: ${answers.join(', ')}`);
+    }
+
+    for (;;) {
+        stdout.write(`${question} (${answers.join('/')}) `);
+        const { value, done } = await answerLines.next();
+        if (done) throw new Error('No answer: pass --runner and --suffix to run without questions.');
+
+        const answer = value.trim().toLowerCase();
+        if (answers.includes(answer)) return answer;
+    }
+}
+
+/**
+ * The planned changes, applied only once every one of them is known to work.
+ */
+function createPlan() {
+    const contents = new Map();
+    const deletions = new Set();
+    const renames = new Map();
+
+    function read(path) {
+        return contents.get(path) ?? readFileSync(path, 'utf8');
+    }
+
+    return {
+        contents,
+        deletions,
+        renames,
+        read,
+        write(path, source) {
+            contents.set(path, source);
+        },
+        /**
+         * Replaces text that must occur exactly once, so an edit never lands
+         * in the wrong place or silently does nothing.
+         */
+        replace(path, find, replacement) {
+            const source = read(path);
+            const count = source.split(find).length - 1;
+            if (count !== 1) {
+                throw new Error(`${path}: expected this once, found it ${count} times:\n${find}`);
+            }
+
+            contents.set(
+                path,
+                source.replace(find, () => replacement),
+            );
+        },
+        remove(path) {
+            contents.delete(path);
+            deletions.add(path);
+        },
+        rename(from, to) {
+            contents.set(to, read(from));
+            contents.delete(from);
+            renames.set(from, to);
+        },
+    };
+}
+
+function planPackageJson(plan, runner) {
+    const packageJson = JSON.parse(plan.read('package.json'));
+    for (const script of SIDE_BY_SIDE_SCRIPTS) delete packageJson.scripts[script];
+    if (runner === 'jest') Object.assign(packageJson.scripts, JEST_SCRIPTS);
+
+    plan.write('package.json', `${JSON.stringify(packageJson, null, 4)}\n`);
+}
+
+function planSideBySideConfig(plan) {
+    plan.replace(
+        '.github/workflows/ci.yml',
+        `                # jest:check fails when a Jest copy of a spec is missing or out of
+                # date (scripts/generate-jest-specs.mjs).
+                check: [typecheck, test:coverage, test:jest:coverage, jest:check, lint, knip, build]`,
+        '                check: [typecheck, test:coverage, lint, knip, build]',
+    );
+    plan.replace(
+        'lint-staged.config.mjs',
+        `    // A changed spec needs its Jest copy regenerated (\`pnpm jest:sync\`): fails the commit until it is.
+    '*.spec.{ts,tsx}': () => 'pnpm jest:check',
+`,
+        '',
+    );
+    plan.remove(GENERATOR);
+}
+
+function planVitestConfig(plan) {
+    plan.replace(
+        'vitest.config.ts',
+        "import { configDefaults, defineConfig } from 'vitest/config';",
+        "import { defineConfig } from 'vitest/config';",
+    );
+    plan.replace(
+        'vitest.config.ts',
+        `        // The Jest copies (\`*.jest.spec.*\`) run under Jest: \`pnpm test:jest\`.
+        exclude: [...configDefaults.exclude, '**/*.jest.spec.{ts,tsx}'],
+`,
+        '',
+    );
+    plan.replace(
+        'vitest.config.ts',
+        `                'jest.setup.ts',
+                'jest.environment.ts',
+`,
+        '',
+    );
+    plan.replace('eslint.config.mjs', "import jest from 'eslint-plugin-jest';\n", '');
+    plan.replace(
+        'eslint.config.mjs',
+        "'*.config.{js,mjs,ts}', 'jest.environment.ts', '.storybook/*.{ts,tsx}'",
+        "'*.config.{js,mjs,ts}', '.storybook/*.{ts,tsx}'",
+    );
+    plan.replace(
+        'eslint.config.mjs',
+        `    // The Vitest specs.
+    {
+        files: ['**/*.spec.{ts,tsx}'],
+        ignores: ['**/*.jest.spec.{ts,tsx}'],
+        plugins: { vitest },
+        rules: vitest.configs.recommended.rules,
+    },
+    // Their Jest copies (scripts/generate-jest-specs.mjs).
+    {
+        files: ['**/*.jest.spec.{ts,tsx}'],
+        plugins: { jest },
+        rules: jest.configs['flat/recommended'].rules,
+    },
+`,
+        `    // Vitest's recommended rules for specs.
+    {
+        files: ['**/*.spec.{ts,tsx}'],
+        plugins: { vitest },
+        rules: vitest.configs.recommended.rules,
+    },
+`,
+    );
+}
+
+function planJestConfig(plan) {
+    plan.replace(
+        'jest.config.ts',
+        `/**
+ * Runs the Jest copy of every spec (\`*.jest.spec.{ts,tsx}\`), generated from
+ * its Vitest original by \`pnpm jest:sync\`. Mirrors \`vitest.config.ts\`: the
+ * same environment, setup and 100% coverage threshold.
+ */`,
+        `/**
+ * Runs every spec in jsdom with jest-dom's matchers, and fails below 100%
+ * coverage.
+ */`,
+    );
+    plan.replace(
+        'jest.config.ts',
+        "testMatch: ['<rootDir>/**/*.jest.spec.{ts,tsx}'],",
+        "testMatch: ['<rootDir>/**/*.spec.{ts,tsx}'],",
+    );
+    plan.replace('jest.config.ts', "        '!vitest.setup.ts',\n", '');
+    plan.replace('eslint.config.mjs', "import vitest from '@vitest/eslint-plugin';\n", '');
+    plan.replace(
+        'eslint.config.mjs',
+        `    // The Vitest specs.
+    {
+        files: ['**/*.spec.{ts,tsx}'],
+        ignores: ['**/*.jest.spec.{ts,tsx}'],
+        plugins: { vitest },
+        rules: vitest.configs.recommended.rules,
+    },
+    // Their Jest copies (scripts/generate-jest-specs.mjs).
+    {
+        files: ['**/*.jest.spec.{ts,tsx}'],
+        plugins: { jest },
+        rules: jest.configs['flat/recommended'].rules,
+    },
+`,
+        `    // Jest's recommended rules for specs.
+    {
+        files: ['**/*.spec.{ts,tsx}'],
+        plugins: { jest },
+        rules: jest.configs['flat/recommended'].rules,
+    },
+`,
+    );
+    plan.replace('eslint.config.mjs', '// Generated by `vitest run --coverage`:', '// Generated by `jest --coverage`:');
+    plan.replace(
+        'knip.config.ts',
+        "Knip's plugins (Next.js, Vitest, Storybook,",
+        "Knip's plugins (Next.js, Jest, Storybook,",
+    );
+    plan.replace(
+        'pnpm-workspace.yaml',
+        "esbuild: true # vite's optional peer (vite is here for vitest) — still used for TS/JSX transforms post-Vite-8's move to Rolldown. Also reachable via @storybook/nextjs's webpack chain, but unused there: storybook compiles with SWC, not esbuild.",
+        "esbuild: true # reachable via @storybook/nextjs's webpack chain, but unused there: storybook compiles with SWC, not esbuild.",
+    );
+    plan.replace('docs/storybook/Testing.mdx', '[Vitest](https://vitest.dev) with', '[Jest](https://jestjs.io) with');
+    plan.replace(
+        'docs/storybook/Testing.mdx',
+        '`next/font` is mocked in `vitest.setup.ts`;',
+        '`next/font` is mocked by `next/jest`;',
+    );
+    plan.replace(
+        'docs/storybook/Testing.mdx',
+        'goes in `coverage.exclude` in `vitest.config.ts`.',
+        'goes in `collectCoverageFrom` in `jest.config.ts`, as a `!` pattern.',
+    );
+}
+
+/**
+ * Folds the kept runner's section of the style guide's Testing into Testing
+ * itself, and drops the other's.
+ */
+function planStyleGuide(plan, runner) {
+    const path = 'STYLE_GUIDE.md';
+    const { name } = RUNNERS[runner];
+    const sections =
+        /\n### If you chose Vitest\n\n(?<vitest>[\s\S]+?)\n\n### If you chose Jest\n\n(?<jest>[\s\S]+?)\n(?=\n## )/.exec(
+            plan.read(path),
+        );
+    if (!sections) throw new Error(`${path}: no "If you chose Vitest" and "If you chose Jest" sections`);
+
+    const bullets = sections.groups[runner].split('\n').filter(line => line.startsWith('- '));
+    const coverageBullet = bullets.find(line => line.startsWith("- A file that isn't meant to be tested goes in "));
+    if (!coverageBullet) throw new Error(`${path}: no "A file that isn't meant to be tested" bullet for ${name}`);
+    const coverageExcludes = coverageBullet
+        .replace("- A file that isn't meant to be tested goes in ", '')
+        .replace(/\.$/, '');
+
+    plan.replace(path, sections[0], '');
+    plan.replace(
+        path,
+        `    - [If you chose Vitest](#if-you-chose-vitest)
+    - [If you chose Jest](#if-you-chose-jest)
+`,
+        '',
+    );
+    plan.replace(
+        path,
+        '- **Vitest** or **Jest** is the test runner, whichever your project kept (see the README), with **React Testing Library** for component tests. Where the two differ, see [If you chose Vitest](#if-you-chose-vitest) and [If you chose Jest](#if-you-chose-jest).',
+        [
+            `- **${name}** is the test runner, with **React Testing Library** for component tests.`,
+            ...bullets.filter(line => line !== coverageBullet),
+        ].join('\n'),
+    );
+    plan.replace(path, "add it to the runner's coverage excludes.", `add it to ${coverageExcludes}.`);
+    plan.replace(path, '`jest.environment.ts` with Jest, ', runner === 'jest' ? '`jest.environment.ts`, ' : '');
+}
+
+function planReadme(plan, runner) {
+    const path = 'README.md';
+    const { name } = RUNNERS[runner];
+    const source = plan.read(path);
+
+    const note = /\n#### Vitest or Jest\n\n.+\n/.exec(source);
+    if (!note) throw new Error(`${path}: no "Vitest or Jest" note under What to copy`);
+    plan.replace(path, note[0], '');
+
+    const gettingStarted = /\n### Choose a test runner\n[\s\S]+?\n(?=\n## )/.exec(source);
+    if (!gettingStarted) throw new Error(`${path}: no "Choose a test runner" section in Getting started`);
+    plan.replace(path, gettingStarted[0], '');
+
+    plan.replace(path, '| Vitest or Jest + React Testing Library,', `| ${name} + React Testing Library,`);
+    plan.replace(path, '· Vitest or Jest + React Testing Library ·', `· ${name} + React Testing Library ·`);
+    plan.replace(
+        path,
+        '| Vitest or Jest, one run (`pnpm test:watch` keeps watching) |',
+        `| ${name}, one run (\`pnpm test:watch\` keeps watching) |`,
+    );
+
+    plan.replace(
+        'docs/storybook/Introduction.mdx',
+        `
+Either way, the specs come for both Vitest and Jest. Run \`pnpm setup:testing\` once, before you copy anything or change a spec: it keeps the runner your project uses and removes the other. The README's Getting started has the details.
+`,
+        '',
+    );
+}
+
+/**
+ * Deletes the other runner's specs and gives the kept ones the chosen suffix:
+ * a Jest copy also loses `.jest` and its "Generated from" line.
+ */
+function planSpecs(plan, files, options) {
+    const { runner, suffix } = options;
+    const keptSpec = runner === 'jest' ? JEST_COPY : VITEST_SPEC;
+    const droppedSpec = runner === 'jest' ? VITEST_SPEC : JEST_COPY;
+
+    // First, as a Jest copy is renamed to its Vitest original's path.
+    for (const file of files.filter(path => droppedSpec.test(path))) plan.remove(file);
+
+    for (const file of files.filter(path => keptSpec.test(path))) {
+        const source = plan.read(file);
+        const keptSource = source.replace(GENERATED_HEADER, '');
+        if (keptSource !== source) plan.write(file, keptSource);
+
+        const keptPath = file.replace(keptSpec, `.${suffix}.$1`);
+        if (keptPath !== file) plan.rename(file, keptPath);
+    }
+}
+
+/**
+ * `.spec` → `.test` in everything that names a spec or globs for them: the
+ * test config, its coverage excludes, the ESLint rules for specs, the docs.
+ */
+function planTestSuffixReferences(plan, files) {
+    const keptFiles = files
+        .filter(file => !plan.deletions.has(file) && !plan.renames.has(file))
+        .concat([...plan.renames.values()]);
+
+    for (const file of keptFiles) {
+        if (!TEXT_FILE.test(file) || file === 'pnpm-lock.yaml') continue;
+
+        const source = plan.read(file);
+        const renamed = source.replace(SPEC_SUFFIX_REFERENCE, '.test.$1');
+        if (renamed !== source) plan.write(file, renamed);
+    }
+}
+
+function applyPlan(plan) {
+    for (const from of plan.renames.keys()) rmSync(from);
+    for (const path of plan.deletions) rmSync(path, { force: true });
+    for (const [path, source] of plan.contents) writeFileSync(path, source);
+}
+
+function run(command, args) {
+    execFileSync(command, args, { stdio: 'inherit' });
+}
+
+if (!existsSync(GENERATOR)) throw new Error('Twine UI is already set up for one test runner.');
+
+const { values: flags } = parseArgs({ options: { runner: { type: 'string' }, suffix: { type: 'string' } } });
+
+const prompt = createInterface({ input: stdin });
+const answerLines = prompt[Symbol.asyncIterator]();
+const runner = await ask({
+    question: 'Which test runner do you keep?',
+    answers: Object.keys(RUNNERS),
+    flag: flags.runner,
+    answerLines,
+});
+const suffix = await ask({
+    question: 'Do specs end in .spec or .test?',
+    answers: SUFFIXES,
+    flag: flags.suffix,
+    answerLines,
+});
+prompt.close();
+const droppedRunner = runner === 'vitest' ? 'jest' : 'vitest';
+
+const files = findFiles().filter(file => file !== 'scripts/setup-testing.mjs');
+const plan = createPlan();
+
+planPackageJson(plan, runner);
+planSideBySideConfig(plan);
+if (runner === 'vitest') planVitestConfig(plan);
+if (runner === 'jest') planJestConfig(plan);
+planStyleGuide(plan, runner);
+planReadme(plan, runner);
+for (const file of RUNNERS[droppedRunner].files) plan.remove(file);
+planSpecs(plan, files, { runner, suffix });
+if (suffix === 'test') planTestSuffixReferences(plan, files);
+
+applyPlan(plan);
+run('pnpm', ['remove', ...RUNNER_DEPENDENCIES[droppedRunner]]);
+run('pnpm', ['exec', 'prettier', '--write', '--ignore-unknown', '--log-level', 'warn', ...plan.contents.keys()]);
+rmSync(SELF);
+
+console.log(`\nTwine UI now tests with ${RUNNERS[runner].name}, in *.${suffix}.{ts,tsx} files. Check it with:`);
+console.log('  pnpm typecheck && pnpm test:coverage && pnpm lint && pnpm knip');
