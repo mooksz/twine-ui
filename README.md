@@ -28,7 +28,7 @@ Twine UI is about how the components work, not how they look. The components com
 
 ## Why I made it
 
-I built Twine UI for my own projects, so I don't have to rebuild the same components and logic on top of Base UI every time. Instead, I start from a versatile, ready-to-go set of components with the most common markup, patterns and logic, and the setup around them I'd otherwise copy from my last project. It's public so anyone can use it, for free.
+I built Twine UI for my own projects, so I don't have to rebuild the same components and logic on top of Base UI every time. Instead, I start from a versatile, ready-to-go set of components with the most common markup, patterns and logic, and the setup around them I'd otherwise copy from my last project. It's public so anyone can use it, for free, under the [MIT licence](LICENSE).
 
 ## What it's written for
 
