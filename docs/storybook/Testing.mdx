@@ -1,0 +1,30 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Docs/Testing" />
+
+# Testing
+
+How the code is tested, in short. The [style guide](https://github.com/mooksz/twine-ui/blob/main/STYLE_GUIDE.md)'s Testing section has the rules in full.
+
+## Specs and stories
+
+Specs cover behaviour, stories cover the look. Neither replaces the other: a spec can't see a broken layout, and a story won't notice a broken handler.
+
+## Specs
+
+[Vitest](https://vitest.dev) with [React Testing Library](https://testing-library.com/docs/react-testing-library/intro), in jsdom. Every file with logic gets a spec next to it: `Button.spec.tsx` beside `Button.tsx`.
+
+- **Query by role or label**, into a `const`, then assert on that. ESLint rejects a query inside an `expect`.
+- **`userEvent`, not `fireEvent`**: `const user = userEvent.setup()`, and `await` every interaction. ESLint rejects a `fireEvent` import.
+- **Variants and states by class**: compare against the imported CSS module (`toHaveClass(css.primary)`).
+- **Mock only what jsdom can't run**: `next/font` is mocked in `vitest.setup.ts`; a spec that needs the router mocks `next/navigation` itself.
+
+## Coverage
+
+100% for statements, branches, functions and lines; `pnpm test:coverage` and CI fail below it. Close a gap with a spec through the public interface, or by removing unreachable code. A file that isn't meant to be tested goes in `coverage.exclude` in `vitest.config.ts`.
+
+## Scripts
+
+- `pnpm test`: one run.
+- `pnpm test:watch`: watch mode.
+- `pnpm test:coverage`: one run with coverage, as CI runs it on every PR.
