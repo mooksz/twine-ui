@@ -317,8 +317,8 @@ function planTestingPage(setup) {
     const path = 'docs/storybook/Testing.mdx';
     const isJest = runner === 'jest';
 
-    const bothRunners = /\n## Vitest or Jest: your pick\n[\s\S]+?\n(?=\n## )/.exec(plan.read(path));
-    if (!bothRunners) throw new Error(`${path}: no "Vitest or Jest: your pick" section`);
+    const bothRunners = /\n## Vitest or Jest\b.*\n[\s\S]+?\n(?=\n## )/.exec(plan.read(path));
+    if (!bothRunners) throw new Error(`${path}: no "Vitest or Jest" section`);
     plan.replace(path, bothRunners[0], '');
 
     plan.replace(
