@@ -268,7 +268,7 @@ describe('NumberInput', () => {
         await user.tab();
         await user.tab();
 
-        expect(onFocus).toHaveBeenCalledOnce();
-        expect(onBlur).toHaveBeenCalledOnce();
+        expect(onFocus).toHaveBeenCalledTimes(1);
+        expect(onBlur).toHaveBeenCalledTimes(1);
     });
 });

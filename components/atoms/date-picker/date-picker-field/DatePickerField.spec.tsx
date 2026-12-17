@@ -147,7 +147,7 @@ describe('DatePickerField', () => {
         const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });
         await user.click(clearButton);
 
-        expect(onClear).toHaveBeenCalledOnce();
+        expect(onClear).toHaveBeenCalledTimes(1);
     });
 
     it('makes room for the clear button in the trigger', () => {

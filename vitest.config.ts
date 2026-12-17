@@ -1,4 +1,4 @@
-import { defineConfig } from 'vitest/config';
+import { configDefaults, defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
@@ -13,6 +13,8 @@ export default defineConfig({
     test: {
         environment: 'jsdom',
         setupFiles: ['./vitest.setup.ts'],
+        // The Jest copies (`*.jest.spec.*`) run under Jest: `pnpm test:jest`.
+        exclude: [...configDefaults.exclude, '**/*.jest.spec.{ts,tsx}'],
         // A run that finds no specs, e.g. in a new project, passes instead of failing.
         passWithNoTests: true,
         coverage: {
@@ -22,11 +24,14 @@ export default defineConfig({
                 '**/node_modules/**',
                 '.next/**',
                 'coverage/**',
+                'storybook-static/**',
                 '**/*.d.ts',
                 '**/*.spec.{ts,tsx}',
                 '**/*.stories.tsx',
                 '*.config.{ts,mjs,js}',
                 'vitest.setup.ts',
+                'jest.setup.ts',
+                'jest.environment.ts',
                 '.storybook/main.ts',
                 '.storybook/preview.tsx',
                 '.storybook/consts/**',

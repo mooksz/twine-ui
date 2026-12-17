@@ -122,7 +122,8 @@ describe('useDatePickerMultiple', () => {
 
         act(() => result.current.dayPickerProps.onSelect?.([JUNE_10_2030] as never, JUNE_10_2030, {}, {} as never));
 
-        expect(onValueChange).toHaveBeenCalledExactlyOnceWith([JUNE_10_2030]);
+        expect(onValueChange).toHaveBeenCalledTimes(1);
+        expect(onValueChange).toHaveBeenCalledWith([JUNE_10_2030]);
     });
 
     it('reports an empty list when the calendar empties the dates', () => {
@@ -133,7 +134,8 @@ describe('useDatePickerMultiple', () => {
 
         act(() => result.current.dayPickerProps.onSelect?.(undefined as never, JUNE_10_2030, {}, {} as never));
 
-        expect(onValueChange).toHaveBeenCalledExactlyOnceWith([]);
+        expect(onValueChange).toHaveBeenCalledTimes(1);
+        expect(onValueChange).toHaveBeenCalledWith([]);
     });
 
     it('empties the chosen dates when the calendar passes no dates', () => {

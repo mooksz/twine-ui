@@ -51,7 +51,7 @@ describe('CheckboxGroup', () => {
 
         await user.click(submitButton);
 
-        expect(onFormSubmit).toHaveBeenCalledOnce();
+        expect(onFormSubmit).toHaveBeenCalledTimes(1);
     });
 
     it('is described by its error', () => {
@@ -116,7 +116,8 @@ describe('CheckboxGroup', () => {
         await user.click(giftWrapCheckbox);
         await user.click(submitButton);
 
-        expect(onFormSubmit).toHaveBeenCalledExactlyOnceWith({ extras: ['card', 'gift-wrap'] }, expect.anything());
+        expect(onFormSubmit).toHaveBeenCalledTimes(1);
+        expect(onFormSubmit).toHaveBeenCalledWith({ extras: ['card', 'gift-wrap'] }, expect.anything());
     });
 
     it("can't change a disabled option", async () => {

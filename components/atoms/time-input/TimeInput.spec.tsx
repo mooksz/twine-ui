@@ -86,7 +86,8 @@ describe('TimeInput', () => {
         const option = await screen.findByRole('option', { name: '10:30' });
         await user.click(option);
 
-        expect(onValueChange).toHaveBeenCalledExactlyOnceWith('10:30');
+        expect(onValueChange).toHaveBeenCalledTimes(1);
+        expect(onValueChange).toHaveBeenCalledWith('10:30');
     });
 
     it('submits the time under its name', () => {
@@ -172,7 +173,7 @@ describe('TimeInput', () => {
             const control = trigger.parentElement as HTMLElement;
             await user.click(control);
 
-            expect(onPointerDownCard).toHaveBeenCalledOnce();
+            expect(onPointerDownCard).toHaveBeenCalledTimes(1);
         });
 
         it("doesn't pass a click on the disabled control to a parent's onClick", async () => {
@@ -221,7 +222,7 @@ describe('TimeInput', () => {
             const trigger = screen.getByRole('combobox');
             await user.click(trigger);
 
-            expect(onClickCard).toHaveBeenCalledOnce();
+            expect(onClickCard).toHaveBeenCalledTimes(1);
         });
 
         it("passes a mousedown on the enabled trigger to a parent's listener", async () => {
@@ -238,7 +239,7 @@ describe('TimeInput', () => {
             const trigger = screen.getByRole('combobox');
             await user.click(trigger);
 
-            expect(onMouseDownCard).toHaveBeenCalledOnce();
+            expect(onMouseDownCard).toHaveBeenCalledTimes(1);
         });
     });
 

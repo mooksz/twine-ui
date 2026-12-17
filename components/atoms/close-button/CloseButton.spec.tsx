@@ -23,7 +23,7 @@ describe('CloseButton', () => {
 
         await user.click(closeButton);
 
-        expect(onClick).toHaveBeenCalledOnce();
+        expect(onClick).toHaveBeenCalledTimes(1);
     });
 
     it('passes its props on to the button', () => {

@@ -30,7 +30,7 @@ describe('ClearButton', () => {
         const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });
         await user.click(clearButton);
 
-        expect(onClick).toHaveBeenCalledOnce();
+        expect(onClick).toHaveBeenCalledTimes(1);
     });
 
     it('adds its className to its own class', () => {

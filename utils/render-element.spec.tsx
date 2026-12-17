@@ -136,8 +136,8 @@ describe('renderElement', () => {
 
         await user.click(button);
 
-        expect(onClickOwn).toHaveBeenCalledOnce();
-        expect(onClickRendered).toHaveBeenCalledOnce();
+        expect(onClickOwn).toHaveBeenCalledTimes(1);
+        expect(onClickRendered).toHaveBeenCalledTimes(1);
     });
 
     it('passes its ref on to the default tag', () => {
@@ -246,7 +246,7 @@ describe('renderElement', () => {
 
         unmount();
 
-        expect(cleanup).toHaveBeenCalledOnce();
+        expect(cleanup).toHaveBeenCalledTimes(1);
         expect(ownRef).not.toHaveBeenCalledWith(null);
     });
 });

@@ -58,7 +58,8 @@ describe('useMobileNavigation', () => {
 
         act(() => result.current.setOpen(true));
 
-        expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(true);
+        expect(onOpenChange).toHaveBeenCalledTimes(1);
+        expect(onOpenChange).toHaveBeenCalledWith(true);
     });
 
     it('follows its open prop over setOpen', () => {
@@ -180,7 +181,8 @@ describe('useMobileNavigation', () => {
         const onOpenChange = vi.fn();
         renderHook(() => useMobileNavigation({ open: true, onOpenChange }));
 
-        expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(true);
+        expect(onOpenChange).toHaveBeenCalledTimes(1);
+        expect(onOpenChange).toHaveBeenCalledWith(true);
     });
 
     it('reports false to onOpenChange when removed while open', () => {

@@ -138,6 +138,6 @@ describe('ToastProvider', () => {
 
         await user.click(closeButton);
 
-        expect(onClose).toHaveBeenCalledOnce();
+        expect(onClose).toHaveBeenCalledTimes(1);
     });
 });

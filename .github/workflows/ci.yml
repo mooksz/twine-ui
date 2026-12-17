@@ -25,7 +25,9 @@ jobs:
             # Report every failing check, not just the first.
             fail-fast: false
             matrix:
-                check: [typecheck, test:coverage, lint, knip, build]
+                # jest:check fails when a Jest copy of a spec is missing or out of
+                # date (scripts/generate-jest-specs.mjs).
+                check: [typecheck, test:coverage, test:jest:coverage, jest:check, lint, knip, build]
         # Actions are pinned to commit SHAs (tag in the trailing comment) so a
         # moved or compromised tag can't change what runs here.
         steps:

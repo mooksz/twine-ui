@@ -83,7 +83,8 @@ describe('CheckboxItem', () => {
 
         await user.click(checkbox);
 
-        expect(onValueChange).toHaveBeenCalledExactlyOnceWith(['gift-wrap'], expect.anything());
+        expect(onValueChange).toHaveBeenCalledTimes(1);
+        expect(onValueChange).toHaveBeenCalledWith(['gift-wrap'], expect.anything());
     });
 
     it('adds its className to the label', () => {

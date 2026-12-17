@@ -61,7 +61,8 @@ describe('Checkbox', () => {
 
         await user.click(checkbox);
 
-        expect(onCheckedChange).toHaveBeenCalledExactlyOnceWith(false, expect.anything());
+        expect(onCheckedChange).toHaveBeenCalledTimes(1);
+        expect(onCheckedChange).toHaveBeenCalledWith(false, expect.anything());
     });
 
     it('submits its value under its name in a Form', async () => {

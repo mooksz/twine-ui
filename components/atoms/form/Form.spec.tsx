@@ -84,7 +84,8 @@ describe('Form', () => {
         await user.type(emailInput, EMAIL);
         await user.click(submitButton);
 
-        expect(handleFormSubmit).toHaveBeenCalledExactlyOnceWith({ email: EMAIL }, expect.anything());
+        expect(handleFormSubmit).toHaveBeenCalledTimes(1);
+        expect(handleFormSubmit).toHaveBeenCalledWith({ email: EMAIL }, expect.anything());
     });
 
     it("doesn't submit while a field is invalid", async () => {

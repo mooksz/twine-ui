@@ -74,7 +74,8 @@ describe('Pill', () => {
 
         await user.click(pill);
 
-        expect(onPressedChange).toHaveBeenCalledExactlyOnceWith(false, expect.anything());
+        expect(onPressedChange).toHaveBeenCalledTimes(1);
+        expect(onPressedChange).toHaveBeenCalledWith(false, expect.anything());
     });
 
     it("can't be toggled while disabled", async () => {
@@ -121,7 +122,8 @@ describe('Pill', () => {
 
         await user.click(pill);
 
-        expect(onValueChange).toHaveBeenCalledExactlyOnceWith(['indoor', 'outdoor'], expect.anything());
+        expect(onValueChange).toHaveBeenCalledTimes(1);
+        expect(onValueChange).toHaveBeenCalledWith(['indoor', 'outdoor'], expect.anything());
     });
 
     it('adds its className to the button', () => {

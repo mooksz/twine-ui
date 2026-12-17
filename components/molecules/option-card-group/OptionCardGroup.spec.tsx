@@ -61,7 +61,8 @@ describe('OptionCardGroup', () => {
         await user.click(checkbox);
         await user.click(submitButton);
 
-        expect(onFormSubmit).toHaveBeenCalledExactlyOnceWith({ extras: ['gift-wrap'] }, expect.anything());
+        expect(onFormSubmit).toHaveBeenCalledTimes(1);
+        expect(onFormSubmit).toHaveBeenCalledWith({ extras: ['gift-wrap'] }, expect.anything());
     });
 
     it('shows its cards invalid with an error', () => {

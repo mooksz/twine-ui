@@ -52,11 +52,11 @@ More than components: everything they're built with comes along, and any part ca
 | **Styles**                    | `styles/`                                   | Cascade layers, a reset, design tokens, fonts and utilities                                                                                          |
 | **Layout**                    | `app/`, `features/layout/`, `providers/`    | The wiring the mobile navigation needs: the state it shares with Main and the Footer, and a Header, Footer and navigation as placeholders to fill in |
 | **Storybook**                 | `.storybook/`, `docs/storybook/`            | Every component's docs page, the design tokens, and guides on how the library fits together                                                          |
-| **Tooling**                   | The root config files                       | Vitest + React Testing Library, ESLint, stylelint, Prettier and Knip, run on every commit                                                            |
+| **Tooling**                   | The root config files                       | Vitest or Jest + React Testing Library, ESLint, stylelint, Prettier and Knip, run on every commit                                                    |
 | **CI**                        | `.github/workflows/`                        | The GitHub Actions pipeline this repo runs on every PR, a base for any TypeScript project (see [CI](#ci))                                            |
 | **Conventions and decisions** | `STYLE_GUIDE.md`, `CONTEXT.md`, `docs/adr/` | The code conventions, the glossary and the architecture decisions                                                                                    |
 
-**Stack:** Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Sass CSS Modules · [Base UI](https://base-ui.com) · [Lucide](https://lucide.dev) icons · Vitest + React Testing Library · Storybook.
+**Stack:** Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Sass CSS Modules · [Base UI](https://base-ui.com) · [Lucide](https://lucide.dev) icons · Vitest or Jest + React Testing Library · Storybook.
 
 ## Ways to use it
 
@@ -81,6 +81,10 @@ Take the components you want from `components/atoms/` and `components/molecules/
 | `features/layout/`                         | The main navigation's dictionary namespace always (`messages.ts` imports it); the Header, Footer and MainNavigation if you want the site layout too |
 
 The components import each other and these files through the `@/` alias (`tsconfig.json`'s `paths`), and their stylesheets sit in the cascade layers declared in `styles/layers.css`, which the root layout imports first. Links read `NEXT_PUBLIC_SITE_URL` to tell internal links from external ones, so add it to your environment (see `.env.example`). The copy is English: translate the dictionary namespaces into your site's language, and set the locale in `consts/locales.ts`.
+
+#### Vitest or Jest
+
+The specs come for both Vitest and Jest. After you fork or copy Twine UI, a setup script you run once keeps the runner your project uses and removes the other, so what's left is a plain Vitest or Jest setup ([#6](https://github.com/mooksz/twine-ui/issues/6)).
 
 ### Built with Next.js in mind, not tied to it
 
@@ -114,18 +118,18 @@ pnpm dev                     # the example site, http://localhost:3000
 
 ## Scripts
 
-| Script                 | What it does                                           |
-| ---------------------- | ------------------------------------------------------ |
-| `pnpm storybook`       | Storybook, where the library is worked on              |
-| `pnpm build-storybook` | Static Storybook build in `storybook-static/`          |
-| `pnpm dev`             | Local dev server (Turbopack) for the example site      |
-| `pnpm build`           | `next build`                                           |
-| `pnpm test`            | Vitest, one run (`pnpm test:watch` keeps watching)     |
-| `pnpm test:coverage`   | Vitest with coverage; fails below 100%                 |
-| `pnpm typecheck`       | `next typegen` + `tsc --noEmit`                        |
-| `pnpm lint`            | ESLint + stylelint (`pnpm lint:fix` fixes what it can) |
-| `pnpm knip`            | Unused files, exports, types and dependencies          |
-| `pnpm format`          | Prettier over the whole repo                           |
+| Script                 | What it does                                               |
+| ---------------------- | ---------------------------------------------------------- |
+| `pnpm storybook`       | Storybook, where the library is worked on                  |
+| `pnpm build-storybook` | Static Storybook build in `storybook-static/`              |
+| `pnpm dev`             | Local dev server (Turbopack) for the example site          |
+| `pnpm build`           | `next build`                                               |
+| `pnpm test`            | Vitest or Jest, one run (`pnpm test:watch` keeps watching) |
+| `pnpm test:coverage`   | The tests with coverage; fails below 100%                  |
+| `pnpm typecheck`       | `next typegen` + `tsc --noEmit`                            |
+| `pnpm lint`            | ESLint + stylelint (`pnpm lint:fix` fixes what it can)     |
+| `pnpm knip`            | Unused files, exports, types and dependencies              |
+| `pnpm format`          | Prettier over the whole repo                               |
 
 `typecheck` runs `next typegen` first because route types like `LayoutProps` don't exist until it has run. Bare `tsc` fails on a fresh clone.
 
