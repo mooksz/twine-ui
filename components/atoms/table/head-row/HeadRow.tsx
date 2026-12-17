@@ -12,7 +12,7 @@ export function HeadRow<R extends Row>(props: Readonly<HeadRowProps<R>>) {
     return (
         <tr>
             {columns.map(column => (
-                <HeadCell key={column.label} column={column} />
+                <HeadCell key={column.alternativeKey ?? column.label} column={column} />
             ))}
         </tr>
     );
