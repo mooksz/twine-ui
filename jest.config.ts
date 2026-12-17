@@ -43,24 +43,4 @@ const config: Config = {
     coverageThreshold: { global: { statements: 100, branches: 100, functions: 100, lines: 100 } },
 };
 
-const createNextJestConfig = createJestConfig(config);
-
-/**
- * Jest runs on Node's VM modules (`--experimental-vm-modules`, set by the
- * `test:jest` scripts), so a spec can import an ES-module-only package such
- * as stylelint. Jest then loads a `.mjs` file as an ES module, which it already
- * is: next/jest would compile it to CommonJS, so its transform skips `.mjs`.
- */
-async function createJestConfigWithNativeMjs() {
-    const nextJestConfig = await createNextJestConfig();
-    const transform = Object.fromEntries(
-        Object.entries(nextJestConfig.transform ?? {}).map(([pattern, transformer]) => [
-            pattern.replace('|mjs', ''),
-            transformer,
-        ]),
-    );
-
-    return { ...nextJestConfig, transform };
-}
-
-export default createJestConfigWithNativeMjs;
+export default createJestConfig(config);

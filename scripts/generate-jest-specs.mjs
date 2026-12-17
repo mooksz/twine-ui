@@ -10,6 +10,12 @@ import { basename } from 'node:path';
 import prettier from 'prettier';
 
 const IGNORED_DIRECTORIES = new Set(['node_modules', '.next', 'coverage', 'storybook-static']);
+/**
+ * Specs that stay Vitest-only. `stylelint.config.spec.ts` tests a config file,
+ * not the library, and stylelint is an ES module Jest can't load without
+ * Node's experimental VM modules.
+ */
+const VITEST_ONLY_SPECS = new Set(['stylelint.config.spec.ts']);
 const JEST_SUFFIX = /\.jest\.spec\.tsx?$/;
 const SPEC_SUFFIX = /\.spec\.(tsx?)$/;
 
@@ -151,7 +157,7 @@ async function generateJestSpec(vitestPath) {
 
 const isCheck = process.argv.includes('--check');
 const specs = findSpecs();
-const vitestSpecs = specs.filter(spec => !JEST_SUFFIX.test(spec));
+const vitestSpecs = specs.filter(spec => !JEST_SUFFIX.test(spec) && !VITEST_ONLY_SPECS.has(spec));
 const expectedJestSpecs = new Set(vitestSpecs.map(toJestPath));
 const problems = [];
 
