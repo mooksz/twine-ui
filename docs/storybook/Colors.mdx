@@ -17,7 +17,7 @@ Every background role has a matching `-foreground`: the text colour that's reada
 
 ### Surface
 
-Cards, form panels and form fields. A surface is white like the page, and its border sets it apart.
+Cards, form panels and form fields.
 
 <ColorSwatches tokens={['--clr-surface', '--clr-surface-foreground']} />
 
@@ -29,7 +29,7 @@ Dropdowns, dialogs and other surfaces on top of the page, and the dimmed page be
 
 ### Border and focus
 
-The edge of a card, popover or divider, and the focus ring. The border is a soft edge for decoration; the controls have their own, stronger border below.
+The edge of a card, popover or divider, and the focus ring.
 
 <ColorSwatches tokens={['--clr-border', '--clr-ring']} />
 
@@ -41,7 +41,7 @@ A field, checkbox, radio, pill or secondary button, and the icon on a field.
 
 ### Primary
 
-The main call to action, with `-foreground` for the text on it. `-soft` is the fill of a hovered or highlighted item, like an option in a select or the days inside a date range, and the halo around a focused field. It reaches 3:1 against white, so the highlight shows.
+The main call to action, with `-foreground` for the text on it.
 
 <ColorSwatches tokens={['--clr-primary', '--clr-primary-foreground', '--clr-primary-hover', '--clr-primary-soft']} />
 
@@ -53,7 +53,7 @@ The outlined button.
 
 ### Accent
 
-Badges, tags and chips. The fill is a shade darker than the border, so a chip stands out on a white surface.
+Badges, tags and chips.
 
 <ColorSwatches tokens={['--clr-accent', '--clr-accent-foreground']} />
 
@@ -102,11 +102,14 @@ The raw values behind the theme. Components don't use these directly.
         '--clr-gray-200',
         '--clr-gray-300',
         '--clr-gray-400',
-        '--clr-gray-450',
         '--clr-gray-500',
         '--clr-gray-800',
         '--clr-gray-950',
-        '--clr-blue',
+        '--clr-blue-50',
+        '--clr-blue-100',
+        '--clr-blue-600',
+        '--clr-blue-700',
+        '--clr-blue-800',
         '--clr-scrim',
     ]}
 />

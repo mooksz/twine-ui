@@ -5,8 +5,8 @@
   through the semantic tokens in theme.css. The rest has no semantic layer,
   so components use it straight from here.
 
-  A light, neutral default theme: white page, near-black text, grey borders
-  and surfaces. Replace the colors and fonts with the project's own; spacing,
+  A light default theme: white page and surfaces, near-black text, grey
+  borders and a blue primary. Replace the colors and fonts with the project's own; spacing,
   radii, the type scale and z-index are a generic starting scale.
 */
 
@@ -19,11 +19,14 @@
         --clr-gray-200: #e4e4e7;
         --clr-gray-300: #d4d4d8;
         --clr-gray-400: #a1a1aa;
-        --clr-gray-450: #94949c;
         --clr-gray-500: #71717a;
         --clr-gray-800: #27272a;
         --clr-gray-950: #09090b;
-        --clr-blue: #2563eb;
+        --clr-blue-50: #eff6ff;
+        --clr-blue-100: #dbeafe;
+        --clr-blue-600: #2563eb;
+        --clr-blue-700: #1d4ed8;
+        --clr-blue-800: #1e40af;
         /* Dims the page behind a modal. */
         --clr-scrim: rgb(0 0 0 / 40%);
 
