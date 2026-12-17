@@ -35,7 +35,7 @@
 // The disabled look, without its not-allowed cursor.
 @mixin read-only {
     border-color: var(--clr-disabled-control-border);
-    background-color: var(--clr-disabled);
+    background-color: var(--clr-background);
     color: var(--clr-disabled-foreground);
 }
 

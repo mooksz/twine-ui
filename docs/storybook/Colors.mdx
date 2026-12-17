@@ -41,7 +41,7 @@ A field, checkbox, radio, pill or secondary button, and the icon on a field.
 
 ### Primary
 
-The main call to action, with `-foreground` for the text on it. It also marks a selected or highlighted item, like an option in a select or the days in a date range. `-soft` is only a hover fill, never the only sign of a state.
+The main call to action, with `-foreground` for the text on it. `-soft` is the fill of a hovered or highlighted item, like an option in a select or the days inside a date range, and the halo around a focused field. It reaches 3:1 against white, so the highlight shows.
 
 <ColorSwatches tokens={['--clr-primary', '--clr-primary-foreground', '--clr-primary-hover', '--clr-primary-soft']} />
 
@@ -102,6 +102,7 @@ The raw values behind the theme. Components don't use these directly.
         '--clr-gray-200',
         '--clr-gray-300',
         '--clr-gray-400',
+        '--clr-gray-450',
         '--clr-gray-500',
         '--clr-gray-800',
         '--clr-gray-950',

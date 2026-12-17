@@ -255,6 +255,12 @@
         border-radius: var(--radius-full);
     }
 
+    .selected.range-middle .day-button,
+    .selected.range-middle .day-button:hover:not(:disabled) {
+        background-color: var(--clr-primary-soft);
+        color: var(--clr-primary);
+    }
+
     .footer {
         margin-top: var(--spacing-sm);
         font-size: var(--font-size-body-sm);

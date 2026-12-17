@@ -44,7 +44,7 @@
         --clr-primary: var(--clr-gray-950);
         --clr-primary-foreground: var(--clr-white);
         --clr-primary-hover: var(--clr-gray-800);
-        --clr-primary-soft: var(--clr-gray-100);
+        --clr-primary-soft: var(--clr-gray-450);
 
         /* Disabled — a control that can't be used or changed right now: disabled or read-only */
         --clr-disabled: var(--clr-gray-100);
