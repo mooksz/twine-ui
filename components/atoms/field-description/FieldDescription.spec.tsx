@@ -7,14 +7,13 @@ const MESSAGE = 'We only use this for your confirmation.';
 const ALIGNS = ['start', 'center', 'end'] as const;
 
 describe('FieldDescription', () => {
-    it('renders a start-aligned, normal-size paragraph by default', () => {
+    it('renders a start-aligned paragraph by default', () => {
         render(<FieldDescription>{MESSAGE}</FieldDescription>);
 
         const description = screen.getByText(MESSAGE);
 
         expect(description.tagName).toBe('P');
         expect(description).toHaveClass(css['field-description'], css.start);
-        expect(description).not.toHaveClass(css.small);
     });
 
     it.each(ALIGNS)('aligns the text to the %s', align => {
@@ -27,17 +26,9 @@ describe('FieldDescription', () => {
         otherAligns.forEach(other => expect(description).not.toHaveClass(css[other]));
     });
 
-    it('renders smaller text when small', () => {
-        render(<FieldDescription small>{MESSAGE}</FieldDescription>);
-
-        const description = screen.getByText(MESSAGE);
-
-        expect(description).toHaveClass(css['field-description'], css.small);
-    });
-
     it('passes its props on to the element, keeping its own classes', () => {
         render(
-            <FieldDescription id="email-description" className="extra" align="center" small>
+            <FieldDescription id="email-description" className="extra" align="center">
                 {MESSAGE}
             </FieldDescription>,
         );
@@ -48,6 +39,5 @@ describe('FieldDescription', () => {
         expect(description).toHaveClass(css['field-description'], 'extra');
         // align is a (legacy) div attribute too: it must stay a class, not reach the element.
         expect(description).not.toHaveAttribute('align');
-        expect(description).not.toHaveAttribute('small');
     });
 });
