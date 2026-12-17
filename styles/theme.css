@@ -43,7 +43,7 @@
         /* Primary — the main call to action */
         --clr-primary: var(--clr-blue-600);
         --clr-primary-foreground: var(--clr-white);
-        --clr-primary-hover: var(--clr-blue-950);
+        --clr-primary-hover: var(--clr-blue-800);
         --clr-primary-soft: var(--clr-blue-50);
 
         /* Disabled — a control that can't be used or changed right now: disabled or read-only */
