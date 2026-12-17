@@ -52,9 +52,12 @@
         --clr-disabled-control-border: var(--clr-gray-300);
         --clr-disabled-control-icon: var(--clr-gray-400);
 
-        /* Secondary — the outlined button */
+        /* Secondary — the outlined button and a pill */
         --clr-secondary: transparent;
-        --clr-secondary-foreground: var(--clr-gray-950);
+        --clr-secondary-foreground: var(--clr-primary);
+        --clr-secondary-border: var(--clr-primary);
+        /* Text and border on hover */
+        --clr-secondary-hover: var(--clr-gray-950);
 
         /* Accent — badges, tags and chips */
         --clr-accent: var(--clr-blue-100);

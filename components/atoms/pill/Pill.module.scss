@@ -4,7 +4,7 @@
         align-items: center;
         gap: 0.375rem;
         padding: 0.375rem 1.125rem;
-        border: var(--border-width) solid var(--clr-control-border);
+        border: var(--border-width) solid var(--clr-secondary-border);
         border-radius: var(--radius-full);
         background-color: var(--clr-secondary);
         color: var(--clr-secondary-foreground);
@@ -21,8 +21,8 @@
             border-color var(--duration-fast);
 
         &:hover:not([data-disabled]) {
-            border-color: var(--clr-primary);
-            color: var(--clr-primary);
+            border-color: var(--clr-secondary-hover);
+            color: var(--clr-secondary-hover);
         }
 
         &:focus-visible {
