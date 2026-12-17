@@ -11,8 +11,8 @@ export function HeadRow<R extends Row>(props: Readonly<HeadRowProps<R>>) {
 
     return (
         <tr>
-            {columns.map((column, columnIndex) => (
-                <HeadCell key={columnIndex} column={column} />
+            {columns.map(column => (
+                <HeadCell key={column.label} column={column} />
             ))}
         </tr>
     );
