@@ -20,6 +20,7 @@
         "jest:sync": "node scripts/generate-jest-specs.mjs",
         "jest:check": "node scripts/generate-jest-specs.mjs --check",
         "setup:testing": "node scripts/setup-testing.mjs",
+        "setup:testing:check": "node scripts/setup-testing.mjs --check",
         "lint": "eslint . && stylelint \"**/*.scss\"",
         "lint:fix": "eslint . --fix && stylelint \"**/*.scss\" --fix",
         "knip": "knip",

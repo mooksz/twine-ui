@@ -1,6 +1,7 @@
 /*
- * Run once after forking Twine UI, or in a clone of it before copying from it. Every spec comes for Vitest
- * (`Button.spec.tsx`) and as a Jest copy (`Button.jest.spec.tsx`); this keeps
+ * Run once after forking Twine UI, or in a clone of it before copying from
+ * it. Every spec comes for Vitest (`Button.spec.tsx`) and as a Jest copy
+ * (`Button.jest.spec.tsx`); this keeps
  * one runner and one spec suffix and leaves the project as if it had only ever
  * had those: the other runner's specs, config, setup files, dependencies,
  * scripts, CI check and docs go, the specs are renamed, and the script
@@ -8,9 +9,12 @@
  *
  *   pnpm setup:testing                                asks which runner and suffix
  *   pnpm setup:testing --runner jest --suffix test    asks nothing
+ *   pnpm setup:testing:check                          changes nothing, fails if any choice would
  *
  * Every text edit is checked before anything changes: if a file no longer
- * holds what an edit expects, the script stops and changes nothing.
+ * holds what an edit expects, the script stops and changes nothing. The
+ * check (run in CI) plans every choice that way, so an edit to a file the
+ * script rewrites fails the PR that makes it, not a later setup.
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, globSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -47,7 +51,14 @@ const SUFFIXES = ['spec', 'test'];
  * The scripts that only exist because both runners live side by side, and
  * this one's own.
  */
-const SIDE_BY_SIDE_SCRIPTS = ['test:jest', 'test:jest:coverage', 'jest:sync', 'jest:check', 'setup:testing'];
+const SIDE_BY_SIDE_SCRIPTS = [
+    'test:jest',
+    'test:jest:coverage',
+    'jest:sync',
+    'jest:check',
+    'setup:testing',
+    'setup:testing:check',
+];
 
 /**
  * The ESLint blocks for the Vitest specs and their Jest copies, which become
@@ -180,8 +191,10 @@ function planSideBySideConfig(plan) {
     plan.replace(
         '.github/workflows/ci.yml',
         `                # jest:check fails when a Jest copy of a spec is missing or out of
-                # date (scripts/generate-jest-specs.mjs).
-                check: [typecheck, test:coverage, test:jest:coverage, jest:check, lint, knip, build]`,
+                # date (scripts/generate-jest-specs.mjs). setup:testing:check fails
+                # when scripts/setup-testing.mjs no longer matches the files it edits.
+                check:
+                    [typecheck, test:coverage, test:jest:coverage, jest:check, setup:testing:check, lint, knip, build]`,
         '                check: [typecheck, test:coverage, lint, knip, build]',
     );
     plan.replace(
@@ -411,9 +424,65 @@ function runCommand(command, args) {
     execFileSync(command, args, { stdio: 'inherit' });
 }
 
+/**
+ * Every change keeping `runner` and `suffix` makes, without making any.
+ * Throws if a file no longer holds what an edit expects.
+ */
+function planSetup(options) {
+    const { runner, suffix, files } = options;
+    const plan = createPlan();
+    const setup = { plan, files, runner, suffix };
+
+    planPackageJson(setup);
+    planSideBySideConfig(plan);
+    if (runner === 'vitest') planVitestConfig(plan);
+    if (runner === 'jest') planJestConfig(plan);
+    planStyleGuide(setup);
+    planReadme(setup);
+    for (const file of RUNNERS[droppedRunnerOf(runner)].files) plan.remove(file);
+    planSpecs(setup);
+    if (suffix === 'test') planTestSuffixReferences(setup);
+
+    return plan;
+}
+
+function droppedRunnerOf(runner) {
+    return runner === 'vitest' ? 'jest' : 'vitest';
+}
+
+/**
+ * Plans every runner and suffix, and fails if any of them can't be planned.
+ */
+function checkEverySetup(files) {
+    const failures = [];
+    for (const runner of Object.keys(RUNNERS)) {
+        for (const suffix of SUFFIXES) {
+            try {
+                planSetup({ runner, suffix, files });
+            } catch (error) {
+                failures.push(`--runner ${runner} --suffix ${suffix}: ${error.message}`);
+            }
+        }
+    }
+
+    if (failures.length === 0) return;
+
+    console.error(`scripts/setup-testing.mjs no longer matches the files it edits:\n\n${failures.join('\n\n')}`);
+    console.error('\nUpdate the edits in the script to match.');
+    process.exit(1);
+}
+
 if (!existsSync(GENERATOR)) throw new Error('Twine UI is already set up for one test runner.');
 
-const { values: flags } = parseArgs({ options: { runner: { type: 'string' }, suffix: { type: 'string' } } });
+const { values: flags } = parseArgs({
+    options: { runner: { type: 'string' }, suffix: { type: 'string' }, check: { type: 'boolean' } },
+});
+const files = findFiles().filter(file => resolve(file) !== SELF);
+
+if (flags.check) {
+    checkEverySetup(files);
+    process.exit(0);
+}
 
 const prompt = createInterface({ input: stdin });
 const answerLines = prompt[Symbol.asyncIterator]();
@@ -430,25 +499,11 @@ const suffix = await ask({
     answerLines,
 });
 prompt.close();
-const droppedRunner = runner === 'vitest' ? 'jest' : 'vitest';
 
-const files = findFiles().filter(file => resolve(file) !== SELF);
-const plan = createPlan();
-
-const setup = { plan, files, runner, suffix };
-
-planPackageJson(setup);
-planSideBySideConfig(plan);
-if (runner === 'vitest') planVitestConfig(plan);
-if (runner === 'jest') planJestConfig(plan);
-planStyleGuide(setup);
-planReadme(setup);
-for (const file of RUNNERS[droppedRunner].files) plan.remove(file);
-planSpecs(setup);
-if (suffix === 'test') planTestSuffixReferences(setup);
+const plan = planSetup({ runner, suffix, files });
 
 applyPlan(plan);
-runCommand('pnpm', ['remove', ...RUNNER_DEPENDENCIES[droppedRunner]]);
+runCommand('pnpm', ['remove', ...RUNNER_DEPENDENCIES[droppedRunnerOf(runner)]]);
 runCommand('pnpm', ['exec', 'prettier', '--write', '--ignore-unknown', '--log-level', 'warn', ...plan.contents.keys()]);
 rmSync(SELF);
 
