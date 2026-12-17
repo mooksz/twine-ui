@@ -7,7 +7,8 @@ import { EmptyRow } from './empty-row/EmptyRow';
 import { HeadRow } from './head-row/HeadRow';
 import css from './Table.module.scss';
 import type { TableColumn } from './types/table-column';
-import type { Row, StringOrNumberPropertyValues, TableRowAttributes } from './types/row';
+import type { StringOrNumberPropertyValues } from '@/types/property-values';
+import type { Row, TableRowAttributes } from './types/row';
 
 export type TableProps<R extends Row> = {
     caption: string;
