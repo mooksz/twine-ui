@@ -9,5 +9,9 @@ type StoryExplanationProps = {
 export function StoryExplanation(props: Readonly<StoryExplanationProps>) {
     const { children } = props;
 
-    return <p className={css['story-explanation']}>{children}</p>;
+    return (
+        <p className={css['story-explanation']} data-story-helper="omit">
+            {children}
+        </p>
+    );
 }

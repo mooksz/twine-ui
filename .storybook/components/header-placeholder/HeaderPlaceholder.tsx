@@ -9,5 +9,9 @@ type HeaderPlaceholderProps = {
 export function HeaderPlaceholder(props: Readonly<HeaderPlaceholderProps>) {
     const { children } = props;
 
-    return <div className={css['header-placeholder']}>{children}</div>;
+    return (
+        <div className={css['header-placeholder']} data-story-helper="unwrap">
+            {children}
+        </div>
+    );
 }

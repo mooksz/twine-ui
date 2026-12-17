@@ -19,5 +19,9 @@ export function SitePageStyles(props: Readonly<SitePageStylesProps>) {
 
     if (!docsPage) return children;
 
-    return <div className={css['site-page-styles']}>{children}</div>;
+    return (
+        <div className={css['site-page-styles']} data-story-helper="unwrap">
+            {children}
+        </div>
+    );
 }

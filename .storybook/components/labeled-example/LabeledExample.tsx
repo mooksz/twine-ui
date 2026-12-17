@@ -14,9 +14,11 @@ export function LabeledExample(props: Readonly<LabeledExampleProps>) {
     const { label, formControl, children } = props;
 
     return (
-        <figure className={css['labeled-example']}>
+        <figure className={css['labeled-example']} data-story-helper="unwrap">
             {formControl ? <FormControlWrapper>{children}</FormControlWrapper> : children}
-            <figcaption className={css.label}>{label}</figcaption>
+            <figcaption className={css.label} data-story-helper="omit">
+                {label}
+            </figcaption>
         </figure>
     );
 }

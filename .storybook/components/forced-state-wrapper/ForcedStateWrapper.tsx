@@ -17,7 +17,7 @@ export function ForcedStateWrapper(props: Readonly<ForcedStateWrapperProps>) {
     const { state, children } = props;
 
     return (
-        <div className={css['forced-state-wrapper']} data-state={state}>
+        <div className={css['forced-state-wrapper']} data-state={state} data-story-helper="unwrap">
             {children}
         </div>
     );
