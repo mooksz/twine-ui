@@ -6,13 +6,13 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 How the code is tested, in short. The [style guide](https://github.com/mooksz/twine-ui/blob/main/STYLE_GUIDE.md)'s Testing section has the rules in full.
 
-## Vitest or Jest: pick once, then forget the other
+## Vitest or Jest: one command to choose, then forget the other
 
 Every spec ships for both runners, so the tests come along whichever one your project uses. No porting specs, no rewriting `vi.fn()` into `jest.fn()`.
 
 - **One set of tests, two runners.** `Button.spec.tsx` runs on Vitest; its Jest copy, `Button.jest.spec.tsx`, holds the same tests. `pnpm jest:sync` generates it from the Vitest spec, so you only ever write one.
 - **Both held to the same bar.** Each runner has its own config and setup, and CI runs every spec on both at 100% coverage.
-- **One command to choose.** Run `pnpm setup:testing` once, in your fork or in a clone before you copy from it. It keeps the runner you pick, names specs `.spec` or `.test` as you like, removes everything about the other runner, and leaves this page about yours only.
+- **Run it once.** In your fork, or in a clone before you copy from it, run `pnpm setup:testing`. It keeps the runner you pick, names specs `.spec` or `.test` as you like, removes everything about the other runner, and leaves this page about yours only.
 
 ## Specs and stories
 
