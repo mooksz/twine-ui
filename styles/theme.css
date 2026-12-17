@@ -22,7 +22,7 @@
         --clr-muted-foreground: var(--clr-gray-500);
 
         /* Surface — cards, form panels and form fields */
-        --clr-surface: var(--clr-gray-50);
+        --clr-surface: var(--clr-white);
         --clr-surface-foreground: var(--clr-gray-950);
 
         /* Popover / dropdown / overlay surfaces */
@@ -33,7 +33,7 @@
 
         /* The edge of a card, popover or divider, and the focus ring */
         --clr-border: var(--clr-gray-200);
-        --clr-ring: var(--clr-blue);
+        --clr-ring: var(--clr-blue-600);
 
         /* Control — a field, checkbox, radio, pill or secondary button */
         --clr-control-border: var(--clr-gray-500);
@@ -41,10 +41,10 @@
         --clr-control-icon: var(--clr-gray-500);
 
         /* Primary — the main call to action */
-        --clr-primary: var(--clr-gray-950);
+        --clr-primary: var(--clr-blue-600);
         --clr-primary-foreground: var(--clr-white);
-        --clr-primary-hover: var(--clr-gray-800);
-        --clr-primary-soft: var(--clr-gray-100);
+        --clr-primary-hover: var(--clr-blue-800);
+        --clr-primary-soft: var(--clr-blue-50);
 
         /* Disabled — a control that can't be used or changed right now: disabled or read-only */
         --clr-disabled: var(--clr-gray-100);
@@ -52,13 +52,16 @@
         --clr-disabled-control-border: var(--clr-gray-300);
         --clr-disabled-control-icon: var(--clr-gray-400);
 
-        /* Secondary — the outlined button */
+        /* Secondary — the outlined button and a pill */
         --clr-secondary: transparent;
         --clr-secondary-foreground: var(--clr-gray-950);
+        --clr-secondary-border: var(--clr-control-border);
+        /* Text and border on hover */
+        --clr-secondary-hover: var(--clr-primary);
 
         /* Accent — badges, tags and chips */
-        --clr-accent: var(--clr-gray-100);
-        --clr-accent-foreground: var(--clr-gray-950);
+        --clr-accent: var(--clr-blue-100);
+        --clr-accent-foreground: var(--clr-blue-800);
 
         /* Status — functional only, never used for branding/decoration. Text on a
          solid status color is white: every status primitive reaches at least

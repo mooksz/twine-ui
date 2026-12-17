@@ -6,7 +6,7 @@
     }
 
     .filter-pill:hover:not([data-disabled], [data-pressed]) .count {
-        color: var(--clr-primary);
+        color: var(--clr-secondary-hover);
     }
 
     .filter-pill[data-pressed] .count {
