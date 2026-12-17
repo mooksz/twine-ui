@@ -17,7 +17,7 @@ Every background role has a matching `-foreground`: the text colour that's reada
 
 ### Surface
 
-Cards, form panels and form fields.
+Cards, form panels and form fields. A surface is white like the page, and its border sets it apart.
 
 <ColorSwatches tokens={['--clr-surface', '--clr-surface-foreground']} />
 
@@ -29,7 +29,7 @@ Dropdowns, dialogs and other surfaces on top of the page, and the dimmed page be
 
 ### Border and focus
 
-The edge of a card, popover or divider, and the focus ring.
+The edge of a card, popover or divider, and the focus ring. The border is a soft edge for decoration; the controls have their own, stronger border below.
 
 <ColorSwatches tokens={['--clr-border', '--clr-ring']} />
 
@@ -41,7 +41,7 @@ A field, checkbox, radio, pill or secondary button, and the icon on a field.
 
 ### Primary
 
-The main call to action, with `-foreground` for the text on it.
+The main call to action, with `-foreground` for the text on it. It also marks a selected or highlighted item, like an option in a select or the days in a date range. `-soft` is only a hover fill, never the only sign of a state.
 
 <ColorSwatches tokens={['--clr-primary', '--clr-primary-foreground', '--clr-primary-hover', '--clr-primary-soft']} />
 
@@ -53,7 +53,7 @@ The outlined button.
 
 ### Accent
 
-Badges, tags and chips.
+Badges, tags and chips. The fill is a shade darker than the border, so a chip stands out on a white surface.
 
 <ColorSwatches tokens={['--clr-accent', '--clr-accent-foreground']} />
 

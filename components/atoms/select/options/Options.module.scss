@@ -13,8 +13,8 @@
     }
 
     .item[data-highlighted]:not([data-disabled]) {
-        background-color: var(--clr-primary-soft);
-        color: var(--clr-primary);
+        background-color: var(--clr-primary);
+        color: var(--clr-primary-foreground);
     }
 
     .item[data-disabled] {

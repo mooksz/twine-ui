@@ -22,7 +22,7 @@
         --clr-muted-foreground: var(--clr-gray-500);
 
         /* Surface — cards, form panels and form fields */
-        --clr-surface: var(--clr-gray-50);
+        --clr-surface: var(--clr-white);
         --clr-surface-foreground: var(--clr-gray-950);
 
         /* Popover / dropdown / overlay surfaces */
@@ -57,7 +57,7 @@
         --clr-secondary-foreground: var(--clr-gray-950);
 
         /* Accent — badges, tags and chips */
-        --clr-accent: var(--clr-gray-100);
+        --clr-accent: var(--clr-gray-200);
         --clr-accent-foreground: var(--clr-gray-950);
 
         /* Status — functional only, never used for branding/decoration. Text on a
