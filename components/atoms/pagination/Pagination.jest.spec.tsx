@@ -1,6 +1,5 @@
 // Generated from Pagination.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it } from '@jest/globals';
 import { dictionary } from '@/dictionary/dictionary';
 import { Pagination } from './Pagination';
 import css from './pagination-content/PaginationContent.module.scss';

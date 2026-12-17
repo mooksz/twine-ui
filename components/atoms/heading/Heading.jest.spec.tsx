@@ -1,6 +1,5 @@
 // Generated from Heading.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from '@jest/globals';
 import { Heading } from './Heading';
 import css from './Heading.module.scss';
 

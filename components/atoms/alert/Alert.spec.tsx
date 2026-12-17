@@ -98,7 +98,7 @@ describe('Alert', () => {
 
         await user.click(closeButton);
 
-        expect(onClose).toHaveBeenCalledOnce();
+        expect(onClose).toHaveBeenCalledTimes(1);
     });
 
     it('adds its className to the alert', () => {

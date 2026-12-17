@@ -2,7 +2,6 @@
 import { Fieldset } from '@base-ui/react/fieldset';
 import { render, screen } from '@testing-library/react';
 import { createRef } from 'react';
-import { describe, expect, it } from '@jest/globals';
 import { Label } from './Label';
 import css from './Label.module.scss';
 import { dictionary } from '@/dictionary/dictionary';

@@ -1,7 +1,6 @@
 // Generated from use-context-or-die.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { renderHook } from '@testing-library/react';
 import { createContext, type ReactNode } from 'react';
-import { describe, expect, it } from '@jest/globals';
 import { useContextOrDie } from './use-context-or-die';
 
 const ExampleContext = createContext<string | null>(null);

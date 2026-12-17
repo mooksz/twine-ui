@@ -1,5 +1,4 @@
 // Generated from is-object.spec.ts by `pnpm jest:sync`: edit that file, not this one.
-import { describe, expect, it } from '@jest/globals';
 import { isObject } from './is-object';
 
 describe('isObject', () => {

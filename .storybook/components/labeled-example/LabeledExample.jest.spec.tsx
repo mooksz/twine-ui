@@ -1,6 +1,5 @@
 // Generated from LabeledExample.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from '@jest/globals';
 import { LabeledExample } from './LabeledExample';
 import css from '../form-control-wrapper/FormControlWrapper.module.scss';
 

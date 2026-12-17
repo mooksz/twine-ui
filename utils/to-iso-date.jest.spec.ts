@@ -1,5 +1,4 @@
 // Generated from to-iso-date.spec.ts by `pnpm jest:sync`: edit that file, not this one.
-import { describe, expect, it } from '@jest/globals';
 import { toIsoDate } from './to-iso-date';
 
 describe('toIsoDate', () => {

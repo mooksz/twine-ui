@@ -52,7 +52,8 @@ describe('useDatePicker', () => {
 
         act(() => result.current.select(JUNE_15_2030));
 
-        expect(onValueChange).toHaveBeenCalledExactlyOnceWith(JUNE_15_2030);
+        expect(onValueChange).toHaveBeenCalledTimes(1);
+        expect(onValueChange).toHaveBeenCalledWith(JUNE_15_2030);
     });
 
     it('empties the value on clear', () => {
@@ -69,7 +70,8 @@ describe('useDatePicker', () => {
 
         act(() => result.current.clear());
 
-        expect(onValueChange).toHaveBeenCalledExactlyOnceWith(null);
+        expect(onValueChange).toHaveBeenCalledTimes(1);
+        expect(onValueChange).toHaveBeenCalledWith(null);
     });
 
     it('starts open with defaultOpen', () => {

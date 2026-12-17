@@ -1,7 +1,6 @@
 // Generated from Column.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
 import type { ComponentProps } from 'react';
-import { describe, expect, it } from '@jest/globals';
 import { Column } from './Column';
 import css from './Column.module.scss';
 

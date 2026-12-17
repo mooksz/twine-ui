@@ -2,7 +2,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ComponentProps } from 'react';
-import { afterEach, beforeEach, describe, expect, it } from '@jest/globals';
 import { dictionary } from '@/dictionary/dictionary';
 import { Link } from './Link';
 import css from './Link.module.scss';

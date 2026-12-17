@@ -1,6 +1,5 @@
 // Generated from Main.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from '@jest/globals';
 import { LayoutContext } from '@/providers/layout-provider/layout-context';
 import { LayoutProvider } from '@/providers/layout-provider/LayoutProvider';
 import { Main } from './Main';

@@ -1,7 +1,6 @@
 // Generated from layout.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { screen } from '@testing-library/react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { afterEach, beforeEach, describe, expect, it } from '@jest/globals';
 import { WEB_APP } from '@consts/web-app';
 import { dictionary } from '@/dictionary/dictionary';
 import RootLayout, { metadata, viewport } from './layout';

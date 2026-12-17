@@ -1,7 +1,6 @@
 // Generated from GroupedOptions.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { Select as BaseSelect } from '@base-ui/react/select';
 import { render, screen, within } from '@testing-library/react';
-import { afterEach, describe, expect, it } from '@jest/globals';
 import type { GroupOptions, Option } from '../types/options';
 import { GroupedOptions } from './GroupedOptions';
 

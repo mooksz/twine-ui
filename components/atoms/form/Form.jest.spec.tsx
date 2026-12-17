@@ -1,7 +1,6 @@
 // Generated from Form.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from '@jest/globals';
 import { Form } from './Form';
 import { Button } from '../button/Button';
 import { FormField } from '../form-field/FormField';
@@ -85,7 +84,8 @@ describe('Form', () => {
         await user.type(emailInput, EMAIL);
         await user.click(submitButton);
 
-        expect(handleFormSubmit).toHaveBeenCalledExactlyOnceWith({ email: EMAIL }, expect.anything());
+        expect(handleFormSubmit).toHaveBeenCalledTimes(1);
+        expect(handleFormSubmit).toHaveBeenCalledWith({ email: EMAIL }, expect.anything());
     });
 
     it("doesn't submit while a field is invalid", async () => {

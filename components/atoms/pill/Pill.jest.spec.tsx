@@ -2,7 +2,6 @@
 import { ToggleGroup } from '@base-ui/react/toggle-group';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from '@jest/globals';
 import { Pill } from './Pill';
 import css from './Pill.module.scss';
 
@@ -75,7 +74,8 @@ describe('Pill', () => {
 
         await user.click(pill);
 
-        expect(onPressedChange).toHaveBeenCalledExactlyOnceWith(false, expect.anything());
+        expect(onPressedChange).toHaveBeenCalledTimes(1);
+        expect(onPressedChange).toHaveBeenCalledWith(false, expect.anything());
     });
 
     it("can't be toggled while disabled", async () => {
@@ -122,7 +122,8 @@ describe('Pill', () => {
 
         await user.click(pill);
 
-        expect(onValueChange).toHaveBeenCalledExactlyOnceWith(['indoor', 'outdoor'], expect.anything());
+        expect(onValueChange).toHaveBeenCalledTimes(1);
+        expect(onValueChange).toHaveBeenCalledWith(['indoor', 'outdoor'], expect.anything());
     });
 
     it('adds its className to the button', () => {

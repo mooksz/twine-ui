@@ -1,7 +1,6 @@
 // Generated from LayoutProvider.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from '@jest/globals';
 import { useContextOrDie } from '@/hooks/use-context-or-die/use-context-or-die';
 import { Main } from '@/components/atoms/main/Main';
 import { LayoutContext } from './layout-context';

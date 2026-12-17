@@ -2,7 +2,6 @@
 import { Select as BaseSelect } from '@base-ui/react/select';
 import { render, screen } from '@testing-library/react';
 import type { ComponentProps } from 'react';
-import { afterEach, describe, expect, it } from '@jest/globals';
 import type { Option } from '../types/options';
 import { Options } from './Options';
 

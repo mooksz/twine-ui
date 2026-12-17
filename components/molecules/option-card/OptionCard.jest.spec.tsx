@@ -2,7 +2,6 @@
 import { Field } from '@base-ui/react/field';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from '@jest/globals';
 import badgeCss from '@/components/atoms/badge/Badge.module.scss';
 import surfaceCss from '@/components/atoms/surface/Surface.module.scss';
 import { OptionCard } from './OptionCard';

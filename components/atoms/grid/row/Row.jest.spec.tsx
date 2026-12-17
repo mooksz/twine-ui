@@ -1,7 +1,6 @@
 // Generated from Row.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
 import type { ComponentProps } from 'react';
-import { describe, expect, it } from '@jest/globals';
 import { Row } from './Row';
 import css from './Row.module.scss';
 

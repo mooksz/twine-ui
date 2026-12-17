@@ -1,5 +1,4 @@
 // Generated from get-host-without-www.spec.ts by `pnpm jest:sync`: edit that file, not this one.
-import { describe, expect, it } from '@jest/globals';
 import { getHostWithoutWww } from './get-host-without-www';
 
 describe('getHostWithoutWww', () => {

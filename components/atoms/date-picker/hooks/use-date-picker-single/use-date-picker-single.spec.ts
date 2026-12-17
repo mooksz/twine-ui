@@ -87,7 +87,8 @@ describe('useDatePickerSingle', () => {
 
         act(() => result.current.dayPickerProps.onSelect?.(undefined as never, JUNE_15_2030, {}, {} as never));
 
-        expect(onValueChange).toHaveBeenCalledExactlyOnceWith(null);
+        expect(onValueChange).toHaveBeenCalledTimes(1);
+        expect(onValueChange).toHaveBeenCalledWith(null);
     });
 
     it('lets the calendar take the chosen day off', () => {

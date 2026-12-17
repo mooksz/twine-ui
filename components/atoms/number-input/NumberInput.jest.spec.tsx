@@ -3,7 +3,6 @@ import { NumberField } from '@base-ui/react/number-field';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ComponentProps } from 'react';
-import { describe, expect, it } from '@jest/globals';
 import { dictionary } from '@/dictionary/dictionary';
 import { NumberInput } from './NumberInput';
 
@@ -269,7 +268,7 @@ describe('NumberInput', () => {
         await user.tab();
         await user.tab();
 
-        expect(onFocus).toHaveBeenCalledOnce();
-        expect(onBlur).toHaveBeenCalledOnce();
+        expect(onFocus).toHaveBeenCalledTimes(1);
+        expect(onBlur).toHaveBeenCalledTimes(1);
     });
 });

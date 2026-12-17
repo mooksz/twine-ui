@@ -1,7 +1,6 @@
 // Generated from use-toast.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { act, renderHook, screen } from '@testing-library/react';
 import type { ReactNode } from 'react';
-import { describe, expect, it } from '@jest/globals';
 import { ToastProvider } from '@/components/atoms/toast/ToastProvider';
 import { useToast } from './use-toast';
 

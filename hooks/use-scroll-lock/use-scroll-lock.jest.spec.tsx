@@ -1,6 +1,5 @@
 // Generated from use-scroll-lock.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { renderHook } from '@testing-library/react';
-import { afterEach, describe, expect, it } from '@jest/globals';
 import { useScrollLock } from './use-scroll-lock';
 
 describe('useScrollLock', () => {

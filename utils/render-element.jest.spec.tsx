@@ -2,7 +2,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef, type ComponentProps } from 'react';
-import { describe, expect, it } from '@jest/globals';
 import { renderElement, type RenderElementProps } from './render-element';
 
 function Box(props: Readonly<RenderElementProps<'div'>>) {
@@ -137,8 +136,8 @@ describe('renderElement', () => {
 
         await user.click(button);
 
-        expect(onClickOwn).toHaveBeenCalledOnce();
-        expect(onClickRendered).toHaveBeenCalledOnce();
+        expect(onClickOwn).toHaveBeenCalledTimes(1);
+        expect(onClickRendered).toHaveBeenCalledTimes(1);
     });
 
     it('passes its ref on to the default tag', () => {
@@ -235,7 +234,7 @@ describe('renderElement', () => {
 
     it("calls a callback ref's own cleanup once removed", () => {
         const cleanup = jest.fn();
-        const ownRef = jest.fn<(element: HTMLElement | null) => () => void>(() => cleanup);
+        const ownRef = jest.fn(() => cleanup);
         const renderedRef = createRef<HTMLLIElement>();
         const { unmount } = render(
             <ul>
@@ -247,7 +246,7 @@ describe('renderElement', () => {
 
         unmount();
 
-        expect(cleanup).toHaveBeenCalledOnce();
+        expect(cleanup).toHaveBeenCalledTimes(1);
         expect(ownRef).not.toHaveBeenCalledWith(null);
     });
 });

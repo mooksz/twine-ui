@@ -1,6 +1,5 @@
 // Generated from use-hide-on-scroll.spec.ts by `pnpm jest:sync`: edit that file, not this one.
 import { act, renderHook } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it } from '@jest/globals';
 import { useHideOnScroll } from './use-hide-on-scroll';
 
 const ELEMENT_HEIGHT = 80;

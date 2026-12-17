@@ -2,7 +2,6 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { type ComponentProps, createRef } from 'react';
-import { describe, expect, it } from '@jest/globals';
 import { dictionary } from '@/dictionary/dictionary';
 import { DatePickerField } from './DatePickerField';
 import css from './DatePickerField.module.scss';
@@ -148,7 +147,7 @@ describe('DatePickerField', () => {
         const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });
         await user.click(clearButton);
 
-        expect(onClear).toHaveBeenCalledOnce();
+        expect(onClear).toHaveBeenCalledTimes(1);
     });
 
     it('makes room for the clear button in the trigger', () => {

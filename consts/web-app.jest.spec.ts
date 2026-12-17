@@ -2,7 +2,6 @@
 // Generated from web-app.spec.ts by `pnpm jest:sync`: edit that file, not this one.
 import { pathToFileURL } from 'node:url';
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from '@jest/globals';
 import { WEB_APP } from './web-app';
 
 const themeCss = readFileSync(new URL('../styles/theme.css', pathToFileURL(__filename).href), 'utf8');

@@ -1,5 +1,4 @@
 // Generated from is-internal-non-next-link.spec.ts by `pnpm jest:sync`: edit that file, not this one.
-import { describe, expect, it } from '@jest/globals';
 import { isInternalNonNextLink } from './is-internal-non-next-link';
 
 describe('isInternalNonNextLink', () => {

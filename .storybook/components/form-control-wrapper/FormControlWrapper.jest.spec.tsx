@@ -1,6 +1,5 @@
 // Generated from FormControlWrapper.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from '@jest/globals';
 import { FormControlWrapper } from './FormControlWrapper';
 import css from './FormControlWrapper.module.scss';
 

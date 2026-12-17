@@ -1,7 +1,6 @@
 // Generated from Dialog.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it } from '@jest/globals';
 import { dictionary } from '@/dictionary/dictionary';
 import headingCss from '../heading/Heading.module.scss';
 import { Dialog } from './Dialog';

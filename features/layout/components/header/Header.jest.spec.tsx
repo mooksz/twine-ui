@@ -1,7 +1,6 @@
 // Generated from Header.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, beforeEach, describe, expect, it } from '@jest/globals';
 import { dictionary } from '@/dictionary/dictionary';
 import { LayoutProvider } from '@/providers/layout-provider/LayoutProvider';
 import { MainNavigation } from '../main-navigation/MainNavigation';

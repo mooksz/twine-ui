@@ -1,7 +1,6 @@
 // Generated from DatePicker.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from '@jest/globals';
 import { dictionary } from '@/dictionary/dictionary';
 import { DatePicker } from './DatePicker';
 import { Form } from '../form/Form';
@@ -424,8 +423,8 @@ describe('DatePicker', () => {
         await user.tab();
         await user.tab();
 
-        expect(onFocus).toHaveBeenCalledOnce();
-        expect(onBlur).toHaveBeenCalledOnce();
+        expect(onFocus).toHaveBeenCalledTimes(1);
+        expect(onBlur).toHaveBeenCalledTimes(1);
     });
 
     it('opens the calendar with defaultOpen', async () => {
@@ -638,7 +637,8 @@ describe('DatePicker', () => {
             const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });
             await user.click(clearButton);
 
-            expect(onValueChange).toHaveBeenCalledExactlyOnceWith(null);
+            expect(onValueChange).toHaveBeenCalledTimes(1);
+            expect(onValueChange).toHaveBeenCalledWith(null);
         });
 
         it('focuses the trigger when the clear button is clicked', async () => {
@@ -673,7 +673,8 @@ describe('DatePicker', () => {
             const day = await screen.findByRole('button', { name: /June 15th, 2030/ });
             await user.click(day);
 
-            expect(onValueChange).toHaveBeenCalledExactlyOnceWith(null);
+            expect(onValueChange).toHaveBeenCalledTimes(1);
+            expect(onValueChange).toHaveBeenCalledWith(null);
         });
 
         it('keeps the chosen day when it is clicked again and not clearable', async () => {
@@ -693,7 +694,8 @@ describe('DatePicker', () => {
             const day = await screen.findByRole('button', { name: /June 15th, 2030/ });
             await user.click(day);
 
-            expect(onValueChange).toHaveBeenCalledExactlyOnceWith(JUNE_15_2030);
+            expect(onValueChange).toHaveBeenCalledTimes(1);
+            expect(onValueChange).toHaveBeenCalledWith(JUNE_15_2030);
         });
     });
 
@@ -907,7 +909,7 @@ describe('DatePicker', () => {
             const submitButton = screen.getByRole('button', { name: 'Submit' });
             await user.click(submitButton);
 
-            expect(onFormSubmit).toHaveBeenCalledOnce();
+            expect(onFormSubmit).toHaveBeenCalledTimes(1);
         });
 
         it('removes the error once an available day is chosen', async () => {
@@ -997,7 +999,7 @@ describe('DatePicker', () => {
             const control = trigger.parentElement as HTMLElement;
             await user.click(control);
 
-            expect(onPointerDownCard).toHaveBeenCalledOnce();
+            expect(onPointerDownCard).toHaveBeenCalledTimes(1);
         });
 
         it("doesn't pass a click on the disabled control to a parent's onClick", async () => {
@@ -1046,7 +1048,7 @@ describe('DatePicker', () => {
             const trigger = screen.getByRole('button', { name: LABEL });
             await user.click(trigger);
 
-            expect(onClickCard).toHaveBeenCalledOnce();
+            expect(onClickCard).toHaveBeenCalledTimes(1);
         });
 
         it("passes a mousedown on the enabled trigger to a parent's listener", async () => {
@@ -1063,7 +1065,7 @@ describe('DatePicker', () => {
             const trigger = screen.getByRole('button', { name: LABEL });
             await user.click(trigger);
 
-            expect(onMouseDownCard).toHaveBeenCalledOnce();
+            expect(onMouseDownCard).toHaveBeenCalledTimes(1);
         });
     });
 
@@ -1170,7 +1172,8 @@ describe('DatePicker', () => {
             const day = await screen.findByRole('button', { name: /June 20th, 2030/ });
             await user.click(day);
 
-            expect(onValueChange).toHaveBeenCalledExactlyOnceWith({ from: JUNE_10_2030, to: JUNE_20_2030 });
+            expect(onValueChange).toHaveBeenCalledTimes(1);
+            expect(onValueChange).toHaveBeenCalledWith({ from: JUNE_10_2030, to: JUNE_20_2030 });
         });
 
         it('starts a new range on a click past a disabled day with excludeDisabled', async () => {
@@ -1192,7 +1195,8 @@ describe('DatePicker', () => {
             const day = await screen.findByRole('button', { name: /June 20th, 2030/ });
             await user.click(day);
 
-            expect(onValueChange).toHaveBeenCalledExactlyOnceWith({ from: JUNE_20_2030, to: undefined });
+            expect(onValueChange).toHaveBeenCalledTimes(1);
+            expect(onValueChange).toHaveBeenCalledWith({ from: JUNE_20_2030, to: undefined });
         });
 
         it('disables the days that would make the range longer than maxDays', async () => {
@@ -1226,7 +1230,8 @@ describe('DatePicker', () => {
             const lastDay = await screen.findByRole('button', { name: /June 16th, 2030/ });
             await user.click(lastDay);
 
-            expect(onValueChange).toHaveBeenCalledExactlyOnceWith({ from: JUNE_10_2030, to: JUNE_16_2030 });
+            expect(onValueChange).toHaveBeenCalledTimes(1);
+            expect(onValueChange).toHaveBeenCalledWith({ from: JUNE_10_2030, to: JUNE_16_2030 });
         });
 
         it('disables the days that would make the range shorter than minDays', async () => {
@@ -1260,7 +1265,8 @@ describe('DatePicker', () => {
             const firstDay = await screen.findByRole('button', { name: /June 12th, 2030/ });
             await user.click(firstDay);
 
-            expect(onValueChange).toHaveBeenCalledExactlyOnceWith({ from: JUNE_10_2030, to: JUNE_12_2030 });
+            expect(onValueChange).toHaveBeenCalledTimes(1);
+            expect(onValueChange).toHaveBeenCalledWith({ from: JUNE_10_2030, to: JUNE_12_2030 });
         });
 
         it('reports a two-day range with a minDays of 2', async () => {
@@ -1281,7 +1287,8 @@ describe('DatePicker', () => {
             const nextDay = await screen.findByRole('button', { name: /June 11th, 2030/ });
             await user.click(nextDay);
 
-            expect(onValueChange).toHaveBeenCalledExactlyOnceWith({ from: JUNE_10_2030, to: new Date(2030, 5, 11) });
+            expect(onValueChange).toHaveBeenCalledTimes(1);
+            expect(onValueChange).toHaveBeenCalledWith({ from: JUNE_10_2030, to: new Date(2030, 5, 11) });
         });
 
         it("doesn't make a one-day range when the start date is clicked again with minDays", async () => {
@@ -1302,7 +1309,8 @@ describe('DatePicker', () => {
             const startDay = await screen.findByRole('button', { name: /June 10th, 2030/ });
             await user.click(startDay);
 
-            expect(onValueChange).toHaveBeenCalledExactlyOnceWith(null);
+            expect(onValueChange).toHaveBeenCalledTimes(1);
+            expect(onValueChange).toHaveBeenCalledWith(null);
         });
 
         it('starts a new range on a click on a complete range with maxDays', async () => {
@@ -1323,7 +1331,8 @@ describe('DatePicker', () => {
             const day = await screen.findByRole('button', { name: /June 20th, 2030/ });
             await user.click(day);
 
-            expect(onValueChange).toHaveBeenCalledExactlyOnceWith({ from: JUNE_20_2030, to: undefined });
+            expect(onValueChange).toHaveBeenCalledTimes(1);
+            expect(onValueChange).toHaveBeenCalledWith({ from: JUNE_20_2030, to: undefined });
         });
 
         it('reports the range when two days are chosen', async () => {
@@ -1343,7 +1352,8 @@ describe('DatePicker', () => {
             const day = await screen.findByRole('button', { name: /June 20th, 2030/ });
             await user.click(day);
 
-            expect(onValueChange).toHaveBeenCalledExactlyOnceWith({ from: JUNE_10_2030, to: JUNE_20_2030 });
+            expect(onValueChange).toHaveBeenCalledTimes(1);
+            expect(onValueChange).toHaveBeenCalledWith({ from: JUNE_10_2030, to: JUNE_20_2030 });
         });
 
         it('keeps the calendar open when the range is complete', async () => {
@@ -1374,7 +1384,8 @@ describe('DatePicker', () => {
             const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });
             await user.click(clearButton);
 
-            expect(onValueChange).toHaveBeenCalledExactlyOnceWith(null);
+            expect(onValueChange).toHaveBeenCalledTimes(1);
+            expect(onValueChange).toHaveBeenCalledWith(null);
         });
 
         it('hides the clear button when not clearable', () => {
@@ -1409,7 +1420,8 @@ describe('DatePicker', () => {
             const day = await screen.findByRole('button', { name: /June 10th, 2030/ });
             await user.click(day);
 
-            expect(onValueChange).toHaveBeenCalledExactlyOnceWith(null);
+            expect(onValueChange).toHaveBeenCalledTimes(1);
+            expect(onValueChange).toHaveBeenCalledWith(null);
         });
 
         it('hides the clear button without a chosen range', () => {
@@ -1512,7 +1524,8 @@ describe('DatePicker', () => {
             const submitButton = screen.getByRole('button', { name: 'Submit' });
             await user.click(submitButton);
 
-            expect(onFormSubmit).toHaveBeenCalledExactlyOnceWith(
+            expect(onFormSubmit).toHaveBeenCalledTimes(1);
+            expect(onFormSubmit).toHaveBeenCalledWith(
                 { date: { from: '2030-06-10', to: '2030-06-20' } },
                 expect.anything(),
             );
@@ -1531,7 +1544,8 @@ describe('DatePicker', () => {
             const submitButton = screen.getByRole('button', { name: 'Submit' });
             await user.click(submitButton);
 
-            expect(onFormSubmit).toHaveBeenCalledExactlyOnceWith({ date: { from: '', to: '' } }, expect.anything());
+            expect(onFormSubmit).toHaveBeenCalledTimes(1);
+            expect(onFormSubmit).toHaveBeenCalledWith({ date: { from: '', to: '' } }, expect.anything());
         });
 
         it("gives its Form's onFormSubmit an empty end with only a start date", async () => {
@@ -1550,10 +1564,8 @@ describe('DatePicker', () => {
             const submitButton = screen.getByRole('button', { name: 'Submit' });
             await user.click(submitButton);
 
-            expect(onFormSubmit).toHaveBeenCalledExactlyOnceWith(
-                { date: { from: '2030-06-10', to: '' } },
-                expect.anything(),
-            );
+            expect(onFormSubmit).toHaveBeenCalledTimes(1);
+            expect(onFormSubmit).toHaveBeenCalledWith({ date: { from: '2030-06-10', to: '' } }, expect.anything());
         });
 
         it("gives its Form's onFormSubmit the range chosen after the first render", async () => {
@@ -1577,7 +1589,8 @@ describe('DatePicker', () => {
             const submitButton = screen.getByRole('button', { name: 'Submit' });
             await user.click(submitButton);
 
-            expect(onFormSubmit).toHaveBeenCalledExactlyOnceWith(
+            expect(onFormSubmit).toHaveBeenCalledTimes(1);
+            expect(onFormSubmit).toHaveBeenCalledWith(
                 { date: { from: '2030-06-10', to: '2030-06-20' } },
                 expect.anything(),
             );
@@ -1756,10 +1769,8 @@ describe('DatePicker', () => {
             const submitButton = screen.getByRole('button', { name: 'Submit' });
             await user.click(submitButton);
 
-            expect(onFormSubmit).toHaveBeenCalledExactlyOnceWith(
-                { date: ['2030-06-10', '2030-06-20'] },
-                expect.anything(),
-            );
+            expect(onFormSubmit).toHaveBeenCalledTimes(1);
+            expect(onFormSubmit).toHaveBeenCalledWith({ date: ['2030-06-10', '2030-06-20'] }, expect.anything());
         });
 
         it("gives its Form's onFormSubmit an empty array without dates", async () => {
@@ -1775,7 +1786,8 @@ describe('DatePicker', () => {
             const submitButton = screen.getByRole('button', { name: 'Submit' });
             await user.click(submitButton);
 
-            expect(onFormSubmit).toHaveBeenCalledExactlyOnceWith({ date: [] }, expect.anything());
+            expect(onFormSubmit).toHaveBeenCalledTimes(1);
+            expect(onFormSubmit).toHaveBeenCalledWith({ date: [] }, expect.anything());
         });
 
         it("gives its Form's onFormSubmit the dates chosen after the first render", async () => {
@@ -1799,10 +1811,8 @@ describe('DatePicker', () => {
             const submitButton = screen.getByRole('button', { name: 'Submit' });
             await user.click(submitButton);
 
-            expect(onFormSubmit).toHaveBeenCalledExactlyOnceWith(
-                { date: ['2030-06-10', '2030-06-20'] },
-                expect.anything(),
-            );
+            expect(onFormSubmit).toHaveBeenCalledTimes(1);
+            expect(onFormSubmit).toHaveBeenCalledWith({ date: ['2030-06-10', '2030-06-20'] }, expect.anything());
         });
 
         it("removes its Form's error once a date is chosen", async () => {
@@ -1946,7 +1956,8 @@ describe('DatePicker', () => {
             const day = await screen.findByRole('button', { name: /June 20th, 2030/ });
             await user.click(day);
 
-            expect(onValueChange).toHaveBeenCalledExactlyOnceWith([JUNE_10_2030, JUNE_20_2030]);
+            expect(onValueChange).toHaveBeenCalledTimes(1);
+            expect(onValueChange).toHaveBeenCalledWith([JUNE_10_2030, JUNE_20_2030]);
         });
 
         it('keeps the calendar open when a day is chosen', async () => {
@@ -1979,7 +1990,8 @@ describe('DatePicker', () => {
             const day = await screen.findByRole('button', { name: /June 10th, 2030/ });
             await user.click(day);
 
-            expect(onValueChange).toHaveBeenCalledExactlyOnceWith([]);
+            expect(onValueChange).toHaveBeenCalledTimes(1);
+            expect(onValueChange).toHaveBeenCalledWith([]);
         });
 
         it('keeps the last chosen day when it is clicked again and not clearable', async () => {
@@ -2018,7 +2030,8 @@ describe('DatePicker', () => {
             const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });
             await user.click(clearButton);
 
-            expect(onValueChange).toHaveBeenCalledExactlyOnceWith([]);
+            expect(onValueChange).toHaveBeenCalledTimes(1);
+            expect(onValueChange).toHaveBeenCalledWith([]);
         });
 
         it('marks each chosen day with the selected class', async () => {

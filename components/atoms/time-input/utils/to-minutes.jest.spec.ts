@@ -1,5 +1,4 @@
 // Generated from to-minutes.spec.ts by `pnpm jest:sync`: edit that file, not this one.
-import { describe, expect, it } from '@jest/globals';
 import { toMinutes } from './to-minutes';
 
 describe('toMinutes', () => {

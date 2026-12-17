@@ -1,6 +1,5 @@
 // Generated from use-date-picker-multiple.spec.ts by `pnpm jest:sync`: edit that file, not this one.
 import { act, renderHook } from '@testing-library/react';
-import { describe, expect, it } from '@jest/globals';
 import { dateMatchModifiers } from 'react-day-picker';
 import { dictionary } from '@/dictionary/dictionary';
 import { useDatePickerMultiple } from './use-date-picker-multiple';
@@ -123,7 +122,8 @@ describe('useDatePickerMultiple', () => {
 
         act(() => result.current.dayPickerProps.onSelect?.([JUNE_10_2030] as never, JUNE_10_2030, {}, {} as never));
 
-        expect(onValueChange).toHaveBeenCalledExactlyOnceWith([JUNE_10_2030]);
+        expect(onValueChange).toHaveBeenCalledTimes(1);
+        expect(onValueChange).toHaveBeenCalledWith([JUNE_10_2030]);
     });
 
     it('reports an empty list when the calendar empties the dates', () => {
@@ -134,7 +134,8 @@ describe('useDatePickerMultiple', () => {
 
         act(() => result.current.dayPickerProps.onSelect?.(undefined as never, JUNE_10_2030, {}, {} as never));
 
-        expect(onValueChange).toHaveBeenCalledExactlyOnceWith([]);
+        expect(onValueChange).toHaveBeenCalledTimes(1);
+        expect(onValueChange).toHaveBeenCalledWith([]);
     });
 
     it('empties the chosen dates when the calendar passes no dates', () => {

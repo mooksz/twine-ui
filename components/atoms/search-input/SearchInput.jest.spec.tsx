@@ -1,6 +1,5 @@
 // Generated from SearchInput.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from '@jest/globals';
 import { SearchInput } from './SearchInput';
 import inputCss from '../input/Input.module.scss';
 

@@ -3,7 +3,6 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { Route } from 'next';
 import { useRef } from 'react';
-import { afterEach, beforeEach, describe, expect, it } from '@jest/globals';
 import { dictionary } from '@/dictionary/dictionary';
 import type { NavigationItem } from '@/types/navigation';
 import { LayoutContext } from '@/providers/layout-provider/layout-context';

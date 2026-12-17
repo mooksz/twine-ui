@@ -1,6 +1,5 @@
 // Generated from use-date-picker-single.spec.ts by `pnpm jest:sync`: edit that file, not this one.
 import { act, renderHook } from '@testing-library/react';
-import { describe, expect, it } from '@jest/globals';
 import { dictionary } from '@/dictionary/dictionary';
 import { useDatePickerSingle } from './use-date-picker-single';
 
@@ -88,7 +87,8 @@ describe('useDatePickerSingle', () => {
 
         act(() => result.current.dayPickerProps.onSelect?.(undefined as never, JUNE_15_2030, {}, {} as never));
 
-        expect(onValueChange).toHaveBeenCalledExactlyOnceWith(null);
+        expect(onValueChange).toHaveBeenCalledTimes(1);
+        expect(onValueChange).toHaveBeenCalledWith(null);
     });
 
     it('lets the calendar take the chosen day off', () => {

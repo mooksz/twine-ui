@@ -1,7 +1,6 @@
 // Generated from IconChip.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
 import { Truck } from 'lucide-react';
-import { describe, expect, it } from '@jest/globals';
 import { IconChip } from './IconChip';
 import css from './IconChip.module.scss';
 

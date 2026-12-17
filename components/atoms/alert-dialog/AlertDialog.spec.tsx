@@ -195,7 +195,7 @@ describe('AlertDialog', () => {
 
         await user.click(confirmButton);
 
-        expect(onConfirm).toHaveBeenCalledOnce();
+        expect(onConfirm).toHaveBeenCalledTimes(1);
     });
 
     it('closes right away when its confirm button is clicked and onConfirm returns nothing', async () => {

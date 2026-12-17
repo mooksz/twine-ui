@@ -2,7 +2,6 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ReactNode } from 'react';
-import { afterEach, describe, expect, it } from '@jest/globals';
 import type { DialogSize } from '@/types/dialog';
 import { AlertDialog } from './AlertDialog';
 import css from './AlertDialog.module.scss';
@@ -196,7 +195,7 @@ describe('AlertDialog', () => {
 
         await user.click(confirmButton);
 
-        expect(onConfirm).toHaveBeenCalledOnce();
+        expect(onConfirm).toHaveBeenCalledTimes(1);
     });
 
     it('closes right away when its confirm button is clicked and onConfirm returns nothing', async () => {

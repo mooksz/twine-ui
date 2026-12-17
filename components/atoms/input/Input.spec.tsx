@@ -88,8 +88,10 @@ describe('Input', () => {
             await user.type(input, 'H');
 
             expect(input).toHaveValue('H');
-            expect(onChange).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ target: input }));
-            expect(onValueChange).toHaveBeenCalledExactlyOnceWith('H', expect.anything());
+            expect(onChange).toHaveBeenCalledTimes(1);
+            expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ target: input }));
+            expect(onValueChange).toHaveBeenCalledTimes(1);
+            expect(onValueChange).toHaveBeenCalledWith('H', expect.anything());
         });
 
         it('adds its className to the input and wrapperClassName to the wrapper', () => {
@@ -192,7 +194,7 @@ describe('Input', () => {
         await user.tab();
         await user.tab();
 
-        expect(onFocus).toHaveBeenCalledOnce();
-        expect(onBlur).toHaveBeenCalledOnce();
+        expect(onFocus).toHaveBeenCalledTimes(1);
+        expect(onBlur).toHaveBeenCalledTimes(1);
     });
 });

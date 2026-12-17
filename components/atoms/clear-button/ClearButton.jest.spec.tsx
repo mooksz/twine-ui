@@ -1,7 +1,6 @@
 // Generated from ClearButton.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from '@jest/globals';
 import { dictionary } from '@/dictionary/dictionary';
 import { ClearButton } from './ClearButton';
 import css from './ClearButton.module.scss';
@@ -31,7 +30,7 @@ describe('ClearButton', () => {
         const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });
         await user.click(clearButton);
 
-        expect(onClick).toHaveBeenCalledOnce();
+        expect(onClick).toHaveBeenCalledTimes(1);
     });
 
     it('adds its className to its own class', () => {

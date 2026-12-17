@@ -2,7 +2,6 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { Route } from 'next';
-import { afterEach, beforeEach, describe, expect, it } from '@jest/globals';
 import type { NavigationItem } from '@/types/navigation';
 import { DesktopNavigation } from './DesktopNavigation';
 import css from './DesktopNavigation.module.scss';

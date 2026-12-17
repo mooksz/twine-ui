@@ -3,7 +3,6 @@ import { render, screen } from '@testing-library/react';
 import { Send } from 'lucide-react';
 import type { Route } from 'next';
 import { createRef } from 'react';
-import { afterEach, beforeEach, describe, expect, it } from '@jest/globals';
 import badgeCss from '@/components/atoms/badge/Badge.module.scss';
 import headingCss from '@/components/atoms/heading/Heading.module.scss';
 import linkCss from '@/components/atoms/link/Link.module.scss';

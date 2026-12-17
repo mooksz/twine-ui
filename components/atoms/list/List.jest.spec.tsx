@@ -1,7 +1,6 @@
 // Generated from List.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
 import { createRef } from 'react';
-import { describe, expect, it } from '@jest/globals';
 import { List } from './List';
 import css from './List.module.scss';
 import { ListItem } from './list-item/ListItem';

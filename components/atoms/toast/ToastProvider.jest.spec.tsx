@@ -1,7 +1,6 @@
 // Generated from ToastProvider.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from '@jest/globals';
 import { dictionary } from '@/dictionary/dictionary';
 import { useToast, type ShowToastOptions } from '@/hooks/use-toast/use-toast';
 import { ToastProvider } from './ToastProvider';
@@ -139,6 +138,6 @@ describe('ToastProvider', () => {
 
         await user.click(closeButton);
 
-        expect(onClose).toHaveBeenCalledOnce();
+        expect(onClose).toHaveBeenCalledTimes(1);
     });
 });

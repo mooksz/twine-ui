@@ -1,6 +1,5 @@
 // Generated from use-date-picker-range.spec.ts by `pnpm jest:sync`: edit that file, not this one.
 import { act, renderHook } from '@testing-library/react';
-import { describe, expect, it } from '@jest/globals';
 import { dateMatchModifiers } from 'react-day-picker';
 import { dictionary } from '@/dictionary/dictionary';
 import { useDatePickerRange } from './use-date-picker-range';
@@ -141,7 +140,8 @@ describe('useDatePickerRange', () => {
 
         act(() => result.current.dayPickerProps.onSelect?.(undefined as never, JUNE_10_2030, {}, {} as never));
 
-        expect(onValueChange).toHaveBeenCalledExactlyOnceWith(null);
+        expect(onValueChange).toHaveBeenCalledTimes(1);
+        expect(onValueChange).toHaveBeenCalledWith(null);
     });
 
     it('keeps the calendar open when the range is complete', () => {

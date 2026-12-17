@@ -1,6 +1,5 @@
 // Generated from BrandIcon.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render } from '@testing-library/react';
-import { describe, expect, it } from '@jest/globals';
 import { BrandIcon } from './BrandIcon';
 import css from './BrandIcon.module.scss';
 

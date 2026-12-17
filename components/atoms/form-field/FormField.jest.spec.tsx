@@ -2,7 +2,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { cloneElement, type ComponentProps, type FormEvent, type ReactElement } from 'react';
-import { afterEach, describe, expect, it } from '@jest/globals';
 import { FormField } from './FormField';
 import css from './FormField.module.scss';
 import { Form } from '../form/Form';
@@ -321,7 +320,7 @@ describe('FormField', () => {
             const submitButton = screen.getByRole('button', { name: 'Submit' });
             await user.click(submitButton);
 
-            expect(onSubmit).toHaveBeenCalledOnce();
+            expect(onSubmit).toHaveBeenCalledTimes(1);
             expect(labelledControl).not.toHaveAttribute('aria-invalid');
         });
 
@@ -395,8 +394,8 @@ describe('FormField', () => {
             await user.tab();
             await user.tab();
 
-            expect(onFocus).toHaveBeenCalledOnce();
-            expect(onBlur).toHaveBeenCalledOnce();
+            expect(onFocus).toHaveBeenCalledTimes(1);
+            expect(onBlur).toHaveBeenCalledTimes(1);
             expect(controlByRole).toHaveAttribute('data-touched');
         });
     });

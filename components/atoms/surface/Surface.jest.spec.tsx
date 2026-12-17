@@ -1,7 +1,6 @@
 // Generated from Surface.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
 import { createRef } from 'react';
-import { describe, expect, it } from '@jest/globals';
 import { Surface } from './Surface';
 import css from './Surface.module.scss';
 

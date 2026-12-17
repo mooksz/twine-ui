@@ -2,7 +2,6 @@
 import { renderHook } from '@testing-library/react';
 import { FieldRootContext, type FieldRootContextType } from '@base-ui/react/internals/field-root-context';
 import { createElement, type ReactNode } from 'react';
-import { describe, expect, it } from '@jest/globals';
 import { useFieldRootWithFormValue } from './use-field-root-with-form-value';
 
 const SOURCE = Symbol('control');
@@ -42,7 +41,8 @@ describe('useFieldRootWithFormValue', () => {
 
         result.current.registerFieldControl(SOURCE, REGISTRATION);
 
-        expect(registerFieldControl).toHaveBeenCalledExactlyOnceWith(
+        expect(registerFieldControl).toHaveBeenCalledTimes(1);
+        expect(registerFieldControl).toHaveBeenCalledWith(
             SOURCE,
             expect.objectContaining({ controlRef: REGISTRATION.controlRef, id: 'control', value: REGISTRATION.value }),
         );
@@ -63,7 +63,8 @@ describe('useFieldRootWithFormValue', () => {
 
         result.current.registerFieldControl(SOURCE, undefined);
 
-        expect(registerFieldControl).toHaveBeenCalledExactlyOnceWith(SOURCE, undefined);
+        expect(registerFieldControl).toHaveBeenCalledTimes(1);
+        expect(registerFieldControl).toHaveBeenCalledWith(SOURCE, undefined);
     });
 
     it('keeps the rest of the Field context', () => {

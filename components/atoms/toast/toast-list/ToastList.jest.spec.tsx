@@ -1,7 +1,6 @@
 // Generated from ToastList.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { act, render, screen } from '@testing-library/react';
 import { Toast } from '@base-ui/react/toast';
-import { describe, expect, it } from '@jest/globals';
 import { dictionary } from '@/dictionary/dictionary';
 import headingCss from '../../heading/Heading.module.scss';
 import { ToastList } from './ToastList';

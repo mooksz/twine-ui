@@ -1,5 +1,4 @@
 // Generated from get-pagination-items.spec.ts by `pnpm jest:sync`: edit that file, not this one.
-import { describe, expect, it } from '@jest/globals';
 import { getPaginationItems } from './get-pagination-items';
 
 describe('getPaginationItems', () => {

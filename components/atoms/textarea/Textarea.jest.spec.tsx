@@ -2,7 +2,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
-import { describe, expect, it } from '@jest/globals';
 import type { BaseUIEvent } from '@base-ui/react/types';
 import { Textarea } from './Textarea';
 import css from './Textarea.module.scss';
@@ -200,8 +199,10 @@ describe('Textarea', () => {
 
         await user.type(textarea, 'H');
 
-        expect(onChange).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ target: textarea }));
-        expect(onValueChange).toHaveBeenCalledExactlyOnceWith('H', expect.objectContaining({ reason: 'none' }));
+        expect(onChange).toHaveBeenCalledTimes(1);
+        expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ target: textarea }));
+        expect(onValueChange).toHaveBeenCalledTimes(1);
+        expect(onValueChange).toHaveBeenCalledWith('H', expect.objectContaining({ reason: 'none' }));
     });
 
     it("skips Base UI's change handling when onChange prevents it", async () => {
@@ -410,7 +411,7 @@ describe('Textarea', () => {
         await user.tab();
         await user.tab();
 
-        expect(onFocus).toHaveBeenCalledOnce();
-        expect(onBlur).toHaveBeenCalledOnce();
+        expect(onFocus).toHaveBeenCalledTimes(1);
+        expect(onBlur).toHaveBeenCalledTimes(1);
     });
 });

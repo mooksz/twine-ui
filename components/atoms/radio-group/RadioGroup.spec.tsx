@@ -86,7 +86,7 @@ describe('RadioGroup', () => {
 
         await user.click(submitButton);
 
-        expect(onFormSubmit).toHaveBeenCalledOnce();
+        expect(onFormSubmit).toHaveBeenCalledTimes(1);
     });
 
     it('selects an option when it or its label is clicked', async () => {
@@ -228,7 +228,8 @@ describe('RadioGroup', () => {
 
         await user.click(pickupRadio);
 
-        expect(onValueChange).toHaveBeenCalledExactlyOnceWith('pickup', expect.anything());
+        expect(onValueChange).toHaveBeenCalledTimes(1);
+        expect(onValueChange).toHaveBeenCalledWith('pickup', expect.anything());
     });
 
     it('submits the chosen value under its name in a Form', async () => {
@@ -247,7 +248,8 @@ describe('RadioGroup', () => {
         await user.click(expressRadio);
         await user.click(submitButton);
 
-        expect(onFormSubmit).toHaveBeenCalledExactlyOnceWith({ delivery: 'express' }, expect.anything());
+        expect(onFormSubmit).toHaveBeenCalledTimes(1);
+        expect(onFormSubmit).toHaveBeenCalledWith({ delivery: 'express' }, expect.anything());
     });
 
     it('is described by its error', () => {

@@ -32,20 +32,17 @@ function toJestPath(vitestPath) {
 }
 
 /**
- * `import { describe, expect, it, vi } from 'vitest';` → the same names from
- * `@jest/globals`, without `vi`: its stand-in is Jest's global `jest`, since
- * next/jest's compiler only hoists a `jest.mock` called on the global.
+ * `import { describe, expect, it, vi } from 'vitest';` is dropped: Jest
+ * provides its test functions as globals.
  */
-function rewriteVitestImport(source) {
-    return source.replace(/import \{([^}]+)\} from 'vitest';/, (_match, names) => {
-        const jestNames = names
-            .split(',')
-            .map(name => name.trim())
-            .filter(name => name && name !== 'vi');
+const VITEST_IMPORT = /^import \{[^}]+\} from 'vitest';\n/m;
 
-        return `import { ${jestNames.join(', ')} } from '@jest/globals';`;
-    });
-}
+/**
+ * Vitest-only matchers: a spec uses the ones both runners have instead, e.g.
+ * `toHaveBeenCalledTimes(1)` for `toHaveBeenCalledOnce()`.
+ */
+const VITEST_ONLY_MATCHERS =
+    /\.(toHaveBeenCalledOnce|toHaveBeenCalledExactlyOnceWith|toBeOneOf|toSatisfy|toHaveBeenCalledBefore|toHaveBeenCalledAfter)\(/;
 
 /**
  * `vi.stubEnv('NAME', value)` → Jest has no `stubEnv`: it replaces
@@ -94,7 +91,7 @@ function rewriteImportMetaUrl(source) {
 const REWRITES = [
     // A per-file environment is a docblock in Jest, a line comment in Vitest.
     [/^\/\/ @vitest-environment (\w+)$/m, '/** @jest-environment $1 */'],
-    rewriteVitestImport,
+    [VITEST_IMPORT, ''],
     /*
      * Jest hoists `jest.mock` above the imports, but its factory runs lazily,
      * so a value it reads only has to exist by the time the mock is called.
@@ -139,7 +136,7 @@ async function generateJestSpec(vitestPath) {
     const header = `// Generated from ${basename(vitestPath)} by \`pnpm jest:sync\`: edit that file, not this one.\n`;
     const jestSource = hoistDocblock(header + rewritten);
 
-    const leftover = /\bvi\.\w+|'vitest'|@vitest[\w-]*/.exec(jestSource);
+    const leftover = /\bvi\.\w+|'vitest'|@vitest[\w-]*/.exec(jestSource) ?? VITEST_ONLY_MATCHERS.exec(jestSource);
     if (leftover) {
         throw new Error(`${vitestPath}: no Jest rewrite for "${leftover[0]}" (scripts/generate-jest-specs.mjs)`);
     }

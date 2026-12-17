@@ -1,5 +1,4 @@
 // Generated from dictionary.spec.ts by `pnpm jest:sync`: edit that file, not this one.
-import { describe, expect, it } from '@jest/globals';
 import { createDictionary } from './dictionary';
 
 // Its own messages, so the spec doesn't change with the site's copy.

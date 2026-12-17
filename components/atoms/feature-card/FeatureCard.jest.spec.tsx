@@ -1,7 +1,6 @@
 // Generated from FeatureCard.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
 import { Mail, Send, Truck } from 'lucide-react';
-import { afterEach, beforeEach, describe, expect, it } from '@jest/globals';
 import headingCss from '@/components/atoms/heading/Heading.module.scss';
 import iconChipCss from '@/components/atoms/icon-chip/IconChip.module.scss';
 import linkCss from '@/components/atoms/link/Link.module.scss';

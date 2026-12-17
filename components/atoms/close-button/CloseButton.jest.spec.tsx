@@ -1,7 +1,6 @@
 // Generated from CloseButton.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from '@jest/globals';
 import { dictionary } from '@/dictionary/dictionary';
 import { CloseButton } from './CloseButton';
 import css from './CloseButton.module.scss';
@@ -24,7 +23,7 @@ describe('CloseButton', () => {
 
         await user.click(closeButton);
 
-        expect(onClick).toHaveBeenCalledOnce();
+        expect(onClick).toHaveBeenCalledTimes(1);
     });
 
     it('passes its props on to the button', () => {

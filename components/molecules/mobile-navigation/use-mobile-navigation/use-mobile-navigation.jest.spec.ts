@@ -1,7 +1,6 @@
 // Generated from use-mobile-navigation.spec.ts by `pnpm jest:sync`: edit that file, not this one.
 import { act, renderHook } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it } from '@jest/globals';
 import { useMobileNavigation } from './use-mobile-navigation';
 
 const navigation = { pathname: '/' };
@@ -59,7 +58,8 @@ describe('useMobileNavigation', () => {
 
         act(() => result.current.setOpen(true));
 
-        expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(true);
+        expect(onOpenChange).toHaveBeenCalledTimes(1);
+        expect(onOpenChange).toHaveBeenCalledWith(true);
     });
 
     it('follows its open prop over setOpen', () => {
@@ -181,7 +181,8 @@ describe('useMobileNavigation', () => {
         const onOpenChange = jest.fn();
         renderHook(() => useMobileNavigation({ open: true, onOpenChange }));
 
-        expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(true);
+        expect(onOpenChange).toHaveBeenCalledTimes(1);
+        expect(onOpenChange).toHaveBeenCalledWith(true);
     });
 
     it('reports false to onOpenChange when removed while open', () => {

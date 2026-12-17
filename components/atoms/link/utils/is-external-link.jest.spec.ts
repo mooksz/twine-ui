@@ -1,5 +1,4 @@
 // Generated from is-external-link.spec.ts by `pnpm jest:sync`: edit that file, not this one.
-import { afterEach, beforeEach, describe, expect, it } from '@jest/globals';
 import { isExternalLink } from './is-external-link';
 
 describe('isExternalLink', () => {

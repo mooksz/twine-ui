@@ -320,7 +320,7 @@ describe('FormField', () => {
             const submitButton = screen.getByRole('button', { name: 'Submit' });
             await user.click(submitButton);
 
-            expect(onSubmit).toHaveBeenCalledOnce();
+            expect(onSubmit).toHaveBeenCalledTimes(1);
             expect(labelledControl).not.toHaveAttribute('aria-invalid');
         });
 
@@ -394,8 +394,8 @@ describe('FormField', () => {
             await user.tab();
             await user.tab();
 
-            expect(onFocus).toHaveBeenCalledOnce();
-            expect(onBlur).toHaveBeenCalledOnce();
+            expect(onFocus).toHaveBeenCalledTimes(1);
+            expect(onBlur).toHaveBeenCalledTimes(1);
             expect(controlByRole).toHaveAttribute('data-touched');
         });
     });

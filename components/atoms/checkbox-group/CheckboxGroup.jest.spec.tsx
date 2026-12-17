@@ -2,7 +2,6 @@
 import { Field } from '@base-ui/react/field';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from '@jest/globals';
 import { CheckboxGroup } from './CheckboxGroup';
 import css from './CheckboxGroup.module.scss';
 import { Form } from '../form/Form';
@@ -52,7 +51,7 @@ describe('CheckboxGroup', () => {
 
         await user.click(submitButton);
 
-        expect(onFormSubmit).toHaveBeenCalledOnce();
+        expect(onFormSubmit).toHaveBeenCalledTimes(1);
     });
 
     it('is described by its error', () => {
@@ -117,7 +116,8 @@ describe('CheckboxGroup', () => {
         await user.click(giftWrapCheckbox);
         await user.click(submitButton);
 
-        expect(onFormSubmit).toHaveBeenCalledExactlyOnceWith({ extras: ['card', 'gift-wrap'] }, expect.anything());
+        expect(onFormSubmit).toHaveBeenCalledTimes(1);
+        expect(onFormSubmit).toHaveBeenCalledWith({ extras: ['card', 'gift-wrap'] }, expect.anything());
     });
 
     it("can't change a disabled option", async () => {

@@ -1,7 +1,6 @@
 // Generated from with-site-page-styles.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
 import type { StoryContext } from '@storybook/nextjs';
-import { describe, expect, it } from '@jest/globals';
 import css from '../components/site-page-styles/SitePageStyles.module.scss';
 import { withSitePageStyles } from './with-site-page-styles';
 

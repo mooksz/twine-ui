@@ -1,7 +1,6 @@
 // Generated from Text.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import type { ComponentProps } from 'react';
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from '@jest/globals';
 import { Text } from './Text';
 import css from './Text.module.scss';
 

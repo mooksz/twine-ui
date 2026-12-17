@@ -1,5 +1,4 @@
 // Generated from parse-url.spec.ts by `pnpm jest:sync`: edit that file, not this one.
-import { describe, expect, it } from '@jest/globals';
 import { parseUrl } from './parse-url';
 
 describe('parseUrl', () => {

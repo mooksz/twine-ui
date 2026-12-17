@@ -1,7 +1,6 @@
 // Generated from Select.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it } from '@jest/globals';
 import { dictionary } from '@/dictionary/dictionary';
 import { Select } from './Select';
 import css from './Select.module.scss';
@@ -74,7 +73,8 @@ describe('Select', () => {
 
             await user.click(bananaOption);
 
-            expect(onValueChange).toHaveBeenCalledExactlyOnceWith('banana');
+            expect(onValueChange).toHaveBeenCalledTimes(1);
+            expect(onValueChange).toHaveBeenCalledWith('banana');
             expect(trigger).toHaveTextContent('Banana');
             expect(trigger).toHaveAttribute('aria-expanded', 'false');
         });
@@ -89,7 +89,7 @@ describe('Select', () => {
             const trigger = screen.getByRole('combobox');
             await user.click(trigger);
 
-            await waitFor(() => expect(onOpenChange).toHaveBeenCalledOnce());
+            await waitFor(() => expect(onOpenChange).toHaveBeenCalledTimes(1));
             expect(trigger).toHaveAttribute('aria-expanded', 'false');
         });
     });
@@ -121,7 +121,8 @@ describe('Select', () => {
 
             await user.keyboard('{Enter}');
 
-            expect(onValueChange).toHaveBeenCalledExactlyOnceWith('banana');
+            expect(onValueChange).toHaveBeenCalledTimes(1);
+            expect(onValueChange).toHaveBeenCalledWith('banana');
             expect(trigger).toHaveTextContent('Banana');
             expect(trigger).toHaveAttribute('aria-expanded', 'false');
         });
@@ -169,7 +170,8 @@ describe('Select', () => {
 
             await user.click(leekOption);
 
-            expect(onValueChange).toHaveBeenCalledExactlyOnceWith('leek');
+            expect(onValueChange).toHaveBeenCalledTimes(1);
+            expect(onValueChange).toHaveBeenCalledWith('leek');
             expect(trigger).toHaveTextContent('Leek');
         });
     });
@@ -245,7 +247,8 @@ describe('Select', () => {
 
             await user.keyboard('{Enter}');
 
-            expect(onValueChange).toHaveBeenCalledExactlyOnceWith('cherry');
+            expect(onValueChange).toHaveBeenCalledTimes(1);
+            expect(onValueChange).toHaveBeenCalledWith('cherry');
             expect(trigger).toHaveTextContent('Cherry');
         });
     });
@@ -353,7 +356,8 @@ describe('Select', () => {
 
             await user.click(secondOption);
 
-            expect(onValueChange).toHaveBeenCalledExactlyOnceWith('other-vegetable');
+            expect(onValueChange).toHaveBeenCalledTimes(1);
+            expect(onValueChange).toHaveBeenCalledWith('other-vegetable');
         });
     });
 
@@ -646,7 +650,7 @@ describe('Select', () => {
         await waitFor(() => expect(trigger).toHaveFocus());
         await user.tab();
 
-        expect(onBlur).toHaveBeenCalledOnce();
+        expect(onBlur).toHaveBeenCalledTimes(1);
     });
 
     it('calls its own onFocus and onBlur', async () => {
@@ -658,8 +662,8 @@ describe('Select', () => {
         await user.tab();
         await user.tab();
 
-        expect(onFocus).toHaveBeenCalledOnce();
-        expect(onBlur).toHaveBeenCalledOnce();
+        expect(onFocus).toHaveBeenCalledTimes(1);
+        expect(onBlur).toHaveBeenCalledTimes(1);
     });
 
     it('shows the dictionary placeholder without one of its own', () => {
@@ -714,7 +718,8 @@ describe('Select', () => {
             const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });
             await user.click(clearButton);
 
-            expect(onValueChange).toHaveBeenCalledExactlyOnceWith(null);
+            expect(onValueChange).toHaveBeenCalledTimes(1);
+            expect(onValueChange).toHaveBeenCalledWith(null);
         });
 
         it('reports an empty list to onValueChange when clicked with multiple', async () => {
@@ -725,7 +730,8 @@ describe('Select', () => {
             const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });
             await user.click(clearButton);
 
-            expect(onValueChange).toHaveBeenCalledExactlyOnceWith([]);
+            expect(onValueChange).toHaveBeenCalledTimes(1);
+            expect(onValueChange).toHaveBeenCalledWith([]);
         });
 
         it('focuses the trigger when clicked', async () => {
@@ -747,7 +753,8 @@ describe('Select', () => {
             const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });
             await user.click(clearButton);
 
-            expect(onValueChange).toHaveBeenCalledExactlyOnceWith(null);
+            expect(onValueChange).toHaveBeenCalledTimes(1);
+            expect(onValueChange).toHaveBeenCalledWith(null);
         });
 
         it('hides the clear button while disabled', () => {
@@ -839,7 +846,7 @@ describe('Select', () => {
             const control = trigger.parentElement as HTMLElement;
             await user.click(control);
 
-            expect(onPointerDownCard).toHaveBeenCalledOnce();
+            expect(onPointerDownCard).toHaveBeenCalledTimes(1);
         });
 
         it("doesn't pass a click on the disabled control to a parent's onClick", async () => {
@@ -888,7 +895,7 @@ describe('Select', () => {
             const trigger = screen.getByRole('combobox');
             await user.click(trigger);
 
-            expect(onClickCard).toHaveBeenCalledOnce();
+            expect(onClickCard).toHaveBeenCalledTimes(1);
         });
 
         it("passes a mousedown on the enabled trigger to a parent's listener", async () => {
@@ -905,7 +912,7 @@ describe('Select', () => {
             const trigger = screen.getByRole('combobox');
             await user.click(trigger);
 
-            expect(onMouseDownCard).toHaveBeenCalledOnce();
+            expect(onMouseDownCard).toHaveBeenCalledTimes(1);
         });
     });
 

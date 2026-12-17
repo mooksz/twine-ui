@@ -1,6 +1,5 @@
 // Generated from is-current-page.spec.ts by `pnpm jest:sync`: edit that file, not this one.
 import type { Route } from 'next';
-import { describe, expect, it } from '@jest/globals';
 import type { NavigationGroup } from '@/types/navigation';
 import { isCurrentPage } from './is-current-page';
 

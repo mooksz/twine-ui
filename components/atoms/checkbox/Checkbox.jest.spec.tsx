@@ -2,7 +2,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { FormEvent } from 'react';
-import { describe, expect, it } from '@jest/globals';
 import { Checkbox } from './Checkbox';
 import css from './Checkbox.module.scss';
 import { Button } from '../button/Button';
@@ -62,7 +61,8 @@ describe('Checkbox', () => {
 
         await user.click(checkbox);
 
-        expect(onCheckedChange).toHaveBeenCalledExactlyOnceWith(false, expect.anything());
+        expect(onCheckedChange).toHaveBeenCalledTimes(1);
+        expect(onCheckedChange).toHaveBeenCalledWith(false, expect.anything());
     });
 
     it('submits its value under its name in a Form', async () => {

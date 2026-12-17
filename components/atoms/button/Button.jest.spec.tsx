@@ -1,7 +1,6 @@
 // Generated from Button.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from '@jest/globals';
 import type { ComponentProps } from 'react';
 import type { ButtonVariant } from '@/types/button';
 import { Button } from './Button';

@@ -1,6 +1,5 @@
 // Generated from SitePageStyles.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from '@jest/globals';
 import { FONT_VARIABLES } from '@/styles/fonts';
 import { SitePageStyles } from './SitePageStyles';
 import css from './SitePageStyles.module.scss';

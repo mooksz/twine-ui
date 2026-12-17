@@ -46,7 +46,7 @@ describe('useStopOwnPress', () => {
         const childButton = screen.getByRole('button');
         await user.click(childButton);
 
-        expect(onPressCard).toHaveBeenCalledOnce();
+        expect(onPressCard).toHaveBeenCalledTimes(1);
     });
 
     it('passes a pointerdown on the element itself to a parent, like a native disabled button', async () => {
@@ -63,7 +63,7 @@ describe('useStopOwnPress', () => {
         const wrapper = screen.getByText('Wrapper text');
         await user.click(wrapper);
 
-        expect(onPointerDownCard).toHaveBeenCalledOnce();
+        expect(onPointerDownCard).toHaveBeenCalledTimes(1);
     });
 
     it('does nothing while its ref is on no element', () => {

@@ -1,7 +1,6 @@
 // Generated from use-stop-own-press.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, renderHook, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from '@jest/globals';
 import { useStopOwnPress } from './use-stop-own-press';
 
 function Wrapper() {
@@ -47,7 +46,7 @@ describe('useStopOwnPress', () => {
         const childButton = screen.getByRole('button');
         await user.click(childButton);
 
-        expect(onPressCard).toHaveBeenCalledOnce();
+        expect(onPressCard).toHaveBeenCalledTimes(1);
     });
 
     it('passes a pointerdown on the element itself to a parent, like a native disabled button', async () => {
@@ -64,7 +63,7 @@ describe('useStopOwnPress', () => {
         const wrapper = screen.getByText('Wrapper text');
         await user.click(wrapper);
 
-        expect(onPointerDownCard).toHaveBeenCalledOnce();
+        expect(onPointerDownCard).toHaveBeenCalledTimes(1);
     });
 
     it('does nothing while its ref is on no element', () => {

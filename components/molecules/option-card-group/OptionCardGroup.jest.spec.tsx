@@ -1,7 +1,6 @@
 // Generated from OptionCardGroup.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from '@jest/globals';
 import { Form } from '@/components/atoms/form/Form';
 import { OptionCardGroup } from './OptionCardGroup';
 import labelCss from '@/components/atoms/label/Label.module.scss';
@@ -62,7 +61,8 @@ describe('OptionCardGroup', () => {
         await user.click(checkbox);
         await user.click(submitButton);
 
-        expect(onFormSubmit).toHaveBeenCalledExactlyOnceWith({ extras: ['gift-wrap'] }, expect.anything());
+        expect(onFormSubmit).toHaveBeenCalledTimes(1);
+        expect(onFormSubmit).toHaveBeenCalledWith({ extras: ['gift-wrap'] }, expect.anything());
     });
 
     it('shows its cards invalid with an error', () => {

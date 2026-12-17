@@ -1,6 +1,5 @@
 // Generated from Chevron.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render } from '@testing-library/react';
-import { describe, expect, it } from '@jest/globals';
 import { Chevron } from './Chevron';
 import css from './Chevron.module.scss';
 

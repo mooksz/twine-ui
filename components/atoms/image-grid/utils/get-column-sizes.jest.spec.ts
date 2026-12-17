@@ -1,7 +1,6 @@
 // Generated from get-column-sizes.spec.ts by `pnpm jest:sync`: edit that file, not this one.
 import path from 'node:path';
 import { compileString } from 'sass';
-import { describe, expect, it } from '@jest/globals';
 import { getColumnSizes } from './get-column-sizes';
 
 function getSassBreakpoints() {

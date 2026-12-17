@@ -1,6 +1,5 @@
 // Generated from FilterPill.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from '@jest/globals';
 import pillCss from '@/components/atoms/pill/Pill.module.scss';
 import { dictionary } from '@/dictionary/dictionary';
 import { FilterPill } from './FilterPill';

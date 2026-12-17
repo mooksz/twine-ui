@@ -140,7 +140,8 @@ describe('useDatePickerRange', () => {
 
         act(() => result.current.dayPickerProps.onSelect?.(undefined as never, JUNE_10_2030, {}, {} as never));
 
-        expect(onValueChange).toHaveBeenCalledExactlyOnceWith(null);
+        expect(onValueChange).toHaveBeenCalledTimes(1);
+        expect(onValueChange).toHaveBeenCalledWith(null);
     });
 
     it('keeps the calendar open when the range is complete', () => {
