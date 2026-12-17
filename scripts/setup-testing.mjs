@@ -265,17 +265,6 @@ function planJestConfig(plan) {
         "esbuild: true # vite's optional peer (vite is here for vitest) — still used for TS/JSX transforms post-Vite-8's move to Rolldown. Also reachable via @storybook/nextjs's webpack chain, but unused there: storybook compiles with SWC, not esbuild.",
         "esbuild: true # reachable via @storybook/nextjs's webpack chain, but unused there: storybook compiles with SWC, not esbuild.",
     );
-    plan.replace('docs/storybook/Testing.mdx', '[Vitest](https://vitest.dev) with', '[Jest](https://jestjs.io) with');
-    plan.replace(
-        'docs/storybook/Testing.mdx',
-        '`next/font` is mocked in `vitest.setup.ts`;',
-        '`next/font` is mocked by `next/jest`;',
-    );
-    plan.replace(
-        'docs/storybook/Testing.mdx',
-        'goes in `coverage.exclude` in `vitest.config.ts`.',
-        'goes in `collectCoverageFrom` in `jest.config.ts`, as a `!` pattern.',
-    );
 }
 
 /**
@@ -317,6 +306,45 @@ function planStyleGuide(setup) {
     );
     plan.replace(path, "add it to the runner's coverage excludes.", `add it to ${coverageExcludes}.`);
     plan.replace(path, '`jest.environment.ts` with Jest, ', runner === 'jest' ? '`jest.environment.ts`, ' : '');
+}
+
+/**
+ * Rewrites Storybook's Testing page for the kept runner, without the section
+ * and scripts about running both.
+ */
+function planTestingPage(setup) {
+    const { plan, runner } = setup;
+    const path = 'docs/storybook/Testing.mdx';
+    const isJest = runner === 'jest';
+
+    const bothRunners = /\n## Vitest or Jest\n[\s\S]+?\n(?=\n## )/.exec(plan.read(path));
+    if (!bothRunners) throw new Error(`${path}: no "Vitest or Jest" section`);
+    plan.replace(path, bothRunners[0], '');
+
+    plan.replace(
+        path,
+        '[Vitest](https://vitest.dev) or [Jest](https://jestjs.io), whichever your project keeps, with',
+        isJest ? '[Jest](https://jestjs.io) with' : '[Vitest](https://vitest.dev) with',
+    );
+    plan.replace(
+        path,
+        '`next/font` is mocked in `vitest.setup.ts` with Vitest and by `next/jest` with Jest;',
+        isJest ? '`next/font` is mocked by `next/jest`;' : '`next/font` is mocked in `vitest.setup.ts`;',
+    );
+    plan.replace(
+        path,
+        'goes in `coverage.exclude` in `vitest.config.ts` with Vitest, or in `collectCoverageFrom` in `jest.config.ts` (as a `!` pattern) with Jest.',
+        isJest
+            ? 'goes in `collectCoverageFrom` in `jest.config.ts`, as a `!` pattern.'
+            : 'goes in `coverage.exclude` in `vitest.config.ts`.',
+    );
+    plan.replace(
+        path,
+        `- \`pnpm test:jest\` and \`pnpm test:jest:coverage\`: the same for the Jest copies.
+- \`pnpm jest:sync\`: regenerates the Jest copies after a spec changes; \`pnpm jest:check\` (CI and the pre-commit hook) fails when one is out of date.
+`,
+        '',
+    );
 }
 
 function planReadme(setup) {
@@ -416,6 +444,7 @@ function planSetup(options) {
     if (runner === 'jest') planJestConfig(plan);
     planStyleGuide(setup);
     planReadme(setup);
+    planTestingPage(setup);
     for (const file of RUNNERS[droppedRunnerOf(runner)].files) plan.remove(file);
     planSpecs(setup);
     if (suffix === 'test') planTestSuffixReferences(setup);
