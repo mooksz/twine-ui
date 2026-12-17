@@ -18,7 +18,7 @@ const preview: Preview = {
             storySort: {
                 order: [
                     'Docs',
-                    ['Introduction', 'Tiers', 'Forms', 'Accessibility', 'Writing stories'],
+                    ['Introduction', 'Tiers', 'Forms', 'Accessibility', 'Writing stories', 'Testing'],
                     'Foundations',
                     ['Colors', 'Typography', 'Spacing & Breakpoints', 'Scrollbar'],
                     'Atoms',

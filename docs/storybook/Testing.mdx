@@ -1,0 +1,42 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Docs/Testing" />
+
+# Testing
+
+How Twine UI's code is tested, in short. The [style guide](https://github.com/mooksz/twine-ui/blob/main/STYLE_GUIDE.md)'s Testing section has the rules in full.
+
+## Specs and stories
+
+Specs and stories check different things. A spec runs the code in a simulated browser (jsdom) and checks what it does: the markup, the roles and labels, what happens on a click or a key press. jsdom doesn't lay out or paint the page, so a spec can't tell whether something looks right. That's what the stories are for: every state of a component, to check by eye at every viewport.
+
+## Where specs go
+
+Every file with logic gets a spec next to it, named after it: `Button.spec.tsx` beside `Button.tsx`, `use-toast.spec.tsx` beside `use-toast.ts`. That goes for components, hooks, utils and providers, and for the story-only helpers in `.storybook/` too.
+
+## Writing a spec
+
+Specs use [Vitest](https://vitest.dev) and [React Testing Library](https://testing-library.com/docs/react-testing-library/intro). Test a component the way a person uses it, through what they see and do, not through its internals.
+
+- **Find elements the way a person would**: by role and name (`getByRole('button', { name: 'Send' })`), by label, by text. Store every element in a `const` named after what it is, then assert on it. ESLint rejects a query inside an `expect`.
+- **Act through `userEvent`**, never `fireEvent`. Create the user with `userEvent.setup()` at the start of the test and `await` every interaction. `userEvent` clicks, types and tabs like a person, so a spec fails where a person would get stuck. ESLint rejects a `fireEvent` import.
+- **Check a variant or state by its class**: import the component's CSS module and compare against its classes (`toHaveClass(css.primary)`), so a renamed class can't slip through.
+- **Mock only what jsdom can't run.** `vitest.setup.ts` mocks `next/font`, which only works under Next's compiler. A spec that needs Next's router mocks `next/navigation` itself.
+
+## Coverage
+
+Coverage stays at 100%: statements, branches, functions and lines. `pnpm test:coverage` fails below it, and so does CI. To close a gap:
+
+- Add a spec that reaches the code through the public interface.
+- Remove code that can't be reached.
+- For a file that isn't meant to be tested, like a config file or data only stories use, add it to `coverage.exclude` in `vitest.config.ts`.
+
+Stories, specs and type declarations are excluded already.
+
+## Running the specs
+
+- `pnpm test`: every spec, once.
+- `pnpm test:watch`: keeps running the specs a change touches.
+- `pnpm test:coverage`: every spec, with the coverage report. It fails below 100%.
+
+CI runs the specs with coverage on every PR, as its own status check.
