@@ -31,7 +31,7 @@ While the mobile navigation is open, a backdrop hides the page behind it. The pa
 
 It's a design choice: the header holds more calls to action than the menu button, and they stay within reach while the navigation is open. If you'd rather not have that, a mobile navigation built on the [Drawer](?path=/docs/atoms-drawer--docs) is easy: a modal panel that makes everything else inert itself, with no LayoutProvider needed.
 
-A modal panel makes everything outside it inert, the header included, so the close button couldn't stay in the header in place of the menu button. Instead, the navigation opens below the header like a disclosure, and the layout decides what else goes inert. The navigation can't decide that itself, because it doesn't know the page's layout. Making everything but the header inert doesn't work either: notifications render at the end of the page, and a screen reader doesn't announce a notification inside an inert part.
+A modal panel makes everything outside it inert, the header included, so the close button couldn't stay in the header in place of the menu button. Instead, the mobile navigation is a **modal disclosure**: a [disclosure](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/) from the WAI-ARIA Authoring Practices (a button with `aria-expanded` that shows and hides the navigation, built on Base UI's Collapsible) that opens below the header, made modal by setting `inert` on the rest of the page. The layout decides what goes inert. The navigation can't decide that itself, because it doesn't know the page's layout. Making everything but the header inert doesn't work either: notifications render at the end of the page, and a screen reader doesn't announce a notification inside an inert part.
 
 ## Reading the state
 

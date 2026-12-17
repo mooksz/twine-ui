@@ -4,6 +4,10 @@ A component library for Next.js sites, built on [Base UI](https://base-ui.com)'s
 
 It isn't a package and never will be: your project always owns the code.
 
+## It isn't a styling library
+
+Twine UI is about how the components work, not how they look. The components come with just enough styling to show and test them, so give them your project's look before you use them. Restyling was kept easy on purpose. Each component's styles sit in its own CSS module, built on shared design tokens, so a new look means changing a few tokens or one stylesheet, not fighting a theme.
+
 ## Table of contents
 
 - [Why I made it](#why-i-made-it)
