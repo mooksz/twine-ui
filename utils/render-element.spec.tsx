@@ -234,7 +234,7 @@ describe('renderElement', () => {
 
     it("calls a callback ref's own cleanup once removed", () => {
         const cleanup = vi.fn();
-        const ownRef = vi.fn(() => cleanup);
+        const ownRef = vi.fn<(element: HTMLElement | null) => () => void>(() => cleanup);
         const renderedRef = createRef<HTMLLIElement>();
         const { unmount } = render(
             <ul>

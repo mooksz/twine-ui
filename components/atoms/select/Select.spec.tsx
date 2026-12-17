@@ -77,6 +77,20 @@ describe('Select', () => {
             expect(trigger).toHaveTextContent('Banana');
             expect(trigger).toHaveAttribute('aria-expanded', 'false');
         });
+
+        it('stays closed when onOpenChange cancels opening', async () => {
+            const user = userEvent.setup();
+            const onOpenChange = vi.fn((_open: boolean, eventDetails: { cancel: () => void }) => {
+                eventDetails.cancel();
+            });
+            render(<Select options={OPTIONS} onOpenChange={onOpenChange} />);
+
+            const trigger = screen.getByRole('combobox');
+            await user.click(trigger);
+
+            await waitFor(() => expect(onOpenChange).toHaveBeenCalledOnce());
+            expect(trigger).toHaveAttribute('aria-expanded', 'false');
+        });
     });
 
     describe('with a keyboard', () => {

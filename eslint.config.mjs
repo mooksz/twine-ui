@@ -87,7 +87,7 @@ const eslintConfig = defineConfig([
     { rules: { 'react/jsx-boolean-value': ['error', 'never'] } },
     // STYLE_GUIDE.md → Exporting: named exports, a default export only where a framework or tool requires one.
     {
-        ignores: ['app/**', '**/*.stories.tsx', '*.config.{js,mjs,ts}', '.storybook/*.{ts,tsx}'],
+        ignores: ['app/**', '**/*.stories.tsx', '*.config.{js,mjs,ts}', 'jest.environment.ts', '.storybook/*.{ts,tsx}'],
         rules: {
             'no-restricted-exports': [
                 'error',

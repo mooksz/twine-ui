@@ -1,0 +1,416 @@
+// Generated from Textarea.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { useState } from 'react';
+import { describe, expect, it } from '@jest/globals';
+import type { BaseUIEvent } from '@base-ui/react/types';
+import { Textarea } from './Textarea';
+import css from './Textarea.module.scss';
+import { FormField } from '../form-field/FormField';
+
+const LABEL = 'Message';
+const HINT = 'You can change this later.';
+
+function ControlledTextarea() {
+    const [message, setMessage] = useState('');
+
+    return (
+        <>
+            <FormField
+                label={LABEL}
+                control={<Textarea required maxLength={10} value={message} onValueChange={setMessage} />}
+            />
+            <button type="button" onClick={() => setMessage('')}>
+                Clear
+            </button>
+        </>
+    );
+}
+
+describe('Textarea', () => {
+    it('renders a textarea', () => {
+        render(<FormField label={LABEL} control={<Textarea required />} />);
+
+        const textarea = screen.getByLabelText(LABEL);
+
+        expect(textarea).toBeInstanceOf(HTMLTextAreaElement);
+    });
+
+    describe('uncontrolled', () => {
+        it('counts the default value', () => {
+            render(<FormField label={LABEL} control={<Textarea required maxLength={10} defaultValue="Hey" />} />);
+
+            const textarea = screen.getByLabelText(LABEL);
+
+            expect(textarea).toHaveAccessibleDescription('3/10');
+        });
+
+        it('counts what the visitor types', async () => {
+            const user = userEvent.setup();
+            render(<FormField label={LABEL} control={<Textarea required maxLength={10} />} />);
+
+            const textarea = screen.getByLabelText(LABEL);
+
+            await user.type(textarea, 'Hello');
+
+            expect(textarea).toHaveAccessibleDescription('5/10');
+        });
+
+        it('lowers its own count when the visitor deletes', async () => {
+            const user = userEvent.setup();
+            render(<FormField label={LABEL} control={<Textarea required maxLength={10} />} />);
+
+            const textarea = screen.getByLabelText(LABEL);
+
+            await user.type(textarea, 'Hello{Backspace}{Backspace}');
+
+            expect(textarea).toHaveValue('Hel');
+            expect(textarea).toHaveAccessibleDescription('3/10');
+        });
+
+        it('keeps typing past maxLength and counts every character', async () => {
+            const user = userEvent.setup();
+            render(<FormField label={LABEL} control={<Textarea required maxLength={10} />} />);
+
+            const textarea = screen.getByLabelText(LABEL);
+
+            await user.type(textarea, 'Hello world!');
+
+            expect(textarea).toHaveValue('Hello world!');
+            expect(textarea).toHaveAccessibleDescription('12/10');
+        });
+
+        it('keeps a paste past maxLength and counts every character', async () => {
+            const user = userEvent.setup();
+            render(<FormField label={LABEL} control={<Textarea required maxLength={10} />} />);
+
+            const textarea = screen.getByLabelText(LABEL);
+
+            await user.click(textarea);
+            await user.paste('Hello world!');
+
+            expect(textarea).toHaveValue('Hello world!');
+            expect(textarea).toHaveAccessibleDescription('12/10');
+        });
+
+        it('turns the count red past maxLength', () => {
+            render(
+                <FormField label={LABEL} control={<Textarea required maxLength={10} defaultValue="Hello world!" />} />,
+            );
+
+            const count = screen.getByText('12/10');
+
+            expect(count).toHaveClass(css['over-limit']);
+        });
+
+        it('keeps the count as it is at maxLength', () => {
+            render(
+                <FormField label={LABEL} control={<Textarea required maxLength={10} defaultValue="Hello all!" />} />,
+            );
+
+            const count = screen.getByText('10/10');
+
+            expect(count).not.toHaveClass(css['over-limit']);
+        });
+    });
+
+    describe('controlled', () => {
+        it('counts the value', () => {
+            render(<FormField label={LABEL} control={<Textarea required maxLength={10} value="Hey" readOnly />} />);
+
+            const textarea = screen.getByLabelText(LABEL);
+
+            expect(textarea).toHaveAccessibleDescription('3/10');
+        });
+
+        it('counts zero after the value is cleared', async () => {
+            const user = userEvent.setup();
+            render(<ControlledTextarea />);
+
+            const textarea = screen.getByLabelText(LABEL);
+            const clearButton = screen.getByRole('button', { name: 'Clear' });
+
+            await user.type(textarea, 'Hello');
+            await user.click(clearButton);
+
+            expect(textarea).toHaveValue('');
+            expect(textarea).toHaveAccessibleDescription('0/10');
+        });
+
+        it('counts the shorter value when the visitor deletes', async () => {
+            const user = userEvent.setup();
+            render(<ControlledTextarea />);
+
+            const textarea = screen.getByLabelText(LABEL);
+
+            await user.type(textarea, 'Hello{Backspace}{Backspace}');
+
+            expect(textarea).toHaveValue('Hel');
+            expect(textarea).toHaveAccessibleDescription('3/10');
+        });
+
+        it('keeps typing past maxLength and counts every character', async () => {
+            const user = userEvent.setup();
+            render(<ControlledTextarea />);
+
+            const textarea = screen.getByLabelText(LABEL);
+
+            await user.type(textarea, 'Hello world!');
+
+            expect(textarea).toHaveValue('Hello world!');
+            expect(textarea).toHaveAccessibleDescription('12/10');
+        });
+
+        it('turns the count red past maxLength', () => {
+            render(
+                <FormField
+                    label={LABEL}
+                    control={<Textarea required maxLength={10} value="Hello world!" readOnly />}
+                />,
+            );
+
+            const count = screen.getByText('12/10');
+
+            expect(count).toHaveClass(css['over-limit']);
+        });
+
+        it('keeps the count as it is at maxLength', () => {
+            render(
+                <FormField label={LABEL} control={<Textarea required maxLength={10} value="Hello all!" readOnly />} />,
+            );
+
+            const count = screen.getByText('10/10');
+
+            expect(count).not.toHaveClass(css['over-limit']);
+        });
+    });
+
+    it('reports a change through onChange and onValueChange', async () => {
+        const user = userEvent.setup();
+        const onChange = jest.fn();
+        const onValueChange = jest.fn();
+        render(
+            <FormField
+                label={LABEL}
+                control={<Textarea required onChange={onChange} onValueChange={onValueChange} />}
+            />,
+        );
+
+        const textarea = screen.getByLabelText(LABEL);
+
+        await user.type(textarea, 'H');
+
+        expect(onChange).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ target: textarea }));
+        expect(onValueChange).toHaveBeenCalledExactlyOnceWith('H', expect.objectContaining({ reason: 'none' }));
+    });
+
+    it("skips Base UI's change handling when onChange prevents it", async () => {
+        const user = userEvent.setup();
+        const onValueChange = jest.fn();
+        render(
+            <Textarea
+                onChange={event => (event as BaseUIEvent<typeof event>).preventBaseUIHandler()}
+                onValueChange={onValueChange}
+            />,
+        );
+
+        const textarea = screen.getByRole('textbox');
+
+        await user.type(textarea, 'H');
+
+        expect(onValueChange).not.toHaveBeenCalled();
+    });
+
+    it('adds the trailing text to the count', () => {
+        render(
+            <FormField
+                label={LABEL}
+                control={<Textarea required maxLength={10} characterCountTrailingText="characters" />}
+            />,
+        );
+
+        const textarea = screen.getByLabelText(LABEL);
+
+        expect(textarea).toHaveAccessibleDescription('0/10 characters');
+    });
+
+    it('shows no count without maxLength', () => {
+        render(<FormField label={LABEL} control={<Textarea required defaultValue="Hey" />} />);
+
+        const textarea = screen.getByLabelText(LABEL);
+        const count = screen.queryByText(/^\d+\//);
+
+        expect(count).not.toBeInTheDocument();
+        expect(textarea).not.toHaveAccessibleDescription();
+    });
+
+    it('treats a maxLength of 0 as no maxLength', () => {
+        render(<FormField label={LABEL} control={<Textarea required maxLength={0} defaultValue="Hey" />} />);
+
+        const textarea = screen.getByLabelText(LABEL);
+        const count = screen.queryByText(/^\d+\//);
+
+        expect(count).not.toBeInTheDocument();
+        expect(textarea).not.toHaveAccessibleDescription();
+    });
+
+    it('hides the count when asked to', () => {
+        render(
+            <FormField
+                label={LABEL}
+                control={<Textarea required maxLength={10} defaultValue="Hey" hideCharacterCount />}
+            />,
+        );
+
+        const textarea = screen.getByLabelText(LABEL);
+        // Any count, so a change in its format can't make this pass.
+        const count = screen.queryByText(/\d+\/10/);
+
+        expect(count).not.toBeInTheDocument();
+        expect(textarea).not.toHaveAccessibleDescription();
+    });
+
+    it('describes the textarea with the element holding the count', () => {
+        render(<FormField label={LABEL} control={<Textarea required maxLength={10} />} />);
+
+        const textarea = screen.getByLabelText(LABEL);
+        const count = screen.getByText('0/10');
+
+        expect(textarea).toHaveAttribute('aria-describedby', count.id);
+    });
+
+    it('shows its count and is described by it without a FormField', () => {
+        render(<Textarea maxLength={10} defaultValue="Hey" />);
+
+        const textarea = screen.getByRole('textbox');
+        const count = screen.getByText('3/10');
+
+        expect(count).toBeVisible();
+        expect(textarea).toHaveAccessibleDescription('3/10');
+    });
+
+    it('is described by its own aria-describedby and its count', () => {
+        render(
+            <>
+                <p id="hint">{HINT}</p>
+                <Textarea maxLength={10} aria-describedby="hint" />
+            </>,
+        );
+
+        const textarea = screen.getByRole('textbox');
+
+        expect(textarea).toHaveAccessibleDescription(`${HINT} 0/10`);
+    });
+
+    it('dims its count while disabled', () => {
+        render(<Textarea maxLength={10} defaultValue="Hey" disabled />);
+
+        const count = screen.getByText('3/10');
+
+        expect(count).toHaveClass(css.disabled);
+    });
+
+    it('dims its count while its FormField is disabled', () => {
+        render(<FormField label={LABEL} disabled control={<Textarea maxLength={10} defaultValue="Hey" />} />);
+
+        const count = screen.getByText('3/10');
+
+        expect(count).toHaveClass(css.disabled);
+    });
+
+    it('keeps the count dimmed, not red, past maxLength while disabled', () => {
+        render(<Textarea maxLength={10} defaultValue="Hello world!" disabled />);
+
+        const count = screen.getByText('12/10');
+
+        expect(count).not.toHaveClass(css['over-limit']);
+    });
+
+    it('keeps the count as it is while its FormField is invalid', () => {
+        render(<FormField label={LABEL} invalid control={<Textarea maxLength={10} defaultValue="Hey" />} />);
+
+        const count = screen.getByText('3/10');
+
+        expect(count).not.toHaveClass(css['over-limit']);
+    });
+
+    it('submits nothing while disabled', () => {
+        render(
+            <form aria-label="Order">
+                <Textarea name="field" defaultValue="Hello" disabled />
+            </form>,
+        );
+
+        const form = screen.getByRole<HTMLFormElement>('form');
+
+        expect([...new FormData(form)]).toEqual([]);
+    });
+
+    it('blocks its form while required and empty', () => {
+        render(
+            <form aria-label="Order">
+                <Textarea name="field" required />
+            </form>,
+        );
+
+        const form = screen.getByRole<HTMLFormElement>('form');
+
+        expect(form.checkValidity()).toBe(false);
+    });
+
+    it('leaves a disabled, required one out of form validation', () => {
+        render(
+            <form aria-label="Order">
+                <Textarea name="field" required disabled />
+            </form>,
+        );
+
+        const form = screen.getByRole<HTMLFormElement>('form');
+
+        expect(form.checkValidity()).toBe(true);
+    });
+
+    it('is named and described by its own aria props', () => {
+        render(
+            <>
+                <p id="own-label">{LABEL}</p>
+                <p id="hint">{HINT}</p>
+                <Textarea aria-labelledby="own-label" aria-describedby="hint" />
+            </>,
+        );
+
+        const textarea = screen.getByRole('textbox');
+
+        expect(textarea).toHaveAccessibleName(LABEL);
+        expect(textarea).toHaveAccessibleDescription(HINT);
+    });
+
+    it('is invalid with its own aria-invalid', () => {
+        render(<Textarea aria-invalid />);
+
+        const textarea = screen.getByRole('textbox');
+
+        expect(textarea).toHaveAttribute('aria-invalid', 'true');
+    });
+
+    it('puts its own id on the textarea', () => {
+        render(<Textarea id="own-id" />);
+
+        const textarea = screen.getByRole('textbox');
+
+        expect(textarea).toHaveAttribute('id', 'own-id');
+    });
+
+    it('calls its own onFocus and onBlur', async () => {
+        const user = userEvent.setup();
+        const onFocus = jest.fn();
+        const onBlur = jest.fn();
+        render(<Textarea onFocus={onFocus} onBlur={onBlur} />);
+
+        await user.tab();
+        await user.tab();
+
+        expect(onFocus).toHaveBeenCalledOnce();
+        expect(onBlur).toHaveBeenCalledOnce();
+    });
+});
