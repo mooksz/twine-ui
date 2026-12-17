@@ -14,7 +14,7 @@ export type TableProps<R extends Row> = {
     showCaption?: boolean;
     noDataText?: string;
     tableAttributes?: ComponentProps<'table'>;
-    wrapperAttributes?: Omit<ComponentProps<'div'>, 'className'>;
+    wrapperAttributes?: ComponentProps<'div'>;
     headAttributes?: ComponentProps<'thead'>;
     bodyAttributes?: ComponentProps<'tbody'>;
     rowAttributes?: TableRowAttributes<R> | ((row: R, rowIndex: number) => TableRowAttributes<R>);
@@ -38,11 +38,12 @@ export function Table<R extends Row>(props: Readonly<TableProps<R>>) {
         wrapperAttributes,
     } = props;
 
-    const { className, ...tableElementAttributes } = tableAttributes ?? {};
+    const { className: wrapperClassName, ...wrapperElementAttributes } = wrapperAttributes ?? {};
+    const { className: tableClassName, ...tableElementAttributes } = tableAttributes ?? {};
 
     return (
-        <div className={css.wrapper} {...wrapperAttributes}>
-            <table className={clsx(css.table, className)} {...tableElementAttributes}>
+        <div className={clsx(css.wrapper, wrapperClassName)} {...wrapperElementAttributes}>
+            <table className={clsx(css.table, tableClassName)} {...tableElementAttributes}>
                 <caption className={clsx(!showCaption && 'sr-only')}>{caption}</caption>
 
                 <ColGroup columns={columns} />

@@ -171,4 +171,20 @@ describe('Table', () => {
 
         expect(wrapper).toHaveAttribute('id', 'people-wrapper');
     });
+
+    it("keeps its own class next to wrapperAttributes' className", () => {
+        render(
+            <Table
+                caption="People"
+                wrapperAttributes={{ className: 'extra' }}
+                rowKey="id"
+                rows={PEOPLE}
+                columns={[{ label: 'Name', cellRenderer: person => person.name }]}
+            />,
+        );
+
+        const wrapper = screen.getByRole('table').parentElement;
+
+        expect(wrapper).toHaveClass(css.wrapper, 'extra');
+    });
 });
