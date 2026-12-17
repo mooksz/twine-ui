@@ -32,7 +32,6 @@ type FormFieldProps = FormFieldBaseUIProps & {
     // One field's message or messages: the same value as Form's errors[name].
     error?: string | string[];
     description?: ReactNode;
-    smallDescription?: boolean;
     alignDescription?: 'start' | 'center' | 'end';
     className?: string;
 };
@@ -108,7 +107,6 @@ export function FormField(props: Readonly<FormFieldProps>) {
         hideOptionalMarker,
         error,
         description,
-        smallDescription = true,
         alignDescription,
         wrapControl = control => control,
         invalid,
@@ -157,7 +155,7 @@ export function FormField(props: Readonly<FormFieldProps>) {
             {description && (
                 <Field.Description
                     render={
-                        <FieldDescription className={css.description} small={smallDescription} align={alignDescription}>
+                        <FieldDescription className={css.description} align={alignDescription}>
                             {description}
                         </FieldDescription>
                     }

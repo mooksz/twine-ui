@@ -139,7 +139,7 @@ export const InlineLink: Story = {
             </ExampleGroup>
 
             <ExampleGroup title="in small text">
-                <FieldDescription small>
+                <FieldDescription>
                     By sending this form, you agree to the{' '}
                     <Link href="/" variant="inline-link">
                         terms and conditions

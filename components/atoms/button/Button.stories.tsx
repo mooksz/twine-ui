@@ -127,7 +127,7 @@ export const InlineLink: Story = {
             </ExampleGroup>
 
             <ExampleGroup title="in small text">
-                <FieldDescription small>
+                <FieldDescription>
                     Didn&apos;t get a code? <Button variant="inline-link">Resend the code</Button>.
                 </FieldDescription>
             </ExampleGroup>

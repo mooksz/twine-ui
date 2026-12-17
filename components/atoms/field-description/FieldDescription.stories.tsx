@@ -21,30 +21,17 @@ export const Default: Story = {
     decorators: [withFormControlWrapper],
 };
 
-export const Small: Story = {
-    decorators: [withFormControlWrapper],
-    args: {
-        small: true,
-    },
-};
-
 export const Alignments: Story = {
     render: () => (
         <ExampleGroup>
             <LabeledExample label="start" formControl>
-                <FieldDescription small align="start">
-                    We only use this for your confirmation.
-                </FieldDescription>
+                <FieldDescription align="start">We only use this for your confirmation.</FieldDescription>
             </LabeledExample>
             <LabeledExample label="center" formControl>
-                <FieldDescription small align="center">
-                    We only use this for your confirmation.
-                </FieldDescription>
+                <FieldDescription align="center">We only use this for your confirmation.</FieldDescription>
             </LabeledExample>
             <LabeledExample label="end" formControl>
-                <FieldDescription small align="end">
-                    74/500
-                </FieldDescription>
+                <FieldDescription align="end">74/500</FieldDescription>
             </LabeledExample>
         </ExampleGroup>
     ),

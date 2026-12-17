@@ -97,7 +97,6 @@ export function Textarea(props: Readonly<TextareaProps>) {
             {showCharacterCount && (
                 <FieldDescription
                     id={characterCountId}
-                    small
                     align="end"
                     className={clsx(
                         css['character-count'],
