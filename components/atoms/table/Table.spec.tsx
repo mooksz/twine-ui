@@ -105,11 +105,11 @@ describe('Table', () => {
         expect(emptyCell).toBeInTheDocument();
     });
 
-    it('passes its other props on to the table', () => {
+    it('passes tableAttributes on to the table', () => {
         render(
             <Table
                 caption="People"
-                id="people"
+                tableAttributes={{ id: 'people' }}
                 rowKey="id"
                 rows={PEOPLE}
                 columns={[{ label: 'Name', cellRenderer: person => person.name }]}
@@ -140,11 +140,11 @@ describe('Table', () => {
         expect(body).toHaveAttribute('id', 'people-body');
     });
 
-    it('keeps its own class next to a className', () => {
+    it("keeps its own class next to tableAttributes' className", () => {
         render(
             <Table
                 caption="People"
-                className="extra"
+                tableAttributes={{ className: 'extra' }}
                 rowKey="id"
                 rows={PEOPLE}
                 columns={[{ label: 'Name', cellRenderer: person => person.name }]}

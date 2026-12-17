@@ -9,10 +9,11 @@ import css from './Table.module.scss';
 import type { TableColumn } from './types/table-column';
 import type { Row, StringOrNumberPropertyValues, TableRowAttributes } from './types/row';
 
-export type TableProps<R extends Row> = Omit<ComponentProps<'table'>, 'children'> & {
+export type TableProps<R extends Row> = {
     caption: string;
     showCaption?: boolean;
     noDataText?: string;
+    tableAttributes?: ComponentProps<'table'>;
     wrapperAttributes?: Omit<ComponentProps<'div'>, 'className'>;
     headAttributes?: ComponentProps<'thead'>;
     bodyAttributes?: ComponentProps<'tbody'>;
@@ -33,14 +34,15 @@ export function Table<R extends Row>(props: Readonly<TableProps<R>>) {
         headAttributes,
         bodyAttributes,
         rowAttributes,
+        tableAttributes,
         wrapperAttributes,
-        className,
-        ...rest
     } = props;
+
+    const { className, ...tableElementAttributes } = tableAttributes ?? {};
 
     return (
         <div className={css.wrapper} {...wrapperAttributes}>
-            <table className={clsx(css.table, className)} {...rest}>
+            <table className={clsx(css.table, className)} {...tableElementAttributes}>
                 <caption className={clsx(!showCaption && 'sr-only')}>{caption}</caption>
                 <ColGroup columns={columns} />
                 <thead {...headAttributes}>
