@@ -8,28 +8,4 @@
         border-collapse: collapse;
         color: var(--clr-foreground);
     }
-
-    .header-cell {
-        padding: var(--spacing-md);
-        border-bottom: var(--border-width) solid var(--clr-border);
-        font-weight: var(--font-weight-bold);
-        text-align: left;
-        vertical-align: top;
-    }
-
-    .row {
-        border-top: var(--border-width) solid var(--clr-border);
-    }
-
-    .cell {
-        padding: var(--spacing-md);
-        text-align: left;
-        vertical-align: middle;
-    }
-
-    .empty-cell {
-        padding: var(--spacing-md);
-        color: var(--clr-muted-foreground);
-        text-align: left;
-    }
 }

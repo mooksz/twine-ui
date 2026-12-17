@@ -1,0 +1,7 @@
+@layer atoms {
+    .cell {
+        padding: var(--spacing-md);
+        color: var(--clr-muted-foreground);
+        text-align: left;
+    }
+}

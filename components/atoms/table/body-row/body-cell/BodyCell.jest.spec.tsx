@@ -1,0 +1,155 @@
+// Generated from BodyCell.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
+import { render, screen } from '@testing-library/react';
+import { BodyCell } from './BodyCell';
+import css from './BodyCell.module.scss';
+
+type Person = { id: number; name: string; age: number };
+
+const JANE: Person = { id: 1, name: 'Jane Doe', age: 34 };
+
+const JOHN: Person = { id: 2, name: 'John Smith', age: 27 };
+
+describe('BodyCell', () => {
+    it('renders the cell from the row and its index', () => {
+        render(
+            <table>
+                <tbody>
+                    <tr>
+                        <BodyCell
+                            row={JOHN}
+                            rowIndex={1}
+                            column={{
+                                label: 'Name',
+                                cellRenderer: (person, rowIndex) => `${rowIndex}. ${person.name}`,
+                            }}
+                        />
+                    </tr>
+                </tbody>
+            </table>,
+        );
+
+        const cell = screen.getByRole('cell', { name: '1. John Smith' });
+
+        expect(cell).toBeInTheDocument();
+    });
+
+    it("passes the column's cellAttributes on to the cell", () => {
+        render(
+            <table>
+                <tbody>
+                    <tr>
+                        <BodyCell
+                            row={JANE}
+                            rowIndex={0}
+                            column={{
+                                label: 'Name',
+                                cellAttributes: { headers: 'name-header' },
+                                cellRenderer: person => person.name,
+                            }}
+                        />
+                    </tr>
+                </tbody>
+            </table>,
+        );
+
+        const cell = screen.getByRole('cell');
+
+        expect(cell).toHaveAttribute('headers', 'name-header');
+    });
+
+    it("builds the column's cellAttributes from the row and its index when given a function", () => {
+        render(
+            <table>
+                <tbody>
+                    <tr>
+                        <BodyCell
+                            row={JOHN}
+                            rowIndex={1}
+                            column={{
+                                label: 'Name',
+                                cellAttributes: (person, rowIndex) => ({ id: `name-${person.id}-${rowIndex}` }),
+                                cellRenderer: person => person.name,
+                            }}
+                        />
+                    </tr>
+                </tbody>
+            </table>,
+        );
+
+        const cell = screen.getByRole('cell');
+
+        expect(cell).toHaveAttribute('id', 'name-2-1');
+    });
+
+    it("keeps its own class next to the column's cellAttributes' className", () => {
+        render(
+            <table>
+                <tbody>
+                    <tr>
+                        <BodyCell
+                            row={JANE}
+                            rowIndex={0}
+                            column={{
+                                label: 'Name',
+                                cellAttributes: { className: 'name' },
+                                cellRenderer: person => person.name,
+                            }}
+                        />
+                    </tr>
+                </tbody>
+            </table>,
+        );
+
+        const cell = screen.getByRole('cell');
+
+        expect(cell).toHaveClass(css.cell, 'name');
+    });
+
+    it("builds the column's cellAttributes' className from the row when given a function", () => {
+        render(
+            <table>
+                <tbody>
+                    <tr>
+                        <BodyCell
+                            row={JANE}
+                            rowIndex={0}
+                            column={{
+                                label: 'Age',
+                                cellAttributes: { className: person => (person.age > 30 ? 'senior' : undefined) },
+                                cellRenderer: person => person.age,
+                            }}
+                        />
+                    </tr>
+                </tbody>
+            </table>,
+        );
+
+        const cell = screen.getByRole('cell');
+
+        expect(cell).toHaveClass(css.cell, 'senior');
+    });
+
+    it("takes the className from the column's cellAttributes given as a function", () => {
+        render(
+            <table>
+                <tbody>
+                    <tr>
+                        <BodyCell
+                            row={JOHN}
+                            rowIndex={1}
+                            column={{
+                                label: 'Age',
+                                cellAttributes: person => ({ className: person.age > 30 ? 'senior' : 'junior' }),
+                                cellRenderer: person => person.age,
+                            }}
+                        />
+                    </tr>
+                </tbody>
+            </table>,
+        );
+
+        const cell = screen.getByRole('cell');
+
+        expect(cell).toHaveClass(css.cell, 'junior');
+    });
+});
