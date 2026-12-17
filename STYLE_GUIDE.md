@@ -7,8 +7,6 @@ This guide provides guidelines to ensure a consistent and readable codebase. By 
 - [🌏 Language Guidelines](#-language-guidelines)
 - [🧭 Project Conventions](#-project-conventions)
 - [🧪 Testing](#-testing)
-    - [If you chose Vitest](#if-you-chose-vitest)
-    - [If you chose Jest](#if-you-chose-jest)
 - [📖 Storybook](#-storybook)
 - [🛠 Linting \& Formatting](#-linting--formatting)
 - [📋 Forms](#-forms)
@@ -48,7 +46,7 @@ Code, comments and documentation are in **English**. **User-facing** text (UI la
     - **Next.js framework files (e.g., page.tsx, error.tsx, loading.tsx)**: _kebab-case_
     - **Component files and their CSS modules**: _PascalCase_, matching the component's exported name (e.g., `MyComponent.tsx`, `MyComponent.module.scss`)
     - **All other TS/JS files (hooks, utils, types, consts)**: _kebab-case_
-    - **Test files**: Match the casing of their associated file (`MyComponent.spec.tsx`, `my-service-fn-1.spec.ts`)
+    - **Test files**: Match the casing of their associated file (`MyComponent.test.tsx`, `my-service-fn-1.test.ts`)
     - Enforced by ESLint (`check-file`) for directories and TS/JS files. A CSS module's name isn't checked: ESLint doesn't read `.scss` files.
 - Every **component** lives in its **own directory** with its **own CSS module and tests**.
 - **One component per file** (ESLint's `react/no-multi-comp`; specs and stories may keep the helper components they render with). A part only one component uses gets its own directory inside that component's, e.g. `my-atom/my-atom-part/`, and the types its parts share go in a `types/` file there.
@@ -72,27 +70,27 @@ The project has a feature-based structure, aligned with the Next.js App Router:
 my-project/
 └── app/
     ├── layout.tsx
-    ├── layout.spec.tsx
+    ├── layout.test.tsx
     ├── page.tsx
-    └── page.spec.tsx
+    └── page.test.tsx
 └── components/
     ├── atoms/
     │   └── my-atom/
     │       ├── MyAtom.tsx
-    │       ├── MyAtom.spec.tsx
+    │       ├── MyAtom.test.tsx
     │       ├── MyAtom.stories.tsx
     │       └── MyAtom.module.scss
     └── molecules/
         └── my-molecule/
             ├── MyMolecule.tsx
-            ├── MyMolecule.spec.tsx
+            ├── MyMolecule.test.tsx
             ├── MyMolecule.stories.tsx
             └── MyMolecule.module.scss
 └── consts/
     └── my-relevantly-grouped-consts.ts
 └── dictionary/
     ├── dictionary.ts
-    ├── dictionary.spec.ts
+    ├── dictionary.test.ts
     ├── messages.ts
     └── errors.ts
 └── features/
@@ -100,7 +98,7 @@ my-project/
         └── components/
             └── my-organism/
                 ├── MyOrganism.tsx
-                ├── MyOrganism.spec.tsx
+                ├── MyOrganism.test.tsx
                 ├── MyOrganism.stories.tsx
                 └── MyOrganism.module.scss
         └── dictionary/
@@ -108,26 +106,28 @@ my-project/
 └── hooks/
     └── use-my-hook/
         ├── use-my-hook.ts
-        └── use-my-hook.spec.ts
+        └── use-my-hook.test.ts
 └── providers/
     └── my-provider/
         ├── MyProvider.tsx
-        ├── MyProvider.spec.tsx
+        ├── MyProvider.test.tsx
         └── my-context.ts
 └── styles/
 └── types/
     └── my-shared-types.ts
 └── utils/
     ├── my-util.ts
-    └── my-util.spec.ts
+    └── my-util.test.ts
 ```
 
 ## 🧪 Testing
 
-- **Vitest** or **Jest** is the test runner, whichever your project kept (see the README), with **React Testing Library** for component tests. Where the two differ, see [If you chose Vitest](#if-you-chose-vitest) and [If you chose Jest](#if-you-chose-jest).
+- **Vitest** is the test runner, with **React Testing Library** for component tests.
+- Config and setup: `vitest.config.ts` and `vitest.setup.ts`. The setup cleans up the rendered components after each test and mocks `next/font`, which Vitest can't run.
+- A spec imports its test functions from `vitest` (`import { describe, expect, it, vi } from 'vitest'`).
 - **Interact through `userEvent`, never `fireEvent`.** `@testing-library/user-event` acts like a person: a click focuses, presses and releases; typing fires every key and input event. `fireEvent` dispatches one synthetic event, so it skips what a real interaction triggers and can pass where a user would fail. Create the user with `const user = userEvent.setup()` at the start of the test and `await` every interaction. ESLint rejects a `fireEvent` import in spec files.
-- **Coverage stays at 100%** (statements, branches, functions, lines): `pnpm test:coverage` fails below it. Cover a gap with a spec at the public interface, remove code that can't be reached, or, for a file that isn't meant to be tested (config, story-only data), add it to the runner's coverage excludes.
-- Tests are colocated with the file they cover (`MyComponent.spec.tsx` next to `MyComponent.tsx`), per the casing rules above.
+- **Coverage stays at 100%** (statements, branches, functions, lines): `pnpm test:coverage` fails below it. Cover a gap with a spec at the public interface, remove code that can't be reached, or, for a file that isn't meant to be tested (config, story-only data), add it to `coverage.exclude` in `vitest.config.ts`.
+- Tests are colocated with the file they cover (`MyComponent.test.tsx` next to `MyComponent.tsx`), per the casing rules above.
 - **Query into a variable, never inline.** Store every queried element in a `const` named after what it is, and pass that const to `expect`, `toBe` and `user.*`. Don't put a `screen.getBy…`/`findBy…` inside an assertion or interaction, not even once (ESLint flags it in spec files):
 
 ```tsx
@@ -142,26 +142,13 @@ expect(emailInput).toBeDisabled();
 expect(emailInput).toHaveAttribute('data-disabled');
 ```
 
-### If you chose Vitest
-
-- Config and setup: `vitest.config.ts` and `vitest.setup.ts`. The setup cleans up the rendered components after each test and mocks `next/font`, which Vitest can't run.
-- A spec imports its test functions from `vitest` (`import { describe, expect, it, vi } from 'vitest'`).
-- A file that isn't meant to be tested goes in `coverage.exclude` in `vitest.config.ts`.
-
-### If you chose Jest
-
-- Config and setup: `jest.config.ts` (built with `next/jest`, which compiles with Next's SWC, maps CSS Modules and mocks `next/font`), `jest.setup.ts` (jest-dom's matchers) and `jest.environment.ts`.
-- `jest.environment.ts` runs Jest on the project's own jsdom: `jest-environment-jsdom` still bundles jsdom 26, which has no `PointerEvent` (Base UI 1.7+ clicks a Checkbox's or Radio's input with one) and adds stray spaces to accessible names. Delete it and set `testEnvironment: 'jsdom'` once `jest-environment-jsdom` ships a jsdom with both fixed.
-- A spec uses Jest's globals (`describe`, `it`, `expect`, `jest`), typed by `@types/jest`, without importing them.
-- A file that isn't meant to be tested goes in `collectCoverageFrom` in `jest.config.ts`, as a `!` pattern.
-
 ## 📖 Storybook
 
 - **Atoms and Molecules** get stories — they're the shared, reusable design-system pieces Storybook exists to document. Feature-scoped components are one-off, not in scope.
     - **Exception: an Organism every page renders** (a site header or footer) gets stories too, titled `Organisms/<Name>`, so its layout at each viewport is checked like an Atom's.
     - **Exception: an Atom or Molecule with nothing to see** (a `<main>` landmark) gets a docs page instead, titled `<Tier>/<Name>`: a story would show only its children.
 - **Global styles** get a story too, titled `Foundations/<Name>`, next to their stylesheet in `styles/`.
-- Stories are colocated, same as every other file type for a component: `MyAtom.stories.tsx` next to `MyAtom.tsx`, `MyAtom.spec.tsx`, `MyAtom.module.scss`.
+- Stories are colocated, same as every other file type for a component: `MyAtom.stories.tsx` next to `MyAtom.tsx`, `MyAtom.test.tsx`, `MyAtom.module.scss`.
 - **A story's title is `<tier>/<Name>`** (`Atoms/Button`), so every component is one click away in the sidebar. No groups and no subfolders: a component made of parts sits alongside the rest (`Atoms/Row`, not `Atoms/Grid/Row`).
 - **Docs pages** (how the library fits together, the design tokens) are MDX files in `docs/storybook/`, titled `Docs/<Name>`, `Foundations/<Name>` for a page about design tokens, `Providers/<Name>` for a provider, or `<Tier>/<Name>` for a component with nothing to see. Each gets its place in `storySort` in `.storybook/preview.tsx`: Docs first, so Storybook opens on `Docs/Introduction`, then Foundations, then the tiers. They're project-agnostic: English, no project copy.
 - Framework integration: **`@storybook/nextjs`**, so stories correctly handle `next/image`, `next/link`, and App Router conventions.
@@ -201,7 +188,7 @@ A default export is allowed only where a framework or tool reads one, and ESLint
 
 - Next.js's files in `app/` (`page.tsx`, `layout.tsx`, `error.tsx`, `robots.ts`, …)
 - stories (`*.stories.tsx`)
-- config files: the root `*.config.*` files, `jest.environment.ts` with Jest, and `.storybook/`'s `main.ts` and `preview.tsx`
+- config files: the root `*.config.*` files, and `.storybook/`'s `main.ts` and `preview.tsx`
 
 ## 🧠 Naming: Components, Functions & Types
 

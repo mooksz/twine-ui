@@ -4,7 +4,6 @@ import nextTs from 'eslint-config-next/typescript';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 import reactYouMightNotNeedAnEffect from 'eslint-plugin-react-you-might-not-need-an-effect';
 import vitest from '@vitest/eslint-plugin';
-import jest from 'eslint-plugin-jest';
 import prettier from 'eslint-config-prettier';
 import checkFile from 'eslint-plugin-check-file';
 
@@ -62,17 +61,9 @@ const READONLY_PROPS = {
 
 // Vitest's recommended rules for specs.
 const VITEST_SPEC_RULES = {
-    files: ['**/*.spec.{ts,tsx}'],
-    ignores: ['**/*.jest.spec.{ts,tsx}'],
+    files: ['**/*.test.{ts,tsx}'],
     plugins: { vitest },
     rules: vitest.configs.recommended.rules,
-};
-
-// Jest's recommended rules for specs.
-const JEST_SPEC_RULES = {
-    files: ['**/*.jest.spec.{ts,tsx}'],
-    plugins: { jest },
-    rules: jest.configs['flat/recommended'].rules,
 };
 
 const eslintConfig = defineConfig([
@@ -103,7 +94,7 @@ const eslintConfig = defineConfig([
     { rules: { 'react/jsx-boolean-value': ['error', 'never'] } },
     // STYLE_GUIDE.md → Exporting: named exports, a default export only where a framework or tool requires one.
     {
-        ignores: ['app/**', '**/*.stories.tsx', '*.config.{js,mjs,ts}', 'jest.environment.ts', '.storybook/*.{ts,tsx}'],
+        ignores: ['app/**', '**/*.stories.tsx', '*.config.{js,mjs,ts}', '.storybook/*.{ts,tsx}'],
         rules: {
             'no-restricted-exports': [
                 'error',
@@ -133,7 +124,7 @@ const eslintConfig = defineConfig([
      */
     {
         files: ['**/*.tsx'],
-        ignores: ['**/*.spec.tsx', '**/*.stories.tsx'],
+        ignores: ['**/*.test.tsx', '**/*.stories.tsx'],
         rules: { 'react/no-multi-comp': 'error' },
     },
     // eslint-config-next registers the jsx-a11y plugin itself, but only turns
@@ -220,9 +211,8 @@ const eslintConfig = defineConfig([
     },
     reactYouMightNotNeedAnEffect.configs.recommended,
     VITEST_SPEC_RULES,
-    JEST_SPEC_RULES,
     {
-        files: ['**/*.spec.{ts,tsx}'],
+        files: ['**/*.test.{ts,tsx}'],
         rules: {
             /**
              * STYLE_GUIDE.md → Testing: query into a variable, never inline
