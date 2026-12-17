@@ -6,6 +6,10 @@ import { type ForRow, resolveForRow } from './utils/resolve-for-row';
 
 type TableRow = { id: string | number };
 
+type TableElementAttributes<Element extends 'tr' | 'td', Row> = Omit<ComponentProps<Element>, 'className'> & {
+    className?: ForRow<string | undefined, Row>;
+};
+
 type TableColumn<Row extends TableRow> = {
     label: string;
     labelSrOnly?: boolean;
@@ -13,8 +17,7 @@ type TableColumn<Row extends TableRow> = {
     minWidth?: string;
     headerCellAttributes?: ComponentProps<'th'>;
     cellRenderer: (row: Row, rowIndex: number) => ReactNode;
-    cellAttributes?: ForRow<Omit<ComponentProps<'td'>, 'className'>, Row>;
-    cellClassName?: ForRow<string | undefined, Row>;
+    cellAttributes?: ForRow<TableElementAttributes<'td', Row>, Row>;
 };
 
 export type TableProps<Row extends TableRow> = Omit<ComponentProps<'table'>, 'children'> & {
@@ -24,8 +27,7 @@ export type TableProps<Row extends TableRow> = Omit<ComponentProps<'table'>, 'ch
     wrapperAttributes?: Omit<ComponentProps<'div'>, 'className'>;
     headAttributes?: ComponentProps<'thead'>;
     bodyAttributes?: ComponentProps<'tbody'>;
-    rowAttributes?: ForRow<Omit<ComponentProps<'tr'>, 'className'>, Row>;
-    rowClassName?: ForRow<string | undefined, Row>;
+    rowAttributes?: ForRow<TableElementAttributes<'tr', Row>, Row>;
     columns: TableColumn<Row>[];
     rows: Row[];
 };
@@ -40,7 +42,6 @@ export function Table<Row extends TableRow>(props: Readonly<TableProps<Row>>) {
         headAttributes,
         bodyAttributes,
         rowAttributes,
-        rowClassName,
         wrapperAttributes,
         className,
         ...rest
@@ -86,26 +87,36 @@ export function Table<Row extends TableRow>(props: Readonly<TableProps<Row>>) {
                             </td>
                         </tr>
                     )}
-                    {rows.map((row, rowIndex) => (
-                        <tr
-                            key={row.id}
-                            className={clsx(css.row, resolveForRow({ value: rowClassName, row, rowIndex }))}
-                            {...resolveForRow({ value: rowAttributes, row, rowIndex })}
-                        >
-                            {columns.map((column, columnIndex) => (
-                                <td
-                                    key={columnIndex}
-                                    className={clsx(
-                                        css.cell,
-                                        resolveForRow({ value: column.cellClassName, row, rowIndex }),
-                                    )}
-                                    {...resolveForRow({ value: column.cellAttributes, row, rowIndex })}
-                                >
-                                    {column.cellRenderer(row, rowIndex)}
-                                </td>
-                            ))}
-                        </tr>
-                    ))}
+                    {rows.map((row, rowIndex) => {
+                        const { className: rowClassName, ...rowElementAttributes } =
+                            resolveForRow({ value: rowAttributes, row, rowIndex }) ?? {};
+
+                        return (
+                            <tr
+                                key={row.id}
+                                className={clsx(css.row, resolveForRow({ value: rowClassName, row, rowIndex }))}
+                                {...rowElementAttributes}
+                            >
+                                {columns.map((column, columnIndex) => {
+                                    const { className: cellClassName, ...cellElementAttributes } =
+                                        resolveForRow({ value: column.cellAttributes, row, rowIndex }) ?? {};
+
+                                    return (
+                                        <td
+                                            key={columnIndex}
+                                            className={clsx(
+                                                css.cell,
+                                                resolveForRow({ value: cellClassName, row, rowIndex }),
+                                            )}
+                                            {...cellElementAttributes}
+                                        >
+                                            {column.cellRenderer(row, rowIndex)}
+                                        </td>
+                                    );
+                                })}
+                            </tr>
+                        );
+                    })}
                 </tbody>
             </table>
         </div>

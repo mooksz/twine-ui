@@ -178,6 +178,23 @@ describe('Table', () => {
         expect(secondRow).toHaveAttribute('id', 'person-2-1');
     });
 
+    it('keeps its own class next to a className from rowAttributes as a function', () => {
+        render(
+            <Table
+                caption="People"
+                rowAttributes={person => ({ className: person.age > 30 ? 'senior' : undefined })}
+                rows={PEOPLE}
+                columns={[{ label: 'Name', cellRenderer: person => person.name }]}
+            />,
+        );
+
+        const firstRow = screen.getByRole('row', { name: 'Jane Doe' });
+        const secondRow = screen.getByRole('row', { name: 'John Smith' });
+
+        expect(firstRow).toHaveClass(css.row, 'senior');
+        expect(secondRow).not.toHaveClass('senior');
+    });
+
     it("passes a column's headerCellAttributes on to its header", () => {
         render(
             <Table
@@ -234,6 +251,28 @@ describe('Table', () => {
         expect(secondCell).toHaveAttribute('id', 'name-2-1');
     });
 
+    it("keeps its own class next to a className from a column's cellAttributes as a function", () => {
+        render(
+            <Table
+                caption="People"
+                rows={PEOPLE}
+                columns={[
+                    {
+                        label: 'Age',
+                        cellAttributes: person => ({ className: person.age > 30 ? 'senior' : undefined }),
+                        cellRenderer: person => person.age,
+                    },
+                ]}
+            />,
+        );
+
+        const seniorCell = screen.getByRole('cell', { name: '34' });
+        const juniorCell = screen.getByRole('cell', { name: '27' });
+
+        expect(seniorCell).toHaveClass(css.cell, 'senior');
+        expect(juniorCell).not.toHaveClass('senior');
+    });
+
     it('keeps its own class next to a className', () => {
         render(
             <Table
@@ -249,11 +288,11 @@ describe('Table', () => {
         expect(table).toHaveClass(css.table, 'extra');
     });
 
-    it('adds rowClassName to every row', () => {
+    it("adds rowAttributes' className to every row", () => {
         render(
             <Table
                 caption="People"
-                rowClassName="highlighted"
+                rowAttributes={{ className: 'highlighted' }}
                 rows={PEOPLE}
                 columns={[{ label: 'Name', cellRenderer: person => person.name }]}
             />,
@@ -266,11 +305,11 @@ describe('Table', () => {
         expect(secondRow).toHaveClass(css.row, 'highlighted');
     });
 
-    it('builds rowClassName per row when given a function', () => {
+    it("builds rowAttributes' className per row when given a function", () => {
         render(
             <Table
                 caption="People"
-                rowClassName={person => (person.age > 30 ? 'senior' : undefined)}
+                rowAttributes={{ className: person => (person.age > 30 ? 'senior' : undefined) }}
                 rows={PEOPLE}
                 columns={[{ label: 'Name', cellRenderer: person => person.name }]}
             />,
@@ -283,12 +322,14 @@ describe('Table', () => {
         expect(secondRow).not.toHaveClass('senior');
     });
 
-    it("adds a column's cellClassName to each of its cells", () => {
+    it("adds a column's cellAttributes' className to each of its cells", () => {
         render(
             <Table
                 caption="People"
                 rows={PEOPLE}
-                columns={[{ label: 'Name', cellClassName: 'name', cellRenderer: person => person.name }]}
+                columns={[
+                    { label: 'Name', cellAttributes: { className: 'name' }, cellRenderer: person => person.name },
+                ]}
             />,
         );
 
@@ -299,7 +340,7 @@ describe('Table', () => {
         expect(secondCell).toHaveClass(css.cell, 'name');
     });
 
-    it("builds a column's cellClassName per row when given a function", () => {
+    it("builds a column's cellAttributes' className per row when given a function", () => {
         render(
             <Table
                 caption="People"
@@ -307,7 +348,7 @@ describe('Table', () => {
                 columns={[
                     {
                         label: 'Age',
-                        cellClassName: person => (person.age > 30 ? 'senior' : undefined),
+                        cellAttributes: { className: person => (person.age > 30 ? 'senior' : undefined) },
                         cellRenderer: person => person.age,
                     },
                 ]}
