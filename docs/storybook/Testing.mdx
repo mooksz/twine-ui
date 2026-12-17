@@ -12,7 +12,7 @@ Specs cover behaviour, stories cover the look. Neither replaces the other: a spe
 
 ## Specs
 
-[Vitest](https://vitest.dev) with [React Testing Library](https://testing-library.com/docs/react-testing-library/intro), in jsdom. Every file with logic gets a spec next to it: `Button.spec.tsx` beside `Button.tsx`. Each spec also has a Jest copy, `Button.jest.spec.tsx`, for projects on Jest. It's generated from the Vitest spec by `pnpm jest:sync`, so you only ever write the Vitest one.
+[Vitest](https://vitest.dev) with [React Testing Library](https://testing-library.com/docs/react-testing-library/intro), in jsdom. Every file with logic gets a spec next to it: `Button.spec.tsx` beside `Button.tsx`.
 
 - **Query by role or label**, into a `const`, then assert on that. ESLint rejects a query inside an `expect`.
 - **`userEvent`, not `fireEvent`**: `const user = userEvent.setup()`, and `await` every interaction. ESLint rejects a `fireEvent` import.
@@ -21,12 +21,10 @@ Specs cover behaviour, stories cover the look. Neither replaces the other: a spe
 
 ## Coverage
 
-100% for statements, branches, functions and lines; `pnpm test:coverage` and CI fail below it. Close a gap with a spec through the public interface, or by removing unreachable code. A file that isn't meant to be tested goes in `coverage.exclude` in `vitest.config.ts` and `collectCoverageFrom` in `jest.config.ts`; `pnpm test:jest:coverage` holds the Jest copies to the same 100%.
+100% for statements, branches, functions and lines; `pnpm test:coverage` and CI fail below it. Close a gap with a spec through the public interface, or by removing unreachable code. A file that isn't meant to be tested goes in `coverage.exclude` in `vitest.config.ts`.
 
 ## Scripts
 
 - `pnpm test`: one run.
 - `pnpm test:watch`: watch mode.
 - `pnpm test:coverage`: one run with coverage, as CI runs it on every PR.
-- `pnpm test:jest` and `pnpm test:jest:coverage`: the same for the Jest copies.
-- `pnpm jest:sync`: regenerates the Jest copies after a spec changes; `pnpm jest:check` (CI and the pre-commit hook) fails when one is out of date.
