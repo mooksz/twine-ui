@@ -32,7 +32,13 @@ type TableSelectableFieldConfig<R extends Row, F extends StringOrNumberPropertyV
     cellAttributes?: TableCellAttributes<R> | ((state: TableRowState<R>) => TableCellAttributes<R>);
 };
 
-/** One config per string or number field, so the items get the type of the chosen `referenceField`. */
+/**
+ * One config per string or number field, so the items get the type of the chosen `referenceField`.
+ * For rows with `id: number` and `name: string`:
+ *
+ * | { referenceField: 'id'; selectedItems: number[]; … }
+ * | { referenceField: 'name'; selectedItems: string[]; … }
+ */
 export type TableSelectableConfig<R extends Row> = {
     [F in StringOrNumberPropertyValues<R>]: TableSelectableFieldConfig<R, F>;
 }[StringOrNumberPropertyValues<R>];
