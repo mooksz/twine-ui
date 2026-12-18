@@ -18,10 +18,10 @@ export type TableProps<R extends Row, K extends string = string> = {
     caption: string;
     showCaption?: boolean;
     /**
-     * The layout below the tablet breakpoint: `scroll` keeps the columns and scrolls sideways,
-     * `stacked` puts a row's cells below each other, each with its column's label before the value.
+     * Below this breakpoint, a row's cells are stacked, each with its column's label before the value.
+     * Without it, the table never stacks: it scrolls sideways when its columns don't fit.
      */
-    narrowLayout?: 'scroll' | 'stacked';
+    stackBelow?: 'phablet' | 'tablet' | 'laptop' | 'desktop';
     noDataRender?: ReactNode;
     tableAttributes?: ComponentProps<'table'>;
     wrapperAttributes?: ComponentProps<'div'>;
@@ -51,7 +51,7 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
     const {
         caption,
         showCaption,
-        narrowLayout = 'scroll',
+        stackBelow,
         noDataRender = dictionary('table.noResults'),
         sortable,
         selectable,
@@ -80,13 +80,12 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
     const columnCount = columns.length + (selectable ? 1 : 0);
 
     return (
-        <div className={clsx(css.wrapper, wrapperClassName)} {...wrapperElementAttributes}>
-            <table
-                role="table"
-                data-narrow-layout={narrowLayout}
-                className={clsx(css.table, tableClassName)}
-                {...tableElementAttributes}
-            >
+        <div
+            data-stack-below={stackBelow}
+            className={clsx(css.wrapper, wrapperClassName)}
+            {...wrapperElementAttributes}
+        >
+            <table role="table" className={clsx(css.table, tableClassName)} {...tableElementAttributes}>
                 <caption className={clsx(css.caption, !showCaption && 'sr-only')}>{caption}</caption>
 
                 <ColGroup columns={columns} isSelectable={!!selectable} />

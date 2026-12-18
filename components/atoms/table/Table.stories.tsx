@@ -5,7 +5,7 @@ import { ForcedStateWrapper } from '@/.storybook/components/forced-state-wrapper
 import { StoryExplanation } from '@/.storybook/components/story-explanation/StoryExplanation';
 import type { SortDirection } from '@/types/sort-direction';
 import { Button } from '../button/Button';
-import { Table } from './Table';
+import { Table, type TableProps } from './Table';
 
 type Order = { id: number; number: string; customer: string; date: string; status: string; total: string };
 
@@ -62,17 +62,17 @@ type SelectableOrdersProps = {
     disabledItems?: number[];
     disabled?: boolean;
     hasSelectAll?: boolean;
-    narrowLayout?: 'scroll' | 'stacked';
+    stackBelow?: TableProps<Order>['stackBelow'];
 };
 
 function SelectableOrders(props: Readonly<SelectableOrdersProps>) {
-    const { initialSelectedItems, disabledItems, disabled, hasSelectAll = true, narrowLayout } = props;
+    const { initialSelectedItems, disabledItems, disabled, hasSelectAll = true, stackBelow } = props;
     const [selectedItems, setSelectedItems] = useState(initialSelectedItems);
 
     return (
         <Table
             caption="Orders"
-            narrowLayout={narrowLayout}
+            stackBelow={stackBelow}
             rowKey="id"
             rowName="Order"
             rows={ORDERS}
@@ -343,7 +343,7 @@ export const WiderThanItsContainer: Story = {
 
 export const Stacked: Story = {
     args: {
-        narrowLayout: 'stacked',
+        stackBelow: 'tablet',
         rowName: 'Order',
         columns: [
             { label: 'Order', cellRenderer: ({ row }) => row.number },
@@ -362,12 +362,39 @@ export const Stacked: Story = {
     render: args => (
         <>
             <StoryExplanation>
-                With narrowLayout set to stacked, a row&apos;s cells are below each other on a narrow screen, each with
-                its column&apos;s label before the value. Test it with the viewport menu in the toolbar (the one that
-                lists Phone, Phablet, Tablet, Laptop and Desktop): Phone and Phablet show the stacked rows, with a
+                With stackBelow set to tablet, a row&apos;s cells are below each other on a screen under 768px, each
+                with its column&apos;s label before the value. Test it with the viewport menu in the toolbar (the one
+                that lists Phone, Phablet, Tablet, Laptop and Desktop): Phone and Phablet show the stacked rows, with a
                 thicker line where the next row starts. From Tablet up it&apos;s a normal table. The Edit button has no
                 label before it, because its column sets labelSrOnly. A screen reader still reads a table in both
                 layouts.
+            </StoryExplanation>
+            <Table {...args} />
+        </>
+    ),
+};
+
+export const StackedWithManyColumns: Story = {
+    args: {
+        stackBelow: 'desktop',
+        rowName: 'Order',
+        columns: [
+            { label: 'Order', minWidth: '8rem', cellRenderer: ({ row }) => row.number },
+            { label: 'Customer', minWidth: '12rem', cellRenderer: ({ row }) => row.customer },
+            { label: 'Date', minWidth: '10rem', cellRenderer: ({ row }) => row.date },
+            { label: 'Status', minWidth: '10rem', cellRenderer: ({ row }) => row.status },
+            { label: 'Payment', minWidth: '10rem', cellRenderer: () => 'Credit card' },
+            { label: 'Delivery', minWidth: '10rem', cellRenderer: () => 'Home address' },
+            { label: 'Total', minWidth: '8rem', cellRenderer: ({ row }) => row.total },
+        ],
+    },
+    render: args => (
+        <>
+            <StoryExplanation>
+                These columns are too wide together for a Laptop, so stackBelow is set to desktop. Test it with the
+                viewport menu in the toolbar (the one that lists Phone, Phablet, Tablet, Laptop and Desktop): the rows
+                are stacked from Phone to Laptop, and only Desktop shows a normal table. It never has to scroll
+                sideways.
             </StoryExplanation>
             <Table {...args} />
         </>
@@ -384,7 +411,7 @@ export const StackedSelectable: Story = {
                 it&apos;s a normal table with &quot;select all&quot; in the header. Order #1043 is in disabledItems, so
                 it can&apos;t be selected.
             </StoryExplanation>
-            <SelectableOrders initialSelectedItems={[1]} disabledItems={[2]} narrowLayout="stacked" />
+            <SelectableOrders initialSelectedItems={[1]} disabledItems={[2]} stackBelow="tablet" />
         </>
     ),
 };

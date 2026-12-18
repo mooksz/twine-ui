@@ -426,69 +426,66 @@ describe('Table', () => {
         expect(emptyCell).toHaveAttribute('colspan', '2');
     });
 
-    it.each(['scroll', 'stacked'] as const)(
-        'gives every element its explicit role with narrowLayout %s',
-        narrowLayout => {
-            render(
-                <Table
-                    caption="People"
-                    narrowLayout={narrowLayout}
-                    rowKey="id"
-                    rowName="Name"
-                    rows={PEOPLE}
-                    selectable={{ referenceField: 'id', selectedItems: [], onSelect: vi.fn() }}
-                    columns={[
-                        { label: 'Name', cellRenderer: ({ row }) => row.name },
-                        { label: 'Age', cellRenderer: ({ row }) => row.age },
-                    ]}
-                />,
-            );
-
-            const table = screen.getByRole('table');
-            const rowGroups = screen.getAllByRole('rowgroup');
-            const rows = screen.getAllByRole('row');
-            const columnHeaders = screen.getAllByRole('columnheader');
-            const rowHeaders = screen.getAllByRole('rowheader');
-            const cells = screen.getAllByRole('cell');
-
-            expect(table).toHaveAttribute('role', 'table');
-            rowGroups.forEach(rowGroup => expect(rowGroup).toHaveAttribute('role', 'rowgroup'));
-            rows.forEach(row => expect(row).toHaveAttribute('role', 'row'));
-            columnHeaders.forEach(columnHeader => expect(columnHeader).toHaveAttribute('role', 'columnheader'));
-            rowHeaders.forEach(rowHeader => expect(rowHeader).toHaveAttribute('role', 'rowheader'));
-            cells.forEach(cell => expect(cell).toHaveAttribute('role', 'cell'));
-        },
-    );
-
-    it('scrolls sideways on narrow screens by default', () => {
+    it.each([undefined, 'tablet'] as const)('gives every element its explicit role with stackBelow %s', stackBelow => {
         render(
             <Table
                 caption="People"
+                stackBelow={stackBelow}
                 rowKey="id"
+                rowName="Name"
                 rows={PEOPLE}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                selectable={{ referenceField: 'id', selectedItems: [], onSelect: vi.fn() }}
+                columns={[
+                    { label: 'Name', cellRenderer: ({ row }) => row.name },
+                    { label: 'Age', cellRenderer: ({ row }) => row.age },
+                ]}
             />,
         );
 
         const table = screen.getByRole('table');
+        const rowGroups = screen.getAllByRole('rowgroup');
+        const rows = screen.getAllByRole('row');
+        const columnHeaders = screen.getAllByRole('columnheader');
+        const rowHeaders = screen.getAllByRole('rowheader');
+        const cells = screen.getAllByRole('cell');
 
-        expect(table).toHaveAttribute('data-narrow-layout', 'scroll');
+        expect(table).toHaveAttribute('role', 'table');
+        rowGroups.forEach(rowGroup => expect(rowGroup).toHaveAttribute('role', 'rowgroup'));
+        rows.forEach(row => expect(row).toHaveAttribute('role', 'row'));
+        columnHeaders.forEach(columnHeader => expect(columnHeader).toHaveAttribute('role', 'columnheader'));
+        rowHeaders.forEach(rowHeader => expect(rowHeader).toHaveAttribute('role', 'rowheader'));
+        cells.forEach(cell => expect(cell).toHaveAttribute('role', 'cell'));
     });
 
-    it('stacks the cells on narrow screens with narrowLayout stacked', () => {
+    it('never stacks without stackBelow', () => {
         render(
             <Table
                 caption="People"
-                narrowLayout="stacked"
                 rowKey="id"
                 rows={PEOPLE}
                 columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
             />,
         );
 
-        const table = screen.getByRole('table');
+        const wrapper = screen.getByRole('table').parentElement;
 
-        expect(table).toHaveAttribute('data-narrow-layout', 'stacked');
+        expect(wrapper).not.toHaveAttribute('data-stack-below');
+    });
+
+    it.each(['phablet', 'tablet', 'laptop', 'desktop'] as const)('stacks below %s', stackBelow => {
+        render(
+            <Table
+                caption="People"
+                stackBelow={stackBelow}
+                rowKey="id"
+                rows={PEOPLE}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const wrapper = screen.getByRole('table').parentElement;
+
+        expect(wrapper).toHaveAttribute('data-stack-below', stackBelow);
     });
 
     it("keeps its own classes next to headAttributes' and bodyAttributes' className", () => {

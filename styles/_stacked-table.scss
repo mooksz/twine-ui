@@ -1,0 +1,12 @@
+@use 'breakpoints' as bp;
+
+// The styles of the Table and its parts while it's stacked: below the breakpoint its `stackBelow` names.
+@mixin stacked {
+    @each $name, $width in bp.$breakpoints {
+        @media (width < $width) {
+            [data-stack-below='#{$name}'] {
+                @content;
+            }
+        }
+    }
+}

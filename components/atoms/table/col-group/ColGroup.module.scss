@@ -1,12 +1,12 @@
-@use '../../../../styles/breakpoints' as bp;
+@use '../../../../styles/stacked-table';
 
 @layer atoms {
     .checkbox-column {
         width: 3rem;
     }
 
-    @include bp.below-tablet {
-        [data-narrow-layout='stacked'] .col-group {
+    @include stacked-table.stacked {
+        .col-group {
             display: none;
         }
     }

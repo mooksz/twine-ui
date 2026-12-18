@@ -1,12 +1,12 @@
-@use '../../../../styles/breakpoints' as bp;
+@use '../../../../styles/stacked-table';
 
 @layer atoms {
     .row {
         border-top: var(--border-width) solid var(--clr-border);
     }
 
-    @include bp.below-tablet {
-        [data-narrow-layout='stacked'] .row {
+    @include stacked-table.stacked {
+        .row {
             display: grid;
             grid-template-columns: minmax(0, 1fr);
             border-top-width: calc(3 * var(--border-width));

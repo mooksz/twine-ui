@@ -32,7 +32,7 @@ Every margin, padding and gap comes from this scale, so the space between things
 
 ## Breakpoints
 
-The layout is built for a phone first. Each breakpoint is a minimum width from which a larger layout takes over, up to the next one. They're Sass variables in `styles/_breakpoints.scss`, not custom properties, because a media query can't read a custom property. A stylesheet uses them through its mixins: `@include bp.tablet { … }`. For a layout that only exists on narrow screens there's `below-tablet`, which applies under 768px.
+The layout is built for a phone first. Each breakpoint is a minimum width from which a larger layout takes over, up to the next one. They're Sass variables in `styles/_breakpoints.scss`, not custom properties, because a media query can't read a custom property. A stylesheet uses them through its mixins: `@include bp.tablet { … }`.
 
 <Table
     headers={['Breakpoint', 'From', 'Viewport menu']}

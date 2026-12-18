@@ -1,4 +1,4 @@
-@use '../../../../../styles/breakpoints' as bp;
+@use '../../../../../styles/stacked-table';
 
 @layer atoms {
     .cell {
@@ -8,19 +8,19 @@
         vertical-align: middle;
     }
 
-    @include bp.below-tablet {
-        [data-narrow-layout='stacked'] .cell {
+    @include stacked-table.stacked {
+        .cell {
             display: grid;
             grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
             gap: var(--spacing-md);
             overflow-wrap: anywhere;
         }
 
-        [data-narrow-layout='stacked'] .cell + .cell {
+        .cell + .cell {
             border-top: var(--border-width) solid var(--clr-border);
         }
 
-        [data-narrow-layout='stacked'] .value {
+        .value {
             grid-column: 2;
         }
 
@@ -30,7 +30,7 @@
          * Browsers that don't know the slash skip that line and use the one above it. They still show
          * the label, but may read it out too.
          */
-        [data-narrow-layout='stacked'] .cell[data-label]::before {
+        .cell[data-label]::before {
             content: attr(data-label);
             content: attr(data-label) / '';
             font-weight: var(--font-weight-bold);
