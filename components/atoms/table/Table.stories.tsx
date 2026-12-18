@@ -22,11 +22,11 @@ type OrderSortKey = 'number' | 'customer' | 'date' | 'total';
 type SortableOrdersProps = {
     initialSortKey: OrderSortKey | null;
     isSelectable?: boolean;
-    stackBelow?: TableProps<Order>['stackBelow'];
+    stacked?: TableProps<Order>['stacked'];
 };
 
 function SortableOrders(props: Readonly<SortableOrdersProps>) {
-    const { initialSortKey, isSelectable, stackBelow } = props;
+    const { initialSortKey, isSelectable, stacked } = props;
     const [sortKey, setSortKey] = useState(initialSortKey);
     const [direction, setDirection] = useState<SortDirection | null>(initialSortKey && 'ascending');
     const [selectedItems, setSelectedItems] = useState([1]);
@@ -47,7 +47,7 @@ function SortableOrders(props: Readonly<SortableOrdersProps>) {
     return (
         <Table
             caption="Orders"
-            stackBelow={stackBelow}
+            stacked={stacked}
             rowKey="id"
             rowName="Order"
             rows={sortedOrders}
@@ -78,17 +78,17 @@ type SelectableOrdersProps = {
     disabledItems?: number[];
     disabled?: boolean;
     hasSelectAll?: boolean;
-    stackBelow?: TableProps<Order>['stackBelow'];
+    stacked?: TableProps<Order>['stacked'];
 };
 
 function SelectableOrders(props: Readonly<SelectableOrdersProps>) {
-    const { initialSelectedItems, disabledItems, disabled, hasSelectAll = true, stackBelow } = props;
+    const { initialSelectedItems, disabledItems, disabled, hasSelectAll = true, stacked } = props;
     const [selectedItems, setSelectedItems] = useState(initialSelectedItems);
 
     return (
         <Table
             caption="Orders"
-            stackBelow={stackBelow}
+            stacked={stacked}
             rowKey="id"
             rowName="Order"
             rows={ORDERS}
@@ -359,7 +359,7 @@ export const WiderThanItsContainer: Story = {
 
 export const Stacked: Story = {
     args: {
-        stackBelow: 'tablet',
+        stacked: { stackBelow: 'tablet' },
         rowName: 'Order',
         columns: [
             { label: 'Order', cellRenderer: ({ row }) => row.number },
@@ -392,7 +392,7 @@ export const Stacked: Story = {
 
 export const StackedWithManyColumns: Story = {
     args: {
-        stackBelow: 'desktop',
+        stacked: { stackBelow: 'desktop' },
         rowName: 'Order',
         columns: [
             { label: 'Order', minWidth: '8rem', cellRenderer: ({ row }) => row.number },
@@ -427,7 +427,7 @@ export const StackedSelectable: Story = {
                 a normal table with &quot;select all&quot; in the header. Order #1043 is in disabledItems, so it
                 can&apos;t be selected.
             </StoryExplanation>
-            <SelectableOrders initialSelectedItems={[1]} disabledItems={[2]} stackBelow="tablet" />
+            <SelectableOrders initialSelectedItems={[1]} disabledItems={[2]} stacked={{ stackBelow: 'tablet' }} />
         </>
     ),
 };
@@ -442,7 +442,7 @@ export const StackedSortableAndSelectable: Story = {
                 selects. Both show the same sort and selection, so nothing changes when the screen gets wider or
                 narrower. Status has no sortableKey, so it isn&apos;t in the Select.
             </StoryExplanation>
-            <SortableOrders initialSortKey="number" isSelectable stackBelow="tablet" />
+            <SortableOrders initialSortKey="number" isSelectable stacked={{ stackBelow: 'tablet' }} />
         </>
     ),
 };

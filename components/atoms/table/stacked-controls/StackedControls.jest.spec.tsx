@@ -23,6 +23,7 @@ describe('StackedControls', () => {
     it('only has the "Sort by" Select with only sortable', () => {
         render(
             <StackedControls
+                stacked={{ stackBelow: 'tablet' }}
                 columns={COLUMNS}
                 rows={PEOPLE}
                 sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort: jest.fn() }}
@@ -39,6 +40,7 @@ describe('StackedControls', () => {
     it('only has the "Select all" checkbox with only selectable', () => {
         render(
             <StackedControls
+                stacked={{ stackBelow: 'tablet' }}
                 columns={COLUMNS}
                 rows={PEOPLE}
                 selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn(), onSelectAll: jest.fn() }}
@@ -58,6 +60,7 @@ describe('StackedControls', () => {
 
         render(
             <StackedControls
+                stacked={{ stackBelow: 'tablet' }}
                 columns={COLUMNS}
                 rows={PEOPLE}
                 selectable={{
@@ -80,6 +83,7 @@ describe('StackedControls', () => {
     it("passes checkAllCheckboxAttributes on, without the id that's on the header's checkbox", () => {
         render(
             <StackedControls
+                stacked={{ stackBelow: 'tablet' }}
                 columns={COLUMNS}
                 rows={PEOPLE}
                 selectable={{
@@ -99,7 +103,9 @@ describe('StackedControls', () => {
     });
 
     it('is empty without sortable and selectable', () => {
-        const { container } = render(<StackedControls columns={COLUMNS} rows={PEOPLE} />);
+        const { container } = render(
+            <StackedControls stacked={{ stackBelow: 'tablet' }} columns={COLUMNS} rows={PEOPLE} />,
+        );
 
         expect(container.firstChild).toBeEmptyDOMElement();
     });
@@ -107,6 +113,7 @@ describe('StackedControls', () => {
     it('is empty when no column is sortable and there is no onSelectAll', () => {
         const { container } = render(
             <StackedControls
+                stacked={{ stackBelow: 'tablet' }}
                 columns={UNSORTABLE_COLUMNS}
                 rows={PEOPLE}
                 sortable={{ activeSortKey: null, activeSortDirection: null, onSort: jest.fn() }}

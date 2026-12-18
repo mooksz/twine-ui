@@ -11,6 +11,7 @@ import css from './Table.module.scss';
 import type { TableColumn } from './types/table-column';
 import type { TableSelectableConfig } from './types/table-selectable-config';
 import type { TableSortConfig } from './types/table-sort-config';
+import type { TableStackedConfig } from './types/table-stacked-config';
 import type { StringOrNumberPropertyValues } from '@/types/property-values';
 import type { Row, TableRowAttributes, TableRowState } from './types/row';
 
@@ -19,15 +20,10 @@ export type TableProps<R extends Row, K extends string = string> = {
     caption: string;
     showCaption?: boolean;
     /**
-     * Below this breakpoint, a row's cells are stacked, each with its column's label before the value.
-     * The header is hidden then, so a "Sort by" Select and a "Select all" checkbox show above the rows.
+     * Stacks a row's cells below each other on a narrow screen.
      * Without it, the table never stacks: it scrolls sideways when its columns don't fit.
      */
-    stackBelow?: 'phablet' | 'tablet' | 'laptop' | 'desktop';
-    /** Leaves out the "Sort by" Select above stacked rows. The rows can't be sorted there then. */
-    hideStackedSortSelect?: boolean;
-    /** Leaves out everything above stacked rows: the "Sort by" Select and the "Select all" checkbox. */
-    hideStackedControls?: boolean;
+    stacked?: TableStackedConfig;
     noDataRender?: ReactNode;
     tableAttributes?: ComponentProps<'table'>;
     wrapperAttributes?: ComponentProps<'div'>;
@@ -57,9 +53,7 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
     const {
         caption,
         showCaption,
-        stackBelow,
-        hideStackedSortSelect,
-        hideStackedControls,
+        stacked,
         noDataRender = dictionary('table.noResults'),
         sortable,
         selectable,
@@ -88,13 +82,13 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
 
     return (
         <div
-            data-stack-below={stackBelow}
+            data-stack-below={stacked?.stackBelow}
             className={clsx(css.wrapper, wrapperClassName)}
             {...wrapperElementAttributes}
         >
-            {stackBelow && !hideStackedControls && (
+            {stacked && (
                 <StackedControls
-                    hideSortSelect={hideStackedSortSelect}
+                    stacked={stacked}
                     columns={columns}
                     rows={rows}
                     sortable={sortable}

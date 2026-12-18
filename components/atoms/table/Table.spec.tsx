@@ -426,38 +426,41 @@ describe('Table', () => {
         expect(emptyCell).toHaveAttribute('colspan', '2');
     });
 
-    it.each([undefined, 'tablet'] as const)('gives every element its explicit role with stackBelow %s', stackBelow => {
-        render(
-            <Table
-                caption="People"
-                stackBelow={stackBelow}
-                rowKey="id"
-                rowName="Name"
-                rows={PEOPLE}
-                selectable={{ referenceField: 'id', selectedItems: [], onSelect: vi.fn() }}
-                columns={[
-                    { label: 'Name', cellRenderer: ({ row }) => row.name },
-                    { label: 'Age', cellRenderer: ({ row }) => row.age },
-                ]}
-            />,
-        );
+    it.each([undefined, { stackBelow: 'tablet' }] as const)(
+        'gives every element its explicit role with stacked %o',
+        stacked => {
+            render(
+                <Table
+                    caption="People"
+                    stacked={stacked}
+                    rowKey="id"
+                    rowName="Name"
+                    rows={PEOPLE}
+                    selectable={{ referenceField: 'id', selectedItems: [], onSelect: vi.fn() }}
+                    columns={[
+                        { label: 'Name', cellRenderer: ({ row }) => row.name },
+                        { label: 'Age', cellRenderer: ({ row }) => row.age },
+                    ]}
+                />,
+            );
 
-        const table = screen.getByRole('table');
-        const rowGroups = screen.getAllByRole('rowgroup');
-        const rows = screen.getAllByRole('row');
-        const columnHeaders = screen.getAllByRole('columnheader');
-        const rowHeaders = screen.getAllByRole('rowheader');
-        const cells = screen.getAllByRole('cell');
+            const table = screen.getByRole('table');
+            const rowGroups = screen.getAllByRole('rowgroup');
+            const rows = screen.getAllByRole('row');
+            const columnHeaders = screen.getAllByRole('columnheader');
+            const rowHeaders = screen.getAllByRole('rowheader');
+            const cells = screen.getAllByRole('cell');
 
-        expect(table).toHaveAttribute('role', 'table');
-        rowGroups.forEach(rowGroup => expect(rowGroup).toHaveAttribute('role', 'rowgroup'));
-        rows.forEach(row => expect(row).toHaveAttribute('role', 'row'));
-        columnHeaders.forEach(columnHeader => expect(columnHeader).toHaveAttribute('role', 'columnheader'));
-        rowHeaders.forEach(rowHeader => expect(rowHeader).toHaveAttribute('role', 'rowheader'));
-        cells.forEach(cell => expect(cell).toHaveAttribute('role', 'cell'));
-    });
+            expect(table).toHaveAttribute('role', 'table');
+            rowGroups.forEach(rowGroup => expect(rowGroup).toHaveAttribute('role', 'rowgroup'));
+            rows.forEach(row => expect(row).toHaveAttribute('role', 'row'));
+            columnHeaders.forEach(columnHeader => expect(columnHeader).toHaveAttribute('role', 'columnheader'));
+            rowHeaders.forEach(rowHeader => expect(rowHeader).toHaveAttribute('role', 'rowheader'));
+            cells.forEach(cell => expect(cell).toHaveAttribute('role', 'cell'));
+        },
+    );
 
-    it('never stacks without stackBelow', () => {
+    it('never stacks without stacked', () => {
         render(
             <Table
                 caption="People"
@@ -476,7 +479,7 @@ describe('Table', () => {
         render(
             <Table
                 caption="People"
-                stackBelow={stackBelow}
+                stacked={{ stackBelow }}
                 rowKey="id"
                 rows={PEOPLE}
                 columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
@@ -511,7 +514,7 @@ describe('Table', () => {
         render(
             <Table
                 caption="People"
-                stackBelow="tablet"
+                stacked={{ stackBelow: 'tablet' }}
                 rowKey="id"
                 rows={PEOPLE}
                 sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort }}
@@ -542,7 +545,7 @@ describe('Table', () => {
         render(
             <Table
                 caption="People"
-                stackBelow="tablet"
+                stacked={{ stackBelow: 'tablet' }}
                 rowKey="id"
                 rows={PEOPLE}
                 selectable={{ referenceField: 'id', selectedItems: [1], onSelect: vi.fn(), onSelectAll }}
@@ -562,7 +565,7 @@ describe('Table', () => {
         expect(onSelectAll).toHaveBeenCalledWith({ selectedItems: [1, 2], changedItems: [2], checked: true });
     });
 
-    it('has no "Sort by" Select and one "Select all" checkbox without stackBelow', () => {
+    it('has no "Sort by" Select and one "Select all" checkbox without stacked', () => {
         render(
             <Table
                 caption="People"
@@ -581,12 +584,11 @@ describe('Table', () => {
         expect(selectAllCheckboxes).toHaveLength(1);
     });
 
-    it('only leaves out the stacked "Sort by" Select with hideStackedSortSelect', () => {
+    it('only leaves out the stacked "Sort by" Select with hideSortSelect', () => {
         render(
             <Table
                 caption="People"
-                stackBelow="tablet"
-                hideStackedSortSelect
+                stacked={{ stackBelow: 'tablet', hideSortSelect: true }}
                 rowKey="id"
                 rows={PEOPLE}
                 sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort: vi.fn() }}
@@ -604,12 +606,11 @@ describe('Table', () => {
         expect(selectAllCheckboxes).toHaveLength(2);
     });
 
-    it('leaves out every stacked control with hideStackedControls', () => {
+    it('leaves out every stacked control with hideControls', () => {
         render(
             <Table
                 caption="People"
-                stackBelow="tablet"
-                hideStackedControls
+                stacked={{ stackBelow: 'tablet', hideControls: true }}
                 rowKey="id"
                 rows={PEOPLE}
                 sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort: vi.fn() }}
@@ -624,6 +625,29 @@ describe('Table', () => {
 
         expect(sortSelect).not.toBeInTheDocument();
         expect(sortButton).toBeInTheDocument();
+        expect(selectAllCheckboxes).toHaveLength(1);
+    });
+
+    it('only leaves out the stacked "Select all" checkbox with hideSelectAll', () => {
+        render(
+            <Table
+                caption="People"
+                stacked={{ stackBelow: 'tablet', hideSelectAll: true }}
+                rowKey="id"
+                rows={PEOPLE}
+                sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort: vi.fn() }}
+                selectable={{ referenceField: 'id', selectedItems: [], onSelect: vi.fn(), onSelectAll: vi.fn() }}
+                columns={[{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const sortSelect = screen.getByRole('combobox');
+        const header = screen.getByRole('columnheader', { name: dictionary('table.selectAll') });
+        const headerCheckbox = within(header).getByRole('checkbox');
+        const selectAllCheckboxes = screen.getAllByRole('checkbox', { name: dictionary('table.selectAll') });
+
+        expect(sortSelect).toBeInTheDocument();
+        expect(headerCheckbox).toBeInTheDocument();
         expect(selectAllCheckboxes).toHaveLength(1);
     });
 });
