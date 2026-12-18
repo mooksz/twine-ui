@@ -42,8 +42,7 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
 
     /*
      * The ids of the elements that name the row, for its checkbox: the row's own aria-labelledby,
-     * or the row itself if it has an aria-label, otherwise the rowName cell (or all cells without
-     * a rowName, except those of columns with omitFromRowName).
+     * or the row itself if it has an aria-label, otherwise the naming cells.
      */
     const rowNameIds = ariaLabelledBy ?? (ariaLabel ? id : cellNameIds);
 
