@@ -28,8 +28,11 @@ export type TableProps<R extends Row> = {
     /** The row field that identifies each row, e.g. `id`. Its value must be unique. */
     rowKey: StringOrNumberPropertyValues<R>;
     /**
-     * The column that names each row for screen readers, by its `alternativeKey` or else its `label`.
-     * Its cells become row headers, announced with the other cells in the row.
+     * The column that names each row for screen readers, e.g. the order number. Its cells render as
+     * a `<th>`, so a screen reader can read the name with the other cells in the row.
+     *
+     * Takes the column's `alternativeKey` if it has one, otherwise its `label`. The `label` of a
+     * column with an `alternativeKey` doesn't match.
      *
      * By default, all cells together name the row, except those of columns with `omitFromRowName`.
      */
