@@ -29,7 +29,7 @@ export type TableProps<R extends Row> = {
     rowKey: StringOrNumberPropertyValues<R>;
     /**
      * The column that names each row for screen readers, e.g. the order number. Its cells render as
-     * a `<th>`, so a screen reader can read the name with the other cells in the row.
+     * a `<th>`: on the cell "€84.50", a screen reader can then say "#1042, €84.50".
      *
      * Takes the column's `alternativeKey` if it has one, otherwise its `label`. The `label` of a
      * column with an `alternativeKey` doesn't match.
