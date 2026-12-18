@@ -37,12 +37,8 @@ export function SelectAllCheckbox<R extends Row>(props: Readonly<SelectAllCheckb
 
     return (
         <Checkbox
-            label={
-                <span className={clsx(isInHeader && [css['header-label'], 'sr-only'])}>
-                    {dictionary('table.selectAll')}
-                </span>
-            }
-            className={clsx(isInHeader && css['header-checkbox'], className)}
+            label={<span className={clsx(isInHeader && [css.label, 'sr-only'])}>{dictionary('table.selectAll')}</span>}
+            className={clsx(isInHeader && css.checkbox, className)}
             checked={areAllSelected}
             indeterminate={areSomeSelected && !areAllSelected}
             disabled={disabled || isCheckboxDisabled}

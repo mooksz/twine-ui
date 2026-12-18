@@ -91,7 +91,7 @@ describe('SelectAllCheckbox', () => {
 
         const headerCheckboxLabel = screen.getByRole('checkbox').closest('label');
 
-        expect(label).toHaveClass(css['header-label'], 'sr-only');
-        expect(headerCheckboxLabel).toHaveClass(css['header-checkbox']);
+        expect(label).toHaveClass(css.label, 'sr-only');
+        expect(headerCheckboxLabel).toHaveClass(css.checkbox);
     });
 });
