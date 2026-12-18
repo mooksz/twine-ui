@@ -94,20 +94,22 @@ describe('Table', () => {
         expect(emptyCell).toHaveAttribute('colspan', '2');
     });
 
-    it('replaces the empty message with noDataText', () => {
+    it('replaces the empty message with noDataRender', () => {
         render(
             <Table
                 caption="People"
                 rowKey="id"
                 rows={NOBODY}
-                noDataText="Nobody here yet."
+                noDataRender={<button type="button">Add a person</button>}
                 columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
             />,
         );
 
-        const emptyCell = screen.getByRole('cell', { name: 'Nobody here yet.' });
+        const addButton = screen.getByRole('button', { name: 'Add a person' });
+        const emptyMessage = screen.queryByText(dictionary('table.noResults'));
 
-        expect(emptyCell).toBeInTheDocument();
+        expect(addButton).toBeInTheDocument();
+        expect(emptyMessage).not.toBeInTheDocument();
     });
 
     it('passes tableAttributes on to the table', () => {

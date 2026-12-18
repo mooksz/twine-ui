@@ -69,6 +69,7 @@ const meta = {
     argTypes: {
         columns: { control: false },
         rows: { control: false },
+        noDataRender: { control: false },
     },
 } satisfies Meta<typeof Table<Order>>;
 
@@ -83,6 +84,13 @@ export const Default: Story = {
 export const Empty: Story = {
     args: {
         rows: NO_ORDERS,
+    },
+};
+
+export const EmptyWithCustomContent: Story = {
+    args: {
+        rows: NO_ORDERS,
+        noDataRender: <Button variant="secondary">Place your first order</Button>,
     },
 };
 

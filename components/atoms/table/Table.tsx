@@ -1,5 +1,5 @@
 import { clsx } from 'clsx';
-import type { ComponentProps } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { dictionary } from '@/dictionary/dictionary';
 import { isProd } from '@/utils/is-prod';
 import { BodyRow } from './body-row/BodyRow';
@@ -16,7 +16,7 @@ export type TableProps<R extends Row, K extends string | null = string | null> =
     /** Names the table for screen readers. Visually hidden, unless `showCaption` is set. */
     caption: string;
     showCaption?: boolean;
-    noDataText?: string;
+    noDataRender?: ReactNode;
     tableAttributes?: ComponentProps<'table'>;
     wrapperAttributes?: ComponentProps<'div'>;
     headAttributes?: ComponentProps<'thead'>;
@@ -43,7 +43,7 @@ export function Table<R extends Row, K extends string | null = string | null>(pr
     const {
         caption,
         showCaption,
-        noDataText = dictionary('table.noResults'),
+        noDataRender = dictionary('table.noResults'),
         sortable,
         columns,
         rows,
@@ -77,7 +77,7 @@ export function Table<R extends Row, K extends string | null = string | null>(pr
                 </thead>
 
                 <tbody {...bodyAttributes}>
-                    {!rows.length && <EmptyRow columnCount={columns.length} text={noDataText} />}
+                    {!rows.length && <EmptyRow columnCount={columns.length}>{noDataRender}</EmptyRow>}
 
                     {rows.map((row, rowIndex) => (
                         <BodyRow

@@ -3,11 +3,11 @@ import { describe, expect, it } from 'vitest';
 import { EmptyRow } from './EmptyRow';
 
 describe('EmptyRow', () => {
-    it('shows the text in one cell spanning every column', () => {
+    it('shows its content in one cell spanning every column', () => {
         render(
             <table>
                 <tbody>
-                    <EmptyRow columnCount={3} text="Nobody here yet." />
+                    <EmptyRow columnCount={3}>Nobody here yet.</EmptyRow>
                 </tbody>
             </table>,
         );
