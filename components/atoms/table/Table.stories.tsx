@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { ExampleGroup } from '@/.storybook/components/example-group/ExampleGroup';
 import { ForcedStateWrapper } from '@/.storybook/components/forced-state-wrapper/ForcedStateWrapper';
 import { StoryExplanation } from '@/.storybook/components/story-explanation/StoryExplanation';
+import type { SortDirection } from '@/types/sort-direction';
 import { Button } from '../button/Button';
 import { Table } from './Table';
 
@@ -23,7 +24,7 @@ type SortableOrdersProps = { initialSortKey: OrderSortKey | null };
 function SortableOrders(props: Readonly<SortableOrdersProps>) {
     const { initialSortKey } = props;
     const [sortKey, setSortKey] = useState(initialSortKey);
-    const [direction, setDirection] = useState<'ascending' | 'descending' | null>(initialSortKey && 'ascending');
+    const [direction, setDirection] = useState<SortDirection | null>(initialSortKey && 'ascending');
 
     const sortedOrders = ORDERS.toSorted((orderA, orderB) => {
         if (!sortKey) return 0;
@@ -33,7 +34,7 @@ function SortableOrders(props: Readonly<SortableOrdersProps>) {
         return direction === 'descending' ? -order : order;
     });
 
-    function onSortOrders(newSortKey: OrderSortKey, newDirection: 'ascending' | 'descending') {
+    function onSortOrders(newSortKey: OrderSortKey, newDirection: SortDirection) {
         setSortKey(newSortKey);
         setDirection(newDirection);
     }
