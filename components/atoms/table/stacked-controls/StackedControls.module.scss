@@ -6,7 +6,7 @@
     }
 
     @include stacked-table.stacked {
-        .controls {
+        .controls:not(:empty) {
             display: flex;
             flex-direction: column;
             gap: var(--spacing-md);

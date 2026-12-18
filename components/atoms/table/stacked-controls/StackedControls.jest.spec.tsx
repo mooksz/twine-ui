@@ -98,13 +98,13 @@ describe('StackedControls', () => {
         expect(checkbox).not.toHaveAttribute('id', 'select-all');
     });
 
-    it('renders nothing without sortable and selectable', () => {
+    it('is empty without sortable and selectable', () => {
         const { container } = render(<StackedControls columns={COLUMNS} rows={PEOPLE} />);
 
-        expect(container).toBeEmptyDOMElement();
+        expect(container.firstChild).toBeEmptyDOMElement();
     });
 
-    it('renders nothing when no column is sortable and there is no onSelectAll', () => {
+    it('is empty when no column is sortable and there is no onSelectAll', () => {
         const { container } = render(
             <StackedControls
                 columns={UNSORTABLE_COLUMNS}
@@ -114,6 +114,6 @@ describe('StackedControls', () => {
             />,
         );
 
-        expect(container).toBeEmptyDOMElement();
+        expect(container.firstChild).toBeEmptyDOMElement();
     });
 });
