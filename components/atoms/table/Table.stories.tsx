@@ -84,8 +84,9 @@ export const ColumnOmittedFromRowName: Story = {
     render: args => (
         <>
             <StoryExplanation>
-                Without rowName, all cells together name the row. The Actions column is left out, so the first row is
-                named &quot;#1042 Jane Doe €84.50&quot;, without &quot;Edit&quot;.
+                Without rowName, all cells together name the row. The Actions column sets omitFromRowName, because its
+                button text says nothing about the row: the first row is named &quot;#1042 Jane Doe €84.50&quot;,
+                without &quot;Edit&quot;.
             </StoryExplanation>
             <Table {...args} />
         </>
