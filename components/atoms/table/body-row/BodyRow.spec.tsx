@@ -125,4 +125,130 @@ describe('BodyRow', () => {
 
         expect(row).toHaveClass(css.row, 'junior');
     });
+
+    it("is named by the rowName column's cell, which heads the row", () => {
+        render(
+            <table>
+                <tbody>
+                    <BodyRow
+                        row={JANE}
+                        rowIndex={0}
+                        rowName="Name"
+                        columns={[
+                            { label: 'Name', cellRenderer: ({ row }) => row.name },
+                            { label: 'Age', cellRenderer: ({ row }) => row.age },
+                        ]}
+                    />
+                </tbody>
+            </table>,
+        );
+
+        const row = screen.getByRole('row', { name: 'Jane Doe' });
+        const nameHeader = screen.getByRole('rowheader', { name: 'Jane Doe' });
+        const ageCell = screen.getByRole('cell', { name: '34' });
+
+        expect(row).toBeInTheDocument();
+        expect(nameHeader).toBeInTheDocument();
+        expect(ageCell).toBeInTheDocument();
+    });
+
+    it('is named by its cells without the omitFromRowName columns when there is no rowName', () => {
+        render(
+            <table>
+                <tbody>
+                    <BodyRow
+                        row={JANE}
+                        rowIndex={0}
+                        columns={[
+                            { label: 'Name', cellRenderer: ({ row }) => row.name },
+                            { label: 'Age', cellRenderer: ({ row }) => row.age },
+                            {
+                                label: 'Actions',
+                                omitFromRowName: true,
+                                cellRenderer: () => <button type="button">Edit</button>,
+                            },
+                        ]}
+                    />
+                </tbody>
+            </table>,
+        );
+
+        const row = screen.getByRole('row', { name: 'Jane Doe 34' });
+
+        expect(row).toBeInTheDocument();
+    });
+
+    it("is named by a cell with its own id from the column's cellAttributes", () => {
+        render(
+            <table>
+                <tbody>
+                    <BodyRow
+                        row={JANE}
+                        rowIndex={0}
+                        rowName="Name"
+                        columns={[
+                            {
+                                label: 'Name',
+                                cellAttributes: ({ row }) => ({ id: `name-${row.id}` }),
+                                cellRenderer: ({ row }) => row.name,
+                            },
+                            { label: 'Age', cellRenderer: ({ row }) => row.age },
+                        ]}
+                    />
+                </tbody>
+            </table>,
+        );
+
+        const row = screen.getByRole('row', { name: 'Jane Doe' });
+        const nameHeader = screen.getByRole('rowheader');
+
+        expect(row).toBeInTheDocument();
+        expect(nameHeader).toHaveAttribute('id', 'name-1');
+    });
+
+    it("is named by its cell when the column's cellAttributes give an undefined id", () => {
+        render(
+            <table>
+                <tbody>
+                    <BodyRow
+                        row={JANE}
+                        rowIndex={0}
+                        rowName="Name"
+                        columns={[
+                            {
+                                label: 'Name',
+                                cellAttributes: { id: undefined },
+                                cellRenderer: ({ row }) => row.name,
+                            },
+                            { label: 'Age', cellRenderer: ({ row }) => row.age },
+                        ]}
+                    />
+                </tbody>
+            </table>,
+        );
+
+        const row = screen.getByRole('row', { name: 'Jane Doe' });
+
+        expect(row).toBeInTheDocument();
+    });
+
+    it("is named by rowAttributes' aria-label instead of its cells", () => {
+        render(
+            <table>
+                <tbody>
+                    <BodyRow
+                        row={JANE}
+                        rowIndex={0}
+                        rowName="Name"
+                        rowAttributes={({ row }) => ({ 'aria-label': `Team lead ${row.name}` })}
+                        columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                    />
+                </tbody>
+            </table>,
+        );
+
+        const row = screen.getByRole('row', { name: 'Team lead Jane Doe' });
+
+        expect(row).toBeInTheDocument();
+    });
 });

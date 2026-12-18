@@ -13,5 +13,11 @@ export type TableColumn<R extends Row> = {
     headerCellAttributes?: ComponentProps<'th'>;
     cellRenderer: (state: TableRowState<R>) => ReactNode;
     cellAttributes?: TableCellAttributes<R> | ((state: TableRowState<R>) => TableCellAttributes<R>);
+    /** Identifies the column instead of its `label`. Needed when two columns have the same label. */
     alternativeKey?: string;
+    /**
+     * Leaves this column out of the row's name, e.g. a column with buttons.
+     * Has no effect when the table has a `rowName`.
+     */
+    omitFromRowName?: boolean;
 };

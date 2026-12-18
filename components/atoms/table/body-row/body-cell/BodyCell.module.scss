@@ -1,6 +1,7 @@
 @layer atoms {
     .cell {
         padding: var(--spacing-md);
+        font-weight: var(--font-weight-regular);
         text-align: left;
         vertical-align: middle;
     }

@@ -1,5 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { dictionary } from '@/dictionary/dictionary';
 import { Table } from './Table';
 import css from './Table.module.scss';
@@ -14,6 +14,10 @@ const PEOPLE: Person[] = [
 const NOBODY: Person[] = [];
 
 describe('Table', () => {
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
     it('renders a header per column and a cell per column in each row', () => {
         render(
             <Table
@@ -186,5 +190,104 @@ describe('Table', () => {
         const wrapper = screen.getByRole('table').parentElement;
 
         expect(wrapper).toHaveClass(css.wrapper, 'extra');
+    });
+
+    it('names each row by its rowName column', () => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rowName="Name"
+                rows={PEOPLE}
+                columns={[
+                    { label: 'Name', cellRenderer: ({ row }) => row.name },
+                    { label: 'Age', cellRenderer: ({ row }) => row.age },
+                ]}
+            />,
+        );
+
+        const janeRow = screen.getByRole('row', { name: 'Jane Doe' });
+        const johnRow = screen.getByRole('row', { name: 'John Smith' });
+
+        expect(janeRow).toBeInTheDocument();
+        expect(johnRow).toBeInTheDocument();
+    });
+
+    it('finds the rowName column by its alternativeKey', () => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rowName="full-name"
+                rows={PEOPLE}
+                columns={[
+                    { label: 'Name', alternativeKey: 'full-name', cellRenderer: ({ row }) => row.name },
+                    { label: 'Age', cellRenderer: ({ row }) => row.age },
+                ]}
+            />,
+        );
+
+        const janeRow = screen.getByRole('row', { name: 'Jane Doe' });
+
+        expect(janeRow).toBeInTheDocument();
+    });
+
+    it('names each row by its cells without the omitFromRowName columns when there is no rowName', () => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                columns={[
+                    { label: 'Name', cellRenderer: ({ row }) => row.name },
+                    { label: 'Age', cellRenderer: ({ row }) => row.age },
+                    {
+                        label: 'Actions',
+                        omitFromRowName: true,
+                        cellRenderer: () => <button type="button">Edit</button>,
+                    },
+                ]}
+            />,
+        );
+
+        const janeRow = screen.getByRole('row', { name: 'Jane Doe 34' });
+        const rowHeader = screen.queryByRole('rowheader');
+
+        expect(janeRow).toBeInTheDocument();
+        expect(rowHeader).not.toBeInTheDocument();
+    });
+
+    it('logs an error when no column matches rowName', () => {
+        const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rowName="Nmae"
+                rows={PEOPLE}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        expect(consoleError).toHaveBeenCalledWith(
+            'Table "People": no column has the rowName "Nmae" as its alternativeKey or label.',
+        );
+    });
+
+    it('logs no error when a column matches rowName', () => {
+        const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rowName="Name"
+                rows={PEOPLE}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        expect(consoleError).not.toHaveBeenCalled();
     });
 });

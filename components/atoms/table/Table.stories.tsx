@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs';
 import { StoryExplanation } from '@/.storybook/components/story-explanation/StoryExplanation';
+import { Button } from '../button/Button';
 import { Table } from './Table';
 
 type Order = { id: number; number: string; customer: string; date: string; status: string; total: string };
@@ -51,6 +52,45 @@ export const VisibleCaption: Story = {
     args: {
         showCaption: true,
     },
+};
+
+export const RowName: Story = {
+    args: {
+        rowName: 'Order',
+    },
+    render: args => (
+        <>
+            <StoryExplanation>
+                The Order column names every row: a screen reader announces the order number with each cell in the row.
+            </StoryExplanation>
+            <Table {...args} />
+        </>
+    ),
+};
+
+export const ColumnOmittedFromRowName: Story = {
+    args: {
+        columns: [
+            { label: 'Order', cellRenderer: ({ row }) => row.number },
+            { label: 'Customer', cellRenderer: ({ row }) => row.customer },
+            { label: 'Total', cellRenderer: ({ row }) => row.total },
+            {
+                label: 'Actions',
+                omitFromRowName: true,
+                cellRenderer: () => <Button variant="secondary">Edit</Button>,
+            },
+        ],
+    },
+    render: args => (
+        <>
+            <StoryExplanation>
+                Without rowName, all cells together name the row. The Actions column sets omitFromRowName, because its
+                button text says nothing about the row: the first row is named &quot;#1042 Jane Doe €84.50&quot;,
+                without &quot;Edit&quot;.
+            </StoryExplanation>
+            <Table {...args} />
+        </>
+    ),
 };
 
 export const WiderThanItsContainer: Story = {
