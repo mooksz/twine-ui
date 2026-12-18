@@ -22,6 +22,8 @@ export function StackedControls<R extends Row, K extends string = string>(props:
     const { hideSortSelect, hideSelectAll, hideControls } = stacked;
 
     const hasSortableColumns = columns.some(column => column.sortableKey);
+    const showSortSelect = sortable && hasSortableColumns && !hideSortSelect;
+    const showSelectAll = selectable && !hideSelectAll;
 
     // The header's checkbox already has these, and they can't be on two elements.
     const { id, name, ref, inputRef, actionsRef, ...checkboxAttributes } = selectable?.checkAllCheckboxAttributes ?? {};
@@ -30,11 +32,9 @@ export function StackedControls<R extends Row, K extends string = string>(props:
 
     return (
         <div className={css.controls}>
-            {!hideSortSelect && sortable && hasSortableColumns && (
-                <SortSelect columns={columns} sortable={sortable} loading={loading} />
-            )}
+            {showSortSelect && <SortSelect columns={columns} sortable={sortable} loading={loading} />}
 
-            {!hideSelectAll && selectable && (
+            {showSelectAll && (
                 <SelectAllCheckbox
                     rows={rows}
                     selectable={{ ...selectable, checkAllCheckboxAttributes: checkboxAttributes }}
