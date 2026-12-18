@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs';
 import { useState } from 'react';
+import { ExampleGroup } from '@/.storybook/components/example-group/ExampleGroup';
+import { ForcedStateWrapper } from '@/.storybook/components/forced-state-wrapper/ForcedStateWrapper';
 import { StoryExplanation } from '@/.storybook/components/story-explanation/StoryExplanation';
 import { Button } from '../button/Button';
 import { Table } from './Table';
@@ -26,7 +28,7 @@ function SortableOrders() {
         return direction === 'ascending' ? order : -order;
     });
 
-    function onSort(newSortKey: OrderSortKey, newDirection: 'ascending' | 'descending') {
+    function onSortOrders(newSortKey: OrderSortKey, newDirection: 'ascending' | 'descending') {
         setSortKey(newSortKey);
         setDirection(newDirection);
     }
@@ -37,7 +39,7 @@ function SortableOrders() {
             rowKey="id"
             rowName="Order"
             rows={sortedOrders}
-            sortable={{ activeSortKey: sortKey, activeDirection: direction, onSort }}
+            sortable={{ activeSortKey: sortKey, activeDirection: direction, onSort: onSortOrders }}
             columns={[
                 { label: 'Order', sortableKey: 'number', cellRenderer: ({ row }) => row.number },
                 { label: 'Customer', sortableKey: 'customer', cellRenderer: ({ row }) => row.customer },
@@ -139,6 +141,30 @@ export const Sortable: Story = {
                 is plain text.
             </StoryExplanation>
             <SortableOrders />
+        </>
+    ),
+};
+
+export const SortableStates: Story = {
+    parameters: {
+        pseudo: {
+            hover: '[data-state="hover"] button',
+            focusVisible: '[data-state="focus"] button',
+        },
+    },
+    render: () => (
+        <>
+            <StoryExplanation>
+                Every sortable header in a state at once. Order is the active column, so it shows its arrow in each
+                state; the other headers only show their icon on hover and focus.
+            </StoryExplanation>
+            {(['default', 'hover', 'focus'] as const).map(state => (
+                <ExampleGroup key={state} title={state} layout="full-width">
+                    <ForcedStateWrapper state={state}>
+                        <SortableOrders />
+                    </ForcedStateWrapper>
+                </ExampleGroup>
+            ))}
         </>
     ),
 };

@@ -155,7 +155,7 @@ describe('HeadCell', () => {
         const icon = header.querySelector('svg');
 
         expect(header).toHaveAttribute('aria-sort', 'ascending');
-        expect(icon).toHaveClass(css['sort-icon'], css.active);
+        expect(icon).toHaveClass('lucide-arrow-up', css['sort-icon'], css.active);
     });
 
     it('marks the active column as sorted descending, with an active icon', () => {
@@ -176,7 +176,7 @@ describe('HeadCell', () => {
         const icon = header.querySelector('svg');
 
         expect(header).toHaveAttribute('aria-sort', 'descending');
-        expect(icon).toHaveClass(css['sort-icon'], css.active);
+        expect(icon).toHaveClass('lucide-arrow-down', css['sort-icon'], css.active);
     });
 
     it('leaves a sortable column that is not the active one unmarked', () => {
@@ -197,7 +197,7 @@ describe('HeadCell', () => {
         const icon = header.querySelector('svg');
 
         expect(header).not.toHaveAttribute('aria-sort');
-        expect(icon).toHaveClass(css['sort-icon']);
+        expect(icon).toHaveClass('lucide-arrow-up-down', css['sort-icon']);
         expect(icon).not.toHaveClass(css.active);
     });
 
