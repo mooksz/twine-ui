@@ -22,10 +22,13 @@ export function SelectAllCell<R extends Row>(props: Readonly<SelectAllCellProps<
     // The rows that can be selected: "select all" only ticks and clears these.
     const enabledKeys = areAllDisabled ? [] : rowKeys.filter(rowKey => !disabledItems.includes(rowKey));
 
-    // What the checkbox shows: with every row disabled, it still reflects which ones are ticked.
-    const countedKeys = enabledKeys.length ? enabledKeys : rowKeys;
-    const areSomeSelected = countedKeys.some(key => selectedItems.includes(key));
-    const areAllSelected = areSomeSelected && countedKeys.every(key => selectedItems.includes(key));
+    /*
+     * The rows that decide if "select all" shows a tick, a dash or nothing:
+     * the enabled rows, or all rows when every row is disabled.
+     */
+    const checkboxStateKeys = enabledKeys.length ? enabledKeys : rowKeys;
+    const areSomeSelected = checkboxStateKeys.some(key => selectedItems.includes(key));
+    const areAllSelected = areSomeSelected && checkboxStateKeys.every(key => selectedItems.includes(key));
 
     return (
         <th scope="col" className={clsx(css.cell, className)} {...cellAttributes}>
