@@ -580,4 +580,50 @@ describe('Table', () => {
         expect(sortSelect).not.toBeInTheDocument();
         expect(selectAllCheckboxes).toHaveLength(1);
     });
+
+    it('only leaves out the stacked "Sort by" Select with hideStackedSortSelect', () => {
+        render(
+            <Table
+                caption="People"
+                stackBelow="tablet"
+                hideStackedSortSelect
+                rowKey="id"
+                rows={PEOPLE}
+                sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort: vi.fn() }}
+                selectable={{ referenceField: 'id', selectedItems: [], onSelect: vi.fn(), onSelectAll: vi.fn() }}
+                columns={[{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const sortSelect = screen.queryByRole('combobox');
+        const sortButton = screen.getByRole('button', { name: 'Name' });
+        const selectAllCheckboxes = screen.getAllByRole('checkbox', { name: dictionary('table.selectAll') });
+
+        expect(sortSelect).not.toBeInTheDocument();
+        expect(sortButton).toBeInTheDocument();
+        expect(selectAllCheckboxes).toHaveLength(2);
+    });
+
+    it('leaves out every stacked control with hideStackedControls', () => {
+        render(
+            <Table
+                caption="People"
+                stackBelow="tablet"
+                hideStackedControls
+                rowKey="id"
+                rows={PEOPLE}
+                sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort: vi.fn() }}
+                selectable={{ referenceField: 'id', selectedItems: [], onSelect: vi.fn(), onSelectAll: vi.fn() }}
+                columns={[{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const sortSelect = screen.queryByRole('combobox');
+        const sortButton = screen.getByRole('button', { name: 'Name' });
+        const selectAllCheckboxes = screen.getAllByRole('checkbox', { name: dictionary('table.selectAll') });
+
+        expect(sortSelect).not.toBeInTheDocument();
+        expect(sortButton).toBeInTheDocument();
+        expect(selectAllCheckboxes).toHaveLength(1);
+    });
 });

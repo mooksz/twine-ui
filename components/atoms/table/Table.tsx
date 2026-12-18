@@ -24,6 +24,10 @@ export type TableProps<R extends Row, K extends string = string> = {
      * Without it, the table never stacks: it scrolls sideways when its columns don't fit.
      */
     stackBelow?: 'phablet' | 'tablet' | 'laptop' | 'desktop';
+    /** Leaves out the "Sort by" Select above stacked rows. The rows can't be sorted there then. */
+    hideStackedSortSelect?: boolean;
+    /** Leaves out everything above stacked rows: the "Sort by" Select and the "Select all" checkbox. */
+    hideStackedControls?: boolean;
     noDataRender?: ReactNode;
     tableAttributes?: ComponentProps<'table'>;
     wrapperAttributes?: ComponentProps<'div'>;
@@ -54,6 +58,8 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
         caption,
         showCaption,
         stackBelow,
+        hideStackedSortSelect,
+        hideStackedControls,
         noDataRender = dictionary('table.noResults'),
         sortable,
         selectable,
@@ -86,8 +92,14 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
             className={clsx(css.wrapper, wrapperClassName)}
             {...wrapperElementAttributes}
         >
-            {stackBelow && (
-                <StackedControls columns={columns} rows={rows} sortable={sortable} selectable={selectable} />
+            {stackBelow && !hideStackedControls && (
+                <StackedControls
+                    hideSortSelect={hideStackedSortSelect}
+                    columns={columns}
+                    rows={rows}
+                    sortable={sortable}
+                    selectable={selectable}
+                />
             )}
 
             <table role="table" className={clsx(css.table, tableClassName)} {...tableElementAttributes}>
