@@ -1,7 +1,7 @@
 import { clsx } from 'clsx';
 import type { ComponentProps } from 'react';
 import { dictionary } from '@/dictionary/dictionary';
-import { isDev } from '@/utils/is-dev';
+import { isProd } from '@/utils/is-prod';
 import { BodyRow } from './body-row/BodyRow';
 import { ColGroup } from './col-group/ColGroup';
 import { EmptyRow } from './empty-row/EmptyRow';
@@ -61,7 +61,7 @@ export function Table<R extends Row>(props: Readonly<TableProps<R>>) {
 
     const hasRowNameColumn = columns.some(column => (column.alternativeKey ?? column.label) === rowName);
 
-    if (isDev() && rowName && !hasRowNameColumn) {
+    if (!isProd() && rowName && !hasRowNameColumn) {
         console.error(`Table "${caption}": no column has the rowName "${rowName}" as its alternativeKey or label.`);
     }
 

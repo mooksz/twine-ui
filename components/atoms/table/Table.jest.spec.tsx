@@ -16,7 +16,6 @@ const NOBODY: Person[] = [];
 describe('Table', () => {
     afterEach(() => {
         jest.restoreAllMocks();
-        jest.restoreAllMocks();
     });
 
     it('renders a header per column and a cell per column in each row', () => {
@@ -259,7 +258,6 @@ describe('Table', () => {
     });
 
     it('logs an error when no column matches rowName', () => {
-        jest.replaceProperty(process, 'env', { ...process.env, NODE_ENV: 'development' });
         const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
 
         render(
@@ -278,7 +276,6 @@ describe('Table', () => {
     });
 
     it('logs no error when a column matches rowName', () => {
-        jest.replaceProperty(process, 'env', { ...process.env, NODE_ENV: 'development' });
         const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
 
         render(
