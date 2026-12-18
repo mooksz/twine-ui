@@ -386,15 +386,10 @@ export const StackedSelectable: Story = {
             <StoryExplanation>
                 On Phone and Phablet, each row starts with its checkbox, on a line of its own and without a label. A
                 screen reader hears it as &quot;Select&quot; plus the row&apos;s name, e.g. &quot;Select #1042&quot;.
-                Order #1043 is in disabledItems, so it can&apos;t be selected. The header is hidden here, so this story
-                leaves out onSelectAll.
+                Order #1043 is in disabledItems, so it can&apos;t be selected. The header is hidden here, and the
+                &quot;select all&quot; checkbox with it: switch to Tablet or larger to see it.
             </StoryExplanation>
-            <SelectableOrders
-                initialSelectedItems={[1]}
-                disabledItems={[2]}
-                hasSelectAll={false}
-                narrowLayout="stacked"
-            />
+            <SelectableOrders initialSelectedItems={[1]} disabledItems={[2]} narrowLayout="stacked" />
         </>
     ),
 };
