@@ -1,11 +1,10 @@
-import { LoaderCircle } from 'lucide-react';
 import { dictionary } from '@/dictionary/dictionary';
-import css from './LoadingIndicator.module.scss';
+import { Spinner } from '../../spinner/Spinner';
 
 export function LoadingIndicator() {
     return (
         <>
-            <LoaderCircle className={css.spinner} />
+            <Spinner size="md" />
             <span className="sr-only">{dictionary('table.loading')}</span>
         </>
     );

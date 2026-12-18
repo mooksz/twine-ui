@@ -2,7 +2,7 @@ import { Button as BaseUIButton } from '@base-ui/react/button';
 import type { BaseButtonProps } from '@/types/button';
 import css from './Button.module.scss';
 import { clsx } from 'clsx';
-import { LoaderCircle } from 'lucide-react';
+import { Spinner } from '../spinner/Spinner';
 
 /**
  * Only the consumer knows whether `render` ends up as a `<button>` (it can be a function or a
@@ -41,7 +41,7 @@ export function Button(props: Readonly<ButtonProps>) {
     const isDisabled = disabled ?? loading;
 
     /** While loading, a spinner takes the icon's place */
-    const shownIcon = loading ? <LoaderCircle className={css.spinner} /> : icon;
+    const shownIcon = loading ? <Spinner /> : icon;
 
     return (
         <BaseUIButton

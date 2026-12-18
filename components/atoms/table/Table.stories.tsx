@@ -233,7 +233,7 @@ export const Loading: Story = {
         <>
             <StoryExplanation>
                 While loading, one row with an animation takes the place of the rows. A screen reader gets a hidden
-                message instead. The animation stands still for visitors who prefer reduced motion.
+                message instead. With reduced motion, the animation is slower.
             </StoryExplanation>
             <Table {...args} />
         </>

@@ -1,0 +1,31 @@
+import { render } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { Spinner } from './Spinner';
+import css from './Spinner.module.scss';
+
+describe('Spinner', () => {
+    it('is hidden from screen readers', () => {
+        const { container } = render(<Spinner />);
+
+        const spinner = container.querySelector('svg');
+
+        expect(spinner).toHaveAttribute('aria-hidden', 'true');
+    });
+
+    it('is as big as the text by default', () => {
+        const { container } = render(<Spinner />);
+
+        const spinner = container.querySelector('svg');
+
+        expect(spinner).toHaveClass(css.spinner, css.sm);
+    });
+
+    it('takes a size and adds its className to the icon', () => {
+        const { container } = render(<Spinner size="lg" className="custom-spinner" />);
+
+        const spinner = container.querySelector('svg');
+
+        expect(spinner).toHaveClass(css.spinner, css.lg, 'custom-spinner');
+        expect(spinner).not.toHaveClass(css.sm);
+    });
+});

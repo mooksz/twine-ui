@@ -1,0 +1,35 @@
+@layer atoms {
+    .spinner {
+        flex-shrink: 0;
+        animation: spin var(--duration-spin) linear infinite;
+    }
+
+    // With :where(), any class overrides the size.
+    :where(.sm) {
+        width: 1em;
+        height: 1em;
+    }
+
+    :where(.md) {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+
+    :where(.lg) {
+        width: 4rem;
+        height: 4rem;
+    }
+
+    @keyframes spin {
+        to {
+            transform: rotate(1turn);
+        }
+    }
+
+    // Slower, not still: a spinner that stands still looks stuck.
+    @media (prefers-reduced-motion: reduce) {
+        .spinner {
+            animation-duration: calc(var(--duration-spin) * 3);
+        }
+    }
+}
