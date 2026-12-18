@@ -5,7 +5,7 @@
     }
 
     // With :where(), any class overrides the size.
-    :where(.sm) {
+    :where(.font-size) {
         width: 1em;
         height: 1em;
     }

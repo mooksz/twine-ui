@@ -17,7 +17,7 @@ describe('Spinner', () => {
 
         const spinner = container.querySelector('svg');
 
-        expect(spinner).toHaveClass(css.spinner, css.sm);
+        expect(spinner).toHaveClass(css.spinner, css['font-size']);
     });
 
     it('takes a size and adds its className to the icon', () => {
@@ -26,6 +26,6 @@ describe('Spinner', () => {
         const spinner = container.querySelector('svg');
 
         expect(spinner).toHaveClass(css.spinner, css.lg, 'custom-spinner');
-        expect(spinner).not.toHaveClass(css.sm);
+        expect(spinner).not.toHaveClass(css['font-size']);
     });
 });

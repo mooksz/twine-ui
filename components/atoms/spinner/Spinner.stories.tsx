@@ -7,13 +7,13 @@ import { Heading } from '../heading/Heading';
 import { Text } from '../text/Text';
 import { Spinner } from './Spinner';
 
-const SIZES = ['sm', 'md', 'lg'] as const;
+const SIZES = ['font-size', 'md', 'lg'] as const;
 
 const meta = {
     title: 'Internals/Spinner',
     component: Spinner,
     args: {
-        size: 'sm',
+        size: 'font-size',
     },
 } satisfies Meta<typeof Spinner>;
 
@@ -29,8 +29,8 @@ export const Sizes: Story = {
     render: () => (
         <>
             <StoryExplanation>
-                sm is as big as the text around it, e.g. in a Button. md is 24px, e.g. in a Table. lg is 64px, for a
-                full page. A className with its own width and height sets any other size.
+                font-size is as big as the text around it, e.g. in a Button. md is 24px, e.g. in a Table. lg is 64px,
+                for a full page. A className with its own width and height sets any other size.
             </StoryExplanation>
             <ExampleGroup>
                 {SIZES.map(size => (
@@ -46,7 +46,10 @@ export const Sizes: Story = {
 export const FollowingTheText: Story = {
     render: () => (
         <>
-            <StoryExplanation>The sm size and the color come from the text the spinner is in.</StoryExplanation>
+            <StoryExplanation>
+                With the size font-size, the spinner takes its size from the text it is in. Its color always comes from
+                there.
+            </StoryExplanation>
             <ExampleGroup>
                 <LabeledExample label="in a heading">
                     <Heading level={1}>
