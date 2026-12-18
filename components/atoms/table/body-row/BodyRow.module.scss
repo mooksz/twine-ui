@@ -8,7 +8,7 @@
     @include stacked-table.stacked {
         .row {
             display: block;
-            border-top-width: calc(3 * var(--border-width));
+            border-top-width: var(--border-width-thick);
         }
     }
 }
