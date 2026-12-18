@@ -68,6 +68,15 @@ describe('Button', () => {
         expect(button).not.toHaveClass(css.button);
     });
 
+    it('has no icon-only square with the unstyled variant', () => {
+        render(<Button variant="unstyled" iconOnly icon={<svg />} aria-label="Close" />);
+
+        const button = screen.getByRole('button', { name: 'Close' });
+
+        expect(button).toHaveClass(css.unstyled);
+        expect(button).not.toHaveClass(css['icon-only']);
+    });
+
     it('keeps its behaviour with the unstyled variant', async () => {
         const user = userEvent.setup();
         const onClick = vi.fn();
@@ -215,10 +224,6 @@ describe('Button', () => {
         // @ts-expect-error: an inline link sits in running text, so it can't be icon-only
         const inlineLink = <Button variant="inline-link" iconOnly icon={<svg />} aria-label="Close" />;
 
-        // @ts-expect-error: the icon-only square is a look, which an unstyled button doesn't have
-        const unstyled = <Button variant="unstyled" iconOnly icon={<svg />} aria-label="Close" />;
-
-        expect(unstyled).toBeDefined();
         expect(withoutLabel).toBeDefined();
         expect(withText).toBeDefined();
         expect(inlineLink).toBeDefined();

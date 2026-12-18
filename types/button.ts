@@ -13,11 +13,11 @@ type TextButtonProps = {
 };
 
 /**
- * A square button showing only its icon, so the aria-label is its only name. An inline link sits
- * in running text, so it can't be icon-only. Neither can an unstyled button: the square is a look.
+ * A button showing only its icon, so the aria-label is its only name. It's a square, unless it's
+ * unstyled. An inline link sits in running text, so it can't be icon-only.
  */
 type IconOnlyButtonProps = {
-    variant?: Exclude<ButtonVariant, 'inline-link' | 'unstyled'>;
+    variant?: Exclude<ButtonVariant, 'inline-link'>;
     icon: ReactNode;
     iconPosition?: never;
     iconOnly: true;

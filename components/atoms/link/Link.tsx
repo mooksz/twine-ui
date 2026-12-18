@@ -77,9 +77,8 @@ export function Link<T extends string>(props: Readonly<LinkProps<T>>) {
     return (
         <Comp
             className={clsx(
-                variant !== 'unstyled' && css.button,
+                variant !== 'unstyled' && [css.button, iconOnly && css['icon-only']],
                 css[variant],
-                iconOnly && css['icon-only'],
                 className,
             )}
             aria-label={computedAriaLabel}

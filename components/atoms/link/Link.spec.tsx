@@ -278,4 +278,13 @@ describe('Link', () => {
         expect(link).toHaveClass(css.unstyled, 'own-look');
         expect(link).not.toHaveClass(css.button);
     });
+
+    it('has no icon-only square with the unstyled variant', () => {
+        render(<Link href="/" variant="unstyled" iconOnly icon={<svg />} aria-label="Home" />);
+
+        const link = screen.getByRole('link', { name: 'Home' });
+
+        expect(link).toHaveClass(css.unstyled);
+        expect(link).not.toHaveClass(css['icon-only']);
+    });
 });
