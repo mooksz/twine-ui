@@ -4,6 +4,7 @@ import { ArrowRight, Phone, Trash2 } from 'lucide-react';
 import type { ButtonVariant } from '@/types/button';
 import { ExampleGroup } from '@/.storybook/components/example-group/ExampleGroup';
 import { InteractionStateExamples } from '@/.storybook/components/interaction-state-examples/InteractionStateExamples';
+import { LabeledExample } from '@/.storybook/components/labeled-example/LabeledExample';
 import { StoryExplanation } from '@/.storybook/components/story-explanation/StoryExplanation';
 import { ICON_ONLY_VARIANTS } from '@/.storybook/consts/icon-only-variants';
 import { PSEUDO_STATE_PARAMETERS } from '@/.storybook/consts/pseudo-state-parameters';
@@ -100,6 +101,13 @@ export const IconOnly: Story = {
                     />
                 </ExampleGroup>
             ))}
+            <ExampleGroup title="loading">
+                {ICON_ONLY_VARIANTS.map(variant => (
+                    <LabeledExample key={variant} label={variant}>
+                        <Button variant={variant} iconOnly icon={<Phone />} aria-label="Call us" loading />
+                    </LabeledExample>
+                ))}
+            </ExampleGroup>
         </>
     ),
 };
