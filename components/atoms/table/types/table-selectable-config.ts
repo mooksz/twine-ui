@@ -21,5 +21,6 @@ export type TableSelectableConfig<R extends Row> = {
     disabledItems?: string[] | (() => string[]) | boolean;
     rowCheckboxAttributes?: TableRowCheckboxAttributes | ((state: TableRowState<R>) => TableRowCheckboxAttributes);
     checkAllCheckboxAttributes?: TableCheckboxAttributes;
+    checkAllCellAttributes?: ComponentProps<'th'>;
     cellAttributes?: TableCellAttributes<R> | ((state: TableRowState<R>) => TableCellAttributes<R>);
 };

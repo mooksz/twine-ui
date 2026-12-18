@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { dictionary } from '@/dictionary/dictionary';
 import { SelectAllCell } from './SelectAllCell';
+import css from './SelectAllCell.module.scss';
 
 type Person = { id: number; name: string };
 
@@ -150,5 +151,30 @@ describe('SelectAllCell', () => {
 
         expect(checkbox).toHaveAttribute('aria-describedby', 'people-help');
         expect(checkbox).toHaveAttribute('data-disabled');
+    });
+
+    it('passes checkAllCellAttributes on to its cell, next to its own class', () => {
+        render(
+            <table>
+                <thead>
+                    <tr>
+                        <SelectAllCell
+                            rows={PEOPLE}
+                            selectable={{
+                                referenceField: 'id',
+                                selectedItems: [],
+                                onSelect: jest.fn(),
+                                checkAllCellAttributes: { id: 'select-all-cell', className: 'extra' },
+                            }}
+                        />
+                    </tr>
+                </thead>
+            </table>,
+        );
+
+        const cell = screen.getByRole('columnheader');
+
+        expect(cell).toHaveAttribute('id', 'select-all-cell');
+        expect(cell).toHaveClass(css.cell, 'extra');
     });
 });

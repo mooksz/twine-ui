@@ -1,3 +1,4 @@
+import { clsx } from 'clsx';
 import { dictionary } from '@/dictionary/dictionary';
 import { Checkbox } from '../../../checkbox/Checkbox';
 import type { Row } from '../../types/row';
@@ -12,8 +13,9 @@ type SelectAllCellProps<R extends Row> = {
 
 export function SelectAllCell<R extends Row>(props: Readonly<SelectAllCellProps<R>>) {
     const { rows, selectable } = props;
-    const { referenceField, onSelect, checkAllCheckboxAttributes } = selectable;
+    const { referenceField, onSelect, checkAllCheckboxAttributes, checkAllCellAttributes } = selectable;
     const { disabled, ...checkboxAttributes } = checkAllCheckboxAttributes ?? {};
+    const { className, ...cellAttributes } = checkAllCellAttributes ?? {};
 
     const { selectedItems, disabledItems, areAllDisabled } = resolveSelection(selectable);
     const rowKeys = rows.map(row => String(row[referenceField]));
@@ -33,7 +35,7 @@ export function SelectAllCell<R extends Row>(props: Readonly<SelectAllCellProps<
     }
 
     return (
-        <th scope="col" className={css.cell}>
+        <th scope="col" className={clsx(css.cell, className)} {...cellAttributes}>
             <Checkbox
                 label={<span className="sr-only">{dictionary('table.selectAll')}</span>}
                 checked={areAllSelected}
