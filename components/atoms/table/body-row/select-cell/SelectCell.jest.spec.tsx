@@ -20,6 +20,7 @@ describe('SelectCell', () => {
                         <SelectCell
                             row={JANE}
                             rowIndex={0}
+                            rowNameIds="jane-name"
                             selectable={{ referenceField: 'id', selectedItems: [2], onSelect }}
                         />
                     </tr>
@@ -47,6 +48,7 @@ describe('SelectCell', () => {
                         <SelectCell
                             row={JANE}
                             rowIndex={0}
+                            rowNameIds="jane-name"
                             selectable={{ referenceField: 'id', selectedItems: () => [1, 2], onSelect }}
                         />
                     </tr>
@@ -75,6 +77,7 @@ describe('SelectCell', () => {
                         <SelectCell
                             row={JANE}
                             rowIndex={0}
+                            rowNameIds="jane-name"
                             selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn(), disabledItems }}
                         />
                     </tr>
@@ -95,6 +98,7 @@ describe('SelectCell', () => {
                         <SelectCell
                             row={JANE}
                             rowIndex={0}
+                            rowNameIds="jane-name"
                             selectable={{
                                 referenceField: 'id',
                                 selectedItems: [1],
@@ -135,27 +139,6 @@ describe('SelectCell', () => {
         expect(checkbox).toBeInTheDocument();
     });
 
-    it('is named "Select" plus the row\'s own label', () => {
-        render(
-            <table>
-                <tbody>
-                    <tr>
-                        <SelectCell
-                            row={JANE}
-                            rowIndex={0}
-                            rowLabel="Team lead Jane Doe"
-                            selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn() }}
-                        />
-                    </tr>
-                </tbody>
-            </table>,
-        );
-
-        const checkbox = screen.getByRole('checkbox', { name: 'Select Team lead Jane Doe' });
-
-        expect(checkbox).toBeInTheDocument();
-    });
-
     it('passes rowCheckboxAttributes and cellAttributes on', () => {
         render(
             <table>
@@ -164,6 +147,7 @@ describe('SelectCell', () => {
                         <SelectCell
                             row={JANE}
                             rowIndex={0}
+                            rowNameIds="jane-name"
                             selectable={{
                                 referenceField: 'id',
                                 selectedItems: [],
@@ -193,6 +177,7 @@ describe('SelectCell', () => {
                         <SelectCell
                             row={JANE}
                             rowIndex={3}
+                            rowNameIds="jane-name"
                             selectable={{
                                 referenceField: 'id',
                                 selectedItems: [],
@@ -228,6 +213,7 @@ describe('SelectCell', () => {
                         <SelectCell
                             row={JANE}
                             rowIndex={0}
+                            rowNameIds="jane-name"
                             selectable={{ referenceField: 'name', selectedItems: [], onSelect }}
                         />
                     </tr>

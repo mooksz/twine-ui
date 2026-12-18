@@ -13,13 +13,11 @@ type SelectCellProps<R extends Row> = {
     rowIndex: number;
     selectable: TableSelectableConfig<R>;
     /** The ids of the elements that name the row. */
-    rowNameIds?: string;
-    /** The row's own `aria-label`, for a row that isn't named by `rowNameIds`. */
-    rowLabel?: string;
+    rowNameIds: string;
 };
 
 export function SelectCell<R extends Row>(props: Readonly<SelectCellProps<R>>) {
-    const { row, rowIndex, selectable, rowNameIds, rowLabel } = props;
+    const { row, rowIndex, selectable, rowNameIds } = props;
     const { referenceField, onSelect, disabled, rowCheckboxAttributes, cellAttributes } = selectable;
     const labelId = useId();
 
@@ -44,10 +42,10 @@ export function SelectCell<R extends Row>(props: Readonly<SelectCellProps<R>>) {
             <Checkbox
                 label={
                     <span id={labelId} className="sr-only">
-                        {dictionary('table.select')} {rowLabel}
+                        {dictionary('table.select')}
                     </span>
                 }
-                aria-labelledby={rowNameIds ? `${labelId} ${rowNameIds}` : labelId}
+                aria-labelledby={`${labelId} ${rowNameIds}`}
                 checked={selectedItems.includes(rowKey)}
                 disabled={disabled || disabledItems.includes(rowKey)}
                 onCheckedChange={onCheckedChangeRowCheckbox}

@@ -20,8 +20,11 @@ type BodyRowProps<R extends Row> = {
 export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
     const { row, rowIndex, columns, rowName, rowAttributes, selectable } = props;
     const rowId = useId();
-    const { className, ...attributes } =
-        (typeof rowAttributes === 'function' ? rowAttributes({ row, rowIndex }) : rowAttributes) ?? {};
+    const {
+        id = rowId,
+        className,
+        ...attributes
+    } = (typeof rowAttributes === 'function' ? rowAttributes({ row, rowIndex }) : rowAttributes) ?? {};
 
     const cells = columns.map((column, columnIndex) => {
         const { cellAttributes } = column;
@@ -34,24 +37,17 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
     const namingCells = cells.filter(({ key, column }) => (rowName ? key === rowName : !column.omitFromRowName));
     const cellNameIds = namingCells.map(({ id }) => id).join(' ');
 
-    const rowLabel = attributes['aria-label'];
-    const rowNameIds = attributes['aria-labelledby'] ?? (rowLabel ? undefined : cellNameIds);
+    // A row with its own aria-label is named by itself.
+    const rowNameIds = attributes['aria-labelledby'] ?? (attributes['aria-label'] ? id : cellNameIds);
 
     return (
         <tr
-            aria-labelledby={rowNameIds}
+            id={id}
+            aria-labelledby={attributes['aria-label'] ? undefined : cellNameIds}
             className={clsx(css.row, resolveStateClassName({ className, state: { row, rowIndex } }))}
             {...attributes}
         >
-            {selectable && (
-                <SelectCell
-                    row={row}
-                    rowIndex={rowIndex}
-                    selectable={selectable}
-                    rowNameIds={rowNameIds}
-                    rowLabel={rowNameIds ? undefined : rowLabel}
-                />
-            )}
+            {selectable && <SelectCell row={row} rowIndex={rowIndex} selectable={selectable} rowNameIds={rowNameIds} />}
 
             {cells.map(({ id, key, column }) => (
                 <BodyCell
