@@ -1,4 +1,4 @@
-@use 'breakpoints' as bp;
+@use '../../../styles/breakpoints' as bp;
 
 // The styles of the Table and its parts while it's stacked: below the breakpoint its `stackBelow` names.
 @mixin stacked {

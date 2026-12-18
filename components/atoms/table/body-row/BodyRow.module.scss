@@ -1,4 +1,4 @@
-@use '../../../../styles/stacked-table';
+@use '../stacked' as stacked-table;
 
 @layer atoms {
     .row {

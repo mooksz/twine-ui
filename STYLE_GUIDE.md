@@ -323,7 +323,7 @@ $breakpoint-tablet: 768px;
 }
 ```
 
-Sass that more than one component needs goes in a partial in `styles/` too, never in a CSS module another component imports from its folder. Each component keeps its own `.module.scss` that `@use`s the partial.
+Sass that more than one component needs goes in a partial in `styles/` too, never in a CSS module another component imports from its folder. Each component keeps its own `.module.scss` that `@use`s the partial. Sass that only a component and its own parts need goes in a partial in that component's folder.
 
 ```bash
 styles/
