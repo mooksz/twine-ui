@@ -15,12 +15,12 @@ type TableSelectableFieldConfig<R extends Row, F extends keyof R> = {
     /** The row field whose value identifies a row in `selectedItems` and `disabledItems`. */
     referenceField: F;
     selectedItems: R[F][] | (() => R[F][]);
-    onSelect: (selectedItems: R[F][], changedItem: R[F], checked: boolean) => void;
+    onSelect: (change: { selectedItems: R[F][]; changedItem: R[F]; checked: boolean }) => void;
     /**
      * Shows the "select all" checkbox in the header. `changedItems` are the rows it just ticked or
      * cleared, without disabled rows.
      */
-    onSelectAll?: (selectedItems: R[F][], changedItems: R[F][], checked: boolean) => void;
+    onSelectAll?: (change: { selectedItems: R[F][]; changedItems: R[F][]; checked: boolean }) => void;
     /** `true` disables every checkbox, "select all" included. */
     disabledItems?: R[F][] | (() => R[F][]) | boolean;
     rowCheckboxAttributes?: TableRowCheckboxAttributes | ((state: TableRowState<R>) => TableRowCheckboxAttributes);

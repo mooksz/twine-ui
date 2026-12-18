@@ -36,7 +36,7 @@ export function SelectCell<R extends Row>(props: Readonly<SelectCellProps<R>>) {
             ? [...selectedItems, rowKey]
             : selectedItems.filter(selectedItem => selectedItem !== rowKey);
 
-        onSelect(newSelectedItems, rowKey, checked);
+        onSelect({ selectedItems: newSelectedItems, changedItem: rowKey, checked });
     }
 
     return (

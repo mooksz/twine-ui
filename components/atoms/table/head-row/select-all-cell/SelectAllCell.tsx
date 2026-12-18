@@ -40,7 +40,7 @@ export function SelectAllCell<R extends Row>(props: Readonly<SelectAllCellProps<
                             ? [...selectedItems, ...changedKeys]
                             : selectedItems.filter(selectedItem => !changedKeys.includes(selectedItem));
 
-                        onSelectAll(newSelectedItems, changedKeys, checked);
+                        onSelectAll({ selectedItems: newSelectedItems, changedItems: changedKeys, checked });
                     }}
                     {...checkboxAttributes}
                 />

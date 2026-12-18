@@ -317,7 +317,7 @@ describe('Table', () => {
 
         await user.click(ageSortButton);
 
-        expect(onSort).toHaveBeenCalledWith('age', 'ascending');
+        expect(onSort).toHaveBeenCalledWith({ sortKey: 'age', direction: 'ascending' });
         expect(nameHeader).toHaveAttribute('aria-sort', 'ascending');
         expect(ageHeader).not.toHaveAttribute('aria-sort');
     });
@@ -359,7 +359,7 @@ describe('Table', () => {
 
         await user.click(johnCheckbox);
 
-        expect(onSelect).toHaveBeenCalledWith([2], 2, true);
+        expect(onSelect).toHaveBeenCalledWith({ selectedItems: [2], changedItem: 2, checked: true });
     });
 
     it('names a checkbox by the whole row, without the omitFromRowName columns, when there is no rowName', () => {
@@ -407,7 +407,7 @@ describe('Table', () => {
 
         await user.click(selectAllCheckbox);
 
-        expect(onSelectAll).toHaveBeenCalledWith([1, 2], [2], true);
+        expect(onSelectAll).toHaveBeenCalledWith({ selectedItems: [1, 2], changedItems: [2], checked: true });
     });
 
     it('spans the empty message over the checkbox column too', () => {

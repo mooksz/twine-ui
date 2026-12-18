@@ -33,7 +33,7 @@ export function HeadCell<R extends Row, K extends string = string>(props: Readon
                 <button
                     type="button"
                     className={css['sort-button']}
-                    onClick={() => sortable.onSort(sortableKey, nextDirection)}
+                    onClick={() => sortable.onSort({ sortKey: sortableKey, direction: nextDirection })}
                 >
                     {labelText}
                     {!activeDirection && <ArrowUpDown className={css['sort-icon']} />}

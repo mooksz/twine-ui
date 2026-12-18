@@ -86,7 +86,7 @@ describe('HeadCell', () => {
 
         await user.click(sortButton);
 
-        expect(onSort).toHaveBeenCalledWith('name', 'ascending');
+        expect(onSort).toHaveBeenCalledWith({ sortKey: 'name', direction: 'ascending' });
     });
 
     it('sorts the active column descending when it is ascending', async () => {
@@ -110,7 +110,7 @@ describe('HeadCell', () => {
 
         await user.click(sortButton);
 
-        expect(onSort).toHaveBeenCalledWith('name', 'descending');
+        expect(onSort).toHaveBeenCalledWith({ sortKey: 'name', direction: 'descending' });
     });
 
     it('sorts the active column ascending when it is descending', async () => {
@@ -134,7 +134,7 @@ describe('HeadCell', () => {
 
         await user.click(sortButton);
 
-        expect(onSort).toHaveBeenCalledWith('name', 'ascending');
+        expect(onSort).toHaveBeenCalledWith({ sortKey: 'name', direction: 'ascending' });
     });
 
     it('marks the active column as sorted ascending, with an active icon', () => {
@@ -247,7 +247,7 @@ describe('HeadCell', () => {
 
         expect(header).not.toHaveAttribute('aria-sort');
         expect(icon).not.toHaveClass(css.active);
-        expect(onSort).toHaveBeenCalledWith('name', 'ascending');
+        expect(onSort).toHaveBeenCalledWith({ sortKey: 'name', direction: 'ascending' });
     });
 
     it('leaves the active column unmarked when it has no direction', () => {

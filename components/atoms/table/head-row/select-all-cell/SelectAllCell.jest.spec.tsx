@@ -43,7 +43,7 @@ describe('SelectAllCell', () => {
 
         await user.click(checkbox);
 
-        expect(onSelectAll).toHaveBeenCalledWith([99, 1, 2], [2], true);
+        expect(onSelectAll).toHaveBeenCalledWith({ selectedItems: [99, 1, 2], changedItems: [2], checked: true });
     });
 
     it('clears the rows shown, keeping other pages and disabled rows', async () => {
@@ -73,7 +73,7 @@ describe('SelectAllCell', () => {
 
         await user.click(checkbox);
 
-        expect(onSelectAll).toHaveBeenCalledWith([99, 3], [1, 2], false);
+        expect(onSelectAll).toHaveBeenCalledWith({ selectedItems: [99, 3], changedItems: [1, 2], checked: false });
     });
 
     it.each([

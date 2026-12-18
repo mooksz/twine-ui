@@ -33,7 +33,7 @@ describe('SelectCell', () => {
 
         await user.click(checkbox);
 
-        expect(onSelect).toHaveBeenCalledWith([2, 1], 1, true);
+        expect(onSelect).toHaveBeenCalledWith({ selectedItems: [2, 1], changedItem: 1, checked: true });
     });
 
     it('removes its row from the selected items when unticked', async () => {
@@ -60,7 +60,7 @@ describe('SelectCell', () => {
 
         await user.click(checkbox);
 
-        expect(onSelect).toHaveBeenCalledWith([2], 1, false);
+        expect(onSelect).toHaveBeenCalledWith({ selectedItems: [2], changedItem: 1, checked: false });
     });
 
     it.each([
@@ -215,6 +215,6 @@ describe('SelectCell', () => {
 
         await user.click(checkbox);
 
-        expect(onSelect).toHaveBeenCalledWith(['Jane Doe'], 'Jane Doe', true);
+        expect(onSelect).toHaveBeenCalledWith({ selectedItems: ['Jane Doe'], changedItem: 'Jane Doe', checked: true });
     });
 });

@@ -8,7 +8,7 @@ export type TableCellAttributes<R extends Row> = Omit<ComponentProps<'td'>, 'cla
 export type TableColumn<R extends Row, K extends string = string> = {
     label: string;
     labelSrOnly?: boolean;
-    /** Makes the column sortable: `sortable.onSort` gets this key when its header is clicked. */
+    /** Makes the column sortable: `sortable.onSort` gets it as `sortKey` when its header is clicked. */
     sortableKey?: K;
     width?: string;
     minWidth?: string;

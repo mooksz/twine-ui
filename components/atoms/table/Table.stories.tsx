@@ -34,9 +34,9 @@ function SortableOrders(props: Readonly<SortableOrdersProps>) {
         return direction === 'descending' ? -order : order;
     });
 
-    function onSortOrders(newSortKey: OrderSortKey, newDirection: SortDirection) {
-        setSortKey(newSortKey);
-        setDirection(newDirection);
+    function onSortOrders(change: { sortKey: OrderSortKey; direction: SortDirection }) {
+        setSortKey(change.sortKey);
+        setDirection(change.direction);
     }
 
     return (
@@ -76,8 +76,8 @@ function SelectableOrders(props: Readonly<SelectableOrdersProps>) {
             selectable={{
                 referenceField: 'id',
                 selectedItems,
-                onSelect: setSelectedItems,
-                onSelectAll: hasSelectAll ? setSelectedItems : undefined,
+                onSelect: change => setSelectedItems(change.selectedItems),
+                onSelectAll: hasSelectAll ? change => setSelectedItems(change.selectedItems) : undefined,
                 disabledItems,
             }}
             columns={[
