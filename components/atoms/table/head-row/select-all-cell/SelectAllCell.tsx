@@ -23,6 +23,7 @@ export function SelectAllCell<R extends Row>(props: Readonly<SelectAllCellProps<
     const enabledKeys = areAllDisabled ? [] : rowKeys.filter(rowKey => !disabledItems.includes(rowKey));
 
     const isSelected = (rowKey: (typeof rowKeys)[number]) => selectedItems.includes(rowKey);
+    const hasRows = rows.length > 0;
     const areAllRowsDisabled = enabledKeys.length === 0;
 
     const areSomeSelected = rowKeys.some(isSelected);
@@ -33,7 +34,7 @@ export function SelectAllCell<R extends Row>(props: Readonly<SelectAllCellProps<
             {onSelectAll ? (
                 <Checkbox
                     label={<span className="sr-only">{dictionary('table.selectAll')}</span>}
-                    checked={areSomeSelected && areAllSelected}
+                    checked={hasRows && areAllSelected}
                     indeterminate={areSomeSelected && !areAllSelected}
                     disabled={disabled || areAllRowsDisabled}
                     onCheckedChange={checked => {
