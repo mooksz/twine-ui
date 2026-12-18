@@ -259,7 +259,8 @@ export const SelectableWithDisabledRows: Story = {
         <>
             <StoryExplanation>
                 Order #1043 is in disabledItems: its checkbox can&apos;t be ticked, and the header&apos;s checkbox skips
-                it.
+                it. The header&apos;s state is based on the other rows only: it shows a tick once those are all
+                selected.
             </StoryExplanation>
             <SelectableOrders initialSelectedItems={[]} disabledItems={[2]} />
         </>
@@ -271,7 +272,8 @@ export const SelectableWithAllRowsDisabled: Story = {
         <>
             <StoryExplanation>
                 With disabledItems set to true, every checkbox stays visible but can&apos;t be changed, the
-                header&apos;s included.
+                header&apos;s included. Because all rows are disabled, the header&apos;s state is based on the disabled
+                rows: one of them is selected, so it shows a dash.
             </StoryExplanation>
             <SelectableOrders initialSelectedItems={[1]} disabledItems />
         </>
