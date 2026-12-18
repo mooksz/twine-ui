@@ -1,5 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { dictionary } from '@/dictionary/dictionary';
 import { Table } from './Table';
 import css from './Table.module.scss';
@@ -14,6 +14,10 @@ const PEOPLE: Person[] = [
 const NOBODY: Person[] = [];
 
 describe('Table', () => {
+    afterEach(() => {
+        vi.restoreAllMocks();
+    });
+
     it('renders a header per column and a cell per column in each row', () => {
         render(
             <Table
@@ -251,5 +255,39 @@ describe('Table', () => {
 
         expect(janeRow).toBeInTheDocument();
         expect(rowHeader).not.toBeInTheDocument();
+    });
+
+    it('logs an error when no column matches rowName', () => {
+        const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rowName="Nmae"
+                rows={PEOPLE}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        expect(consoleError).toHaveBeenCalledWith(
+            'Table "People": no column has the rowName "Nmae" as its alternativeKey or label.',
+        );
+    });
+
+    it('logs no error when a column matches rowName', () => {
+        const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rowName="Name"
+                rows={PEOPLE}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        expect(consoleError).not.toHaveBeenCalled();
     });
 });

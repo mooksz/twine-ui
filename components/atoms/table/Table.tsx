@@ -55,6 +55,12 @@ export function Table<R extends Row>(props: Readonly<TableProps<R>>) {
     const { className: wrapperClassName, ...wrapperElementAttributes } = wrapperAttributes ?? {};
     const { className: tableClassName, ...tableElementAttributes } = tableAttributes ?? {};
 
+    const hasRowNameColumn = columns.some(column => (column.alternativeKey ?? column.label) === rowName);
+
+    if (process.env.NODE_ENV !== 'production' && rowName && !hasRowNameColumn) {
+        console.error(`Table "${caption}": no column has the rowName "${rowName}" as its alternativeKey or label.`);
+    }
+
     return (
         <div className={clsx(css.wrapper, wrapperClassName)} {...wrapperElementAttributes}>
             <table className={clsx(css.table, tableClassName)} {...tableElementAttributes}>
