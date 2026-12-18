@@ -5,6 +5,7 @@ import { ForcedStateWrapper } from '@/.storybook/components/forced-state-wrapper
 import { StoryExplanation } from '@/.storybook/components/story-explanation/StoryExplanation';
 import type { SortDirection } from '@/types/sort-direction';
 import { Button } from '../button/Button';
+import { Text } from '../text/Text';
 import { Table, type TableProps } from './Table';
 
 type Order = { id: number; number: string; customer: string; date: string; status: string; total: string };
@@ -22,14 +23,17 @@ type OrderSortKey = 'number' | 'customer' | 'date' | 'total';
 type SortableOrdersProps = {
     initialSortKey: OrderSortKey | null;
     isSelectable?: boolean;
+    isSlow?: boolean;
+    initialIsLoading?: boolean;
     stacked?: TableProps<Order>['stacked'];
 };
 
 function SortableOrders(props: Readonly<SortableOrdersProps>) {
-    const { initialSortKey, isSelectable, stacked } = props;
+    const { initialSortKey, isSelectable, isSlow, initialIsLoading = false, stacked } = props;
     const [sortKey, setSortKey] = useState(initialSortKey);
     const [direction, setDirection] = useState<SortDirection | null>(initialSortKey && 'ascending');
     const [selectedItems, setSelectedItems] = useState([1]);
+    const [isLoading, setIsLoading] = useState(initialIsLoading);
 
     const sortedOrders = ORDERS.toSorted((orderA, orderB) => {
         if (!sortKey) return 0;
@@ -42,12 +46,18 @@ function SortableOrders(props: Readonly<SortableOrdersProps>) {
     function onSortOrders(change: { sortKey: OrderSortKey; direction: SortDirection }) {
         setSortKey(change.sortKey);
         setDirection(change.direction);
+
+        if (!isSlow) return;
+
+        setIsLoading(true);
+        setTimeout(() => setIsLoading(false), 2000);
     }
 
     return (
         <Table
             caption="Orders"
             stacked={stacked}
+            loading={isLoading}
             rowKey="id"
             rowName="Order"
             rows={sortedOrders}
@@ -133,6 +143,43 @@ function SavingOrders() {
     );
 }
 
+function FailedOrders() {
+    const [hasFailed, setHasFailed] = useState(true);
+    const [isLoading, setIsLoading] = useState(false);
+
+    function onClickRetryButton() {
+        setIsLoading(true);
+        setTimeout(() => {
+            setIsLoading(false);
+            setHasFailed(false);
+        }, 2000);
+    }
+
+    return (
+        <Table
+            caption="Orders"
+            loading={isLoading}
+            error={hasFailed}
+            errorRender={
+                <>
+                    <Text role="alert">Your orders could not be loaded.</Text>
+                    <Button variant="link" onClick={onClickRetryButton}>
+                        Try again
+                    </Button>
+                </>
+            }
+            rowKey="id"
+            rowName="Order"
+            rows={ORDERS}
+            columns={[
+                { label: 'Order', cellRenderer: ({ row }) => row.number },
+                { label: 'Customer', cellRenderer: ({ row }) => row.customer },
+                { label: 'Total', cellRenderer: ({ row }) => row.total },
+            ]}
+        />
+    );
+}
+
 const meta = {
     title: 'Atoms/Table',
     component: Table<Order>,
@@ -152,6 +199,8 @@ const meta = {
         columns: { control: false },
         rows: { control: false },
         noDataRender: { control: false },
+        loadingRender: { control: false },
+        errorRender: { control: false },
     },
 } satisfies Meta<typeof Table<Order>>;
 
@@ -174,6 +223,65 @@ export const EmptyWithCustomContent: Story = {
         rows: NO_ORDERS,
         noDataRender: <Button variant="secondary">Place your first order</Button>,
     },
+};
+
+export const Loading: Story = {
+    args: {
+        loading: true,
+    },
+    render: args => (
+        <>
+            <StoryExplanation>
+                While loading, one row with an animation takes the place of the rows. A screen reader gets a hidden
+                message instead. With reduced motion, the animation is slower.
+            </StoryExplanation>
+            <Table {...args} />
+        </>
+    ),
+};
+
+export const LoadingWithCustomContent: Story = {
+    args: {
+        loading: true,
+        loadingRender: 'Fetching your orders. This can take a few seconds.',
+    },
+    render: args => (
+        <>
+            <StoryExplanation>
+                loadingRender replaces the animation and its hidden message. The row is as tall as this content, so pass
+                something about as tall as the rows to keep the content below the table from jumping.
+            </StoryExplanation>
+            <Table {...args} />
+        </>
+    ),
+};
+
+export const WithError: Story = {
+    args: {
+        error: true,
+    },
+    render: args => (
+        <>
+            <StoryExplanation>
+                With error, one row with a message takes the place of the rows, e.g. when the request for them failed. A
+                screen reader reads the message out when it appears. Sorting still works, so a visitor can try again
+                that way.
+            </StoryExplanation>
+            <Table {...args} />
+        </>
+    ),
+};
+
+export const ErrorWithCustomContent: Story = {
+    render: () => (
+        <>
+            <StoryExplanation>
+                errorRender replaces the default message. Click Try again: the story turns loading on, which wins over
+                the error, and shows the orders after two seconds.
+            </StoryExplanation>
+            <FailedOrders />
+        </>
+    ),
 };
 
 export const VisibleCaption: Story = {
@@ -249,6 +357,20 @@ export const SortableWithoutActiveSort: Story = {
     ),
 };
 
+export const SortableWithLoading: Story = {
+    render: () => (
+        <>
+            <StoryExplanation>
+                Click a header: the sort takes two seconds, as if the rows come from a server. Meanwhile every header is
+                dimmed and the sort buttons do nothing, so quick clicks don&apos;t start several requests. The clicked
+                one keeps its keyboard focus. This only works because the story turns loading on in onSort itself,
+                before the request would start.
+            </StoryExplanation>
+            <SortableOrders initialSortKey="number" isSlow />
+        </>
+    ),
+};
+
 export const SortableStates: Story = {
     parameters: {
         pseudo: {
@@ -260,7 +382,8 @@ export const SortableStates: Story = {
         <>
             <StoryExplanation>
                 Every sortable header in a state at once. Order is the active column, so it shows its arrow in each
-                state; the other headers only show their icon on hover and focus.
+                state; the other headers only show their icon on hover and focus. Disabled is what they look like while
+                the table is loading.
             </StoryExplanation>
             {(['default', 'hover', 'focus'] as const).map(state => (
                 <ExampleGroup key={state} title={state} layout="full-width">
@@ -269,6 +392,9 @@ export const SortableStates: Story = {
                     </ForcedStateWrapper>
                 </ExampleGroup>
             ))}
+            <ExampleGroup title="disabled" layout="full-width">
+                <SortableOrders initialSortKey="number" initialIsLoading />
+            </ExampleGroup>
         </>
     ),
 };
@@ -505,6 +631,81 @@ export const StackedWithHiddenControls: Story = {
                 isSelectable
                 stacked={{ stackBelow: 'tablet', hideControls: true }}
             />
+        </>
+    ),
+};
+
+export const StackedEmpty: Story = {
+    globals: {
+        viewport: { value: 'phablet', isRotated: false },
+    },
+    args: {
+        stacked: { stackBelow: 'tablet' },
+        rows: NO_ORDERS,
+    },
+    render: args => (
+        <>
+            <StoryExplanation>
+                Without rows, the message is the only thing that shows: the header is hidden while stacked. This story
+                is set to the Phablet viewport (576px). The docs page isn&apos;t, so open the story itself to see the
+                stacked layout.
+            </StoryExplanation>
+            <Table {...args} />
+        </>
+    ),
+};
+
+export const StackedLoading: Story = {
+    globals: {
+        viewport: { value: 'phablet', isRotated: false },
+    },
+    args: {
+        stacked: { stackBelow: 'tablet' },
+        loading: true,
+    },
+    render: args => (
+        <>
+            <StoryExplanation>
+                While loading, the animation takes the place of the stacked rows. This story is set to the Phablet
+                viewport (576px). The docs page isn&apos;t, so open the story itself to see the stacked layout.
+            </StoryExplanation>
+            <Table {...args} />
+        </>
+    ),
+};
+
+export const StackedWithError: Story = {
+    globals: {
+        viewport: { value: 'phablet', isRotated: false },
+    },
+    args: {
+        stacked: { stackBelow: 'tablet' },
+        error: true,
+    },
+    render: args => (
+        <>
+            <StoryExplanation>
+                With error, the message takes the place of the stacked rows. This story is set to the Phablet viewport
+                (576px). The docs page isn&apos;t, so open the story itself to see the stacked layout.
+            </StoryExplanation>
+            <Table {...args} />
+        </>
+    ),
+};
+
+export const StackedControlsWhileLoading: Story = {
+    globals: {
+        viewport: { value: 'phablet', isRotated: false },
+    },
+    render: () => (
+        <>
+            <StoryExplanation>
+                While loading, the controls above the rows stay, but do nothing. The &quot;Sort by&quot; Select is
+                read-only instead of disabled, so it keeps its keyboard focus after choosing an option. The &quot;Select
+                all&quot; checkbox is disabled and keeps showing its state. This story is set to the Phablet viewport
+                (576px). The docs page isn&apos;t, so open the story itself to see the stacked layout.
+            </StoryExplanation>
+            <SortableOrders initialSortKey="number" isSelectable initialIsLoading stacked={{ stackBelow: 'tablet' }} />
         </>
     ),
 };

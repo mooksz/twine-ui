@@ -1,6 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+import type { TableColumn } from '../../types/table-column';
 import { HeadCell } from './HeadCell';
 import css from './HeadCell.module.scss';
 
@@ -269,5 +270,25 @@ describe('HeadCell', () => {
 
         expect(header).not.toHaveAttribute('aria-sort');
         expect(icon).not.toHaveClass(css.active);
+    });
+
+    it('is only dimmed while loading, also without a sortableKey', () => {
+        const column: TableColumn<Person> = { label: 'Name', cellRenderer: ({ row }) => row.name };
+
+        render(
+            <table>
+                <thead>
+                    <tr>
+                        <HeadCell column={column} />
+                        <HeadCell column={column} loading />
+                    </tr>
+                </thead>
+            </table>,
+        );
+
+        const [header, loadingHeader] = screen.getAllByRole('columnheader');
+
+        expect(header).not.toHaveClass(css.loading);
+        expect(loadingHeader).toHaveClass(css.loading);
     });
 });

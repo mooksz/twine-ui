@@ -9,6 +9,10 @@
         vertical-align: top;
     }
 
+    .loading {
+        color: var(--clr-disabled-foreground);
+    }
+
     .sort-button {
         display: inline-flex;
         align-items: center;
@@ -20,6 +24,10 @@
             outline: var(--focus-ring-width) solid var(--clr-ring);
             outline-offset: var(--focus-ring-offset-text);
         }
+    }
+
+    .sort-button[data-disabled] {
+        cursor: not-allowed;
     }
 
     .sort-icon {
@@ -35,7 +43,7 @@
     }
 
     .sort-icon.active,
-    .sort-button:hover .sort-icon,
+    .sort-button:hover:not([data-disabled]) .sort-icon,
     .sort-button:focus-visible .sort-icon {
         opacity: 1;
     }

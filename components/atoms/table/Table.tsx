@@ -2,10 +2,12 @@ import { clsx } from 'clsx';
 import type { ComponentProps, ReactNode } from 'react';
 import { dictionary } from '@/dictionary/dictionary';
 import { isProd } from '@/utils/is-prod';
+import { ErrorMessage } from '../error-message/ErrorMessage';
 import { BodyRow } from './body-row/BodyRow';
 import { ColGroup } from './col-group/ColGroup';
-import { EmptyRow } from './empty-row/EmptyRow';
 import { HeadRow } from './head-row/HeadRow';
+import { LoadingIndicator } from './loading-indicator/LoadingIndicator';
+import { SpanningRow } from './spanning-row/SpanningRow';
 import { StackedControls } from './stacked-controls/StackedControls';
 import css from './Table.module.scss';
 import type { TableColumn } from './types/table-column';
@@ -25,6 +27,17 @@ export type TableProps<R extends Row, K extends string = string> = {
      */
     stacked?: TableStackedConfig;
     noDataRender?: ReactNode;
+    /**
+     * Shows `loadingRender` instead of the rows, and turns sorting and "select all" off. To stop quick
+     * clicks from starting several requests, turn it on in `onSort` itself, before the request starts.
+     */
+    loading?: boolean;
+    /** Shown while `loading`, a loading animation by default. The row is as tall as this content. */
+    loadingRender?: ReactNode;
+    /** Shows `errorRender` instead of the rows, and turns "select all" off. `loading` wins when both are set. */
+    error?: boolean;
+    /** Shown with `error`, an error message by default. Give your own `role="alert"` to have it read out. */
+    errorRender?: ReactNode;
     tableAttributes?: ComponentProps<'table'>;
     wrapperAttributes?: ComponentProps<'div'>;
     headAttributes?: ComponentProps<'thead'>;
@@ -55,8 +68,12 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
         showCaption,
         stacked,
         noDataRender = dictionary('table.noResults'),
+        loading,
+        loadingRender = <LoadingIndicator />,
+        error,
+        errorRender = <ErrorMessage role="alert">{dictionary('table.error')}</ErrorMessage>,
         sortable,
-        selectable,
+        selectable: selectableConfig,
         columns,
         rows,
         rowKey,
@@ -78,6 +95,14 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
         console.error(`Table "${caption}": no column has the rowName "${rowName}" as its alternativeKey or label.`);
     }
 
+    const selectable = selectableConfig && {
+        ...selectableConfig,
+        disabled: loading || error || selectableConfig.disabled,
+    };
+    const showLoading = loading;
+    const showError = error && !loading;
+    const showEmpty = !rows.length && !error && !loading;
+    const showRows = !!rows.length && !error && !loading;
     const columnCount = columns.length + (selectable ? 1 : 0);
 
     return (
@@ -92,33 +117,50 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
                     columns={columns}
                     rows={rows}
                     sortable={sortable}
+                    loading={loading}
                     selectable={selectable}
                 />
             )}
 
-            <table role="table" className={clsx(css.table, tableClassName)} {...tableElementAttributes}>
+            <table
+                role="table"
+                aria-busy={loading || undefined}
+                className={clsx(css.table, tableClassName)}
+                {...tableElementAttributes}
+            >
                 <caption className={clsx(!showCaption && 'sr-only')}>{caption}</caption>
 
                 <ColGroup columns={columns} isSelectable={!!selectable} />
 
                 <thead role="rowgroup" className={clsx(css.head, headClassName)} {...headElementAttributes}>
-                    <HeadRow columns={columns} rows={rows} sortable={sortable} selectable={selectable} />
+                    <HeadRow
+                        columns={columns}
+                        rows={rows}
+                        sortable={sortable}
+                        selectable={selectable}
+                        loading={loading}
+                    />
                 </thead>
 
                 <tbody role="rowgroup" {...bodyAttributes}>
-                    {!rows.length && <EmptyRow columnCount={columnCount}>{noDataRender}</EmptyRow>}
+                    {showLoading && <SpanningRow columnCount={columnCount}>{loadingRender}</SpanningRow>}
 
-                    {rows.map((row, rowIndex) => (
-                        <BodyRow
-                            key={String(row[rowKey])}
-                            row={row}
-                            rowIndex={rowIndex}
-                            columns={columns}
-                            rowName={rowName}
-                            rowAttributes={rowAttributes}
-                            selectable={selectable}
-                        />
-                    ))}
+                    {showError && <SpanningRow columnCount={columnCount}>{errorRender}</SpanningRow>}
+
+                    {showEmpty && <SpanningRow columnCount={columnCount}>{noDataRender}</SpanningRow>}
+
+                    {showRows &&
+                        rows.map((row, rowIndex) => (
+                            <BodyRow
+                                key={String(row[rowKey])}
+                                row={row}
+                                rowIndex={rowIndex}
+                                columns={columns}
+                                rowName={rowName}
+                                rowAttributes={rowAttributes}
+                                selectable={selectable}
+                            />
+                        ))}
                 </tbody>
             </table>
         </div>

@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react';
-import css from './EmptyRow.module.scss';
+import css from './SpanningRow.module.scss';
 
-type EmptyRowProps = {
+type SpanningRowProps = {
     columnCount: number;
     children: ReactNode;
 };
 
-export function EmptyRow(props: Readonly<EmptyRowProps>) {
+export function SpanningRow(props: Readonly<SpanningRowProps>) {
     const { columnCount, children } = props;
 
     return (

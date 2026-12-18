@@ -4,6 +4,7 @@ import { ArrowRight, Phone, Trash2 } from 'lucide-react';
 import type { ButtonVariant } from '@/types/button';
 import { ExampleGroup } from '@/.storybook/components/example-group/ExampleGroup';
 import { InteractionStateExamples } from '@/.storybook/components/interaction-state-examples/InteractionStateExamples';
+import { LabeledExample } from '@/.storybook/components/labeled-example/LabeledExample';
 import { StoryExplanation } from '@/.storybook/components/story-explanation/StoryExplanation';
 import { ICON_ONLY_VARIANTS } from '@/.storybook/consts/icon-only-variants';
 import { PSEUDO_STATE_PARAMETERS } from '@/.storybook/consts/pseudo-state-parameters';
@@ -100,6 +101,13 @@ export const IconOnly: Story = {
                     />
                 </ExampleGroup>
             ))}
+            <ExampleGroup title="loading">
+                {ICON_ONLY_VARIANTS.map(variant => (
+                    <LabeledExample key={variant} label={variant}>
+                        <Button variant={variant} iconOnly icon={<Phone />} aria-label="Call us" loading />
+                    </LabeledExample>
+                ))}
+            </ExampleGroup>
         </>
     ),
 };
@@ -130,6 +138,27 @@ export const InlineLink: Story = {
                 <FieldDescription>
                     Didn&apos;t get a code? <Button variant="inline-link">Resend the code</Button>.
                 </FieldDescription>
+            </ExampleGroup>
+        </>
+    ),
+};
+
+export const Unstyled: Story = {
+    render: () => (
+        <>
+            <StoryExplanation>
+                This variant has the button&apos;s behaviour, like disabled and loading, but none of its look: no
+                padding, colors, border or font, and only the browser&apos;s own focus outline. The place that uses it
+                adds its look, the focus ring included, like the sort buttons in the Table&apos;s header.
+            </StoryExplanation>
+            <ExampleGroup>
+                <Button variant="unstyled">Sort</Button>
+                <Button variant="unstyled" disabled>
+                    Sort (disabled)
+                </Button>
+                <Button variant="unstyled" loading>
+                    Sort (loading)
+                </Button>
             </ExampleGroup>
         </>
     ),
