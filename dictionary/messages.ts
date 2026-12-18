@@ -15,6 +15,7 @@ import { PAGINATION } from './pagination';
 import { RATING } from './rating';
 import { SELECT } from './select';
 import { SKIP_LINK } from './skip-link';
+import { TABLE } from './table';
 import { TIME_INPUT } from './time-input';
 import { TOAST } from './toast';
 
@@ -40,6 +41,7 @@ export const MESSAGES = {
     rating: RATING,
     select: SELECT,
     skipLink: SKIP_LINK,
+    table: TABLE,
     timeInput: TIME_INPUT,
     toast: TOAST,
 } as const;
