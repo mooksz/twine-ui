@@ -19,15 +19,15 @@ export function SelectAllCell<R extends Row>(props: Readonly<SelectAllCellProps<
 
     const { selectedItems, disabledItems, areAllDisabled } = resolveSelection(selectable);
     const rowKeys = rows.map(row => row[referenceField]);
-    // The rows that can be selected: "select all" only ticks and clears these.
-    const enabledKeys = areAllDisabled ? [] : rowKeys.filter(rowKey => !disabledItems.includes(rowKey));
+    const selectableRowKeys = areAllDisabled ? [] : rowKeys.filter(rowKey => !disabledItems.includes(rowKey));
 
     const isSelected = (rowKey: (typeof rowKeys)[number]) => selectedItems.includes(rowKey);
     const hasRows = rows.length > 0;
-    const areAllRowsDisabled = enabledKeys.length === 0;
+    const areAllRowsDisabled = selectableRowKeys.length === 0;
 
     const areSomeSelected = rowKeys.some(isSelected);
-    const areAllSelected = areAllRowsDisabled ? rowKeys.every(isSelected) : enabledKeys.every(isSelected);
+    // Disabled rows don't have to be selected, unless every row is disabled.
+    const areAllSelected = areAllRowsDisabled ? rowKeys.every(isSelected) : selectableRowKeys.every(isSelected);
 
     return (
         <th scope="col" className={clsx(css.cell, className)} {...cellAttributes}>
@@ -38,7 +38,7 @@ export function SelectAllCell<R extends Row>(props: Readonly<SelectAllCellProps<
                     indeterminate={areSomeSelected && !areAllSelected}
                     disabled={disabled || areAllRowsDisabled}
                     onCheckedChange={checked => {
-                        const changedKeys = enabledKeys.filter(rowKey => isSelected(rowKey) !== checked);
+                        const changedKeys = selectableRowKeys.filter(rowKey => isSelected(rowKey) !== checked);
                         const newSelectedItems = checked
                             ? [...selectedItems, ...changedKeys]
                             : selectedItems.filter(selectedItem => !changedKeys.includes(selectedItem));
