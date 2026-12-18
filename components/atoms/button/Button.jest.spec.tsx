@@ -215,6 +215,10 @@ describe('Button', () => {
         // @ts-expect-error: an inline link sits in running text, so it can't be icon-only
         const inlineLink = <Button variant="inline-link" iconOnly icon={<svg />} aria-label="Close" />;
 
+        // @ts-expect-error: the icon-only square is a look, which an unstyled button doesn't have
+        const unstyled = <Button variant="unstyled" iconOnly icon={<svg />} aria-label="Close" />;
+
+        expect(unstyled).toBeDefined();
         expect(withoutLabel).toBeDefined();
         expect(withText).toBeDefined();
         expect(inlineLink).toBeDefined();

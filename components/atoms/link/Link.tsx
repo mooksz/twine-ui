@@ -1,4 +1,4 @@
-import type { BaseButtonProps, LinkVariant } from '@/types/button';
+import type { BaseButtonProps } from '@/types/button';
 import css from './Link.module.scss';
 import type { ComponentProps, ComponentType } from 'react';
 import NextLink from 'next/link';
@@ -14,7 +14,6 @@ import { dictionary } from '@/dictionary/dictionary';
 type LinkProps<T extends string> = Omit<ComponentProps<typeof NextLink>, 'href'> &
     BaseButtonProps & {
         href: Route<T>;
-        variant?: LinkVariant;
         nonNextLink?: boolean;
         disabled?: boolean;
     };
@@ -77,7 +76,12 @@ export function Link<T extends string>(props: Readonly<LinkProps<T>>) {
 
     return (
         <Comp
-            className={clsx(css.button, css[variant], iconOnly && css['icon-only'], className)}
+            className={clsx(
+                variant !== 'unstyled' && css.button,
+                css[variant],
+                iconOnly && css['icon-only'],
+                className,
+            )}
             aria-label={computedAriaLabel}
             {...linkProps}
             {...rest}

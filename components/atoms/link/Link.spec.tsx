@@ -266,14 +266,16 @@ describe('Link', () => {
         });
     });
 
-    it('only types the variants with a look', () => {
-        const unstyledLink = (
-            // @ts-expect-error: unstyled is only for the Button
-            <Link href="/" variant="unstyled">
+    it("has the reset and the consumer's class, but no look, with the unstyled variant", () => {
+        render(
+            <Link href="/" variant="unstyled" className="own-look">
                 Home
-            </Link>
+            </Link>,
         );
 
-        expect(unstyledLink).toBeDefined();
+        const link = screen.getByRole('link');
+
+        expect(link).toHaveClass(css.unstyled, 'own-look');
+        expect(link).not.toHaveClass(css.button);
     });
 });

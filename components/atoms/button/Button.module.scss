@@ -1,19 +1,6 @@
 @use '../../../styles/button';
 
 @layer atoms {
-    // Only takes the browser's own look away, except the focus outline. With :where(), any class overrides it.
-    :where(.unstyled) {
-        margin: 0;
-        padding: 0;
-        border: 0 none;
-        background: transparent none;
-        color: inherit;
-        font: inherit;
-        text-align: inherit;
-        appearance: none;
-        cursor: pointer;
-    }
-
     // Shown in the icon slot while a Button is loading.
     .spinner {
         animation: spin var(--duration-spin) linear infinite;
