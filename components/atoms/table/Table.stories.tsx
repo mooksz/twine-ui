@@ -282,9 +282,9 @@ export const SelectableWithDisabledRows: Story = {
     render: () => (
         <>
             <StoryExplanation>
-                Order #1043 is in disabledItems: its checkbox can&apos;t be ticked, and the header&apos;s checkbox skips
-                it. The header&apos;s state is based on the enabled rows only: it shows a tick once those are all
-                selected.
+                Order #1043 is in disabledItems, so it can&apos;t be selected. The header&apos;s checkbox skips it and
+                only looks at the enabled orders, #1042 and #1044: empty when neither is selected, a dash when one is,
+                and a tick when both are.
             </StoryExplanation>
             <SelectableOrders initialSelectedItems={[]} disabledItems={[2]} />
         </>
@@ -295,9 +295,9 @@ export const SelectableWithAllRowsDisabled: Story = {
     render: () => (
         <>
             <StoryExplanation>
-                Every order is in disabledItems, so no checkbox can be changed. The header&apos;s state is based on the
-                enabled rows only, and there are none: it&apos;s empty and greyed out, even though order #1042 is
-                selected.
+                Every order is in disabledItems, so none can be selected or deselected. The header&apos;s checkbox only
+                looks at enabled orders, and there are none. That&apos;s why it&apos;s empty and greyed out, even though
+                order #1042 is selected.
             </StoryExplanation>
             <SelectableOrders initialSelectedItems={[1]} disabledItems={[1, 2, 3]} />
         </>
@@ -308,9 +308,10 @@ export const SelectableDisabledWhileSaving: Story = {
     render: () => (
         <>
             <StoryExplanation>
-                Click Save: the story turns disabled on for two seconds. Every checkbox is greyed out, but keeps showing
-                what&apos;s selected, the header&apos;s included. Order #1043 is in disabledItems, so it can&apos;t be
-                selected before or after saving either.
+                Click Save: the story turns disabled on for two seconds, which greys out every checkbox without changing
+                its state. The header&apos;s checkbox has a tick, because both enabled orders, #1042 and #1044, are
+                selected. Order #1043 doesn&apos;t count, because it&apos;s in disabledItems. The tick stays while
+                saving: disabled only locks the checkboxes, it doesn&apos;t change which orders count.
             </StoryExplanation>
             <SavingOrders />
         </>
