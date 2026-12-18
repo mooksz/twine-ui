@@ -3,7 +3,6 @@ import { dictionary } from '@/dictionary/dictionary';
 import { Checkbox } from '../../../checkbox/Checkbox';
 import type { Row } from '../../types/row';
 import type { TableSelectableConfig } from '../../types/table-selectable-config';
-import { resolveSelection } from '../../utils/resolve-selection';
 import css from './SelectAllCell.module.scss';
 
 type SelectAllCellProps<R extends Row> = {
@@ -13,11 +12,18 @@ type SelectAllCellProps<R extends Row> = {
 
 export function SelectAllCell<R extends Row>(props: Readonly<SelectAllCellProps<R>>) {
     const { rows, selectable } = props;
-    const { referenceField, onSelectAll, disabled, checkAllCheckboxAttributes, checkAllCellAttributes } = selectable;
+    const {
+        referenceField,
+        selectedItems,
+        disabledItems = [],
+        onSelectAll,
+        disabled,
+        checkAllCheckboxAttributes,
+        checkAllCellAttributes,
+    } = selectable;
     const { disabled: isCheckboxDisabled, ...checkboxAttributes } = checkAllCheckboxAttributes ?? {};
     const { className, ...cellAttributes } = checkAllCellAttributes ?? {};
 
-    const { selectedItems, disabledItems } = resolveSelection(selectable);
     const rowKeys = rows.map(row => row[referenceField]);
     const selectableRowKeys = rowKeys.filter(rowKey => !disabledItems.includes(rowKey));
 

@@ -5,7 +5,6 @@ import { resolveStateClassName } from '@/utils/resolve-state-class-name';
 import { Checkbox } from '../../../checkbox/Checkbox';
 import type { Row } from '../../types/row';
 import type { TableSelectableConfig } from '../../types/table-selectable-config';
-import { resolveSelection } from '../../utils/resolve-selection';
 import css from './SelectCell.module.scss';
 
 type SelectCellProps<R extends Row> = {
@@ -18,7 +17,15 @@ type SelectCellProps<R extends Row> = {
 
 export function SelectCell<R extends Row>(props: Readonly<SelectCellProps<R>>) {
     const { row, rowIndex, selectable, rowNameIds } = props;
-    const { referenceField, onSelect, disabled, rowCheckboxAttributes, cellAttributes } = selectable;
+    const {
+        referenceField,
+        selectedItems,
+        disabledItems = [],
+        onSelect,
+        disabled,
+        rowCheckboxAttributes,
+        cellAttributes,
+    } = selectable;
     const labelId = useId();
 
     const { className, ...attributes } =
@@ -26,7 +33,6 @@ export function SelectCell<R extends Row>(props: Readonly<SelectCellProps<R>>) {
     const checkboxAttributes =
         typeof rowCheckboxAttributes === 'function' ? rowCheckboxAttributes({ row, rowIndex }) : rowCheckboxAttributes;
 
-    const { selectedItems, disabledItems } = resolveSelection(selectable);
     const rowKey = row[referenceField];
 
     function onCheckedChangeRowCheckbox(checked: boolean) {

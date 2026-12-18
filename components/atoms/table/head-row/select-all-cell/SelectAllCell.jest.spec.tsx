@@ -58,10 +58,10 @@ describe('SelectAllCell', () => {
                             rows={PEOPLE}
                             selectable={{
                                 referenceField: 'id',
-                                selectedItems: () => [99, 1, 2, 3],
+                                selectedItems: [99, 1, 2, 3],
                                 onSelect: jest.fn(),
                                 onSelectAll,
-                                disabledItems: () => [3],
+                                disabledItems: [3],
                             }}
                         />
                     </tr>

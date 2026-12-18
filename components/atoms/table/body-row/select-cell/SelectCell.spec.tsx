@@ -49,7 +49,7 @@ describe('SelectCell', () => {
                             row={JANE}
                             rowIndex={0}
                             rowNameIds="jane-name"
-                            selectable={{ referenceField: 'id', selectedItems: () => [1, 2], onSelect }}
+                            selectable={{ referenceField: 'id', selectedItems: [1, 2], onSelect }}
                         />
                     </tr>
                 </tbody>
@@ -68,7 +68,6 @@ describe('SelectCell', () => {
     it.each([
         { title: 'a list with its row', disabledItems: [1], isDisabled: true },
         { title: 'a list without its row', disabledItems: [2], isDisabled: false },
-        { title: 'a function returning its row', disabledItems: () => [1], isDisabled: true },
     ])('is disabled: $isDisabled when disabledItems is $title', ({ disabledItems, isDisabled }) => {
         render(
             <table>

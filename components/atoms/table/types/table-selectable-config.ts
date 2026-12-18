@@ -15,7 +15,7 @@ type TableRowCheckboxAttributes = Omit<TableCheckboxAttributes, 'disabled' | 're
 type TableSelectableFieldConfig<R extends Row, F extends StringOrNumberPropertyValues<R>> = {
     /** The row field whose value identifies a row in `selectedItems` and `disabledItems`. */
     referenceField: F;
-    selectedItems: R[F][] | (() => R[F][]);
+    selectedItems: R[F][];
     onSelect: (change: { selectedItems: R[F][]; changedItem: R[F]; checked: boolean }) => void;
     /**
      * Shows the "select all" checkbox in the header, unless none of the rows shown can be selected.
@@ -23,7 +23,7 @@ type TableSelectableFieldConfig<R extends Row, F extends StringOrNumberPropertyV
      */
     onSelectAll?: (change: { selectedItems: R[F][]; changedItems: R[F][]; checked: boolean }) => void;
     /** The rows that can't be selected. "Select all" skips them. */
-    disabledItems?: R[F][] | (() => R[F][]);
+    disabledItems?: R[F][];
     /** Disables every checkbox without changing what it shows, e.g. while the page saves. */
     disabled?: boolean;
     rowCheckboxAttributes?: TableRowCheckboxAttributes | ((state: TableRowState<R>) => TableRowCheckboxAttributes);
