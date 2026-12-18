@@ -3,7 +3,12 @@
 // these classes into it.
 
 @layer atoms {
-    // Only takes the browser's own look away, except the focus outline. With :where(), any class overrides it.
+    /*
+     * Only takes the browser's own look away, except the focus outline.
+     * :where() is for an Atom that styles an unstyled Button or Link inside it: both classes are in the
+     * atoms layer then, so without it the import order decides which one wins. The other variants, like
+     * .primary, don't need it: they already have their look, so an Atom doesn't restyle them.
+     */
     :where(.unstyled) {
         margin: 0;
         padding: 0;
