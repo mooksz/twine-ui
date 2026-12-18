@@ -1,5 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
 import { HeadCell } from './HeadCell';
 import css from './HeadCell.module.scss';
 
@@ -62,5 +63,162 @@ describe('HeadCell', () => {
 
         expect(header).toHaveAttribute('id', 'name-header');
         expect(header).toHaveClass(css.cell, 'name');
+    });
+
+    it('sorts a column that is not the active one ascending', async () => {
+        const user = userEvent.setup();
+        const onSort = vi.fn();
+
+        render(
+            <table>
+                <thead>
+                    <tr>
+                        <HeadCell<Person>
+                            column={{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }}
+                            sortable={{ activeSortKey: 'age', activeDirection: 'ascending', onSort }}
+                        />
+                    </tr>
+                </thead>
+            </table>,
+        );
+
+        const sortButton = screen.getByRole('button', { name: 'Name' });
+
+        await user.click(sortButton);
+
+        expect(onSort).toHaveBeenCalledWith('name', 'ascending');
+    });
+
+    it('sorts the active column descending when it is ascending', async () => {
+        const user = userEvent.setup();
+        const onSort = vi.fn();
+
+        render(
+            <table>
+                <thead>
+                    <tr>
+                        <HeadCell<Person>
+                            column={{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }}
+                            sortable={{ activeSortKey: 'name', activeDirection: 'ascending', onSort }}
+                        />
+                    </tr>
+                </thead>
+            </table>,
+        );
+
+        const sortButton = screen.getByRole('button', { name: 'Name' });
+
+        await user.click(sortButton);
+
+        expect(onSort).toHaveBeenCalledWith('name', 'descending');
+    });
+
+    it('sorts the active column ascending when it is descending', async () => {
+        const user = userEvent.setup();
+        const onSort = vi.fn();
+
+        render(
+            <table>
+                <thead>
+                    <tr>
+                        <HeadCell<Person>
+                            column={{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }}
+                            sortable={{ activeSortKey: 'name', activeDirection: 'descending', onSort }}
+                        />
+                    </tr>
+                </thead>
+            </table>,
+        );
+
+        const sortButton = screen.getByRole('button', { name: 'Name' });
+
+        await user.click(sortButton);
+
+        expect(onSort).toHaveBeenCalledWith('name', 'ascending');
+    });
+
+    it('marks the active column as sorted ascending, with an active icon', () => {
+        render(
+            <table>
+                <thead>
+                    <tr>
+                        <HeadCell<Person>
+                            column={{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }}
+                            sortable={{ activeSortKey: 'name', activeDirection: 'ascending', onSort: vi.fn() }}
+                        />
+                    </tr>
+                </thead>
+            </table>,
+        );
+
+        const header = screen.getByRole('columnheader');
+        const icon = header.querySelector('svg');
+
+        expect(header).toHaveAttribute('aria-sort', 'ascending');
+        expect(icon).toHaveClass(css['sort-icon'], css.active);
+    });
+
+    it('marks the active column as sorted descending, with an active icon', () => {
+        render(
+            <table>
+                <thead>
+                    <tr>
+                        <HeadCell<Person>
+                            column={{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }}
+                            sortable={{ activeSortKey: 'name', activeDirection: 'descending', onSort: vi.fn() }}
+                        />
+                    </tr>
+                </thead>
+            </table>,
+        );
+
+        const header = screen.getByRole('columnheader');
+        const icon = header.querySelector('svg');
+
+        expect(header).toHaveAttribute('aria-sort', 'descending');
+        expect(icon).toHaveClass(css['sort-icon'], css.active);
+    });
+
+    it('leaves a sortable column that is not the active one unmarked', () => {
+        render(
+            <table>
+                <thead>
+                    <tr>
+                        <HeadCell<Person>
+                            column={{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }}
+                            sortable={{ activeSortKey: 'age', activeDirection: 'ascending', onSort: vi.fn() }}
+                        />
+                    </tr>
+                </thead>
+            </table>,
+        );
+
+        const header = screen.getByRole('columnheader');
+        const icon = header.querySelector('svg');
+
+        expect(header).not.toHaveAttribute('aria-sort');
+        expect(icon).toHaveClass(css['sort-icon']);
+        expect(icon).not.toHaveClass(css.active);
+    });
+
+    it('renders a plain header for a column without a sortableKey', () => {
+        render(
+            <table>
+                <thead>
+                    <tr>
+                        <HeadCell<Person>
+                            column={{ label: 'Name', cellRenderer: ({ row }) => row.name }}
+                            sortable={{ activeSortKey: null, activeDirection: 'ascending', onSort: vi.fn() }}
+                        />
+                    </tr>
+                </thead>
+            </table>,
+        );
+
+        const header = screen.getByRole('columnheader', { name: 'Name' });
+        const sortButton = screen.queryByRole('button');
+
+        expect(header).not.toHaveAttribute('aria-sort');
+        expect(sortButton).not.toBeInTheDocument();
     });
 });

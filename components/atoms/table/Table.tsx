@@ -8,10 +8,11 @@ import { EmptyRow } from './empty-row/EmptyRow';
 import { HeadRow } from './head-row/HeadRow';
 import css from './Table.module.scss';
 import type { TableColumn } from './types/table-column';
+import type { TableSortConfig } from './types/table-sort-config';
 import type { StringOrNumberPropertyValues } from '@/types/property-values';
 import type { Row, TableRowAttributes, TableRowState } from './types/row';
 
-export type TableProps<R extends Row> = {
+export type TableProps<R extends Row, K extends string | null = string | null> = {
     /** Names the table for screen readers. Visually hidden, unless `showCaption` is set. */
     caption: string;
     showCaption?: boolean;
@@ -21,7 +22,8 @@ export type TableProps<R extends Row> = {
     headAttributes?: ComponentProps<'thead'>;
     bodyAttributes?: ComponentProps<'tbody'>;
     rowAttributes?: TableRowAttributes<R> | ((state: TableRowState<R>) => TableRowAttributes<R>);
-    columns: TableColumn<R>[];
+    sortable?: TableSortConfig<K>;
+    columns: TableColumn<R, K>[];
     rows: R[];
     /** The row field that identifies each row, e.g. `id`. Its value must be unique. */
     rowKey: StringOrNumberPropertyValues<R>;
@@ -37,11 +39,12 @@ export type TableProps<R extends Row> = {
     rowName?: string;
 };
 
-export function Table<R extends Row>(props: Readonly<TableProps<R>>) {
+export function Table<R extends Row, K extends string | null = string | null>(props: Readonly<TableProps<R, K>>) {
     const {
         caption,
         showCaption,
         noDataText = dictionary('table.noResults'),
+        sortable,
         columns,
         rows,
         rowKey,
@@ -70,7 +73,7 @@ export function Table<R extends Row>(props: Readonly<TableProps<R>>) {
                 <ColGroup columns={columns} />
 
                 <thead {...headAttributes}>
-                    <HeadRow columns={columns} />
+                    <HeadRow columns={columns} sortable={sortable} />
                 </thead>
 
                 <tbody {...bodyAttributes}>

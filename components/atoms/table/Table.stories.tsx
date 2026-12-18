@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs';
+import { useState } from 'react';
 import { StoryExplanation } from '@/.storybook/components/story-explanation/StoryExplanation';
 import { Button } from '../button/Button';
 import { Table } from './Table';
@@ -12,6 +13,41 @@ const ORDERS: Order[] = [
 ];
 
 const NO_ORDERS: Order[] = [];
+
+type OrderSortKey = 'number' | 'customer' | 'date' | 'total';
+
+function SortableOrders() {
+    const [sortKey, setSortKey] = useState<OrderSortKey>('number');
+    const [direction, setDirection] = useState<'ascending' | 'descending'>('ascending');
+
+    const sortedOrders = ORDERS.toSorted((orderA, orderB) => {
+        const order = orderA[sortKey].localeCompare(orderB[sortKey], 'en', { numeric: true });
+
+        return direction === 'ascending' ? order : -order;
+    });
+
+    function onSort(newSortKey: OrderSortKey, newDirection: 'ascending' | 'descending') {
+        setSortKey(newSortKey);
+        setDirection(newDirection);
+    }
+
+    return (
+        <Table
+            caption="Orders"
+            rowKey="id"
+            rowName="Order"
+            rows={sortedOrders}
+            sortable={{ activeSortKey: sortKey, activeDirection: direction, onSort }}
+            columns={[
+                { label: 'Order', sortableKey: 'number', cellRenderer: ({ row }) => row.number },
+                { label: 'Customer', sortableKey: 'customer', cellRenderer: ({ row }) => row.customer },
+                { label: 'Date', sortableKey: 'date', cellRenderer: ({ row }) => row.date },
+                { label: 'Status', cellRenderer: ({ row }) => row.status },
+                { label: 'Total', sortableKey: 'total', cellRenderer: ({ row }) => row.total },
+            ]}
+        />
+    );
+}
 
 const meta = {
     title: 'Atoms/Table',
@@ -89,6 +125,20 @@ export const ColumnOmittedFromRowName: Story = {
                 without &quot;Edit&quot;.
             </StoryExplanation>
             <Table {...args} />
+        </>
+    ),
+};
+
+export const Sortable: Story = {
+    render: () => (
+        <>
+            <StoryExplanation>
+                Click a header to sort by it, and click it again to reverse the order. The table only reports the click
+                through onSort; this story sorts the rows. The active column always shows its arrow, the others show an
+                icon on hover or keyboard focus, and always on a touch screen. Status has no sortableKey, so its header
+                is plain text.
+            </StoryExplanation>
+            <SortableOrders />
         </>
     ),
 };

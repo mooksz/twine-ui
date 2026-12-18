@@ -6,4 +6,35 @@
         text-align: left;
         vertical-align: top;
     }
+
+    .sort-button {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--spacing-xs);
+        padding: 0;
+        text-align: left;
+
+        &:focus-visible {
+            outline: var(--focus-ring-width) solid var(--clr-ring);
+            outline-offset: var(--focus-ring-offset-text);
+        }
+    }
+
+    .sort-icon {
+        flex-shrink: 0;
+        width: 1rem;
+        height: 1rem;
+        opacity: 0;
+        transition: opacity var(--duration-fast);
+
+        @media (hover: none) {
+            opacity: 1;
+        }
+    }
+
+    .sort-icon.active,
+    .sort-button:hover .sort-icon,
+    .sort-button:focus-visible .sort-icon {
+        opacity: 1;
+    }
 }
