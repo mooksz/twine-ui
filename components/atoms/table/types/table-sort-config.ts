@@ -4,5 +4,5 @@ export type TableSortConfig<K extends string = string> = {
     /** `null` when the table isn't sorted by a column yet. */
     activeSortKey: K | null;
     activeSortDirection: SortDirection | null;
-    onSort: (sortKey: K, direction: SortDirection) => void;
+    onSort: (change: { sortKey: K; direction: SortDirection }) => void;
 };

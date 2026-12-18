@@ -34,9 +34,9 @@ function SortableOrders(props: Readonly<SortableOrdersProps>) {
         return direction === 'descending' ? -order : order;
     });
 
-    function onSortOrders(newSortKey: OrderSortKey, newDirection: SortDirection) {
-        setSortKey(newSortKey);
-        setDirection(newDirection);
+    function onSortOrders(change: { sortKey: OrderSortKey; direction: SortDirection }) {
+        setSortKey(change.sortKey);
+        setDirection(change.direction);
     }
 
     return (
@@ -54,6 +54,64 @@ function SortableOrders(props: Readonly<SortableOrdersProps>) {
                 { label: 'Total', sortableKey: 'total', cellRenderer: ({ row }) => row.total },
             ]}
         />
+    );
+}
+
+type SelectableOrdersProps = {
+    initialSelectedItems: number[];
+    disabledItems?: number[];
+    disabled?: boolean;
+    hasSelectAll?: boolean;
+};
+
+function SelectableOrders(props: Readonly<SelectableOrdersProps>) {
+    const { initialSelectedItems, disabledItems, disabled, hasSelectAll = true } = props;
+    const [selectedItems, setSelectedItems] = useState(initialSelectedItems);
+
+    return (
+        <Table
+            caption="Orders"
+            rowKey="id"
+            rowName="Order"
+            rows={ORDERS}
+            selectable={{
+                referenceField: 'id',
+                selectedItems,
+                onSelect: change => setSelectedItems(change.selectedItems),
+                onSelectAll: hasSelectAll ? change => setSelectedItems(change.selectedItems) : undefined,
+                disabledItems,
+                disabled,
+            }}
+            columns={[
+                { label: 'Order', cellRenderer: ({ row }) => row.number },
+                { label: 'Customer', cellRenderer: ({ row }) => row.customer },
+                { label: 'Date', cellRenderer: ({ row }) => row.date },
+                { label: 'Status', cellRenderer: ({ row }) => row.status },
+                { label: 'Total', cellRenderer: ({ row }) => row.total },
+            ]}
+        />
+    );
+}
+
+function SavingOrders() {
+    const [isSaving, setIsSaving] = useState(false);
+
+    function onClickSaveButton() {
+        setIsSaving(true);
+        setTimeout(() => setIsSaving(false), 2000);
+    }
+
+    return (
+        <>
+            <ExampleGroup layout="full-width">
+                <SelectableOrders initialSelectedItems={[1, 3]} disabledItems={[2]} disabled={isSaving} />
+            </ExampleGroup>
+            <ExampleGroup>
+                <Button loading={isSaving} onClick={onClickSaveButton}>
+                    Save
+                </Button>
+            </ExampleGroup>
+        </>
     );
 }
 
@@ -191,6 +249,70 @@ export const SortableStates: Story = {
                     </ForcedStateWrapper>
                 </ExampleGroup>
             ))}
+        </>
+    ),
+};
+
+export const Selectable: Story = {
+    render: () => (
+        <>
+            <StoryExplanation>
+                Tick a row to select it, or the checkbox in the header to select every row shown. The header&apos;s
+                checkbox shows a dash while only some rows are ticked. The table only reports the change through
+                onSelect and onSelectAll; this story keeps the selection. A screen reader hears each checkbox as
+                &quot;Select&quot; plus the row&apos;s name, e.g. &quot;Select #1042&quot;.
+            </StoryExplanation>
+            <SelectableOrders initialSelectedItems={[1]} />
+        </>
+    ),
+};
+
+export const SelectableWithoutSelectAll: Story = {
+    render: () => (
+        <>
+            <StoryExplanation>
+                Without onSelectAll, the header has no checkbox: rows are only selected one by one.
+            </StoryExplanation>
+            <SelectableOrders initialSelectedItems={[1]} hasSelectAll={false} />
+        </>
+    ),
+};
+
+export const SelectableWithDisabledRows: Story = {
+    render: () => (
+        <>
+            <StoryExplanation>
+                Order #1043 is in disabledItems, so it can&apos;t be selected. The header&apos;s checkbox skips it and
+                only looks at the enabled orders, #1042 and #1044: empty when neither is selected, a dash when one is,
+                and a tick when both are.
+            </StoryExplanation>
+            <SelectableOrders initialSelectedItems={[]} disabledItems={[2]} />
+        </>
+    ),
+};
+
+export const SelectableWithAllRowsDisabled: Story = {
+    render: () => (
+        <>
+            <StoryExplanation>
+                Every order is in disabledItems, so none can be selected or deselected. The header has no checkbox,
+                because there&apos;s nothing for it to select. Order #1042 was already selected and stays that way.
+            </StoryExplanation>
+            <SelectableOrders initialSelectedItems={[1]} disabledItems={[1, 2, 3]} />
+        </>
+    ),
+};
+
+export const SelectableDisabledWhileSaving: Story = {
+    render: () => (
+        <>
+            <StoryExplanation>
+                Click Save: the story turns disabled on for two seconds, which greys out every checkbox without changing
+                its state. The header&apos;s checkbox has a tick, because both enabled orders, #1042 and #1044, are
+                selected. Order #1043 doesn&apos;t count, because it&apos;s in disabledItems. The tick stays while
+                saving: disabled only locks the checkboxes, it doesn&apos;t change which orders count.
+            </StoryExplanation>
+            <SavingOrders />
         </>
     ),
 };

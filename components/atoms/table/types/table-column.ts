@@ -1,14 +1,14 @@
 import type { ComponentProps, ReactNode } from 'react';
 import type { Row, TableRowState } from './row';
 
-type TableCellAttributes<R extends Row> = Omit<ComponentProps<'td'>, 'className'> & {
+export type TableCellAttributes<R extends Row> = Omit<ComponentProps<'td'>, 'className'> & {
     className?: string | ((state: TableRowState<R>) => string | undefined);
 };
 
 export type TableColumn<R extends Row, K extends string = string> = {
     label: string;
     labelSrOnly?: boolean;
-    /** Makes the column sortable: `sortable.onSort` gets this key when its header is clicked. */
+    /** Makes the column sortable: `sortable.onSort` gets it as `sortKey` when its header is clicked. */
     sortableKey?: K;
     width?: string;
     minWidth?: string;

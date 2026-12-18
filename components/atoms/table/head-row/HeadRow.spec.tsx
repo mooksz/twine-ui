@@ -10,6 +10,7 @@ describe('HeadRow', () => {
             <table>
                 <thead>
                     <HeadRow<Person>
+                        rows={[]}
                         columns={[
                             { label: 'Name', cellRenderer: ({ row }) => row.name },
                             { label: 'Age', cellRenderer: ({ row }) => row.age },

@@ -39,6 +39,9 @@ export const States: Story = {
                 <LabeledExample label="checked">
                     <Checkbox label={LABEL} defaultChecked />
                 </LabeledExample>
+                <LabeledExample label="indeterminate">
+                    <Checkbox label={LABEL} indeterminate />
+                </LabeledExample>
                 <LabeledExample label="hover">
                     <Checkbox label={LABEL} data-state="hover" />
                 </LabeledExample>
@@ -59,11 +62,17 @@ export const States: Story = {
                 <LabeledExample label="disabled checked">
                     <Checkbox label={LABEL} defaultChecked disabled />
                 </LabeledExample>
+                <LabeledExample label="disabled indeterminate">
+                    <Checkbox label={LABEL} indeterminate disabled />
+                </LabeledExample>
                 <LabeledExample label="read-only">
                     <Checkbox label={LABEL} readOnly />
                 </LabeledExample>
                 <LabeledExample label="read-only checked">
                     <Checkbox label={LABEL} defaultChecked readOnly />
+                </LabeledExample>
+                <LabeledExample label="read-only indeterminate">
+                    <Checkbox label={LABEL} indeterminate readOnly />
                 </LabeledExample>
             </ExampleGroup>
         </>

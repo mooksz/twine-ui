@@ -317,8 +317,112 @@ describe('Table', () => {
 
         await user.click(ageSortButton);
 
-        expect(onSort).toHaveBeenCalledWith('age', 'ascending');
+        expect(onSort).toHaveBeenCalledWith({ sortKey: 'age', direction: 'ascending' });
         expect(nameHeader).toHaveAttribute('aria-sort', 'ascending');
         expect(ageHeader).not.toHaveAttribute('aria-sort');
+    });
+
+    it('has no checkboxes without selectable', () => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const checkbox = screen.queryByRole('checkbox');
+
+        expect(checkbox).not.toBeInTheDocument();
+    });
+
+    it('selects a row with the checkbox named by its rowName column', async () => {
+        const user = userEvent.setup();
+        const onSelect = jest.fn();
+
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rowName="Name"
+                rows={PEOPLE}
+                selectable={{ referenceField: 'id', selectedItems: [], onSelect }}
+                columns={[
+                    { label: 'Name', cellRenderer: ({ row }) => row.name },
+                    { label: 'Age', cellRenderer: ({ row }) => row.age },
+                ]}
+            />,
+        );
+
+        const johnCheckbox = screen.getByRole('checkbox', { name: 'Select John Smith' });
+
+        await user.click(johnCheckbox);
+
+        expect(onSelect).toHaveBeenCalledWith({ selectedItems: [2], changedItem: 2, checked: true });
+    });
+
+    it('names a checkbox by the whole row, without the omitFromRowName columns, when there is no rowName', () => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn() }}
+                columns={[
+                    { label: 'Name', cellRenderer: ({ row }) => row.name },
+                    { label: 'Age', cellRenderer: ({ row }) => row.age },
+                    {
+                        label: 'Actions',
+                        omitFromRowName: true,
+                        cellRenderer: () => <button type="button">Edit</button>,
+                    },
+                ]}
+            />,
+        );
+
+        const janeRow = screen.getByRole('row', { name: 'Jane Doe 34' });
+        const janeCheckbox = within(janeRow).getByRole('checkbox', { name: 'Select Jane Doe 34' });
+
+        expect(janeCheckbox).toBeInTheDocument();
+    });
+
+    it('selects every row with the checkbox in the header', async () => {
+        const user = userEvent.setup();
+        const onSelectAll = jest.fn();
+
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                selectable={{ referenceField: 'id', selectedItems: [1], onSelect: jest.fn(), onSelectAll }}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const selectAllCheckbox = screen.getByRole('checkbox', { name: dictionary('table.selectAll') });
+
+        expect(selectAllCheckbox).toBePartiallyChecked();
+
+        await user.click(selectAllCheckbox);
+
+        expect(onSelectAll).toHaveBeenCalledWith({ selectedItems: [1, 2], changedItems: [2], checked: true });
+    });
+
+    it('spans the empty message over the checkbox column too', () => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={NOBODY}
+                selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn() }}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const emptyCell = screen.getByRole('cell', { name: dictionary('table.noResults') });
+
+        expect(emptyCell).toHaveAttribute('colspan', '2');
     });
 });

@@ -33,17 +33,26 @@ export const States: Story = {
                 <LabeledExample label="checked">
                     <CheckboxMarker data-checked />
                 </LabeledExample>
+                <LabeledExample label="indeterminate">
+                    <CheckboxMarker data-indeterminate />
+                </LabeledExample>
                 <LabeledExample label="disabled">
                     <CheckboxMarker data-disabled />
                 </LabeledExample>
                 <LabeledExample label="disabled checked">
                     <CheckboxMarker data-disabled data-checked />
                 </LabeledExample>
+                <LabeledExample label="disabled indeterminate">
+                    <CheckboxMarker data-disabled data-indeterminate />
+                </LabeledExample>
                 <LabeledExample label="read-only">
                     <CheckboxMarker data-readonly />
                 </LabeledExample>
                 <LabeledExample label="read-only checked">
                     <CheckboxMarker data-readonly data-checked />
+                </LabeledExample>
+                <LabeledExample label="read-only indeterminate">
+                    <CheckboxMarker data-readonly data-indeterminate />
                 </LabeledExample>
                 <LabeledExample label="hover">
                     <CheckboxMarker data-state="hover" />
@@ -62,17 +71,26 @@ export const States: Story = {
                 <LabeledExample label="checked">
                     <CheckboxMarker size="sm" data-checked />
                 </LabeledExample>
+                <LabeledExample label="indeterminate">
+                    <CheckboxMarker size="sm" data-indeterminate />
+                </LabeledExample>
                 <LabeledExample label="disabled">
                     <CheckboxMarker size="sm" data-disabled />
                 </LabeledExample>
                 <LabeledExample label="disabled checked">
                     <CheckboxMarker size="sm" data-disabled data-checked />
                 </LabeledExample>
+                <LabeledExample label="disabled indeterminate">
+                    <CheckboxMarker size="sm" data-disabled data-indeterminate />
+                </LabeledExample>
                 <LabeledExample label="read-only">
                     <CheckboxMarker size="sm" data-readonly />
                 </LabeledExample>
                 <LabeledExample label="read-only checked">
                     <CheckboxMarker size="sm" data-readonly data-checked />
+                </LabeledExample>
+                <LabeledExample label="read-only indeterminate">
+                    <CheckboxMarker size="sm" data-readonly data-indeterminate />
                 </LabeledExample>
                 <LabeledExample label="hover">
                     <CheckboxMarker size="sm" data-state="hover" />

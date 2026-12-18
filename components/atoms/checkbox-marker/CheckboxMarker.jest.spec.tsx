@@ -21,6 +21,21 @@ describe('CheckboxMarker', () => {
         expect(checkIcon).toHaveAttribute('aria-hidden', 'true');
     });
 
+    it('renders the dash icon for the indeterminate state, hidden from screen readers', () => {
+        render(
+            <section aria-label={OPTION}>
+                <CheckboxMarker data-indeterminate />
+            </section>,
+        );
+
+        const option = screen.getByRole('region', { name: OPTION });
+        const marker = option.firstElementChild;
+        const dashIcon = marker?.lastElementChild;
+
+        expect(dashIcon).toHaveClass(css['dash-icon']);
+        expect(dashIcon).toHaveAttribute('aria-hidden', 'true');
+    });
+
     it('is medium by default', () => {
         render(
             <section aria-label={OPTION}>

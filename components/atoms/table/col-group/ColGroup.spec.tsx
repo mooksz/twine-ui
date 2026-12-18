@@ -1,6 +1,7 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { ColGroup } from './ColGroup';
+import css from './ColGroup.module.scss';
 
 type Person = { id: number; name: string; age: number };
 
@@ -21,5 +22,21 @@ describe('ColGroup', () => {
 
         expect(nameColumn).toHaveStyle({ width: '30%' });
         expect(ageColumn).not.toHaveAttribute('style');
+    });
+
+    it('starts with a column for the checkboxes when the rows are selectable', () => {
+        const { container } = render(
+            <table>
+                <ColGroup<Person>
+                    isSelectable
+                    columns={[{ label: 'Name', width: '30%', cellRenderer: ({ row }) => row.name }]}
+                />
+            </table>,
+        );
+
+        const [checkboxColumn, nameColumn] = container.querySelectorAll('col');
+
+        expect(checkboxColumn).toHaveClass(css['checkbox-column']);
+        expect(nameColumn).toHaveStyle({ width: '30%' });
     });
 });
