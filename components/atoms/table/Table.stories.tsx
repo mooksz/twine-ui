@@ -397,6 +397,22 @@ export const Stacked: Story = {
     ),
 };
 
+export const StackedSortable: Story = {
+    globals: {
+        viewport: { value: 'phablet', isRotated: false },
+    },
+    render: () => (
+        <>
+            <StoryExplanation>
+                With only sortable, just the &quot;Sort by&quot; Select is above the rows. It has an option per
+                direction for each column with a sortableKey, so Status isn&apos;t in it. This story is set to the
+                Phablet viewport (576px). The docs page isn&apos;t, so open the story itself to see the stacked rows.
+            </StoryExplanation>
+            <SortableOrders initialSortKey="number" stacked={{ stackBelow: 'tablet' }} />
+        </>
+    ),
+};
+
 export const StackedSelectable: Story = {
     globals: {
         viewport: { value: 'phablet', isRotated: false },
@@ -426,6 +442,69 @@ export const StackedSortableAndSelectable: Story = {
                 itself to see the stacked rows. Status has no sortableKey, so it isn&apos;t in the Select.
             </StoryExplanation>
             <SortableOrders initialSortKey="number" isSelectable stacked={{ stackBelow: 'tablet' }} />
+        </>
+    ),
+};
+
+export const StackedWithHiddenSortSelect: Story = {
+    globals: {
+        viewport: { value: 'phablet', isRotated: false },
+    },
+    render: () => (
+        <>
+            <StoryExplanation>
+                The table is sortable and selectable, but hideSortSelect leaves out the &quot;Sort by&quot; Select. The
+                rows can&apos;t be sorted while stacked then, only by the header of the normal table. This story is set
+                to the Phablet viewport (576px). The docs page isn&apos;t, so open the story itself to see the stacked
+                rows.
+            </StoryExplanation>
+            <SortableOrders
+                initialSortKey="number"
+                isSelectable
+                stacked={{ stackBelow: 'tablet', hideSortSelect: true }}
+            />
+        </>
+    ),
+};
+
+export const StackedWithHiddenSelectAll: Story = {
+    globals: {
+        viewport: { value: 'phablet', isRotated: false },
+    },
+    render: () => (
+        <>
+            <StoryExplanation>
+                The table is sortable and selectable, but hideSelectAll leaves out the &quot;Select all&quot; checkbox
+                above the rows. Rows are still selected one by one, and the header of the normal table keeps its own
+                &quot;select all&quot;. To leave it out of both, don&apos;t pass onSelectAll. This story is set to the
+                Phablet viewport (576px). The docs page isn&apos;t, so open the story itself to see the stacked rows.
+            </StoryExplanation>
+            <SortableOrders
+                initialSortKey="number"
+                isSelectable
+                stacked={{ stackBelow: 'tablet', hideSelectAll: true }}
+            />
+        </>
+    ),
+};
+
+export const StackedWithHiddenControls: Story = {
+    globals: {
+        viewport: { value: 'phablet', isRotated: false },
+    },
+    render: () => (
+        <>
+            <StoryExplanation>
+                The table is sortable and selectable, but hideControls leaves out everything above the rows. Rows are
+                still selected one by one, and the header of the normal table still sorts and selects all. This story is
+                set to the Phablet viewport (576px). The docs page isn&apos;t, so open the story itself to see the
+                stacked rows.
+            </StoryExplanation>
+            <SortableOrders
+                initialSortKey="number"
+                isSelectable
+                stacked={{ stackBelow: 'tablet', hideControls: true }}
+            />
         </>
     ),
 };
