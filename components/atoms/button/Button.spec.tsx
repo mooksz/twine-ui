@@ -7,7 +7,7 @@ import { Button } from './Button';
 import css from './Button.module.scss';
 
 /** A Record, so a variant added to ButtonVariant fails typecheck here until the class specs below cover it. */
-const VARIANT_KEYS: Record<ButtonVariant, true> = {
+const VARIANT_KEYS: Record<Exclude<ButtonVariant, 'unstyled'>, true> = {
     primary: true,
     secondary: true,
     tertiary: true,
@@ -15,7 +15,7 @@ const VARIANT_KEYS: Record<ButtonVariant, true> = {
     'inline-link': true,
     destructive: true,
 };
-const VARIANTS = Object.keys(VARIANT_KEYS) as ButtonVariant[];
+const VARIANTS = Object.keys(VARIANT_KEYS) as (keyof typeof VARIANT_KEYS)[];
 
 describe('Button', () => {
     it('renders a native button of type button', () => {
@@ -53,6 +53,38 @@ describe('Button', () => {
 
         expect(button).toHaveClass(css.button, css.primary);
         expect(button).not.toHaveClass(...otherVariantClasses);
+    });
+
+    it("only has the consumer's class with the unstyled variant", () => {
+        render(
+            <Button variant="unstyled" className="own-look">
+                Send
+            </Button>,
+        );
+
+        const button = screen.getByRole('button');
+
+        expect(button).toHaveAttribute('class', 'own-look');
+    });
+
+    it('keeps its behaviour with the unstyled variant', async () => {
+        const user = userEvent.setup();
+        const onClick = vi.fn();
+
+        render(
+            <Button variant="unstyled" disabled focusableWhenDisabled onClick={onClick}>
+                Send
+            </Button>,
+        );
+
+        const button = screen.getByRole('button');
+
+        await user.tab();
+        await user.click(button);
+
+        expect(button).toHaveFocus();
+        expect(button).toHaveAttribute('aria-disabled', 'true');
+        expect(onClick).not.toHaveBeenCalled();
     });
 
     it('adds the icon-only class to an icon-only button only', () => {

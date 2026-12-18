@@ -13,11 +13,12 @@ type StackedControlsProps<R extends Row, K extends string> = {
     rows: R[];
     sortable?: TableSortConfig<K>;
     selectable?: TableSelectableConfig<R>;
+    loading?: boolean;
 };
 
 /** Sorting and "select all" above the stacked rows, because the header that has them is hidden there. */
 export function StackedControls<R extends Row, K extends string = string>(props: Readonly<StackedControlsProps<R, K>>) {
-    const { stacked, columns, rows, sortable, selectable } = props;
+    const { stacked, columns, rows, sortable, selectable, loading } = props;
     const { hideSortSelect, hideSelectAll, hideControls } = stacked;
 
     const hasSortableColumns = columns.some(column => column.sortableKey);
@@ -29,7 +30,9 @@ export function StackedControls<R extends Row, K extends string = string>(props:
 
     return (
         <div className={css.controls}>
-            {!hideSortSelect && sortable && hasSortableColumns && <SortSelect columns={columns} sortable={sortable} />}
+            {!hideSortSelect && sortable && hasSortableColumns && (
+                <SortSelect columns={columns} sortable={sortable} loading={loading} />
+            )}
 
             {!hideSelectAll && selectable && (
                 <SelectAllCheckbox

@@ -265,4 +265,15 @@ describe('Link', () => {
             expect(link).not.toHaveFocus();
         });
     });
+
+    it('only types the variants with a look', () => {
+        const unstyledLink = (
+            // @ts-expect-error: unstyled is only for the Button
+            <Link href="/" variant="unstyled">
+                Home
+            </Link>
+        );
+
+        expect(unstyledLink).toBeDefined();
+    });
 });

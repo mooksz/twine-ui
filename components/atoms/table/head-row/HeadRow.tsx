@@ -10,17 +10,23 @@ type HeadRowProps<R extends Row, K extends string> = {
     rows: R[];
     sortable?: TableSortConfig<K>;
     selectable?: TableSelectableConfig<R>;
+    loading?: boolean;
 };
 
 export function HeadRow<R extends Row, K extends string = string>(props: Readonly<HeadRowProps<R, K>>) {
-    const { columns, rows, sortable, selectable } = props;
+    const { columns, rows, sortable, selectable, loading } = props;
 
     return (
         <tr role="row">
             {selectable && <SelectAllCell rows={rows} selectable={selectable} />}
 
             {columns.map(column => (
-                <HeadCell key={column.alternativeKey ?? column.label} column={column} sortable={sortable} />
+                <HeadCell
+                    key={column.alternativeKey ?? column.label}
+                    column={column}
+                    sortable={sortable}
+                    loading={loading}
+                />
             ))}
         </tr>
     );

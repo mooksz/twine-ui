@@ -22,14 +22,16 @@ type OrderSortKey = 'number' | 'customer' | 'date' | 'total';
 type SortableOrdersProps = {
     initialSortKey: OrderSortKey | null;
     isSelectable?: boolean;
+    isSlow?: boolean;
     stacked?: TableProps<Order>['stacked'];
 };
 
 function SortableOrders(props: Readonly<SortableOrdersProps>) {
-    const { initialSortKey, isSelectable, stacked } = props;
+    const { initialSortKey, isSelectable, isSlow, stacked } = props;
     const [sortKey, setSortKey] = useState(initialSortKey);
     const [direction, setDirection] = useState<SortDirection | null>(initialSortKey && 'ascending');
     const [selectedItems, setSelectedItems] = useState([1]);
+    const [isLoading, setIsLoading] = useState(false);
 
     const sortedOrders = ORDERS.toSorted((orderA, orderB) => {
         if (!sortKey) return 0;
@@ -42,12 +44,18 @@ function SortableOrders(props: Readonly<SortableOrdersProps>) {
     function onSortOrders(change: { sortKey: OrderSortKey; direction: SortDirection }) {
         setSortKey(change.sortKey);
         setDirection(change.direction);
+
+        if (!isSlow) return;
+
+        setIsLoading(true);
+        setTimeout(() => setIsLoading(false), 2000);
     }
 
     return (
         <Table
             caption="Orders"
             stacked={stacked}
+            loading={isLoading}
             rowKey="id"
             rowName="Order"
             rows={sortedOrders}
@@ -152,6 +160,7 @@ const meta = {
         columns: { control: false },
         rows: { control: false },
         noDataRender: { control: false },
+        loadingRender: { control: false },
     },
 } satisfies Meta<typeof Table<Order>>;
 
@@ -174,6 +183,37 @@ export const EmptyWithCustomContent: Story = {
         rows: NO_ORDERS,
         noDataRender: <Button variant="secondary">Place your first order</Button>,
     },
+};
+
+export const Loading: Story = {
+    args: {
+        loading: true,
+    },
+    render: args => (
+        <>
+            <StoryExplanation>
+                While loading, one row with an animation takes the place of the rows. A screen reader gets a hidden
+                message instead. The animation stands still for visitors who prefer reduced motion.
+            </StoryExplanation>
+            <Table {...args} />
+        </>
+    ),
+};
+
+export const LoadingWithCustomContent: Story = {
+    args: {
+        loading: true,
+        loadingRender: 'Fetching your orders. This can take a few seconds.',
+    },
+    render: args => (
+        <>
+            <StoryExplanation>
+                loadingRender replaces the animation and its hidden message. The row is as tall as this content, so pass
+                something about as tall as the rows to keep the content below the table from jumping.
+            </StoryExplanation>
+            <Table {...args} />
+        </>
+    ),
 };
 
 export const VisibleCaption: Story = {
@@ -245,6 +285,20 @@ export const SortableWithoutActiveSort: Story = {
                 and no header shows an arrow. The first click on a header sorts by it, ascending.
             </StoryExplanation>
             <SortableOrders initialSortKey={null} />
+        </>
+    ),
+};
+
+export const SortableWithLoading: Story = {
+    render: () => (
+        <>
+            <StoryExplanation>
+                Click a header: the sort takes two seconds, as if the rows come from a server. Meanwhile the sort
+                buttons are dimmed and do nothing, so quick clicks don&apos;t start several requests. The clicked one
+                keeps its keyboard focus. This only works because the story turns loading on in onSort itself, before
+                the request would start.
+            </StoryExplanation>
+            <SortableOrders initialSortKey="number" isSlow />
         </>
     ),
 };

@@ -1,6 +1,9 @@
 import type { ReactNode } from 'react';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'link' | 'inline-link' | 'destructive';
+export type LinkVariant = 'primary' | 'secondary' | 'tertiary' | 'link' | 'inline-link' | 'destructive';
+
+/** `unstyled` keeps the button's behaviour without its look, for a place that styles it itself. */
+export type ButtonVariant = LinkVariant | 'unstyled';
 
 /** A button with text, optionally with an icon before or after it. */
 type TextButtonProps = {

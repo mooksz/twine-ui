@@ -22,6 +22,11 @@
         }
     }
 
+    .sort-button[data-disabled] {
+        color: var(--clr-disabled-foreground);
+        cursor: not-allowed;
+    }
+
     .sort-icon {
         flex-shrink: 0;
         width: 1rem;
@@ -35,7 +40,7 @@
     }
 
     .sort-icon.active,
-    .sort-button:hover .sort-icon,
+    .sort-button:hover:not([data-disabled]) .sort-icon,
     .sort-button:focus-visible .sort-icon {
         opacity: 1;
     }

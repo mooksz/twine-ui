@@ -1,13 +1,13 @@
+// Generated from SpanningRow.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
-import { EmptyRow } from './EmptyRow';
+import { SpanningRow } from './SpanningRow';
 
-describe('EmptyRow', () => {
+describe('SpanningRow', () => {
     it('shows its content in one cell spanning every column', () => {
         render(
             <table>
                 <tbody>
-                    <EmptyRow columnCount={3}>Nobody here yet.</EmptyRow>
+                    <SpanningRow columnCount={3}>Nobody here yet.</SpanningRow>
                 </tbody>
             </table>,
         );
@@ -21,7 +21,7 @@ describe('EmptyRow', () => {
         render(
             <table>
                 <tbody>
-                    <EmptyRow columnCount={3}>Nobody here yet.</EmptyRow>
+                    <SpanningRow columnCount={3}>Nobody here yet.</SpanningRow>
                 </tbody>
             </table>,
         );

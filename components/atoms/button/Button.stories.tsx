@@ -135,6 +135,27 @@ export const InlineLink: Story = {
     ),
 };
 
+export const Unstyled: Story = {
+    render: () => (
+        <>
+            <StoryExplanation>
+                This variant has the button&apos;s behaviour, like disabled and loading, but none of its look: no
+                padding, colors, border, font or focus ring. The place that uses it adds those itself, the focus ring
+                included, like the sort buttons in the Table&apos;s header.
+            </StoryExplanation>
+            <ExampleGroup>
+                <Button variant="unstyled">Sort</Button>
+                <Button variant="unstyled" disabled>
+                    Sort (disabled)
+                </Button>
+                <Button variant="unstyled" loading>
+                    Sort (loading)
+                </Button>
+            </ExampleGroup>
+        </>
+    ),
+};
+
 export const Loading: Story = {
     render: args => (
         <>

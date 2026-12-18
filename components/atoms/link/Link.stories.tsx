@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs';
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { ArrowRight, Globe, Phone, Trash2 } from 'lucide-react';
-import type { ButtonVariant } from '@/types/button';
 import { ExampleGroup } from '@/.storybook/components/example-group/ExampleGroup';
 import { InteractionStateExamples } from '@/.storybook/components/interaction-state-examples/InteractionStateExamples';
 import { LabeledExample } from '@/.storybook/components/labeled-example/LabeledExample';
@@ -30,7 +29,7 @@ export const Default: Story = {
 };
 
 type VariantStatesProps = {
-    variant: ButtonVariant;
+    variant: ComponentProps<typeof Link>['variant'];
     text: string;
     iconText: string;
     icon: ReactNode;

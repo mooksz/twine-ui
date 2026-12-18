@@ -1,4 +1,4 @@
-import type { BaseButtonProps } from '@/types/button';
+import type { BaseButtonProps, LinkVariant } from '@/types/button';
 import css from './Link.module.scss';
 import type { ComponentProps, ComponentType } from 'react';
 import NextLink from 'next/link';
@@ -14,6 +14,7 @@ import { dictionary } from '@/dictionary/dictionary';
 type LinkProps<T extends string> = Omit<ComponentProps<typeof NextLink>, 'href'> &
     BaseButtonProps & {
         href: Route<T>;
+        variant?: LinkVariant;
         nonNextLink?: boolean;
         disabled?: boolean;
     };

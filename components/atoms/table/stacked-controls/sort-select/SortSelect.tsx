@@ -11,10 +11,11 @@ const SORT_DIRECTIONS: SortDirection[] = ['ascending', 'descending'];
 type SortSelectProps<R extends Row, K extends string> = {
     columns: TableColumn<R, K>[];
     sortable: TableSortConfig<K>;
+    loading?: boolean;
 };
 
 export function SortSelect<R extends Row, K extends string = string>(props: Readonly<SortSelectProps<R, K>>) {
-    const { columns, sortable } = props;
+    const { columns, sortable, loading } = props;
     const { activeSortKey, activeSortDirection, onSort } = sortable;
 
     const options = columns.flatMap(({ label, sortableKey }) => {
@@ -48,6 +49,8 @@ export function SortSelect<R extends Row, K extends string = string>(props: Read
                     options={options}
                     value={activeOption?.value ?? null}
                     clearable={false}
+                    // Not disabled: that would drop the keyboard focus after choosing an option.
+                    readOnly={loading}
                     onValueChange={onValueChangeSortSelect}
                 />
             }

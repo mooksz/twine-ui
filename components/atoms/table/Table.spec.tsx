@@ -4,6 +4,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { dictionary } from '@/dictionary/dictionary';
 import { Table } from './Table';
 import css from './Table.module.scss';
+import type { TableColumn } from './types/table-column';
+import type { TableSortConfig } from './types/table-sort-config';
 
 type Person = { id: number; name: string; age: number };
 
@@ -649,5 +651,142 @@ describe('Table', () => {
         expect(sortSelect).toBeInTheDocument();
         expect(headerCheckbox).toBeInTheDocument();
         expect(selectAllCheckboxes).toHaveLength(1);
+    });
+
+    it('shows one loading row instead of the rows and is busy while loading', () => {
+        render(
+            <Table
+                caption="People"
+                loading
+                rowKey="id"
+                rows={PEOPLE}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const table = screen.getByRole('table');
+        const loadingCell = screen.getByRole('cell', { name: dictionary('table.loading') });
+        const janeRow = screen.queryByRole('row', { name: 'Jane Doe' });
+
+        expect(table).toHaveAttribute('aria-busy', 'true');
+        expect(loadingCell).toHaveAttribute('colspan', '1');
+        expect(janeRow).not.toBeInTheDocument();
+    });
+
+    it('is not busy and has no loading row without loading', () => {
+        render(
+            <Table
+                caption="People"
+                loading={false}
+                rowKey="id"
+                rows={PEOPLE}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const table = screen.getByRole('table');
+        const loadingMessage = screen.queryByText(dictionary('table.loading'));
+
+        expect(table).not.toHaveAttribute('aria-busy');
+        expect(loadingMessage).not.toBeInTheDocument();
+    });
+
+    it('replaces the animation and its message with loadingRender', () => {
+        render(
+            <Table
+                caption="People"
+                loading
+                loadingRender="Fetching people"
+                rowKey="id"
+                rows={PEOPLE}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const loadingCell = screen.getByRole('cell', { name: 'Fetching people' });
+        const loadingMessage = screen.queryByText(dictionary('table.loading'));
+
+        expect(loadingCell).toBeInTheDocument();
+        expect(loadingMessage).not.toBeInTheDocument();
+    });
+
+    it('shows the loading row, not noDataRender, while loading without rows', () => {
+        render(
+            <Table
+                caption="People"
+                loading
+                noDataRender="Nobody here yet"
+                rowKey="id"
+                rows={NOBODY}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const loadingMessage = screen.getByText(dictionary('table.loading'));
+        const emptyMessage = screen.queryByText('Nobody here yet');
+
+        expect(loadingMessage).toBeInTheDocument();
+        expect(emptyMessage).not.toBeInTheDocument();
+    });
+
+    it('turns sorting off while loading, keeps focus on the clicked header, and sorts again afterwards', async () => {
+        const user = userEvent.setup();
+        const onSort = vi.fn();
+        const columns: TableColumn<Person, 'name'>[] = [
+            { label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name },
+        ];
+        const sortable: TableSortConfig<'name'> = { activeSortKey: null, activeSortDirection: null, onSort };
+
+        const { rerender } = render(
+            <Table caption="People" rowKey="id" rows={PEOPLE} sortable={sortable} columns={columns} />,
+        );
+
+        const sortButton = screen.getByRole('button', { name: 'Name' });
+
+        await user.click(sortButton);
+
+        rerender(<Table caption="People" loading rowKey="id" rows={PEOPLE} sortable={sortable} columns={columns} />);
+
+        await user.click(sortButton);
+
+        expect(sortButton).toHaveFocus();
+        expect(sortButton).toHaveAttribute('aria-disabled', 'true');
+        expect(onSort).toHaveBeenCalledTimes(1);
+
+        rerender(<Table caption="People" rowKey="id" rows={PEOPLE} sortable={sortable} columns={columns} />);
+
+        await user.click(sortButton);
+
+        expect(sortButton).not.toHaveAttribute('aria-disabled', 'true');
+        expect(onSort).toHaveBeenCalledTimes(2);
+    });
+
+    it('turns the stacked "Sort by" Select and both "Select all" checkboxes off while loading', async () => {
+        const user = userEvent.setup();
+
+        render(
+            <Table
+                caption="People"
+                loading
+                stacked={{ stackBelow: 'tablet' }}
+                rowKey="id"
+                rows={PEOPLE}
+                sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort: vi.fn() }}
+                selectable={{ referenceField: 'id', selectedItems: [], onSelect: vi.fn(), onSelectAll: vi.fn() }}
+                columns={[{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const sortSelect = screen.getByRole('combobox');
+        const selectAllCheckboxes = screen.getAllByRole('checkbox');
+
+        await user.click(sortSelect);
+
+        const listbox = screen.queryByRole('listbox');
+
+        expect(listbox).not.toBeInTheDocument();
+        expect(sortSelect).toHaveFocus();
+        expect(selectAllCheckboxes).toHaveLength(2);
+        selectAllCheckboxes.forEach(checkbox => expect(checkbox).toHaveAttribute('data-disabled'));
     });
 });
