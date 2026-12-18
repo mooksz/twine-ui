@@ -16,6 +16,7 @@ const NOBODY: Person[] = [];
 describe('Table', () => {
     afterEach(() => {
         vi.restoreAllMocks();
+        vi.unstubAllEnvs();
     });
 
     it('renders a header per column and a cell per column in each row', () => {
@@ -258,6 +259,7 @@ describe('Table', () => {
     });
 
     it('logs an error when no column matches rowName', () => {
+        vi.stubEnv('NODE_ENV', 'development');
         const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
 
         render(
@@ -276,6 +278,7 @@ describe('Table', () => {
     });
 
     it('logs no error when a column matches rowName', () => {
+        vi.stubEnv('NODE_ENV', 'development');
         const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
 
         render(
