@@ -62,15 +62,17 @@ type SelectableOrdersProps = {
     disabledItems?: number[];
     disabled?: boolean;
     hasSelectAll?: boolean;
+    narrowLayout?: 'scroll' | 'stacked';
 };
 
 function SelectableOrders(props: Readonly<SelectableOrdersProps>) {
-    const { initialSelectedItems, disabledItems, disabled, hasSelectAll = true } = props;
+    const { initialSelectedItems, disabledItems, disabled, hasSelectAll = true, narrowLayout } = props;
     const [selectedItems, setSelectedItems] = useState(initialSelectedItems);
 
     return (
         <Table
             caption="Orders"
+            narrowLayout={narrowLayout}
             rowKey="id"
             rowName="Order"
             rows={ORDERS}
@@ -371,6 +373,28 @@ export const Stacked: Story = {
                 before it, because its column sets labelSrOnly. A screen reader still reads a table in both layouts.
             </StoryExplanation>
             <Table {...args} />
+        </>
+    ),
+};
+
+export const StackedSelectable: Story = {
+    globals: {
+        viewport: { value: 'phone', isRotated: false },
+    },
+    render: () => (
+        <>
+            <StoryExplanation>
+                On Phone and Phablet, each row starts with its checkbox, on a line of its own and without a label. A
+                screen reader hears it as &quot;Select&quot; plus the row&apos;s name, e.g. &quot;Select #1042&quot;.
+                Order #1043 is in disabledItems, so it can&apos;t be selected. The header is hidden here, so this story
+                leaves out onSelectAll.
+            </StoryExplanation>
+            <SelectableOrders
+                initialSelectedItems={[1]}
+                disabledItems={[2]}
+                hasSelectAll={false}
+                narrowLayout="stacked"
+            />
         </>
     ),
 };
