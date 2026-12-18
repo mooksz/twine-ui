@@ -22,24 +22,22 @@ export function SelectAllCell<R extends Row>(props: Readonly<SelectAllCellProps<
     // The rows that can be selected: "select all" only ticks and clears these.
     const enabledKeys = areAllDisabled ? [] : rowKeys.filter(rowKey => !disabledItems.includes(rowKey));
 
-    /*
-     * The rows that decide if "select all" shows a tick, a dash or nothing:
-     * the enabled rows, or all rows when every row is disabled.
-     */
-    const checkboxStateKeys = enabledKeys.length ? enabledKeys : rowKeys;
-    const areSomeSelected = checkboxStateKeys.some(key => selectedItems.includes(key));
-    const areAllSelected = areSomeSelected && checkboxStateKeys.every(key => selectedItems.includes(key));
+    const isSelected = (rowKey: (typeof rowKeys)[number]) => selectedItems.includes(rowKey);
+    const areAllRowsDisabled = !enabledKeys.length;
+
+    const areSomeSelected = rowKeys.some(isSelected);
+    const areAllSelected = areAllRowsDisabled ? rowKeys.every(isSelected) : enabledKeys.every(isSelected);
 
     return (
         <th scope="col" className={clsx(css.cell, className)} {...cellAttributes}>
             {onSelectAll ? (
                 <Checkbox
                     label={<span className="sr-only">{dictionary('table.selectAll')}</span>}
-                    checked={areAllSelected}
+                    checked={areSomeSelected && areAllSelected}
                     indeterminate={areSomeSelected && !areAllSelected}
-                    disabled={disabled || !enabledKeys.length}
+                    disabled={disabled || areAllRowsDisabled}
                     onCheckedChange={checked => {
-                        const changedKeys = enabledKeys.filter(key => selectedItems.includes(key) !== checked);
+                        const changedKeys = enabledKeys.filter(rowKey => isSelected(rowKey) !== checked);
                         const newSelectedItems = checked
                             ? [...selectedItems, ...changedKeys]
                             : selectedItems.filter(selectedItem => !changedKeys.includes(selectedItem));

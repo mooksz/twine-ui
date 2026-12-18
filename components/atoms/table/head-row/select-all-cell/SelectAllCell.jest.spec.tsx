@@ -80,6 +80,7 @@ describe('SelectAllCell', () => {
         { title: 'no row shown is ticked', selectedItems: [99], disabledItems: [], state: 'false' },
         { title: 'some rows are ticked', selectedItems: [1], disabledItems: [], state: 'mixed' },
         { title: 'every row is ticked', selectedItems: [1, 2, 3], disabledItems: [], state: 'true' },
+        { title: 'only a disabled row is ticked', selectedItems: [3], disabledItems: [3], state: 'mixed' },
         { title: 'every enabled row is ticked', selectedItems: [1, 2], disabledItems: [3], state: 'true' },
         {
             title: 'some rows are ticked and all are disabled',
