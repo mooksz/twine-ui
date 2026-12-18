@@ -7,7 +7,6 @@ type TableCellAttributes<R extends Row> = Omit<ComponentProps<'td'>, 'className'
 
 export type TableColumn<R extends Row> = {
     label: string;
-    /** Hides the label visually, keeping it for screen readers. */
     labelSrOnly?: boolean;
     width?: string;
     minWidth?: string;

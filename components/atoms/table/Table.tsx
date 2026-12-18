@@ -14,12 +14,9 @@ import type { Row, TableRowAttributes, TableRowState } from './types/row';
 export type TableProps<R extends Row> = {
     /** Names the table for screen readers. Visually hidden, unless `showCaption` is set. */
     caption: string;
-    /** Shows the caption below the table. */
     showCaption?: boolean;
-    /** Shown in place of the rows when there are none. Defaults to the dictionary's `table.noResults`. */
     noDataText?: string;
     tableAttributes?: ComponentProps<'table'>;
-    /** Attributes for the box around the table, which scrolls sideways when the table is too wide. */
     wrapperAttributes?: ComponentProps<'div'>;
     headAttributes?: ComponentProps<'thead'>;
     bodyAttributes?: ComponentProps<'tbody'>;
