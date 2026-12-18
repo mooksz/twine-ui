@@ -41,23 +41,18 @@ describe('SelectAllCheckbox', () => {
         expect(onSelectAll).toHaveBeenCalledWith({ selectedItems: [99, 1, 2], changedItems: [2], checked: true });
     });
 
-    it('has only a hidden text in the header without onSelectAll', () => {
-        render(
+    it('renders nothing without onSelectAll', () => {
+        const { container } = render(
             <SelectAllCheckbox
-                isInHeader
                 rows={PEOPLE}
                 selectable={{ referenceField: 'id', selectedItems: [], onSelect: vi.fn() }}
             />,
         );
 
-        const checkbox = screen.queryByRole('checkbox');
-        const hiddenText = screen.getByText(dictionary('table.select'));
-
-        expect(checkbox).not.toBeInTheDocument();
-        expect(hiddenText).toHaveClass('sr-only');
+        expect(container).toBeEmptyDOMElement();
     });
 
-    it('renders nothing outside the header when every row shown is disabled', () => {
+    it('renders nothing when every row shown is disabled', () => {
         const { container } = render(
             <SelectAllCheckbox
                 rows={PEOPLE}
@@ -91,7 +86,7 @@ describe('SelectAllCheckbox', () => {
 
         const headerCheckboxLabel = screen.getByRole('checkbox').closest('label');
 
-        expect(label).toHaveClass(css.label, 'sr-only');
+        expect(label).toHaveClass('sr-only');
         expect(headerCheckboxLabel).toHaveClass(css.checkbox);
     });
 });

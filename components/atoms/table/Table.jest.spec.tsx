@@ -642,7 +642,7 @@ describe('Table', () => {
         );
 
         const sortSelect = screen.getByRole('combobox');
-        const header = screen.getByRole('columnheader', { name: dictionary('table.selectAll') });
+        const header = screen.getByRole('columnheader', { name: dictionary('table.select') });
         const headerCheckbox = within(header).getByRole('checkbox');
         const selectAllCheckboxes = screen.getAllByRole('checkbox', { name: dictionary('table.selectAll') });
 
