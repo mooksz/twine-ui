@@ -426,38 +426,41 @@ describe('Table', () => {
         expect(emptyCell).toHaveAttribute('colspan', '2');
     });
 
-    it.each([undefined, 'tablet'] as const)('gives every element its explicit role with stackBelow %s', stackBelow => {
-        render(
-            <Table
-                caption="People"
-                stackBelow={stackBelow}
-                rowKey="id"
-                rowName="Name"
-                rows={PEOPLE}
-                selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn() }}
-                columns={[
-                    { label: 'Name', cellRenderer: ({ row }) => row.name },
-                    { label: 'Age', cellRenderer: ({ row }) => row.age },
-                ]}
-            />,
-        );
+    it.each([undefined, { stackBelow: 'tablet' }] as const)(
+        'gives every element its explicit role with stacked %o',
+        stacked => {
+            render(
+                <Table
+                    caption="People"
+                    stacked={stacked}
+                    rowKey="id"
+                    rowName="Name"
+                    rows={PEOPLE}
+                    selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn() }}
+                    columns={[
+                        { label: 'Name', cellRenderer: ({ row }) => row.name },
+                        { label: 'Age', cellRenderer: ({ row }) => row.age },
+                    ]}
+                />,
+            );
 
-        const table = screen.getByRole('table');
-        const rowGroups = screen.getAllByRole('rowgroup');
-        const rows = screen.getAllByRole('row');
-        const columnHeaders = screen.getAllByRole('columnheader');
-        const rowHeaders = screen.getAllByRole('rowheader');
-        const cells = screen.getAllByRole('cell');
+            const table = screen.getByRole('table');
+            const rowGroups = screen.getAllByRole('rowgroup');
+            const rows = screen.getAllByRole('row');
+            const columnHeaders = screen.getAllByRole('columnheader');
+            const rowHeaders = screen.getAllByRole('rowheader');
+            const cells = screen.getAllByRole('cell');
 
-        expect(table).toHaveAttribute('role', 'table');
-        rowGroups.forEach(rowGroup => expect(rowGroup).toHaveAttribute('role', 'rowgroup'));
-        rows.forEach(row => expect(row).toHaveAttribute('role', 'row'));
-        columnHeaders.forEach(columnHeader => expect(columnHeader).toHaveAttribute('role', 'columnheader'));
-        rowHeaders.forEach(rowHeader => expect(rowHeader).toHaveAttribute('role', 'rowheader'));
-        cells.forEach(cell => expect(cell).toHaveAttribute('role', 'cell'));
-    });
+            expect(table).toHaveAttribute('role', 'table');
+            rowGroups.forEach(rowGroup => expect(rowGroup).toHaveAttribute('role', 'rowgroup'));
+            rows.forEach(row => expect(row).toHaveAttribute('role', 'row'));
+            columnHeaders.forEach(columnHeader => expect(columnHeader).toHaveAttribute('role', 'columnheader'));
+            rowHeaders.forEach(rowHeader => expect(rowHeader).toHaveAttribute('role', 'rowheader'));
+            cells.forEach(cell => expect(cell).toHaveAttribute('role', 'cell'));
+        },
+    );
 
-    it('never stacks without stackBelow', () => {
+    it('never stacks without stacked', () => {
         render(
             <Table
                 caption="People"
@@ -476,7 +479,7 @@ describe('Table', () => {
         render(
             <Table
                 caption="People"
-                stackBelow={stackBelow}
+                stacked={{ stackBelow }}
                 rowKey="id"
                 rows={PEOPLE}
                 columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
@@ -502,5 +505,149 @@ describe('Table', () => {
         const [head] = screen.getAllByRole('rowgroup');
 
         expect(head).toHaveClass(css.head, 'extra-head');
+    });
+
+    it('sorts by the option chosen in the stacked "Sort by" Select, which shows the active sort', async () => {
+        const user = userEvent.setup();
+        const onSort = jest.fn();
+
+        render(
+            <Table
+                caption="People"
+                stacked={{ stackBelow: 'tablet' }}
+                rowKey="id"
+                rows={PEOPLE}
+                sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort }}
+                columns={[
+                    { label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name },
+                    { label: 'Age', sortableKey: 'age', cellRenderer: ({ row }) => row.age },
+                ]}
+            />,
+        );
+
+        const sortSelect = screen.getByRole('combobox', { name: dictionary('table.sortBy') });
+
+        expect(sortSelect).toHaveTextContent('Name (ascending)');
+
+        await user.click(sortSelect);
+
+        const ageDescendingOption = await screen.findByRole('option', { name: 'Age (descending)' });
+
+        await user.click(ageDescendingOption);
+
+        expect(onSort).toHaveBeenCalledWith({ sortKey: 'age', direction: 'descending' });
+    });
+
+    it('selects every row with the stacked "Select all" checkbox', async () => {
+        const user = userEvent.setup();
+        const onSelectAll = jest.fn();
+
+        render(
+            <Table
+                caption="People"
+                stacked={{ stackBelow: 'tablet' }}
+                rowKey="id"
+                rows={PEOPLE}
+                selectable={{ referenceField: 'id', selectedItems: [1], onSelect: jest.fn(), onSelectAll }}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const [stackedCheckbox, headerCheckbox] = screen.getAllByRole('checkbox', {
+            name: dictionary('table.selectAll'),
+        });
+
+        expect(stackedCheckbox).toBePartiallyChecked();
+        expect(headerCheckbox).toBePartiallyChecked();
+
+        await user.click(stackedCheckbox);
+
+        expect(onSelectAll).toHaveBeenCalledWith({ selectedItems: [1, 2], changedItems: [2], checked: true });
+    });
+
+    it('has no "Sort by" Select and one "Select all" checkbox without stacked', () => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort: jest.fn() }}
+                selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn(), onSelectAll: jest.fn() }}
+                columns={[{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const sortSelect = screen.queryByRole('combobox');
+        const selectAllCheckboxes = screen.getAllByRole('checkbox', { name: dictionary('table.selectAll') });
+
+        expect(sortSelect).not.toBeInTheDocument();
+        expect(selectAllCheckboxes).toHaveLength(1);
+    });
+
+    it('only leaves out the stacked "Sort by" Select with hideSortSelect', () => {
+        render(
+            <Table
+                caption="People"
+                stacked={{ stackBelow: 'tablet', hideSortSelect: true }}
+                rowKey="id"
+                rows={PEOPLE}
+                sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort: jest.fn() }}
+                selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn(), onSelectAll: jest.fn() }}
+                columns={[{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const sortSelect = screen.queryByRole('combobox');
+        const sortButton = screen.getByRole('button', { name: 'Name' });
+        const selectAllCheckboxes = screen.getAllByRole('checkbox', { name: dictionary('table.selectAll') });
+
+        expect(sortSelect).not.toBeInTheDocument();
+        expect(sortButton).toBeInTheDocument();
+        expect(selectAllCheckboxes).toHaveLength(2);
+    });
+
+    it('leaves out every stacked control with hideControls', () => {
+        render(
+            <Table
+                caption="People"
+                stacked={{ stackBelow: 'tablet', hideControls: true }}
+                rowKey="id"
+                rows={PEOPLE}
+                sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort: jest.fn() }}
+                selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn(), onSelectAll: jest.fn() }}
+                columns={[{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const sortSelect = screen.queryByRole('combobox');
+        const sortButton = screen.getByRole('button', { name: 'Name' });
+        const selectAllCheckboxes = screen.getAllByRole('checkbox', { name: dictionary('table.selectAll') });
+
+        expect(sortSelect).not.toBeInTheDocument();
+        expect(sortButton).toBeInTheDocument();
+        expect(selectAllCheckboxes).toHaveLength(1);
+    });
+
+    it('only leaves out the stacked "Select all" checkbox with hideSelectAll', () => {
+        render(
+            <Table
+                caption="People"
+                stacked={{ stackBelow: 'tablet', hideSelectAll: true }}
+                rowKey="id"
+                rows={PEOPLE}
+                sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort: jest.fn() }}
+                selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn(), onSelectAll: jest.fn() }}
+                columns={[{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const sortSelect = screen.getByRole('combobox');
+        const header = screen.getByRole('columnheader', { name: dictionary('table.selectAll') });
+        const headerCheckbox = within(header).getByRole('checkbox');
+        const selectAllCheckboxes = screen.getAllByRole('checkbox', { name: dictionary('table.selectAll') });
+
+        expect(sortSelect).toBeInTheDocument();
+        expect(headerCheckbox).toBeInTheDocument();
+        expect(selectAllCheckboxes).toHaveLength(1);
     });
 });

@@ -1,0 +1,13 @@
+export type TableStackedConfig = {
+    /**
+     * Below this breakpoint, a row's cells are stacked, each with its column's label before the value.
+     * The header is hidden then, so a "Sort by" Select and a "Select all" checkbox show above the rows.
+     */
+    stackBelow: 'phablet' | 'tablet' | 'laptop' | 'desktop';
+    /** Leaves out the "Sort by" Select. The rows can't be sorted while stacked then. */
+    hideSortSelect?: boolean;
+    /** Leaves out the "Select all" checkbox above the rows. The header keeps its own. */
+    hideSelectAll?: boolean;
+    /** Leaves out everything above the rows. */
+    hideControls?: boolean;
+};

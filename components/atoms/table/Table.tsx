@@ -6,10 +6,12 @@ import { BodyRow } from './body-row/BodyRow';
 import { ColGroup } from './col-group/ColGroup';
 import { EmptyRow } from './empty-row/EmptyRow';
 import { HeadRow } from './head-row/HeadRow';
+import { StackedControls } from './stacked-controls/StackedControls';
 import css from './Table.module.scss';
 import type { TableColumn } from './types/table-column';
 import type { TableSelectableConfig } from './types/table-selectable-config';
 import type { TableSortConfig } from './types/table-sort-config';
+import type { TableStackedConfig } from './types/table-stacked-config';
 import type { StringOrNumberPropertyValues } from '@/types/property-values';
 import type { Row, TableRowAttributes, TableRowState } from './types/row';
 
@@ -18,10 +20,10 @@ export type TableProps<R extends Row, K extends string = string> = {
     caption: string;
     showCaption?: boolean;
     /**
-     * Below this breakpoint, a row's cells are stacked, each with its column's label before the value.
+     * Stacks a row's cells below each other on a narrow screen.
      * Without it, the table never stacks: it scrolls sideways when its columns don't fit.
      */
-    stackBelow?: 'phablet' | 'tablet' | 'laptop' | 'desktop';
+    stacked?: TableStackedConfig;
     noDataRender?: ReactNode;
     tableAttributes?: ComponentProps<'table'>;
     wrapperAttributes?: ComponentProps<'div'>;
@@ -51,7 +53,7 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
     const {
         caption,
         showCaption,
-        stackBelow,
+        stacked,
         noDataRender = dictionary('table.noResults'),
         sortable,
         selectable,
@@ -80,10 +82,20 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
 
     return (
         <div
-            data-stack-below={stackBelow}
+            data-stack-below={stacked?.stackBelow}
             className={clsx(css.wrapper, wrapperClassName)}
             {...wrapperElementAttributes}
         >
+            {stacked && (
+                <StackedControls
+                    stacked={stacked}
+                    columns={columns}
+                    rows={rows}
+                    sortable={sortable}
+                    selectable={selectable}
+                />
+            )}
+
             <table role="table" className={clsx(css.table, tableClassName)} {...tableElementAttributes}>
                 <caption className={clsx(!showCaption && 'sr-only')}>{caption}</caption>
 

@@ -19,7 +19,7 @@ export function HeadCell<R extends Row, K extends string = string>(props: Readon
         sortableKey && sortable?.activeSortKey === sortableKey ? sortable.activeSortDirection : null;
     const nextDirection = activeDirection === 'ascending' ? 'descending' : 'ascending';
 
-    const labelText = <span className={clsx(labelSrOnly && 'sr-only')}>{label}</span>;
+    const labelText = <span className={clsx(css.label, labelSrOnly && 'sr-only')}>{label}</span>;
 
     return (
         <th

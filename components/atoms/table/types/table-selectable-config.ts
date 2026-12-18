@@ -18,7 +18,7 @@ type TableSelectableFieldConfig<R extends Row, F extends StringOrNumberPropertyV
     selectedItems: R[F][];
     onSelect: (change: { selectedItems: R[F][]; changedItem: R[F]; checked: boolean }) => void;
     /**
-     * Shows the "select all" checkbox in the header, unless none of the rows shown can be selected.
+     * Shows the "select all" checkbox in the header and above stacked rows, unless none of the rows shown can be selected.
      * `changedItems` are the rows it just ticked or cleared, without disabled rows.
      */
     onSelectAll?: (change: { selectedItems: R[F][]; changedItems: R[F][]; checked: boolean }) => void;
@@ -27,6 +27,7 @@ type TableSelectableFieldConfig<R extends Row, F extends StringOrNumberPropertyV
     /** Disables every checkbox without changing what it shows, e.g. while the page saves. */
     disabled?: boolean;
     rowCheckboxAttributes?: TableRowCheckboxAttributes | ((state: TableRowState<R>) => TableRowCheckboxAttributes);
+    /** Also go to the "select all" checkbox above stacked rows, except `id`, `name` and the refs. */
     checkAllCheckboxAttributes?: TableCheckboxAttributes;
     checkAllCellAttributes?: ComponentProps<'th'>;
     cellAttributes?: TableCellAttributes<R> | ((state: TableRowState<R>) => TableCellAttributes<R>);

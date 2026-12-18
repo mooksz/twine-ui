@@ -174,7 +174,11 @@ describe('SelectAllCell', () => {
                                 selectedItems: [],
                                 onSelect: vi.fn(),
                                 onSelectAll: vi.fn(),
-                                checkAllCheckboxAttributes: { 'aria-describedby': 'people-help', disabled: true },
+                                checkAllCheckboxAttributes: {
+                                    'aria-describedby': 'people-help',
+                                    className: 'extra',
+                                    disabled: true,
+                                },
                             }}
                         />
                     </tr>
@@ -184,6 +188,9 @@ describe('SelectAllCell', () => {
 
         const checkbox = screen.getByRole('checkbox');
 
+        const label = checkbox.closest('label');
+
+        expect(label).toHaveClass('extra');
         expect(checkbox).toHaveAttribute('aria-describedby', 'people-help');
         expect(checkbox).toHaveAttribute('data-disabled');
     });
