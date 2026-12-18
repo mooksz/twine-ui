@@ -25,7 +25,12 @@ export function SelectAllCell<R extends Row>(props: Readonly<SelectAllCellProps<
     const hasRows = rows.length > 0;
     const areAllRowsDisabled = selectableRowKeys.length === 0;
 
+    /*
+     * We base this on all rows, even the disabled ones: if only a disabled row is selected,
+     * some rows are still selected.
+     */
     const areSomeSelected = rowKeys.some(isSelected);
+
     /*
      * If all rows are disabled, we base the state on which rows are selected, even though they
      * are disabled. Otherwise, we base it on the rows that are selectable.
