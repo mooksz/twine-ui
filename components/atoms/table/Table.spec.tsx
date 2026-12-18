@@ -801,14 +801,19 @@ describe('Table', () => {
                 error
                 rowKey="id"
                 rows={PEOPLE}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[
+                    { label: 'Name', cellRenderer: ({ row }) => row.name },
+                    { label: 'Age', cellRenderer: ({ row }) => row.age },
+                ]}
             />,
         );
 
         const alert = screen.getByRole('alert');
-        const janeRow = screen.queryByRole('row', { name: 'Jane Doe' });
+        const errorCell = screen.getByRole('cell');
+        const janeRow = screen.queryByRole('row', { name: 'Jane Doe 34' });
 
         expect(alert).toHaveTextContent(dictionary('table.error'));
+        expect(errorCell).toHaveAttribute('colspan', '2');
         expect(janeRow).not.toBeInTheDocument();
     });
 

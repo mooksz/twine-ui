@@ -5,6 +5,7 @@ import { ForcedStateWrapper } from '@/.storybook/components/forced-state-wrapper
 import { StoryExplanation } from '@/.storybook/components/story-explanation/StoryExplanation';
 import type { SortDirection } from '@/types/sort-direction';
 import { Button } from '../button/Button';
+import { Text } from '../text/Text';
 import { Table, type TableProps } from './Table';
 
 type Order = { id: number; number: string; customer: string; date: string; status: string; total: string };
@@ -142,6 +143,43 @@ function SavingOrders() {
     );
 }
 
+function FailedOrders() {
+    const [hasFailed, setHasFailed] = useState(true);
+    const [isLoading, setIsLoading] = useState(false);
+
+    function onClickRetryButton() {
+        setIsLoading(true);
+        setTimeout(() => {
+            setIsLoading(false);
+            setHasFailed(false);
+        }, 2000);
+    }
+
+    return (
+        <Table
+            caption="Orders"
+            loading={isLoading}
+            error={hasFailed}
+            errorRender={
+                <>
+                    <Text role="alert">Your orders could not be loaded.</Text>
+                    <Button variant="link" onClick={onClickRetryButton}>
+                        Try again
+                    </Button>
+                </>
+            }
+            rowKey="id"
+            rowName="Order"
+            rows={ORDERS}
+            columns={[
+                { label: 'Order', cellRenderer: ({ row }) => row.number },
+                { label: 'Customer', cellRenderer: ({ row }) => row.customer },
+                { label: 'Total', cellRenderer: ({ row }) => row.total },
+            ]}
+        />
+    );
+}
+
 const meta = {
     title: 'Atoms/Table',
     component: Table<Order>,
@@ -235,10 +273,15 @@ export const WithError: Story = {
 };
 
 export const ErrorWithCustomContent: Story = {
-    args: {
-        error: true,
-        errorRender: <Button variant="secondary">Try again</Button>,
-    },
+    render: () => (
+        <>
+            <StoryExplanation>
+                errorRender replaces the default message. Click Try again: the story turns loading on, which wins over
+                the error, and shows the orders after two seconds.
+            </StoryExplanation>
+            <FailedOrders />
+        </>
+    ),
 };
 
 export const VisibleCaption: Story = {

@@ -34,9 +34,9 @@ export type TableProps<R extends Row, K extends string = string> = {
     loading?: boolean;
     /** Shown while `loading`, a loading animation by default. The row is as tall as this content. */
     loadingRender?: ReactNode;
-    /** Shows `errorRender` instead of the rows, and turns "select all" off. While `loading`, that shows instead. */
+    /** Shows `errorRender` instead of the rows, and turns "select all" off. `loading` wins when both are set. */
     error?: boolean;
-    /** Shown with `error`, an error message by default. */
+    /** Shown with `error`, an error message by default. Give your own `role="alert"` to have it read out. */
     errorRender?: ReactNode;
     tableAttributes?: ComponentProps<'table'>;
     wrapperAttributes?: ComponentProps<'div'>;
