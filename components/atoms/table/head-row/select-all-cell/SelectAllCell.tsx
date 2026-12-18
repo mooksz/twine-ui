@@ -15,14 +15,15 @@ export function SelectAllCell<R extends Row>(props: Readonly<SelectAllCellProps<
     const { rows, selectable } = props;
     const { className, ...cellAttributes } = selectable.checkAllCellAttributes ?? {};
     const selectAllProps = getSelectAllProps({ rows, selectable });
+    const { className: checkboxClassName, ...checkboxProps } = selectAllProps ?? {};
 
     return (
         <th role="columnheader" scope="col" className={clsx(css.cell, className)} {...cellAttributes}>
             {selectAllProps ? (
                 <Checkbox
                     label={<span className={clsx(css.label, 'sr-only')}>{dictionary('table.selectAll')}</span>}
-                    {...selectAllProps}
-                    className={clsx(css.checkbox, selectAllProps.className)}
+                    className={clsx(css.checkbox, checkboxClassName)}
+                    {...checkboxProps}
                 />
             ) : (
                 <span className="sr-only">{dictionary('table.select')}</span>

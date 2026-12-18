@@ -27,7 +27,7 @@ type TableSelectableFieldConfig<R extends Row, F extends StringOrNumberPropertyV
     /** Disables every checkbox without changing what it shows, e.g. while the page saves. */
     disabled?: boolean;
     rowCheckboxAttributes?: TableRowCheckboxAttributes | ((state: TableRowState<R>) => TableRowCheckboxAttributes);
-    /** Also go to the "select all" checkbox above stacked rows, except `id`, `name` and `ref`. */
+    /** Also go to the "select all" checkbox above stacked rows, except `id`, `name` and the refs. */
     checkAllCheckboxAttributes?: TableCheckboxAttributes;
     checkAllCellAttributes?: ComponentProps<'th'>;
     cellAttributes?: TableCellAttributes<R> | ((state: TableRowState<R>) => TableCellAttributes<R>);

@@ -23,7 +23,7 @@ export function StackedControls<R extends Row, K extends string = string>(props:
     const selectAllProps = selectable ? getSelectAllProps({ rows, selectable }) : null;
 
     // The header's checkbox already has these, and they can't be on two elements.
-    const { id, name, ref, ...checkboxProps } = selectAllProps ?? {};
+    const { id, name, ref, inputRef, actionsRef, ...checkboxProps } = selectAllProps ?? {};
 
     const sortSelect = sortable && hasSortableColumns && <SortSelect columns={columns} sortable={sortable} />;
     const selectAllCheckbox = selectAllProps && <Checkbox label={dictionary('table.selectAll')} {...checkboxProps} />;
