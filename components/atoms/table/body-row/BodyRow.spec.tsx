@@ -205,4 +205,30 @@ describe('BodyRow', () => {
         expect(row).toBeInTheDocument();
         expect(nameHeader).toHaveAttribute('id', 'name-1');
     });
+
+    it("is named by its cell when the column's cellAttributes give an undefined id", () => {
+        render(
+            <table>
+                <tbody>
+                    <BodyRow
+                        row={JANE}
+                        rowIndex={0}
+                        rowName="Name"
+                        columns={[
+                            {
+                                label: 'Name',
+                                cellAttributes: { id: undefined },
+                                cellRenderer: ({ row }) => row.name,
+                            },
+                            { label: 'Age', cellRenderer: ({ row }) => row.age },
+                        ]}
+                    />
+                </tbody>
+            </table>,
+        );
+
+        const row = screen.getByRole('row', { name: 'Jane Doe' });
+
+        expect(row).toBeInTheDocument();
+    });
 });

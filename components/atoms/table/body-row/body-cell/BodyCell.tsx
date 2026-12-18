@@ -15,14 +15,17 @@ type BodyCellProps<R extends Row> = {
 export function BodyCell<R extends Row>(props: Readonly<BodyCellProps<R>>) {
     const { id, row, rowIndex, column, isRowHeader } = props;
     const { cellRenderer, cellAttributes } = column;
-    const { className, ...attributes } =
-        (typeof cellAttributes === 'function' ? cellAttributes({ row, rowIndex }) : cellAttributes) ?? {};
+    const {
+        id: cellId,
+        className,
+        ...attributes
+    } = (typeof cellAttributes === 'function' ? cellAttributes({ row, rowIndex }) : cellAttributes) ?? {};
 
     const Cell = isRowHeader ? 'th' : 'td';
 
     return (
         <Cell
-            id={id}
+            id={id ?? cellId}
             scope={isRowHeader ? 'row' : undefined}
             className={clsx(css.cell, resolveStateClassName({ className, state: { row, rowIndex } }))}
             {...attributes}
