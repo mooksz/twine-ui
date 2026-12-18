@@ -36,6 +36,7 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
         return { id, key: column.alternativeKey ?? column.label, column };
     });
 
+    // With a rowName, only that column's cell names the row. Otherwise all cells do, except omitFromRowName ones.
     const namingCells = cells.filter(({ key, column }) => (rowName ? key === rowName : !column.omitFromRowName));
     const cellNameIds = namingCells.map(({ id }) => id).join(' ');
 
