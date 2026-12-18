@@ -295,9 +295,8 @@ export const SelectableWithAllRowsDisabled: Story = {
     render: () => (
         <>
             <StoryExplanation>
-                Every order is in disabledItems, so none can be selected or deselected. The header&apos;s checkbox only
-                looks at enabled orders, and there are none. That&apos;s why it&apos;s empty and greyed out, even though
-                order #1042 is selected.
+                Every order is in disabledItems, so none can be selected or deselected. The header has no checkbox,
+                because there&apos;s nothing for it to select. Order #1042 was already selected and stays that way.
             </StoryExplanation>
             <SelectableOrders initialSelectedItems={[1]} disabledItems={[1, 2, 3]} />
         </>

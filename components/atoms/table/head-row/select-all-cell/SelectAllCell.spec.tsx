@@ -82,12 +82,6 @@ describe('SelectAllCell', () => {
         { title: 'every row is ticked', selectedItems: [1, 2, 3], disabledItems: [], state: 'true' },
         { title: 'only a disabled row is ticked', selectedItems: [3], disabledItems: [3], state: 'false' },
         { title: 'every enabled row is ticked', selectedItems: [1, 2], disabledItems: [3], state: 'true' },
-        {
-            title: 'every row is ticked but disabled',
-            selectedItems: [1, 2, 3],
-            disabledItems: [1, 2, 3],
-            state: 'false',
-        },
     ])('has aria-checked $state when $title', ({ selectedItems, disabledItems, state }) => {
         render(
             <table>
@@ -143,7 +137,7 @@ describe('SelectAllCell', () => {
     it.each([
         { title: 'every row shown is disabled', rows: PEOPLE, disabledItems: [1, 2, 3] },
         { title: 'there are no rows', rows: NOBODY, disabledItems: [] },
-    ])('is disabled and unticked when $title', ({ rows, disabledItems }) => {
+    ])('has no checkbox when $title', ({ rows, disabledItems }) => {
         render(
             <table>
                 <thead>
@@ -163,10 +157,9 @@ describe('SelectAllCell', () => {
             </table>,
         );
 
-        const checkbox = screen.getByRole('checkbox');
+        const checkbox = screen.queryByRole('checkbox');
 
-        expect(checkbox).toHaveAttribute('data-disabled');
-        expect(checkbox).not.toBeChecked();
+        expect(checkbox).not.toBeInTheDocument();
     });
 
     it('passes checkAllCheckboxAttributes on, also to disable only this checkbox', () => {

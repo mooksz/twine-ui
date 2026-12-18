@@ -18,8 +18,8 @@ type TableSelectableFieldConfig<R extends Row, F extends keyof R> = {
     selectedItems: R[F][] | (() => R[F][]);
     onSelect: (change: { selectedItems: R[F][]; changedItem: R[F]; checked: boolean }) => void;
     /**
-     * Shows the "select all" checkbox in the header. `changedItems` are the rows it just ticked or
-     * cleared, without disabled rows.
+     * Shows the "select all" checkbox in the header, unless none of the rows shown can be selected.
+     * `changedItems` are the rows it just ticked or cleared, without disabled rows.
      */
     onSelectAll?: (change: { selectedItems: R[F][]; changedItems: R[F][]; checked: boolean }) => void;
     /** The rows that can't be selected. "Select all" skips them. */

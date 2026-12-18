@@ -28,12 +28,12 @@ export function SelectAllCell<R extends Row>(props: Readonly<SelectAllCellProps<
 
     return (
         <th scope="col" className={clsx(css.cell, className)} {...cellAttributes}>
-            {onSelectAll ? (
+            {onSelectAll && hasSelectableRows ? (
                 <Checkbox
                     label={<span className="sr-only">{dictionary('table.selectAll')}</span>}
-                    checked={hasSelectableRows && areAllSelected}
+                    checked={areAllSelected}
                     indeterminate={areSomeSelected && !areAllSelected}
-                    disabled={disabled || isCheckboxDisabled || !hasSelectableRows}
+                    disabled={disabled || isCheckboxDisabled}
                     onCheckedChange={checked => {
                         const changedKeys = selectableRowKeys.filter(rowKey => isSelected(rowKey) !== checked);
                         const newSelectedItems = checked
