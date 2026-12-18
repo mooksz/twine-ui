@@ -12,7 +12,7 @@ type TableCheckboxAttributes = Omit<
 /** Without `disabled` and `readOnly`: "select all" only skips rows in `disabledItems`. */
 type TableRowCheckboxAttributes = Omit<TableCheckboxAttributes, 'disabled' | 'readOnly'>;
 
-type TableSelectableFieldConfig<R extends Row, F extends keyof R> = {
+type TableSelectableFieldConfig<R extends Row, F extends StringOrNumberPropertyValues<R>> = {
     /** The row field whose value identifies a row in `selectedItems` and `disabledItems`. */
     referenceField: F;
     selectedItems: R[F][] | (() => R[F][]);
