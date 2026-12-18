@@ -1,17 +1,18 @@
+import type { ReactNode } from 'react';
 import css from './EmptyRow.module.scss';
 
 type EmptyRowProps = {
     columnCount: number;
-    text: string;
+    children: ReactNode;
 };
 
 export function EmptyRow(props: Readonly<EmptyRowProps>) {
-    const { columnCount, text } = props;
+    const { columnCount, children } = props;
 
     return (
         <tr>
             <td colSpan={columnCount} className={css.cell}>
-                {text}
+                {children}
             </td>
         </tr>
     );

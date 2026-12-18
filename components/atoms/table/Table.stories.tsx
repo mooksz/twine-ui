@@ -1,5 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/nextjs';
+import { useState } from 'react';
+import { ExampleGroup } from '@/.storybook/components/example-group/ExampleGroup';
+import { ForcedStateWrapper } from '@/.storybook/components/forced-state-wrapper/ForcedStateWrapper';
 import { StoryExplanation } from '@/.storybook/components/story-explanation/StoryExplanation';
+import type { SortDirection } from '@/types/sort-direction';
 import { Button } from '../button/Button';
 import { Table } from './Table';
 
@@ -12,6 +16,46 @@ const ORDERS: Order[] = [
 ];
 
 const NO_ORDERS: Order[] = [];
+
+type OrderSortKey = 'number' | 'customer' | 'date' | 'total';
+
+type SortableOrdersProps = { initialSortKey: OrderSortKey | null };
+
+function SortableOrders(props: Readonly<SortableOrdersProps>) {
+    const { initialSortKey } = props;
+    const [sortKey, setSortKey] = useState(initialSortKey);
+    const [direction, setDirection] = useState<SortDirection | null>(initialSortKey && 'ascending');
+
+    const sortedOrders = ORDERS.toSorted((orderA, orderB) => {
+        if (!sortKey) return 0;
+
+        const order = orderA[sortKey].localeCompare(orderB[sortKey], 'en', { numeric: true });
+
+        return direction === 'descending' ? -order : order;
+    });
+
+    function onSortOrders(newSortKey: OrderSortKey, newDirection: SortDirection) {
+        setSortKey(newSortKey);
+        setDirection(newDirection);
+    }
+
+    return (
+        <Table
+            caption="Orders"
+            rowKey="id"
+            rowName="Order"
+            rows={sortedOrders}
+            sortable={{ activeSortKey: sortKey, activeSortDirection: direction, onSort: onSortOrders }}
+            columns={[
+                { label: 'Order', sortableKey: 'number', cellRenderer: ({ row }) => row.number },
+                { label: 'Customer', sortableKey: 'customer', cellRenderer: ({ row }) => row.customer },
+                { label: 'Date', sortableKey: 'date', cellRenderer: ({ row }) => row.date },
+                { label: 'Status', cellRenderer: ({ row }) => row.status },
+                { label: 'Total', sortableKey: 'total', cellRenderer: ({ row }) => row.total },
+            ]}
+        />
+    );
+}
 
 const meta = {
     title: 'Atoms/Table',
@@ -31,6 +75,7 @@ const meta = {
     argTypes: {
         columns: { control: false },
         rows: { control: false },
+        noDataRender: { control: false },
     },
 } satisfies Meta<typeof Table<Order>>;
 
@@ -45,6 +90,13 @@ export const Default: Story = {
 export const Empty: Story = {
     args: {
         rows: NO_ORDERS,
+    },
+};
+
+export const EmptyWithCustomContent: Story = {
+    args: {
+        rows: NO_ORDERS,
+        noDataRender: <Button variant="secondary">Place your first order</Button>,
     },
 };
 
@@ -89,6 +141,56 @@ export const ColumnOmittedFromRowName: Story = {
                 without &quot;Edit&quot;.
             </StoryExplanation>
             <Table {...args} />
+        </>
+    ),
+};
+
+export const Sortable: Story = {
+    render: () => (
+        <>
+            <StoryExplanation>
+                Click a header to sort by it, and click it again to reverse the order. The table only reports the click
+                through onSort; this story sorts the rows. The active column always shows its arrow, the others show an
+                icon on hover or keyboard focus, and always on a touch screen. Status has no sortableKey, so its header
+                is plain text.
+            </StoryExplanation>
+            <SortableOrders initialSortKey="number" />
+        </>
+    ),
+};
+
+export const SortableWithoutActiveSort: Story = {
+    render: () => (
+        <>
+            <StoryExplanation>
+                The rows start in an order that isn&apos;t a column, so activeSortKey and activeSortDirection are null
+                and no header shows an arrow. The first click on a header sorts by it, ascending.
+            </StoryExplanation>
+            <SortableOrders initialSortKey={null} />
+        </>
+    ),
+};
+
+export const SortableStates: Story = {
+    parameters: {
+        pseudo: {
+            hover: '[data-state="hover"] button',
+            focusVisible: '[data-state="focus"] button',
+        },
+    },
+    render: () => (
+        <>
+            <StoryExplanation>
+                Every sortable header in a state at once. Order is the active column, so it shows its arrow in each
+                state; the other headers only show their icon on hover and focus.
+            </StoryExplanation>
+            {(['default', 'hover', 'focus'] as const).map(state => (
+                <ExampleGroup key={state} title={state} layout="full-width">
+                    <ForcedStateWrapper state={state}>
+                        <SortableOrders initialSortKey="number" />
+                    </ForcedStateWrapper>
+                </ExampleGroup>
+            ))}
         </>
     ),
 };

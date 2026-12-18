@@ -1,5 +1,5 @@
 import { clsx } from 'clsx';
-import type { ComponentProps } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { dictionary } from '@/dictionary/dictionary';
 import { isProd } from '@/utils/is-prod';
 import { BodyRow } from './body-row/BodyRow';
@@ -8,20 +8,22 @@ import { EmptyRow } from './empty-row/EmptyRow';
 import { HeadRow } from './head-row/HeadRow';
 import css from './Table.module.scss';
 import type { TableColumn } from './types/table-column';
+import type { TableSortConfig } from './types/table-sort-config';
 import type { StringOrNumberPropertyValues } from '@/types/property-values';
 import type { Row, TableRowAttributes, TableRowState } from './types/row';
 
-export type TableProps<R extends Row> = {
+export type TableProps<R extends Row, K extends string = string> = {
     /** Names the table for screen readers. Visually hidden, unless `showCaption` is set. */
     caption: string;
     showCaption?: boolean;
-    noDataText?: string;
+    noDataRender?: ReactNode;
     tableAttributes?: ComponentProps<'table'>;
     wrapperAttributes?: ComponentProps<'div'>;
     headAttributes?: ComponentProps<'thead'>;
     bodyAttributes?: ComponentProps<'tbody'>;
     rowAttributes?: TableRowAttributes<R> | ((state: TableRowState<R>) => TableRowAttributes<R>);
-    columns: TableColumn<R>[];
+    sortable?: TableSortConfig<K>;
+    columns: TableColumn<R, K>[];
     rows: R[];
     /** The row field that identifies each row, e.g. `id`. Its value must be unique. */
     rowKey: StringOrNumberPropertyValues<R>;
@@ -37,11 +39,12 @@ export type TableProps<R extends Row> = {
     rowName?: string;
 };
 
-export function Table<R extends Row>(props: Readonly<TableProps<R>>) {
+export function Table<R extends Row, K extends string = string>(props: Readonly<TableProps<R, K>>) {
     const {
         caption,
         showCaption,
-        noDataText = dictionary('table.noResults'),
+        noDataRender = dictionary('table.noResults'),
+        sortable,
         columns,
         rows,
         rowKey,
@@ -70,11 +73,11 @@ export function Table<R extends Row>(props: Readonly<TableProps<R>>) {
                 <ColGroup columns={columns} />
 
                 <thead {...headAttributes}>
-                    <HeadRow columns={columns} />
+                    <HeadRow columns={columns} sortable={sortable} />
                 </thead>
 
                 <tbody {...bodyAttributes}>
-                    {!rows.length && <EmptyRow columnCount={columns.length} text={noDataText} />}
+                    {!rows.length && <EmptyRow columnCount={columns.length}>{noDataRender}</EmptyRow>}
 
                     {rows.map((row, rowIndex) => (
                         <BodyRow

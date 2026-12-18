@@ -1,4 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { dictionary } from '@/dictionary/dictionary';
 import { Table } from './Table';
@@ -93,20 +94,22 @@ describe('Table', () => {
         expect(emptyCell).toHaveAttribute('colspan', '2');
     });
 
-    it('replaces the empty message with noDataText', () => {
+    it('replaces the empty message with noDataRender', () => {
         render(
             <Table
                 caption="People"
                 rowKey="id"
                 rows={NOBODY}
-                noDataText="Nobody here yet."
+                noDataRender={<button type="button">Add a person</button>}
                 columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
             />,
         );
 
-        const emptyCell = screen.getByRole('cell', { name: 'Nobody here yet.' });
+        const addButton = screen.getByRole('button', { name: 'Add a person' });
+        const emptyMessage = screen.queryByText(dictionary('table.noResults'));
 
-        expect(emptyCell).toBeInTheDocument();
+        expect(addButton).toBeInTheDocument();
+        expect(emptyMessage).not.toBeInTheDocument();
     });
 
     it('passes tableAttributes on to the table', () => {
@@ -289,5 +292,33 @@ describe('Table', () => {
         );
 
         expect(consoleError).not.toHaveBeenCalled();
+    });
+
+    it('sorts by the clicked header and marks only the active one', async () => {
+        const user = userEvent.setup();
+        const onSort = vi.fn();
+
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort }}
+                columns={[
+                    { label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name },
+                    { label: 'Age', sortableKey: 'age', cellRenderer: ({ row }) => row.age },
+                ]}
+            />,
+        );
+
+        const nameHeader = screen.getByRole('columnheader', { name: 'Name' });
+        const ageHeader = screen.getByRole('columnheader', { name: 'Age' });
+        const ageSortButton = screen.getByRole('button', { name: 'Age' });
+
+        await user.click(ageSortButton);
+
+        expect(onSort).toHaveBeenCalledWith('age', 'ascending');
+        expect(nameHeader).toHaveAttribute('aria-sort', 'ascending');
+        expect(ageHeader).not.toHaveAttribute('aria-sort');
     });
 });
