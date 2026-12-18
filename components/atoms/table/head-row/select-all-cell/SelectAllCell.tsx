@@ -23,7 +23,7 @@ export function SelectAllCell<R extends Row>(props: Readonly<SelectAllCellProps<
     const enabledKeys = areAllDisabled ? [] : rowKeys.filter(rowKey => !disabledItems.includes(rowKey));
 
     const isSelected = (rowKey: (typeof rowKeys)[number]) => selectedItems.includes(rowKey);
-    const areAllRowsDisabled = !enabledKeys.length;
+    const areAllRowsDisabled = enabledKeys.length === 0;
 
     const areSomeSelected = rowKeys.some(isSelected);
     const areAllSelected = areAllRowsDisabled ? rowKeys.every(isSelected) : enabledKeys.every(isSelected);
