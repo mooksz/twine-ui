@@ -39,7 +39,10 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
     const namingCells = cells.filter(({ key, column }) => (rowName ? key === rowName : !column.omitFromRowName));
     const cellNameIds = namingCells.map(({ id }) => id).join(' ');
 
-    // A row with its own aria-label is named by itself.
+    /*
+     * The ids of the elements that name the row, for its checkbox: the row's own aria-labelledby,
+     * or the row itself if it has an aria-label, otherwise its cells.
+     */
     const rowNameIds = ariaLabelledBy ?? (ariaLabel ? id : cellNameIds);
 
     return (
