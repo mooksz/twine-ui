@@ -1,4 +1,5 @@
 import { clsx } from 'clsx';
+import { dictionary } from '@/dictionary/dictionary';
 import { SelectAllCheckbox } from '../../select-all-checkbox/SelectAllCheckbox';
 import type { Row } from '../../types/row';
 import type { TableSelectableConfig } from '../../types/table-selectable-config';
@@ -14,7 +15,13 @@ export function SelectAllCell<R extends Row>(props: Readonly<SelectAllCellProps<
     const { className, ...cellAttributes } = selectable.checkAllCellAttributes ?? {};
 
     return (
-        <th role="columnheader" scope="col" className={clsx(css.cell, className)} {...cellAttributes}>
+        <th
+            role="columnheader"
+            scope="col"
+            aria-label={dictionary('table.select')}
+            className={clsx(css.cell, className)}
+            {...cellAttributes}
+        >
             <SelectAllCheckbox isInHeader rows={rows} selectable={selectable} />
         </th>
     );

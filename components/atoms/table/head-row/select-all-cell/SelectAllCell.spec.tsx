@@ -240,4 +240,30 @@ describe('SelectAllCell', () => {
         expect(header).toBeInTheDocument();
         expect(checkbox).not.toBeInTheDocument();
     });
+
+    it('names its column "Select", also with a checkbox', () => {
+        render(
+            <table>
+                <thead>
+                    <tr>
+                        <SelectAllCell
+                            rows={PEOPLE}
+                            selectable={{
+                                referenceField: 'id',
+                                selectedItems: [],
+                                onSelect: vi.fn(),
+                                onSelectAll: vi.fn(),
+                            }}
+                        />
+                    </tr>
+                </thead>
+            </table>,
+        );
+
+        const header = screen.getByRole('columnheader');
+        const checkbox = screen.getByRole('checkbox', { name: dictionary('table.selectAll') });
+
+        expect(header).toHaveAccessibleName(dictionary('table.select'));
+        expect(checkbox).toBeInTheDocument();
+    });
 });
