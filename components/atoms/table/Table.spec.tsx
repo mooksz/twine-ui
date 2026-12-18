@@ -503,4 +503,81 @@ describe('Table', () => {
 
         expect(head).toHaveClass(css.head, 'extra-head');
     });
+
+    it('sorts by the option chosen in the stacked "Sort by" Select, which shows the active sort', async () => {
+        const user = userEvent.setup();
+        const onSort = vi.fn();
+
+        render(
+            <Table
+                caption="People"
+                stackBelow="tablet"
+                rowKey="id"
+                rows={PEOPLE}
+                sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort }}
+                columns={[
+                    { label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name },
+                    { label: 'Age', sortableKey: 'age', cellRenderer: ({ row }) => row.age },
+                ]}
+            />,
+        );
+
+        const sortSelect = screen.getByRole('combobox', { name: dictionary('table.sortBy') });
+
+        expect(sortSelect).toHaveTextContent('Name (ascending)');
+
+        await user.click(sortSelect);
+
+        const ageDescendingOption = await screen.findByRole('option', { name: 'Age (descending)' });
+
+        await user.click(ageDescendingOption);
+
+        expect(onSort).toHaveBeenCalledWith({ sortKey: 'age', direction: 'descending' });
+    });
+
+    it('selects every row with the stacked "Select all" checkbox', async () => {
+        const user = userEvent.setup();
+        const onSelectAll = vi.fn();
+
+        render(
+            <Table
+                caption="People"
+                stackBelow="tablet"
+                rowKey="id"
+                rows={PEOPLE}
+                selectable={{ referenceField: 'id', selectedItems: [1], onSelect: vi.fn(), onSelectAll }}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const [stackedCheckbox, headerCheckbox] = screen.getAllByRole('checkbox', {
+            name: dictionary('table.selectAll'),
+        });
+
+        expect(stackedCheckbox).toBePartiallyChecked();
+        expect(headerCheckbox).toBePartiallyChecked();
+
+        await user.click(stackedCheckbox);
+
+        expect(onSelectAll).toHaveBeenCalledWith({ selectedItems: [1, 2], changedItems: [2], checked: true });
+    });
+
+    it('has no "Sort by" Select and one "Select all" checkbox without stackBelow', () => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort: vi.fn() }}
+                selectable={{ referenceField: 'id', selectedItems: [], onSelect: vi.fn(), onSelectAll: vi.fn() }}
+                columns={[{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const sortSelect = screen.queryByRole('combobox');
+        const selectAllCheckboxes = screen.getAllByRole('checkbox', { name: dictionary('table.selectAll') });
+
+        expect(sortSelect).not.toBeInTheDocument();
+        expect(selectAllCheckboxes).toHaveLength(1);
+    });
 });

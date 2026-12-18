@@ -19,12 +19,17 @@ const NO_ORDERS: Order[] = [];
 
 type OrderSortKey = 'number' | 'customer' | 'date' | 'total';
 
-type SortableOrdersProps = { initialSortKey: OrderSortKey | null };
+type SortableOrdersProps = {
+    initialSortKey: OrderSortKey | null;
+    isSelectable?: boolean;
+    stackBelow?: TableProps<Order>['stackBelow'];
+};
 
 function SortableOrders(props: Readonly<SortableOrdersProps>) {
-    const { initialSortKey } = props;
+    const { initialSortKey, isSelectable, stackBelow } = props;
     const [sortKey, setSortKey] = useState(initialSortKey);
     const [direction, setDirection] = useState<SortDirection | null>(initialSortKey && 'ascending');
+    const [selectedItems, setSelectedItems] = useState([1]);
 
     const sortedOrders = ORDERS.toSorted((orderA, orderB) => {
         if (!sortKey) return 0;
@@ -42,10 +47,21 @@ function SortableOrders(props: Readonly<SortableOrdersProps>) {
     return (
         <Table
             caption="Orders"
+            stackBelow={stackBelow}
             rowKey="id"
             rowName="Order"
             rows={sortedOrders}
             sortable={{ activeSortKey: sortKey, activeSortDirection: direction, onSort: onSortOrders }}
+            selectable={
+                isSelectable
+                    ? {
+                          referenceField: 'id',
+                          selectedItems,
+                          onSelect: change => setSelectedItems(change.selectedItems),
+                          onSelectAll: change => setSelectedItems(change.selectedItems),
+                      }
+                    : undefined
+            }
             columns={[
                 { label: 'Order', sortableKey: 'number', cellRenderer: ({ row }) => row.number },
                 { label: 'Customer', sortableKey: 'customer', cellRenderer: ({ row }) => row.customer },
@@ -407,11 +423,26 @@ export const StackedSelectable: Story = {
             <StoryExplanation>
                 Test it with the viewport menu in the toolbar (the one that lists Phone, Phablet, Tablet, Laptop and
                 Desktop): on Phone and Phablet, each row starts with its checkbox, on a line of its own and without a
-                label. The header is hidden there, and the &quot;select all&quot; checkbox with it. From Tablet up
-                it&apos;s a normal table with &quot;select all&quot; in the header. Order #1043 is in disabledItems, so
-                it can&apos;t be selected.
+                label. The header is hidden there, so &quot;Select all&quot; is above the rows. From Tablet up it&apos;s
+                a normal table with &quot;select all&quot; in the header. Order #1043 is in disabledItems, so it
+                can&apos;t be selected.
             </StoryExplanation>
             <SelectableOrders initialSelectedItems={[1]} disabledItems={[2]} stackBelow="tablet" />
+        </>
+    ),
+};
+
+export const StackedSortableAndSelectable: Story = {
+    render: () => (
+        <>
+            <StoryExplanation>
+                Test it with the viewport menu in the toolbar (the one that lists Phone, Phablet, Tablet, Laptop and
+                Desktop): on Phone and Phablet the header is hidden, so a &quot;Sort by&quot; Select and a &quot;Select
+                all&quot; checkbox are above the rows. From Tablet up they&apos;re gone, and the header sorts and
+                selects. Both show the same sort and selection, so nothing changes when the screen gets wider or
+                narrower. Status has no sortableKey, so it isn&apos;t in the Select.
+            </StoryExplanation>
+            <SortableOrders initialSortKey="number" isSelectable stackBelow="tablet" />
         </>
     ),
 };

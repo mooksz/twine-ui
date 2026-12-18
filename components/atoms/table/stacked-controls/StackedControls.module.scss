@@ -1,0 +1,16 @@
+@use '../stacked' as stacked-table;
+
+@layer atoms {
+    .controls {
+        display: none;
+    }
+
+    @include stacked-table.stacked {
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md);
+        }
+    }
+}

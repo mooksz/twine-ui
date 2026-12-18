@@ -1,3 +1,5 @@
+@use '../../stacked' as stacked-table;
+
 @layer atoms {
     .cell {
         padding: var(--spacing-md);
@@ -36,5 +38,16 @@
     .sort-button:hover .sort-icon,
     .sort-button:focus-visible .sort-icon {
         opacity: 1;
+    }
+
+    // Takes the button out of the tab order while the header is hidden. The label still names the column.
+    @include stacked-table.stacked {
+        .sort-button {
+            visibility: hidden;
+        }
+
+        .label {
+            visibility: visible;
+        }
     }
 }

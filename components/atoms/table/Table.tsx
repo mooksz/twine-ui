@@ -6,6 +6,7 @@ import { BodyRow } from './body-row/BodyRow';
 import { ColGroup } from './col-group/ColGroup';
 import { EmptyRow } from './empty-row/EmptyRow';
 import { HeadRow } from './head-row/HeadRow';
+import { StackedControls } from './stacked-controls/StackedControls';
 import css from './Table.module.scss';
 import type { TableColumn } from './types/table-column';
 import type { TableSelectableConfig } from './types/table-selectable-config';
@@ -19,6 +20,7 @@ export type TableProps<R extends Row, K extends string = string> = {
     showCaption?: boolean;
     /**
      * Below this breakpoint, a row's cells are stacked, each with its column's label before the value.
+     * The header is hidden then, so a "Sort by" Select and a "Select all" checkbox show above the rows.
      * Without it, the table never stacks: it scrolls sideways when its columns don't fit.
      */
     stackBelow?: 'phablet' | 'tablet' | 'laptop' | 'desktop';
@@ -84,6 +86,10 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
             className={clsx(css.wrapper, wrapperClassName)}
             {...wrapperElementAttributes}
         >
+            {stackBelow && (
+                <StackedControls columns={columns} rows={rows} sortable={sortable} selectable={selectable} />
+            )}
+
             <table role="table" className={clsx(css.table, tableClassName)} {...tableElementAttributes}>
                 <caption className={clsx(!showCaption && 'sr-only')}>{caption}</caption>
 
