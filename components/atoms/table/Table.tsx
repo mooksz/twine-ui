@@ -2,6 +2,7 @@ import { clsx } from 'clsx';
 import type { ComponentProps, ReactNode } from 'react';
 import { dictionary } from '@/dictionary/dictionary';
 import { isProd } from '@/utils/is-prod';
+import { ErrorMessage } from '../error-message/ErrorMessage';
 import { BodyRow } from './body-row/BodyRow';
 import { ColGroup } from './col-group/ColGroup';
 import { HeadRow } from './head-row/HeadRow';
@@ -33,6 +34,10 @@ export type TableProps<R extends Row, K extends string = string> = {
     loading?: boolean;
     /** Shown while `loading`, a loading animation by default. The row is as tall as this content. */
     loadingRender?: ReactNode;
+    /** Shows `errorRender` instead of the rows, and turns "select all" off. While `loading`, that shows instead. */
+    error?: boolean;
+    /** Shown with `error`, an error message by default. */
+    errorRender?: ReactNode;
     tableAttributes?: ComponentProps<'table'>;
     wrapperAttributes?: ComponentProps<'div'>;
     headAttributes?: ComponentProps<'thead'>;
@@ -65,6 +70,8 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
         noDataRender = dictionary('table.noResults'),
         loading,
         loadingRender = <LoadingIndicator />,
+        error,
+        errorRender = <ErrorMessage role="alert">{dictionary('table.error')}</ErrorMessage>,
         sortable,
         selectable: selectableConfig,
         columns,
@@ -88,7 +95,12 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
         console.error(`Table "${caption}": no column has the rowName "${rowName}" as its alternativeKey or label.`);
     }
 
-    const selectable = selectableConfig && { ...selectableConfig, disabled: loading || selectableConfig.disabled };
+    const selectable = selectableConfig && {
+        ...selectableConfig,
+        disabled: loading || error || selectableConfig.disabled,
+    };
+    const showError = error && !loading;
+    const showRows = !error && !loading;
     const columnCount = columns.length + (selectable ? 1 : 0);
 
     return (
@@ -131,9 +143,11 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
                 <tbody role="rowgroup" {...bodyAttributes}>
                     {loading && <SpanningRow columnCount={columnCount}>{loadingRender}</SpanningRow>}
 
-                    {!loading && !rows.length && <SpanningRow columnCount={columnCount}>{noDataRender}</SpanningRow>}
+                    {showError && <SpanningRow columnCount={columnCount}>{errorRender}</SpanningRow>}
 
-                    {!loading &&
+                    {showRows && !rows.length && <SpanningRow columnCount={columnCount}>{noDataRender}</SpanningRow>}
+
+                    {showRows &&
                         rows.map((row, rowIndex) => (
                             <BodyRow
                                 key={String(row[rowKey])}

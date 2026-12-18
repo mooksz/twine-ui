@@ -23,15 +23,16 @@ type SortableOrdersProps = {
     initialSortKey: OrderSortKey | null;
     isSelectable?: boolean;
     isSlow?: boolean;
+    initialIsLoading?: boolean;
     stacked?: TableProps<Order>['stacked'];
 };
 
 function SortableOrders(props: Readonly<SortableOrdersProps>) {
-    const { initialSortKey, isSelectable, isSlow, stacked } = props;
+    const { initialSortKey, isSelectable, isSlow, initialIsLoading = false, stacked } = props;
     const [sortKey, setSortKey] = useState(initialSortKey);
     const [direction, setDirection] = useState<SortDirection | null>(initialSortKey && 'ascending');
     const [selectedItems, setSelectedItems] = useState([1]);
-    const [isLoading, setIsLoading] = useState(false);
+    const [isLoading, setIsLoading] = useState(initialIsLoading);
 
     const sortedOrders = ORDERS.toSorted((orderA, orderB) => {
         if (!sortKey) return 0;
@@ -161,6 +162,7 @@ const meta = {
         rows: { control: false },
         noDataRender: { control: false },
         loadingRender: { control: false },
+        errorRender: { control: false },
     },
 } satisfies Meta<typeof Table<Order>>;
 
@@ -214,6 +216,29 @@ export const LoadingWithCustomContent: Story = {
             <Table {...args} />
         </>
     ),
+};
+
+export const WithError: Story = {
+    args: {
+        error: true,
+    },
+    render: args => (
+        <>
+            <StoryExplanation>
+                With error, one row with a message takes the place of the rows, e.g. when the request for them failed. A
+                screen reader reads the message out when it appears. Sorting still works, so a visitor can try again
+                that way.
+            </StoryExplanation>
+            <Table {...args} />
+        </>
+    ),
+};
+
+export const ErrorWithCustomContent: Story = {
+    args: {
+        error: true,
+        errorRender: <Button variant="secondary">Try again</Button>,
+    },
 };
 
 export const VisibleCaption: Story = {
@@ -314,7 +339,8 @@ export const SortableStates: Story = {
         <>
             <StoryExplanation>
                 Every sortable header in a state at once. Order is the active column, so it shows its arrow in each
-                state; the other headers only show their icon on hover and focus.
+                state; the other headers only show their icon on hover and focus. Disabled is what they look like while
+                the table is loading.
             </StoryExplanation>
             {(['default', 'hover', 'focus'] as const).map(state => (
                 <ExampleGroup key={state} title={state} layout="full-width">
@@ -323,6 +349,9 @@ export const SortableStates: Story = {
                     </ForcedStateWrapper>
                 </ExampleGroup>
             ))}
+            <ExampleGroup title="disabled" layout="full-width">
+                <SortableOrders initialSortKey="number" initialIsLoading />
+            </ExampleGroup>
         </>
     ),
 };

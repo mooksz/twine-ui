@@ -660,16 +660,20 @@ describe('Table', () => {
                 loading
                 rowKey="id"
                 rows={PEOPLE}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn() }}
+                columns={[
+                    { label: 'Name', cellRenderer: ({ row }) => row.name },
+                    { label: 'Age', cellRenderer: ({ row }) => row.age },
+                ]}
             />,
         );
 
         const table = screen.getByRole('table');
         const loadingCell = screen.getByRole('cell', { name: dictionary('table.loading') });
-        const janeRow = screen.queryByRole('row', { name: 'Jane Doe' });
+        const janeRow = screen.queryByRole('row', { name: 'Jane Doe 34' });
 
         expect(table).toHaveAttribute('aria-busy', 'true');
-        expect(loadingCell).toHaveAttribute('colspan', '1');
+        expect(loadingCell).toHaveAttribute('colspan', '3');
         expect(janeRow).not.toBeInTheDocument();
     });
 
@@ -788,5 +792,105 @@ describe('Table', () => {
         expect(sortSelect).toHaveFocus();
         expect(selectAllCheckboxes).toHaveLength(2);
         selectAllCheckboxes.forEach(checkbox => expect(checkbox).toHaveAttribute('data-disabled'));
+    });
+
+    it('shows one row with an error message instead of the rows with error', () => {
+        render(
+            <Table
+                caption="People"
+                error
+                rowKey="id"
+                rows={PEOPLE}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const alert = screen.getByRole('alert');
+        const janeRow = screen.queryByRole('row', { name: 'Jane Doe' });
+
+        expect(alert).toHaveTextContent(dictionary('table.error'));
+        expect(janeRow).not.toBeInTheDocument();
+    });
+
+    it('replaces the error message with errorRender', () => {
+        render(
+            <Table
+                caption="People"
+                error
+                errorRender={<button type="button">Try again</button>}
+                rowKey="id"
+                rows={PEOPLE}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const retryButton = screen.getByRole('button', { name: 'Try again' });
+        const alert = screen.queryByRole('alert');
+
+        expect(retryButton).toBeInTheDocument();
+        expect(alert).not.toBeInTheDocument();
+    });
+
+    it('shows the error, not noDataRender, with error and no rows', () => {
+        render(
+            <Table
+                caption="People"
+                error
+                noDataRender="Nobody here yet"
+                rowKey="id"
+                rows={NOBODY}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const alert = screen.getByRole('alert');
+        const emptyMessage = screen.queryByText('Nobody here yet');
+
+        expect(alert).toBeInTheDocument();
+        expect(emptyMessage).not.toBeInTheDocument();
+    });
+
+    it('shows the loading row, not the error, while loading again after an error', () => {
+        render(
+            <Table
+                caption="People"
+                loading
+                error
+                rowKey="id"
+                rows={PEOPLE}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const loadingMessage = screen.getByText(dictionary('table.loading'));
+        const alert = screen.queryByRole('alert');
+
+        expect(loadingMessage).toBeInTheDocument();
+        expect(alert).not.toBeInTheDocument();
+    });
+
+    it('can still be sorted with error, but "Select all" is off', async () => {
+        const user = userEvent.setup();
+        const onSort = jest.fn();
+
+        render(
+            <Table
+                caption="People"
+                error
+                rowKey="id"
+                rows={PEOPLE}
+                sortable={{ activeSortKey: null, activeSortDirection: null, onSort }}
+                selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn(), onSelectAll: jest.fn() }}
+                columns={[{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const sortButton = screen.getByRole('button');
+        const selectAllCheckbox = screen.getByRole('checkbox');
+
+        await user.click(sortButton);
+
+        expect(onSort).toHaveBeenCalledTimes(1);
+        expect(selectAllCheckbox).toHaveAttribute('data-disabled');
     });
 });
