@@ -54,6 +54,9 @@ export const VisibleCaption: Story = {
 };
 
 export const WiderThanItsContainer: Story = {
+    globals: {
+        viewport: { value: 'phablet', isRotated: false },
+    },
     args: {
         columns: [
             { label: 'Order', minWidth: '8rem', cellRenderer: ({ row }) => row.number },
@@ -66,9 +69,8 @@ export const WiderThanItsContainer: Story = {
     render: args => (
         <>
             <StoryExplanation>
-                The columns are wider together than a phone. Test it with the viewport menu in the toolbar (the one that
-                lists Phone, Phablet, Tablet, Laptop and Desktop): on a Phone the table scrolls sideways in its own box,
-                and the page around it doesn&apos;t.
+                The columns are wider together than the Phablet viewport this story opens in: the table scrolls sideways
+                in its own box, and the page around it doesn&apos;t.
             </StoryExplanation>
             <Table {...args} />
         </>
