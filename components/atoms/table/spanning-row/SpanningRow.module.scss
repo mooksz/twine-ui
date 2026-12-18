@@ -2,13 +2,6 @@
     .cell {
         padding: var(--spacing-md);
         color: var(--clr-muted-foreground);
-    }
-
-    .content {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: var(--spacing-sm);
-        text-align: center;
+        text-align: left;
     }
 }

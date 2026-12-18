@@ -12,7 +12,7 @@ export function SpanningRow(props: Readonly<SpanningRowProps>) {
     return (
         <tr role="row">
             <td role="cell" colSpan={columnCount} className={css.cell}>
-                <div className={css.content}>{children}</div>
+                {children}
             </td>
         </tr>
     );
