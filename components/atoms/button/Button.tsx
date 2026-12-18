@@ -54,7 +54,7 @@ export function Button(props: Readonly<ButtonProps>) {
              */
             className={state =>
                 clsx(
-                    variant !== 'unstyled' && [css.button, css[variant], iconOnly && css['icon-only']],
+                    variant === 'unstyled' ? css.unstyled : [css.button, css[variant], iconOnly && css['icon-only']],
                     typeof className === 'function' ? className(state) : className,
                 )
             }

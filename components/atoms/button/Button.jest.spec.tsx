@@ -55,7 +55,7 @@ describe('Button', () => {
         expect(button).not.toHaveClass(...otherVariantClasses);
     });
 
-    it("only has the consumer's class with the unstyled variant", () => {
+    it("has the reset and the consumer's class, but no look, with the unstyled variant", () => {
         render(
             <Button variant="unstyled" className="own-look">
                 Send
@@ -64,7 +64,8 @@ describe('Button', () => {
 
         const button = screen.getByRole('button');
 
-        expect(button).toHaveAttribute('class', 'own-look');
+        expect(button).toHaveClass(css.unstyled, 'own-look');
+        expect(button).not.toHaveClass(css.button);
     });
 
     it('keeps its behaviour with the unstyled variant', async () => {
