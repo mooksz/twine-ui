@@ -5,20 +5,29 @@ import type { Row } from '../../types/row';
 import css from './BodyCell.module.scss';
 
 type BodyCellProps<R extends Row> = {
+    id?: string;
     row: R;
     rowIndex: number;
     column: TableColumn<R>;
+    isRowHeader?: boolean;
 };
 
 export function BodyCell<R extends Row>(props: Readonly<BodyCellProps<R>>) {
-    const { row, rowIndex, column } = props;
+    const { id, row, rowIndex, column, isRowHeader } = props;
     const { cellRenderer, cellAttributes } = column;
     const { className, ...attributes } =
         (typeof cellAttributes === 'function' ? cellAttributes({ row, rowIndex }) : cellAttributes) ?? {};
 
+    const Cell = isRowHeader ? 'th' : 'td';
+
     return (
-        <td className={clsx(css.cell, resolveStateClassName({ className, state: { row, rowIndex } }))} {...attributes}>
+        <Cell
+            id={id}
+            scope={isRowHeader ? 'row' : undefined}
+            className={clsx(css.cell, resolveStateClassName({ className, state: { row, rowIndex } }))}
+            {...attributes}
+        >
             {cellRenderer({ row, rowIndex })}
-        </td>
+        </Cell>
     );
 }

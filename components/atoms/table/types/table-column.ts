@@ -14,4 +14,5 @@ export type TableColumn<R extends Row> = {
     cellRenderer: (state: TableRowState<R>) => ReactNode;
     cellAttributes?: TableCellAttributes<R> | ((state: TableRowState<R>) => TableCellAttributes<R>);
     alternativeKey?: string;
+    omitFromRowName?: boolean;
 };

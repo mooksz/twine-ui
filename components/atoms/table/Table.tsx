@@ -22,6 +22,7 @@ export type TableProps<R extends Row> = {
     columns: TableColumn<R>[];
     rows: R[];
     rowKey: StringOrNumberPropertyValues<R>;
+    rowName?: string;
 };
 
 export function Table<R extends Row>(props: Readonly<TableProps<R>>) {
@@ -32,6 +33,7 @@ export function Table<R extends Row>(props: Readonly<TableProps<R>>) {
         columns,
         rows,
         rowKey,
+        rowName,
         headAttributes,
         bodyAttributes,
         rowAttributes,
@@ -62,6 +64,7 @@ export function Table<R extends Row>(props: Readonly<TableProps<R>>) {
                             row={row}
                             rowIndex={rowIndex}
                             columns={columns}
+                            rowName={rowName}
                             rowAttributes={rowAttributes}
                         />
                     ))}

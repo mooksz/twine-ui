@@ -152,4 +152,25 @@ describe('BodyCell', () => {
 
         expect(cell).toHaveClass(css.cell, 'junior');
     });
+
+    it('heads its row with isRowHeader', () => {
+        render(
+            <table>
+                <tbody>
+                    <tr>
+                        <BodyCell
+                            row={JANE}
+                            rowIndex={0}
+                            isRowHeader
+                            column={{ label: 'Name', cellRenderer: ({ row }) => row.name }}
+                        />
+                    </tr>
+                </tbody>
+            </table>,
+        );
+
+        const header = screen.getByRole('rowheader', { name: 'Jane Doe' });
+
+        expect(header).toHaveAttribute('scope', 'row');
+    });
 });

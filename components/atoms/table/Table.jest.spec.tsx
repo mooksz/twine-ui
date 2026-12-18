@@ -187,4 +187,69 @@ describe('Table', () => {
 
         expect(wrapper).toHaveClass(css.wrapper, 'extra');
     });
+
+    it('names each row by its rowName column', () => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rowName="Name"
+                rows={PEOPLE}
+                columns={[
+                    { label: 'Name', cellRenderer: ({ row }) => row.name },
+                    { label: 'Age', cellRenderer: ({ row }) => row.age },
+                ]}
+            />,
+        );
+
+        const janeRow = screen.getByRole('row', { name: 'Jane Doe' });
+        const johnRow = screen.getByRole('row', { name: 'John Smith' });
+
+        expect(janeRow).toBeInTheDocument();
+        expect(johnRow).toBeInTheDocument();
+    });
+
+    it('finds the rowName column by its alternativeKey', () => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rowName="full-name"
+                rows={PEOPLE}
+                columns={[
+                    { label: 'Name', alternativeKey: 'full-name', cellRenderer: ({ row }) => row.name },
+                    { label: 'Age', cellRenderer: ({ row }) => row.age },
+                ]}
+            />,
+        );
+
+        const janeRow = screen.getByRole('row', { name: 'Jane Doe' });
+
+        expect(janeRow).toBeInTheDocument();
+    });
+
+    it('names each row by its cells without the omitFromRowName columns when there is no rowName', () => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                columns={[
+                    { label: 'Name', cellRenderer: ({ row }) => row.name },
+                    { label: 'Age', cellRenderer: ({ row }) => row.age },
+                    {
+                        label: 'Actions',
+                        omitFromRowName: true,
+                        cellRenderer: () => <button type="button">Edit</button>,
+                    },
+                ]}
+            />,
+        );
+
+        const janeRow = screen.getByRole('row', { name: 'Jane Doe 34' });
+        const rowHeader = screen.queryByRole('rowheader');
+
+        expect(janeRow).toBeInTheDocument();
+        expect(rowHeader).not.toBeInTheDocument();
+    });
 });
