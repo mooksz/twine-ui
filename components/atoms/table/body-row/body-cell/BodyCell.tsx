@@ -28,6 +28,10 @@ export function BodyCell<R extends Row>(props: Readonly<BodyCellProps<R>>) {
             role={isRowHeader ? 'rowheader' : 'cell'}
             id={id ?? cellId}
             scope={isRowHeader ? 'row' : undefined}
+            /*
+             * The stacked layout shows this label before the value. A labelSrOnly label must stay invisible
+             * there too, and screen readers already get it from the column header, so it's left out.
+             */
             data-label={labelSrOnly ? undefined : label}
             className={clsx(css.cell, resolveStateClassName({ className, state: { row, rowIndex } }))}
             {...attributes}
