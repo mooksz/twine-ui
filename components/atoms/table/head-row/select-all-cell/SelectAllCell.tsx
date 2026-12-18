@@ -13,12 +13,12 @@ type SelectAllCellProps<R extends Row> = {
 
 export function SelectAllCell<R extends Row>(props: Readonly<SelectAllCellProps<R>>) {
     const { rows, selectable } = props;
-    const { referenceField, onSelect, checkAllCheckboxAttributes, checkAllCellAttributes } = selectable;
+    const { referenceField, onSelectAll, checkAllCheckboxAttributes, checkAllCellAttributes } = selectable;
     const { disabled, ...checkboxAttributes } = checkAllCheckboxAttributes ?? {};
     const { className, ...cellAttributes } = checkAllCellAttributes ?? {};
 
     const { selectedItems, disabledItems, areAllDisabled } = resolveSelection(selectable);
-    const rowKeys = rows.map(row => String(row[referenceField]));
+    const rowKeys = rows.map(row => row[referenceField]);
     const enabledKeys = areAllDisabled ? [] : rowKeys.filter(rowKey => !disabledItems.includes(rowKey));
 
     // Disabled rows only count when there are no enabled ones.
@@ -26,24 +26,27 @@ export function SelectAllCell<R extends Row>(props: Readonly<SelectAllCellProps<
     const areSomeSelected = countedKeys.some(key => selectedItems.includes(key));
     const areAllSelected = areSomeSelected && countedKeys.every(key => selectedItems.includes(key));
 
-    function onCheckedChangeSelectAllCheckbox(checked: boolean) {
-        const newSelectedItems = checked
-            ? [...new Set([...selectedItems, ...enabledKeys])]
-            : selectedItems.filter(selectedItem => !enabledKeys.includes(selectedItem));
-
-        onSelect(newSelectedItems, '*', checked);
-    }
-
     return (
         <th scope="col" className={clsx(css.cell, className)} {...cellAttributes}>
-            <Checkbox
-                label={<span className="sr-only">{dictionary('table.selectAll')}</span>}
-                checked={areAllSelected}
-                indeterminate={areSomeSelected && !areAllSelected}
-                disabled={disabled || !enabledKeys.length}
-                onCheckedChange={onCheckedChangeSelectAllCheckbox}
-                {...checkboxAttributes}
-            />
+            {onSelectAll ? (
+                <Checkbox
+                    label={<span className="sr-only">{dictionary('table.selectAll')}</span>}
+                    checked={areAllSelected}
+                    indeterminate={areSomeSelected && !areAllSelected}
+                    disabled={disabled || !enabledKeys.length}
+                    onCheckedChange={checked => {
+                        const changedKeys = enabledKeys.filter(key => selectedItems.includes(key) !== checked);
+                        const newSelectedItems = checked
+                            ? [...selectedItems, ...changedKeys]
+                            : selectedItems.filter(selectedItem => !changedKeys.includes(selectedItem));
+
+                        onSelectAll(newSelectedItems, changedKeys, checked);
+                    }}
+                    {...checkboxAttributes}
+                />
+            ) : (
+                <span className="sr-only">{dictionary('table.select')}</span>
+            )}
         </th>
     );
 }

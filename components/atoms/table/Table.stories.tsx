@@ -58,12 +58,13 @@ function SortableOrders(props: Readonly<SortableOrdersProps>) {
 }
 
 type SelectableOrdersProps = {
-    initialSelectedItems: string[];
-    disabledItems?: string[] | boolean;
+    initialSelectedItems: number[];
+    disabledItems?: number[] | boolean;
+    hasSelectAll?: boolean;
 };
 
 function SelectableOrders(props: Readonly<SelectableOrdersProps>) {
-    const { initialSelectedItems, disabledItems } = props;
+    const { initialSelectedItems, disabledItems, hasSelectAll = true } = props;
     const [selectedItems, setSelectedItems] = useState(initialSelectedItems);
 
     return (
@@ -72,7 +73,13 @@ function SelectableOrders(props: Readonly<SelectableOrdersProps>) {
             rowKey="id"
             rowName="Order"
             rows={ORDERS}
-            selectable={{ referenceField: 'id', selectedItems, onSelect: setSelectedItems, disabledItems }}
+            selectable={{
+                referenceField: 'id',
+                selectedItems,
+                onSelect: setSelectedItems,
+                onSelectAll: hasSelectAll ? setSelectedItems : undefined,
+                disabledItems,
+            }}
             columns={[
                 { label: 'Order', cellRenderer: ({ row }) => row.number },
                 { label: 'Customer', cellRenderer: ({ row }) => row.customer },
@@ -228,10 +235,21 @@ export const Selectable: Story = {
             <StoryExplanation>
                 Tick a row to select it, or the checkbox in the header to select every row shown. The header&apos;s
                 checkbox shows a dash while only some rows are ticked. The table only reports the change through
-                onSelect; this story keeps the selection. A screen reader hears each checkbox as &quot;Select&quot; plus
-                the row&apos;s name, e.g. &quot;Select #1042&quot;.
+                onSelect and onSelectAll; this story keeps the selection. A screen reader hears each checkbox as
+                &quot;Select&quot; plus the row&apos;s name, e.g. &quot;Select #1042&quot;.
             </StoryExplanation>
-            <SelectableOrders initialSelectedItems={['1']} />
+            <SelectableOrders initialSelectedItems={[1]} />
+        </>
+    ),
+};
+
+export const SelectableWithoutSelectAll: Story = {
+    render: () => (
+        <>
+            <StoryExplanation>
+                Without onSelectAll, the header has no checkbox: rows are only selected one by one.
+            </StoryExplanation>
+            <SelectableOrders initialSelectedItems={[1]} hasSelectAll={false} />
         </>
     ),
 };
@@ -243,7 +261,7 @@ export const SelectableWithDisabledRows: Story = {
                 Order #1043 is in disabledItems: its checkbox can&apos;t be ticked, and the header&apos;s checkbox skips
                 it.
             </StoryExplanation>
-            <SelectableOrders initialSelectedItems={[]} disabledItems={['2']} />
+            <SelectableOrders initialSelectedItems={[]} disabledItems={[2]} />
         </>
     ),
 };
@@ -255,7 +273,7 @@ export const SelectableWithAllRowsDisabled: Story = {
                 With disabledItems set to true, every checkbox stays visible but can&apos;t be changed, the
                 header&apos;s included.
             </StoryExplanation>
-            <SelectableOrders initialSelectedItems={['1']} disabledItems />
+            <SelectableOrders initialSelectedItems={[1]} disabledItems />
         </>
     ),
 };

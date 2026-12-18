@@ -29,7 +29,7 @@ export function SelectCell<R extends Row>(props: Readonly<SelectCellProps<R>>) {
         typeof rowCheckboxAttributes === 'function' ? rowCheckboxAttributes({ row, rowIndex }) : rowCheckboxAttributes;
 
     const { selectedItems, disabledItems, areAllDisabled } = resolveSelection(selectable);
-    const rowKey = String(row[referenceField]);
+    const rowKey = row[referenceField];
 
     function onCheckedChangeRowCheckbox(checked: boolean) {
         const newSelectedItems = checked

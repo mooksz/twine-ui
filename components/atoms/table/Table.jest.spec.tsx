@@ -359,7 +359,7 @@ describe('Table', () => {
 
         await user.click(johnCheckbox);
 
-        expect(onSelect).toHaveBeenCalledWith(['2'], '2', true);
+        expect(onSelect).toHaveBeenCalledWith([2], 2, true);
     });
 
     it('names a checkbox by the whole row, without the omitFromRowName columns, when there is no rowName', () => {
@@ -389,14 +389,14 @@ describe('Table', () => {
 
     it('selects every row with the checkbox in the header', async () => {
         const user = userEvent.setup();
-        const onSelect = jest.fn();
+        const onSelectAll = jest.fn();
 
         render(
             <Table
                 caption="People"
                 rowKey="id"
                 rows={PEOPLE}
-                selectable={{ referenceField: 'id', selectedItems: ['1'], onSelect }}
+                selectable={{ referenceField: 'id', selectedItems: [1], onSelect: jest.fn(), onSelectAll }}
                 columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
             />,
         );
@@ -407,7 +407,7 @@ describe('Table', () => {
 
         await user.click(selectAllCheckbox);
 
-        expect(onSelect).toHaveBeenCalledWith(['1', '2'], '*', true);
+        expect(onSelectAll).toHaveBeenCalledWith([1, 2], [2], true);
     });
 
     it('spans the empty message over the checkbox column too', () => {

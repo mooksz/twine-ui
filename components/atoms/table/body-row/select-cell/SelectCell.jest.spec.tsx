@@ -20,7 +20,7 @@ describe('SelectCell', () => {
                         <SelectCell
                             row={JANE}
                             rowIndex={0}
-                            selectable={{ referenceField: 'id', selectedItems: ['2'], onSelect }}
+                            selectable={{ referenceField: 'id', selectedItems: [2], onSelect }}
                         />
                     </tr>
                 </tbody>
@@ -33,7 +33,7 @@ describe('SelectCell', () => {
 
         await user.click(checkbox);
 
-        expect(onSelect).toHaveBeenCalledWith(['2', '1'], '1', true);
+        expect(onSelect).toHaveBeenCalledWith([2, 1], 1, true);
     });
 
     it('removes its row from the selected items when unticked', async () => {
@@ -47,7 +47,7 @@ describe('SelectCell', () => {
                         <SelectCell
                             row={JANE}
                             rowIndex={0}
-                            selectable={{ referenceField: 'id', selectedItems: () => ['1', '2'], onSelect }}
+                            selectable={{ referenceField: 'id', selectedItems: () => [1, 2], onSelect }}
                         />
                     </tr>
                 </tbody>
@@ -60,13 +60,13 @@ describe('SelectCell', () => {
 
         await user.click(checkbox);
 
-        expect(onSelect).toHaveBeenCalledWith(['2'], '1', false);
+        expect(onSelect).toHaveBeenCalledWith([2], 1, false);
     });
 
     it.each([
-        { title: 'a list with its row', disabledItems: ['1'], isDisabled: true },
-        { title: 'a list without its row', disabledItems: ['2'], isDisabled: false },
-        { title: 'a function returning its row', disabledItems: () => ['1'], isDisabled: true },
+        { title: 'a list with its row', disabledItems: [1], isDisabled: true },
+        { title: 'a list without its row', disabledItems: [2], isDisabled: false },
+        { title: 'a function returning its row', disabledItems: () => [1], isDisabled: true },
         { title: 'true', disabledItems: true, isDisabled: true },
         { title: 'false', disabledItems: false, isDisabled: false },
     ])('is disabled: $isDisabled when disabledItems is $title', ({ disabledItems, isDisabled }) => {
@@ -191,5 +191,30 @@ describe('SelectCell', () => {
         expect(checkbox).toHaveAttribute('aria-describedby', 'help-1');
         expect(cell).toHaveAttribute('id', 'select-3');
         expect(cell).toHaveClass(css.cell, 'person-1');
+    });
+
+    it('keeps string keys as strings', async () => {
+        const user = userEvent.setup();
+        const onSelect = jest.fn();
+
+        render(
+            <table>
+                <tbody>
+                    <tr>
+                        <SelectCell
+                            row={JANE}
+                            rowIndex={0}
+                            selectable={{ referenceField: 'name', selectedItems: [], onSelect }}
+                        />
+                    </tr>
+                </tbody>
+            </table>,
+        );
+
+        const checkbox = screen.getByRole('checkbox');
+
+        await user.click(checkbox);
+
+        expect(onSelect).toHaveBeenCalledWith(['Jane Doe'], 'Jane Doe', true);
     });
 });

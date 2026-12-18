@@ -18,7 +18,7 @@ const NOBODY: Person[] = [];
 describe('SelectAllCell', () => {
     it('adds the rows shown to the selected items, without duplicates or disabled rows', async () => {
         const user = userEvent.setup();
-        const onSelect = vi.fn();
+        const onSelectAll = vi.fn();
 
         render(
             <table>
@@ -28,9 +28,10 @@ describe('SelectAllCell', () => {
                             rows={PEOPLE}
                             selectable={{
                                 referenceField: 'id',
-                                selectedItems: ['99', '1'],
-                                onSelect,
-                                disabledItems: ['3'],
+                                selectedItems: [99, 1],
+                                onSelect: vi.fn(),
+                                onSelectAll,
+                                disabledItems: [3],
                             }}
                         />
                     </tr>
@@ -42,12 +43,12 @@ describe('SelectAllCell', () => {
 
         await user.click(checkbox);
 
-        expect(onSelect).toHaveBeenCalledWith(['99', '1', '2'], '*', true);
+        expect(onSelectAll).toHaveBeenCalledWith([99, 1, 2], [2], true);
     });
 
     it('clears the rows shown, keeping other pages and disabled rows', async () => {
         const user = userEvent.setup();
-        const onSelect = vi.fn();
+        const onSelectAll = vi.fn();
 
         render(
             <table>
@@ -57,9 +58,10 @@ describe('SelectAllCell', () => {
                             rows={PEOPLE}
                             selectable={{
                                 referenceField: 'id',
-                                selectedItems: () => ['99', '1', '2', '3'],
-                                onSelect,
-                                disabledItems: () => ['3'],
+                                selectedItems: () => [99, 1, 2, 3],
+                                onSelect: vi.fn(),
+                                onSelectAll,
+                                disabledItems: () => [3],
                             }}
                         />
                     </tr>
@@ -71,17 +73,17 @@ describe('SelectAllCell', () => {
 
         await user.click(checkbox);
 
-        expect(onSelect).toHaveBeenCalledWith(['99', '3'], '*', false);
+        expect(onSelectAll).toHaveBeenCalledWith([99, 3], [1, 2], false);
     });
 
     it.each([
-        { title: 'no row shown is ticked', selectedItems: ['99'], disabledItems: [], state: 'false' },
-        { title: 'some rows are ticked', selectedItems: ['1'], disabledItems: [], state: 'mixed' },
-        { title: 'every row is ticked', selectedItems: ['1', '2', '3'], disabledItems: [], state: 'true' },
-        { title: 'every enabled row is ticked', selectedItems: ['1', '2'], disabledItems: ['3'], state: 'true' },
+        { title: 'no row shown is ticked', selectedItems: [99], disabledItems: [], state: 'false' },
+        { title: 'some rows are ticked', selectedItems: [1], disabledItems: [], state: 'mixed' },
+        { title: 'every row is ticked', selectedItems: [1, 2, 3], disabledItems: [], state: 'true' },
+        { title: 'every enabled row is ticked', selectedItems: [1, 2], disabledItems: [3], state: 'true' },
         {
             title: 'some rows are ticked and all are disabled',
-            selectedItems: ['1'],
+            selectedItems: [1],
             disabledItems: true,
             state: 'mixed',
         },
@@ -92,7 +94,13 @@ describe('SelectAllCell', () => {
                     <tr>
                         <SelectAllCell
                             rows={PEOPLE}
-                            selectable={{ referenceField: 'id', selectedItems, onSelect: vi.fn(), disabledItems }}
+                            selectable={{
+                                referenceField: 'id',
+                                selectedItems,
+                                onSelect: vi.fn(),
+                                onSelectAll: vi.fn(),
+                                disabledItems,
+                            }}
                         />
                     </tr>
                 </thead>
@@ -106,7 +114,7 @@ describe('SelectAllCell', () => {
 
     it.each([
         { title: 'disabledItems is true', rows: PEOPLE, disabledItems: true },
-        { title: 'every row shown is disabled', rows: PEOPLE, disabledItems: ['1', '2', '3'] },
+        { title: 'every row shown is disabled', rows: PEOPLE, disabledItems: [1, 2, 3] },
         { title: 'there are no rows', rows: NOBODY, disabledItems: [] },
     ])('is disabled and unticked when $title', ({ rows, disabledItems }) => {
         render(
@@ -115,7 +123,13 @@ describe('SelectAllCell', () => {
                     <tr>
                         <SelectAllCell
                             rows={rows}
-                            selectable={{ referenceField: 'id', selectedItems: [], onSelect: vi.fn(), disabledItems }}
+                            selectable={{
+                                referenceField: 'id',
+                                selectedItems: [],
+                                onSelect: vi.fn(),
+                                onSelectAll: vi.fn(),
+                                disabledItems,
+                            }}
                         />
                     </tr>
                 </thead>
@@ -139,6 +153,7 @@ describe('SelectAllCell', () => {
                                 referenceField: 'id',
                                 selectedItems: [],
                                 onSelect: vi.fn(),
+                                onSelectAll: vi.fn(),
                                 checkAllCheckboxAttributes: { 'aria-describedby': 'people-help', disabled: true },
                             }}
                         />
@@ -176,5 +191,26 @@ describe('SelectAllCell', () => {
 
         expect(cell).toHaveAttribute('id', 'select-all-cell');
         expect(cell).toHaveClass(css.cell, 'extra');
+    });
+
+    it('has no checkbox, only a hidden name for the column, without onSelectAll', () => {
+        render(
+            <table>
+                <thead>
+                    <tr>
+                        <SelectAllCell
+                            rows={PEOPLE}
+                            selectable={{ referenceField: 'id', selectedItems: [], onSelect: vi.fn() }}
+                        />
+                    </tr>
+                </thead>
+            </table>,
+        );
+
+        const header = screen.getByRole('columnheader', { name: dictionary('table.select') });
+        const checkbox = screen.queryByRole('checkbox');
+
+        expect(header).toBeInTheDocument();
+        expect(checkbox).not.toBeInTheDocument();
     });
 });

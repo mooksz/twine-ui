@@ -11,16 +11,25 @@ type TableCheckboxAttributes = Omit<
 
 type TableRowCheckboxAttributes = Omit<TableCheckboxAttributes, 'disabled' | 'readOnly'>;
 
-export type TableSelectableConfig<R extends Row> = {
-    /** The row field whose value, as a string, identifies a row in `selectedItems` and `disabledItems`. */
-    referenceField: StringOrNumberPropertyValues<R>;
-    selectedItems: string[] | (() => string[]);
-    /** `changedItem` is the row's key, or `'*'` for the "select all" checkbox. */
-    onSelect: (selectedItems: string[], changedItem: string, checked: boolean) => void;
+type TableSelectableFieldConfig<R extends Row, F extends keyof R> = {
+    /** The row field whose value identifies a row in `selectedItems` and `disabledItems`. */
+    referenceField: F;
+    selectedItems: R[F][] | (() => R[F][]);
+    onSelect: (selectedItems: R[F][], changedItem: R[F], checked: boolean) => void;
+    /**
+     * Shows the "select all" checkbox in the header. `changedItems` are the rows it just ticked or
+     * cleared, without disabled rows.
+     */
+    onSelectAll?: (selectedItems: R[F][], changedItems: R[F][], checked: boolean) => void;
     /** `true` disables every checkbox, "select all" included. */
-    disabledItems?: string[] | (() => string[]) | boolean;
+    disabledItems?: R[F][] | (() => R[F][]) | boolean;
     rowCheckboxAttributes?: TableRowCheckboxAttributes | ((state: TableRowState<R>) => TableRowCheckboxAttributes);
     checkAllCheckboxAttributes?: TableCheckboxAttributes;
     checkAllCellAttributes?: ComponentProps<'th'>;
     cellAttributes?: TableCellAttributes<R> | ((state: TableRowState<R>) => TableCellAttributes<R>);
 };
+
+/** One config per string or number field, so the items get the type of the chosen `referenceField`. */
+export type TableSelectableConfig<R extends Row> = {
+    [F in StringOrNumberPropertyValues<R>]: TableSelectableFieldConfig<R, F>;
+}[StringOrNumberPropertyValues<R>];

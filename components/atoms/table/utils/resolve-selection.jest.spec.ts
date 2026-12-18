@@ -7,23 +7,23 @@ describe('resolveSelection', () => {
     it('returns lists as they are', () => {
         const selection = resolveSelection<Person>({
             referenceField: 'id',
-            selectedItems: ['1'],
-            disabledItems: ['2'],
+            selectedItems: [1],
+            disabledItems: [2],
             onSelect: jest.fn(),
         });
 
-        expect(selection).toEqual({ selectedItems: ['1'], disabledItems: ['2'], areAllDisabled: false });
+        expect(selection).toEqual({ selectedItems: [1], disabledItems: [2], areAllDisabled: false });
     });
 
     it('calls functions for their lists', () => {
         const selection = resolveSelection<Person>({
             referenceField: 'id',
-            selectedItems: () => ['1'],
-            disabledItems: () => ['2'],
+            selectedItems: () => [1],
+            disabledItems: () => [2],
             onSelect: jest.fn(),
         });
 
-        expect(selection).toEqual({ selectedItems: ['1'], disabledItems: ['2'], areAllDisabled: false });
+        expect(selection).toEqual({ selectedItems: [1], disabledItems: [2], areAllDisabled: false });
     });
 
     it('disables everything when disabledItems is true', () => {
