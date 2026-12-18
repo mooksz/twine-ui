@@ -19,7 +19,7 @@ export function SelectAllCell<R extends Row>(props: Readonly<SelectAllCellProps<
 
     const { selectedItems, disabledItems, areAllDisabled } = resolveSelection(selectable);
     const rowKeys = rows.map(row => row[referenceField]);
-    // The rows the checkbox ticks and clears.
+    // The rows that can be selected: "select all" only ticks and clears these.
     const enabledKeys = areAllDisabled ? [] : rowKeys.filter(rowKey => !disabledItems.includes(rowKey));
 
     // What the checkbox shows: with every row disabled, it still reflects which ones are ticked.
