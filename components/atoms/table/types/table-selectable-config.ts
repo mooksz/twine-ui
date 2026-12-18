@@ -12,18 +12,18 @@ type TableCheckboxAttributes = Omit<
 /** Without `disabled` and `readOnly`: "select all" only skips rows in `disabledItems`. */
 type TableRowCheckboxAttributes = Omit<TableCheckboxAttributes, 'disabled' | 'readOnly'>;
 
-type TableSelectableFieldConfig<R extends Row, F extends StringOrNumberPropertyValues<R>> = {
+type TableSelectableFieldConfig<R extends Row, K extends StringOrNumberPropertyValues<R>> = {
     /** The row field whose value identifies a row in `selectedItems` and `disabledItems`. */
-    referenceField: F;
-    selectedItems: R[F][] | (() => R[F][]);
-    onSelect: (change: { selectedItems: R[F][]; changedItem: R[F]; checked: boolean }) => void;
+    referenceField: K;
+    selectedItems: R[K][] | (() => R[K][]);
+    onSelect: (change: { selectedItems: R[K][]; changedItem: R[K]; checked: boolean }) => void;
     /**
      * Shows the "select all" checkbox in the header, unless none of the rows shown can be selected.
      * `changedItems` are the rows it just ticked or cleared, without disabled rows.
      */
-    onSelectAll?: (change: { selectedItems: R[F][]; changedItems: R[F][]; checked: boolean }) => void;
+    onSelectAll?: (change: { selectedItems: R[K][]; changedItems: R[K][]; checked: boolean }) => void;
     /** The rows that can't be selected. "Select all" skips them. */
-    disabledItems?: R[F][] | (() => R[F][]);
+    disabledItems?: R[K][] | (() => R[K][]);
     /** Disables every checkbox without changing what it shows, e.g. while the page saves. */
     disabled?: boolean;
     rowCheckboxAttributes?: TableRowCheckboxAttributes | ((state: TableRowState<R>) => TableRowCheckboxAttributes);
@@ -40,5 +40,5 @@ type TableSelectableFieldConfig<R extends Row, F extends StringOrNumberPropertyV
  * | { referenceField: 'name'; selectedItems: string[]; … }
  */
 export type TableSelectableConfig<R extends Row> = {
-    [F in StringOrNumberPropertyValues<R>]: TableSelectableFieldConfig<R, F>;
+    [K in StringOrNumberPropertyValues<R>]: TableSelectableFieldConfig<R, K>;
 }[StringOrNumberPropertyValues<R>];
