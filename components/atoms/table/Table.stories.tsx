@@ -320,9 +320,6 @@ export const SelectableDisabledWhileSaving: Story = {
 };
 
 export const WiderThanItsContainer: Story = {
-    globals: {
-        viewport: { value: 'phablet', isRotated: false },
-    },
     args: {
         columns: [
             { label: 'Order', minWidth: '8rem', cellRenderer: ({ row }) => row.number },
@@ -335,8 +332,9 @@ export const WiderThanItsContainer: Story = {
     render: args => (
         <>
             <StoryExplanation>
-                The columns are wider together than the Phablet viewport this story opens in: the table scrolls sideways
-                in its own box, and the page around it doesn&apos;t.
+                The columns are 768px wide together. Test it with the viewport menu in the toolbar (the one that lists
+                Phone, Phablet, Tablet, Laptop and Desktop): on Phone, Phablet and Tablet the table scrolls sideways in
+                its own box, and the page around it doesn&apos;t. On Laptop and Desktop it fits.
             </StoryExplanation>
             <Table {...args} />
         </>
@@ -344,9 +342,6 @@ export const WiderThanItsContainer: Story = {
 };
 
 export const Stacked: Story = {
-    globals: {
-        viewport: { value: 'phone', isRotated: false },
-    },
     args: {
         narrowLayout: 'stacked',
         rowName: 'Order',
@@ -367,10 +362,12 @@ export const Stacked: Story = {
     render: args => (
         <>
             <StoryExplanation>
-                With narrowLayout set to stacked, a row&apos;s cells are below each other on Phone and Phablet, each
-                with its column&apos;s label before the value. A thicker line starts the next row. From Tablet up
-                it&apos;s a normal table: switch the viewport in the toolbar to compare. The Edit button has no label
-                before it, because its column sets labelSrOnly. A screen reader still reads a table in both layouts.
+                With narrowLayout set to stacked, a row&apos;s cells are below each other on a narrow screen, each with
+                its column&apos;s label before the value. Test it with the viewport menu in the toolbar (the one that
+                lists Phone, Phablet, Tablet, Laptop and Desktop): Phone and Phablet show the stacked rows, with a
+                thicker line where the next row starts. From Tablet up it&apos;s a normal table. The Edit button has no
+                label before it, because its column sets labelSrOnly. A screen reader still reads a table in both
+                layouts.
             </StoryExplanation>
             <Table {...args} />
         </>
@@ -378,16 +375,14 @@ export const Stacked: Story = {
 };
 
 export const StackedSelectable: Story = {
-    globals: {
-        viewport: { value: 'phone', isRotated: false },
-    },
     render: () => (
         <>
             <StoryExplanation>
-                On Phone and Phablet, each row starts with its checkbox, on a line of its own and without a label. A
-                screen reader hears it as &quot;Select&quot; plus the row&apos;s name, e.g. &quot;Select #1042&quot;.
-                Order #1043 is in disabledItems, so it can&apos;t be selected. The header is hidden here, and the
-                &quot;select all&quot; checkbox with it: switch to Tablet or larger to see it.
+                Test it with the viewport menu in the toolbar (the one that lists Phone, Phablet, Tablet, Laptop and
+                Desktop): on Phone and Phablet, each row starts with its checkbox, on a line of its own and without a
+                label. The header is hidden there, and the &quot;select all&quot; checkbox with it. From Tablet up
+                it&apos;s a normal table with &quot;select all&quot; in the header. Order #1043 is in disabledItems, so
+                it can&apos;t be selected.
             </StoryExplanation>
             <SelectableOrders initialSelectedItems={[1]} disabledItems={[2]} narrowLayout="stacked" />
         </>
