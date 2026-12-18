@@ -7,8 +7,7 @@
 
     @include stacked-table.stacked {
         .row {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr);
+            display: block;
             border-top-width: calc(3 * var(--border-width));
         }
     }
