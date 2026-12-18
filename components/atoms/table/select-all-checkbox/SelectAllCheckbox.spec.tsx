@@ -1,7 +1,10 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+import { dictionary } from '@/dictionary/dictionary';
+import type { TableSelectableConfig } from '../types/table-selectable-config';
 import { SelectAllCheckbox } from './SelectAllCheckbox';
+import css from './SelectAllCheckbox.module.scss';
 
 type Person = { id: number; name: string };
 
@@ -18,7 +21,6 @@ describe('SelectAllCheckbox', () => {
 
         render(
             <SelectAllCheckbox
-                label="Select all"
                 rows={PEOPLE}
                 selectable={{
                     referenceField: 'id',
@@ -30,7 +32,7 @@ describe('SelectAllCheckbox', () => {
             />,
         );
 
-        const checkbox = screen.getByRole('checkbox', { name: 'Select all' });
+        const checkbox = screen.getByRole('checkbox', { name: dictionary('table.selectAll') });
 
         expect(checkbox).toBePartiallyChecked();
 
@@ -39,27 +41,25 @@ describe('SelectAllCheckbox', () => {
         expect(onSelectAll).toHaveBeenCalledWith({ selectedItems: [99, 1, 2], changedItems: [2], checked: true });
     });
 
-    it('shows the fallback without onSelectAll', () => {
+    it('has only a hidden text in the header without onSelectAll', () => {
         render(
             <SelectAllCheckbox
-                label="Select all"
-                fallback="Select"
+                isInHeader
                 rows={PEOPLE}
                 selectable={{ referenceField: 'id', selectedItems: [], onSelect: vi.fn() }}
             />,
         );
 
         const checkbox = screen.queryByRole('checkbox');
-        const fallback = screen.getByText('Select');
+        const hiddenText = screen.getByText(dictionary('table.select'));
 
         expect(checkbox).not.toBeInTheDocument();
-        expect(fallback).toBeInTheDocument();
+        expect(hiddenText).toHaveClass('sr-only');
     });
 
-    it('renders nothing without a fallback when every row shown is disabled', () => {
+    it('renders nothing outside the header when every row shown is disabled', () => {
         const { container } = render(
             <SelectAllCheckbox
-                label="Select all"
                 rows={PEOPLE}
                 selectable={{
                     referenceField: 'id',
@@ -72,5 +72,26 @@ describe('SelectAllCheckbox', () => {
         );
 
         expect(container).toBeEmptyDOMElement();
+    });
+
+    it('only hides its label in the header', () => {
+        const selectable: TableSelectableConfig<Person> = {
+            referenceField: 'id',
+            selectedItems: [],
+            onSelect: vi.fn(),
+            onSelectAll: vi.fn(),
+        };
+        const { rerender } = render(<SelectAllCheckbox rows={PEOPLE} selectable={selectable} />);
+
+        const label = screen.getByText(dictionary('table.selectAll'));
+
+        expect(label).not.toHaveClass('sr-only');
+
+        rerender(<SelectAllCheckbox isInHeader rows={PEOPLE} selectable={selectable} />);
+
+        const headerCheckboxLabel = screen.getByRole('checkbox').closest('label');
+
+        expect(label).toHaveClass(css['header-label'], 'sr-only');
+        expect(headerCheckboxLabel).toHaveClass(css['header-checkbox']);
     });
 });

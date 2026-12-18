@@ -1,4 +1,3 @@
-import { dictionary } from '@/dictionary/dictionary';
 import { SelectAllCheckbox } from '../select-all-checkbox/SelectAllCheckbox';
 import type { Row } from '../types/row';
 import type { TableColumn } from '../types/table-column';
@@ -34,7 +33,6 @@ export function StackedControls<R extends Row, K extends string = string>(props:
 
             {!hideSelectAll && selectable && (
                 <SelectAllCheckbox
-                    label={dictionary('table.selectAll')}
                     rows={rows}
                     selectable={{ ...selectable, checkAllCheckboxAttributes: checkboxAttributes }}
                 />

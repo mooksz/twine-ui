@@ -1,0 +1,14 @@
+@use '../stacked' as stacked-table;
+
+@layer atoms {
+    // Takes the checkbox out of the tab order while the header is hidden. The label still names the column.
+    @include stacked-table.stacked {
+        .header-checkbox {
+            visibility: hidden;
+        }
+
+        .header-label {
+            visibility: visible;
+        }
+    }
+}

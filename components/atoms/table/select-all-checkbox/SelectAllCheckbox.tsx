@@ -1,20 +1,19 @@
 import { clsx } from 'clsx';
-import type { ReactNode } from 'react';
+import { dictionary } from '@/dictionary/dictionary';
 import { Checkbox } from '../../checkbox/Checkbox';
 import type { Row } from '../types/row';
 import type { TableSelectableConfig } from '../types/table-selectable-config';
+import css from './SelectAllCheckbox.module.scss';
 
 type SelectAllCheckboxProps<R extends Row> = {
-    label: ReactNode;
     rows: R[];
     selectable: TableSelectableConfig<R>;
-    /** Shown instead of the checkbox without `onSelectAll`, or when none of the rows shown can be selected. */
-    fallback?: ReactNode;
-    className?: string;
+    /** Hides the label visually. Without a checkbox, a hidden text still names the column. */
+    isInHeader?: boolean;
 };
 
 export function SelectAllCheckbox<R extends Row>(props: Readonly<SelectAllCheckboxProps<R>>) {
-    const { label, rows, selectable, fallback, className } = props;
+    const { rows, selectable, isInHeader } = props;
     const {
         referenceField,
         selectedItems,
@@ -23,16 +22,14 @@ export function SelectAllCheckbox<R extends Row>(props: Readonly<SelectAllCheckb
         disabled,
         checkAllCheckboxAttributes,
     } = selectable;
-    const {
-        disabled: isCheckboxDisabled,
-        className: checkboxClassName,
-        ...checkboxAttributes
-    } = checkAllCheckboxAttributes ?? {};
+    const { disabled: isCheckboxDisabled, className, ...checkboxAttributes } = checkAllCheckboxAttributes ?? {};
 
     const rowKeys = rows.map(row => row[referenceField]);
     const selectableRowKeys = rowKeys.filter(rowKey => !disabledItems.includes(rowKey));
 
-    if (!onSelectAll || !selectableRowKeys.length) return fallback;
+    if (!onSelectAll || !selectableRowKeys.length) {
+        return isInHeader ? <span className="sr-only">{dictionary('table.select')}</span> : null;
+    }
 
     const isSelected = (rowKey: (typeof rowKeys)[number]) => selectedItems.includes(rowKey);
     const areSomeSelected = selectableRowKeys.some(isSelected);
@@ -40,8 +37,12 @@ export function SelectAllCheckbox<R extends Row>(props: Readonly<SelectAllCheckb
 
     return (
         <Checkbox
-            label={label}
-            className={clsx(className, checkboxClassName)}
+            label={
+                <span className={clsx(isInHeader && [css['header-label'], 'sr-only'])}>
+                    {dictionary('table.selectAll')}
+                </span>
+            }
+            className={clsx(isInHeader && css['header-checkbox'], className)}
             checked={areAllSelected}
             indeterminate={areSomeSelected && !areAllSelected}
             disabled={disabled || isCheckboxDisabled}

@@ -190,7 +190,7 @@ describe('SelectAllCell', () => {
 
         const label = checkbox.closest('label');
 
-        expect(label).toHaveClass(css.checkbox, 'extra');
+        expect(label).toHaveClass('extra');
         expect(checkbox).toHaveAttribute('aria-describedby', 'people-help');
         expect(checkbox).toHaveAttribute('data-disabled');
     });
