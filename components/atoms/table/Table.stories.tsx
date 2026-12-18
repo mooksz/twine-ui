@@ -634,3 +634,78 @@ export const StackedWithHiddenControls: Story = {
         </>
     ),
 };
+
+export const StackedEmpty: Story = {
+    globals: {
+        viewport: { value: 'phablet', isRotated: false },
+    },
+    args: {
+        stacked: { stackBelow: 'tablet' },
+        rows: NO_ORDERS,
+    },
+    render: args => (
+        <>
+            <StoryExplanation>
+                Without rows, the message is the only thing that shows: the header is hidden while stacked. This story
+                is set to the Phablet viewport (576px). The docs page isn&apos;t, so open the story itself to see the
+                stacked layout.
+            </StoryExplanation>
+            <Table {...args} />
+        </>
+    ),
+};
+
+export const StackedLoading: Story = {
+    globals: {
+        viewport: { value: 'phablet', isRotated: false },
+    },
+    args: {
+        stacked: { stackBelow: 'tablet' },
+        loading: true,
+    },
+    render: args => (
+        <>
+            <StoryExplanation>
+                While loading, the animation takes the place of the stacked rows. This story is set to the Phablet
+                viewport (576px). The docs page isn&apos;t, so open the story itself to see the stacked layout.
+            </StoryExplanation>
+            <Table {...args} />
+        </>
+    ),
+};
+
+export const StackedWithError: Story = {
+    globals: {
+        viewport: { value: 'phablet', isRotated: false },
+    },
+    args: {
+        stacked: { stackBelow: 'tablet' },
+        error: true,
+    },
+    render: args => (
+        <>
+            <StoryExplanation>
+                With error, the message takes the place of the stacked rows. This story is set to the Phablet viewport
+                (576px). The docs page isn&apos;t, so open the story itself to see the stacked layout.
+            </StoryExplanation>
+            <Table {...args} />
+        </>
+    ),
+};
+
+export const StackedControlsWhileLoading: Story = {
+    globals: {
+        viewport: { value: 'phablet', isRotated: false },
+    },
+    render: () => (
+        <>
+            <StoryExplanation>
+                While loading, the controls above the rows stay, but do nothing. The &quot;Sort by&quot; Select is
+                read-only instead of disabled, so it keeps its keyboard focus after choosing an option. The &quot;Select
+                all&quot; checkbox is disabled and keeps showing its state. This story is set to the Phablet viewport
+                (576px). The docs page isn&apos;t, so open the story itself to see the stacked layout.
+            </StoryExplanation>
+            <SortableOrders initialSortKey="number" isSelectable initialIsLoading stacked={{ stackBelow: 'tablet' }} />
+        </>
+    ),
+};
