@@ -9,6 +9,7 @@ type TableCheckboxAttributes = Omit<
     'label' | 'checked' | 'defaultChecked' | 'indeterminate' | 'onCheckedChange' | 'parent'
 >;
 
+/** Without `disabled` and `readOnly`: "select all" only skips rows in `disabledItems`. */
 type TableRowCheckboxAttributes = Omit<TableCheckboxAttributes, 'disabled' | 'readOnly'>;
 
 type TableSelectableFieldConfig<R extends Row, F extends keyof R> = {
