@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from 'react';
 import type { Row, TableRowState } from './row';
 
-type TableCellAttributes<R extends Row> = Omit<ComponentProps<'td'>, 'className'> & {
+export type TableCellAttributes<R extends Row> = Omit<ComponentProps<'td'>, 'className'> & {
     className?: string | ((state: TableRowState<R>) => string | undefined);
 };
 

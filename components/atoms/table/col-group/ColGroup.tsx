@@ -1,15 +1,19 @@
 import type { TableColumn } from '../types/table-column';
 import type { Row } from '../types/row';
+import css from './ColGroup.module.scss';
 
 type ColGroupProps<R extends Row> = {
     columns: TableColumn<R>[];
+    isSelectable?: boolean;
 };
 
 export function ColGroup<R extends Row>(props: Readonly<ColGroupProps<R>>) {
-    const { columns } = props;
+    const { columns, isSelectable } = props;
 
     return (
         <colgroup>
+            {isSelectable && <col className={css['checkbox-column']} />}
+
             {columns.map(column => (
                 <col key={column.alternativeKey ?? column.label} style={{ width: column.width }} />
             ))}

@@ -1,0 +1,154 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
+import { dictionary } from '@/dictionary/dictionary';
+import { SelectAllCell } from './SelectAllCell';
+
+type Person = { id: number; name: string };
+
+const PEOPLE: Person[] = [
+    { id: 1, name: 'Jane Doe' },
+    { id: 2, name: 'John Smith' },
+    { id: 3, name: 'Alex Johnson' },
+];
+
+const NOBODY: Person[] = [];
+
+describe('SelectAllCell', () => {
+    it('adds the rows shown to the selected items, without duplicates or disabled rows', async () => {
+        const user = userEvent.setup();
+        const onSelect = vi.fn();
+
+        render(
+            <table>
+                <thead>
+                    <tr>
+                        <SelectAllCell
+                            rows={PEOPLE}
+                            selectable={{
+                                referenceField: 'id',
+                                selectedItems: ['99', '1'],
+                                onSelect,
+                                disabledItems: ['3'],
+                            }}
+                        />
+                    </tr>
+                </thead>
+            </table>,
+        );
+
+        const checkbox = screen.getByRole('checkbox', { name: dictionary('table.selectAll') });
+
+        await user.click(checkbox);
+
+        expect(onSelect).toHaveBeenCalledWith(['99', '1', '2'], '*', true);
+    });
+
+    it('clears the rows shown, keeping other pages and disabled rows', async () => {
+        const user = userEvent.setup();
+        const onSelect = vi.fn();
+
+        render(
+            <table>
+                <thead>
+                    <tr>
+                        <SelectAllCell
+                            rows={PEOPLE}
+                            selectable={{
+                                referenceField: 'id',
+                                selectedItems: () => ['99', '1', '2', '3'],
+                                onSelect,
+                                disabledItems: () => ['3'],
+                            }}
+                        />
+                    </tr>
+                </thead>
+            </table>,
+        );
+
+        const checkbox = screen.getByRole('checkbox');
+
+        await user.click(checkbox);
+
+        expect(onSelect).toHaveBeenCalledWith(['99', '3'], '*', false);
+    });
+
+    it.each([
+        { title: 'no row shown is ticked', selectedItems: ['99'], disabledItems: [], state: 'false' },
+        { title: 'some rows are ticked', selectedItems: ['1'], disabledItems: [], state: 'mixed' },
+        { title: 'every row is ticked', selectedItems: ['1', '2', '3'], disabledItems: [], state: 'true' },
+        { title: 'every enabled row is ticked', selectedItems: ['1', '2'], disabledItems: ['3'], state: 'true' },
+        {
+            title: 'some rows are ticked and all are disabled',
+            selectedItems: ['1'],
+            disabledItems: true,
+            state: 'mixed',
+        },
+    ])('has aria-checked $state when $title', ({ selectedItems, disabledItems, state }) => {
+        render(
+            <table>
+                <thead>
+                    <tr>
+                        <SelectAllCell
+                            rows={PEOPLE}
+                            selectable={{ referenceField: 'id', selectedItems, onSelect: vi.fn(), disabledItems }}
+                        />
+                    </tr>
+                </thead>
+            </table>,
+        );
+
+        const checkbox = screen.getByRole('checkbox');
+
+        expect(checkbox).toHaveAttribute('aria-checked', state);
+    });
+
+    it.each([
+        { title: 'disabledItems is true', rows: PEOPLE, disabledItems: true },
+        { title: 'every row shown is disabled', rows: PEOPLE, disabledItems: ['1', '2', '3'] },
+        { title: 'there are no rows', rows: NOBODY, disabledItems: [] },
+    ])('is disabled and unticked when $title', ({ rows, disabledItems }) => {
+        render(
+            <table>
+                <thead>
+                    <tr>
+                        <SelectAllCell
+                            rows={rows}
+                            selectable={{ referenceField: 'id', selectedItems: [], onSelect: vi.fn(), disabledItems }}
+                        />
+                    </tr>
+                </thead>
+            </table>,
+        );
+
+        const checkbox = screen.getByRole('checkbox');
+
+        expect(checkbox).toHaveAttribute('data-disabled');
+        expect(checkbox).not.toBeChecked();
+    });
+
+    it('passes checkAllCheckboxAttributes on, also to disable only this checkbox', () => {
+        render(
+            <table>
+                <thead>
+                    <tr>
+                        <SelectAllCell
+                            rows={PEOPLE}
+                            selectable={{
+                                referenceField: 'id',
+                                selectedItems: [],
+                                onSelect: vi.fn(),
+                                checkAllCheckboxAttributes: { 'aria-describedby': 'people-help', disabled: true },
+                            }}
+                        />
+                    </tr>
+                </thead>
+            </table>,
+        );
+
+        const checkbox = screen.getByRole('checkbox');
+
+        expect(checkbox).toHaveAttribute('aria-describedby', 'people-help');
+        expect(checkbox).toHaveAttribute('data-disabled');
+    });
+});

@@ -2,8 +2,10 @@ import { clsx } from 'clsx';
 import { useId } from 'react';
 import { resolveStateClassName } from '@/utils/resolve-state-class-name';
 import type { TableColumn } from '../types/table-column';
+import type { TableSelectableConfig } from '../types/table-selectable-config';
 import type { Row, TableRowAttributes, TableRowState } from '../types/row';
 import { BodyCell } from './body-cell/BodyCell';
+import { SelectCell } from './select-cell/SelectCell';
 import css from './BodyRow.module.scss';
 
 type BodyRowProps<R extends Row> = {
@@ -12,10 +14,11 @@ type BodyRowProps<R extends Row> = {
     columns: TableColumn<R>[];
     rowName?: string;
     rowAttributes?: TableRowAttributes<R> | ((state: TableRowState<R>) => TableRowAttributes<R>);
+    selectable?: TableSelectableConfig<R>;
 };
 
 export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
-    const { row, rowIndex, columns, rowName, rowAttributes } = props;
+    const { row, rowIndex, columns, rowName, rowAttributes, selectable } = props;
     const rowId = useId();
     const { className, ...attributes } =
         (typeof rowAttributes === 'function' ? rowAttributes({ row, rowIndex }) : rowAttributes) ?? {};
@@ -29,14 +32,27 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
     });
 
     const namingCells = cells.filter(({ key, column }) => (rowName ? key === rowName : !column.omitFromRowName));
-    const rowNameIds = namingCells.map(({ id }) => id).join(' ');
+    const cellNameIds = namingCells.map(({ id }) => id).join(' ');
+
+    const rowLabel = attributes['aria-label'];
+    const rowNameIds = attributes['aria-labelledby'] ?? (rowLabel ? undefined : cellNameIds);
 
     return (
         <tr
-            aria-labelledby={attributes['aria-label'] ? undefined : rowNameIds}
+            aria-labelledby={rowNameIds}
             className={clsx(css.row, resolveStateClassName({ className, state: { row, rowIndex } }))}
             {...attributes}
         >
+            {selectable && (
+                <SelectCell
+                    row={row}
+                    rowIndex={rowIndex}
+                    selectable={selectable}
+                    rowNameIds={rowNameIds}
+                    rowLabel={rowNameIds ? undefined : rowLabel}
+                />
+            )}
+
             {cells.map(({ id, key, column }) => (
                 <BodyCell
                     key={key}

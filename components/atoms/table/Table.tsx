@@ -8,6 +8,7 @@ import { EmptyRow } from './empty-row/EmptyRow';
 import { HeadRow } from './head-row/HeadRow';
 import css from './Table.module.scss';
 import type { TableColumn } from './types/table-column';
+import type { TableSelectableConfig } from './types/table-selectable-config';
 import type { TableSortConfig } from './types/table-sort-config';
 import type { StringOrNumberPropertyValues } from '@/types/property-values';
 import type { Row, TableRowAttributes, TableRowState } from './types/row';
@@ -23,6 +24,8 @@ export type TableProps<R extends Row, K extends string = string> = {
     bodyAttributes?: ComponentProps<'tbody'>;
     rowAttributes?: TableRowAttributes<R> | ((state: TableRowState<R>) => TableRowAttributes<R>);
     sortable?: TableSortConfig<K>;
+    /** Adds a first column of checkboxes to select rows with. The page keeps the selection. */
+    selectable?: TableSelectableConfig<R>;
     columns: TableColumn<R, K>[];
     rows: R[];
     /** The row field that identifies each row, e.g. `id`. Its value must be unique. */
@@ -45,6 +48,7 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
         showCaption,
         noDataRender = dictionary('table.noResults'),
         sortable,
+        selectable,
         columns,
         rows,
         rowKey,
@@ -65,19 +69,21 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
         console.error(`Table "${caption}": no column has the rowName "${rowName}" as its alternativeKey or label.`);
     }
 
+    const columnCount = columns.length + (selectable ? 1 : 0);
+
     return (
         <div className={clsx(css.wrapper, wrapperClassName)} {...wrapperElementAttributes}>
             <table className={clsx(css.table, tableClassName)} {...tableElementAttributes}>
                 <caption className={clsx(!showCaption && 'sr-only')}>{caption}</caption>
 
-                <ColGroup columns={columns} />
+                <ColGroup columns={columns} isSelectable={!!selectable} />
 
                 <thead {...headAttributes}>
-                    <HeadRow columns={columns} sortable={sortable} />
+                    <HeadRow columns={columns} rows={rows} sortable={sortable} selectable={selectable} />
                 </thead>
 
                 <tbody {...bodyAttributes}>
-                    {!rows.length && <EmptyRow columnCount={columns.length}>{noDataRender}</EmptyRow>}
+                    {!rows.length && <EmptyRow columnCount={columnCount}>{noDataRender}</EmptyRow>}
 
                     {rows.map((row, rowIndex) => (
                         <BodyRow
@@ -87,6 +93,7 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
                             columns={columns}
                             rowName={rowName}
                             rowAttributes={rowAttributes}
+                            selectable={selectable}
                         />
                     ))}
                 </tbody>

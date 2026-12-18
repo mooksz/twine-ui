@@ -36,6 +36,7 @@
     }
 
     .marker[data-checked],
+    .marker[data-indeterminate],
     .marker[data-selected] {
         border-color: var(--clr-primary);
         background-color: var(--clr-primary);
@@ -51,16 +52,28 @@
     }
 
     .marker[data-readonly][data-checked],
+    .marker[data-readonly][data-indeterminate],
     [data-readonly] .marker[data-selected],
     .marker[data-disabled][data-checked],
+    .marker[data-disabled][data-indeterminate],
     [data-disabled] .marker[data-selected] {
         background-color: var(--clr-disabled);
         color: var(--clr-disabled-foreground);
     }
 
-    .check-icon {
+    .check-icon,
+    .dash-icon {
         width: 70%;
         height: 70%;
         stroke-width: 3;
+    }
+
+    .dash-icon,
+    .marker[data-indeterminate] .check-icon {
+        display: none;
+    }
+
+    .marker[data-indeterminate] .dash-icon {
+        display: block;
     }
 }

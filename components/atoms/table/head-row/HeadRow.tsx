@@ -1,18 +1,24 @@
 import type { TableColumn } from '../types/table-column';
+import type { TableSelectableConfig } from '../types/table-selectable-config';
 import type { TableSortConfig } from '../types/table-sort-config';
 import type { Row } from '../types/row';
 import { HeadCell } from './head-cell/HeadCell';
+import { SelectAllCell } from './select-all-cell/SelectAllCell';
 
 type HeadRowProps<R extends Row, K extends string> = {
     columns: TableColumn<R, K>[];
+    rows: R[];
     sortable?: TableSortConfig<K>;
+    selectable?: TableSelectableConfig<R>;
 };
 
 export function HeadRow<R extends Row, K extends string = string>(props: Readonly<HeadRowProps<R, K>>) {
-    const { columns, sortable } = props;
+    const { columns, rows, sortable, selectable } = props;
 
     return (
         <tr>
+            {selectable && <SelectAllCell rows={rows} selectable={selectable} />}
+
             {columns.map(column => (
                 <HeadCell key={column.alternativeKey ?? column.label} column={column} sortable={sortable} />
             ))}

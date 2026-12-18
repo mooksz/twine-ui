@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { BodyRow } from './BodyRow';
 import css from './BodyRow.module.scss';
 
@@ -250,5 +250,36 @@ describe('BodyRow', () => {
         const row = screen.getByRole('row', { name: 'Team lead Jane Doe' });
 
         expect(row).toBeInTheDocument();
+    });
+
+    it.each([
+        { title: 'aria-label', rowAttributes: { 'aria-label': 'Team lead Jane' }, name: 'Select Team lead Jane' },
+        { title: 'aria-labelledby', rowAttributes: { 'aria-labelledby': 'jane-age' }, name: 'Select 34' },
+    ])("names its checkbox by rowAttributes' $title instead of its cells", ({ rowAttributes, name }) => {
+        render(
+            <table>
+                <tbody>
+                    <BodyRow
+                        row={JANE}
+                        rowIndex={0}
+                        rowName="Name"
+                        rowAttributes={rowAttributes}
+                        selectable={{ referenceField: 'id', selectedItems: [], onSelect: vi.fn() }}
+                        columns={[
+                            { label: 'Name', cellRenderer: ({ row }) => row.name },
+                            {
+                                label: 'Age',
+                                cellAttributes: { id: 'jane-age' },
+                                cellRenderer: ({ row }) => row.age,
+                            },
+                        ]}
+                    />
+                </tbody>
+            </table>,
+        );
+
+        const checkbox = screen.getByRole('checkbox', { name });
+
+        expect(checkbox).toBeInTheDocument();
     });
 });

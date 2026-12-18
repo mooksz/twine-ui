@@ -1,0 +1,9 @@
+@layer atoms {
+    .cell {
+        padding: var(--spacing-md);
+        padding-right: 0;
+        border-bottom: var(--border-width) solid var(--clr-border);
+        text-align: left;
+        vertical-align: top;
+    }
+}
