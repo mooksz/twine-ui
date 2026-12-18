@@ -189,7 +189,9 @@ export const RowName: Story = {
     render: args => (
         <>
             <StoryExplanation>
-                The Order column names every row: a screen reader announces the order number with each cell in the row.
+                The Order column names every row. Screen reader users move through a table cell by cell, with their
+                screen reader&apos;s own keys. Going down the Total column, they can then hear which order each amount
+                belongs to: &quot;#1043, €129.00&quot; instead of only &quot;€129.00&quot;.
             </StoryExplanation>
             <Table {...args} />
         </>
