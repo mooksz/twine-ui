@@ -12,7 +12,7 @@ import type { TableSortConfig } from './types/table-sort-config';
 import type { StringOrNumberPropertyValues } from '@/types/property-values';
 import type { Row, TableRowAttributes, TableRowState } from './types/row';
 
-export type TableProps<R extends Row, K extends string | null = string | null> = {
+export type TableProps<R extends Row, K extends string = string> = {
     /** Names the table for screen readers. Visually hidden, unless `showCaption` is set. */
     caption: string;
     showCaption?: boolean;
@@ -39,7 +39,7 @@ export type TableProps<R extends Row, K extends string | null = string | null> =
     rowName?: string;
 };
 
-export function Table<R extends Row, K extends string | null = string | null>(props: Readonly<TableProps<R, K>>) {
+export function Table<R extends Row, K extends string = string>(props: Readonly<TableProps<R, K>>) {
     const {
         caption,
         showCaption,

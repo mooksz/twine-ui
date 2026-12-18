@@ -208,7 +208,7 @@ describe('HeadCell', () => {
                     <tr>
                         <HeadCell<Person>
                             column={{ label: 'Name', cellRenderer: ({ row }) => row.name }}
-                            sortable={{ activeSortKey: null, activeDirection: 'ascending', onSort: jest.fn() }}
+                            sortable={{ activeSortKey: 'age', activeDirection: 'ascending', onSort: jest.fn() }}
                         />
                     </tr>
                 </thead>

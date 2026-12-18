@@ -208,7 +208,7 @@ describe('HeadCell', () => {
                     <tr>
                         <HeadCell<Person>
                             column={{ label: 'Name', cellRenderer: ({ row }) => row.name }}
-                            sortable={{ activeSortKey: null, activeDirection: 'ascending', onSort: vi.fn() }}
+                            sortable={{ activeSortKey: 'age', activeDirection: 'ascending', onSort: vi.fn() }}
                         />
                     </tr>
                 </thead>

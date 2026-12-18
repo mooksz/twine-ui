@@ -5,12 +5,12 @@ import type { TableSortConfig } from '../../types/table-sort-config';
 import type { Row } from '../../types/row';
 import css from './HeadCell.module.scss';
 
-type HeadCellProps<R extends Row, K extends string | null> = {
+type HeadCellProps<R extends Row, K extends string> = {
     column: TableColumn<R, K>;
     sortable?: TableSortConfig<K>;
 };
 
-export function HeadCell<R extends Row, K extends string | null = string | null>(props: Readonly<HeadCellProps<R, K>>) {
+export function HeadCell<R extends Row, K extends string = string>(props: Readonly<HeadCellProps<R, K>>) {
     const { column, sortable } = props;
     const { label, labelSrOnly, sortableKey, minWidth, headerCellAttributes } = column;
     const { className, style, ...attributes } = headerCellAttributes ?? {};

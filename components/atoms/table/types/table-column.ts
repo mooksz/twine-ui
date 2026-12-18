@@ -5,7 +5,7 @@ type TableCellAttributes<R extends Row> = Omit<ComponentProps<'td'>, 'className'
     className?: string | ((state: TableRowState<R>) => string | undefined);
 };
 
-export type TableColumn<R extends Row, K extends string | null = string | null> = {
+export type TableColumn<R extends Row, K extends string = string> = {
     label: string;
     labelSrOnly?: boolean;
     /** Makes the column sortable: `sortable.onSort` gets this key when its header is clicked. */
