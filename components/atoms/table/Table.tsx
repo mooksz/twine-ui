@@ -99,8 +99,10 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
         ...selectableConfig,
         disabled: loading || error || selectableConfig.disabled,
     };
+    const showLoading = loading;
     const showError = error && !loading;
-    const showRows = !error && !loading;
+    const showEmpty = !rows.length && !error && !loading;
+    const showRows = !!rows.length && !error && !loading;
     const columnCount = columns.length + (selectable ? 1 : 0);
 
     return (
@@ -141,11 +143,11 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
                 </thead>
 
                 <tbody role="rowgroup" {...bodyAttributes}>
-                    {loading && <SpanningRow columnCount={columnCount}>{loadingRender}</SpanningRow>}
+                    {showLoading && <SpanningRow columnCount={columnCount}>{loadingRender}</SpanningRow>}
 
                     {showError && <SpanningRow columnCount={columnCount}>{errorRender}</SpanningRow>}
 
-                    {showRows && !rows.length && <SpanningRow columnCount={columnCount}>{noDataRender}</SpanningRow>}
+                    {showEmpty && <SpanningRow columnCount={columnCount}>{noDataRender}</SpanningRow>}
 
                     {showRows &&
                         rows.map((row, rowIndex) => (
