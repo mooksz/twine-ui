@@ -75,7 +75,7 @@ describe('HeadCell', () => {
                     <tr>
                         <HeadCell<Person>
                             column={{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }}
-                            sortable={{ activeSortKey: 'age', activeDirection: 'ascending', onSort }}
+                            sortable={{ activeSortKey: 'age', activeSortDirection: 'ascending', onSort }}
                         />
                     </tr>
                 </thead>
@@ -99,7 +99,7 @@ describe('HeadCell', () => {
                     <tr>
                         <HeadCell<Person>
                             column={{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }}
-                            sortable={{ activeSortKey: 'name', activeDirection: 'ascending', onSort }}
+                            sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort }}
                         />
                     </tr>
                 </thead>
@@ -123,7 +123,7 @@ describe('HeadCell', () => {
                     <tr>
                         <HeadCell<Person>
                             column={{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }}
-                            sortable={{ activeSortKey: 'name', activeDirection: 'descending', onSort }}
+                            sortable={{ activeSortKey: 'name', activeSortDirection: 'descending', onSort }}
                         />
                     </tr>
                 </thead>
@@ -144,7 +144,7 @@ describe('HeadCell', () => {
                     <tr>
                         <HeadCell<Person>
                             column={{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }}
-                            sortable={{ activeSortKey: 'name', activeDirection: 'ascending', onSort: vi.fn() }}
+                            sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort: vi.fn() }}
                         />
                     </tr>
                 </thead>
@@ -165,7 +165,7 @@ describe('HeadCell', () => {
                     <tr>
                         <HeadCell<Person>
                             column={{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }}
-                            sortable={{ activeSortKey: 'name', activeDirection: 'descending', onSort: vi.fn() }}
+                            sortable={{ activeSortKey: 'name', activeSortDirection: 'descending', onSort: vi.fn() }}
                         />
                     </tr>
                 </thead>
@@ -186,7 +186,7 @@ describe('HeadCell', () => {
                     <tr>
                         <HeadCell<Person>
                             column={{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }}
-                            sortable={{ activeSortKey: 'age', activeDirection: 'ascending', onSort: vi.fn() }}
+                            sortable={{ activeSortKey: 'age', activeSortDirection: 'ascending', onSort: vi.fn() }}
                         />
                     </tr>
                 </thead>
@@ -208,7 +208,7 @@ describe('HeadCell', () => {
                     <tr>
                         <HeadCell<Person>
                             column={{ label: 'Name', cellRenderer: ({ row }) => row.name }}
-                            sortable={{ activeSortKey: 'age', activeDirection: 'ascending', onSort: vi.fn() }}
+                            sortable={{ activeSortKey: 'age', activeSortDirection: 'ascending', onSort: vi.fn() }}
                         />
                     </tr>
                 </thead>
@@ -220,5 +220,54 @@ describe('HeadCell', () => {
 
         expect(header).not.toHaveAttribute('aria-sort');
         expect(sortButton).not.toBeInTheDocument();
+    });
+
+    it('sorts ascending when no column is the active one yet', async () => {
+        const user = userEvent.setup();
+        const onSort = vi.fn();
+
+        render(
+            <table>
+                <thead>
+                    <tr>
+                        <HeadCell<Person>
+                            column={{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }}
+                            sortable={{ activeSortKey: null, activeSortDirection: null, onSort }}
+                        />
+                    </tr>
+                </thead>
+            </table>,
+        );
+
+        const header = screen.getByRole('columnheader');
+        const icon = header.querySelector('svg');
+        const sortButton = screen.getByRole('button', { name: 'Name' });
+
+        await user.click(sortButton);
+
+        expect(header).not.toHaveAttribute('aria-sort');
+        expect(icon).not.toHaveClass(css.active);
+        expect(onSort).toHaveBeenCalledWith('name', 'ascending');
+    });
+
+    it('leaves the active column unmarked when it has no direction', () => {
+        render(
+            <table>
+                <thead>
+                    <tr>
+                        <HeadCell<Person>
+                            column={{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }}
+                            sortable={{ activeSortKey: 'name', activeSortDirection: null, onSort: vi.fn() }}
+                        />
+                    </tr>
+                </thead>
+            </table>,
+        );
+
+        const header = screen.getByRole('columnheader');
+        const icon = header.querySelector('svg');
+
+        expect(header).not.toHaveAttribute('aria-sort');
+        expect(icon).not.toHaveClass(css.active);
     });
 });

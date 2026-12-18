@@ -16,7 +16,7 @@ export function HeadCell<R extends Row, K extends string = string>(props: Readon
     const { className, style, ...attributes } = headerCellAttributes ?? {};
 
     const activeDirection =
-        sortableKey && sortable?.activeSortKey === sortableKey ? sortable.activeDirection : undefined;
+        sortableKey && sortable?.activeSortKey === sortableKey ? sortable.activeSortDirection : null;
     const nextDirection = activeDirection === 'ascending' ? 'descending' : 'ascending';
 
     const labelText = <span className={clsx(labelSrOnly && 'sr-only')}>{label}</span>;
@@ -24,7 +24,7 @@ export function HeadCell<R extends Row, K extends string = string>(props: Readon
     return (
         <th
             scope="col"
-            aria-sort={activeDirection}
+            aria-sort={activeDirection ?? undefined}
             className={clsx(css.cell, className)}
             style={{ minWidth, ...style }}
             {...attributes}
