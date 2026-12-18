@@ -22,6 +22,8 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
     const rowId = useId();
     const {
         id = rowId,
+        'aria-label': ariaLabel,
+        'aria-labelledby': ariaLabelledBy,
         className,
         ...attributes
     } = (typeof rowAttributes === 'function' ? rowAttributes({ row, rowIndex }) : rowAttributes) ?? {};
@@ -38,12 +40,13 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
     const cellNameIds = namingCells.map(({ id }) => id).join(' ');
 
     // A row with its own aria-label is named by itself.
-    const rowNameIds = attributes['aria-labelledby'] ?? (attributes['aria-label'] ? id : cellNameIds);
+    const rowNameIds = ariaLabelledBy ?? (ariaLabel ? id : cellNameIds);
 
     return (
         <tr
             id={id}
-            aria-labelledby={attributes['aria-label'] ? undefined : cellNameIds}
+            aria-label={ariaLabel}
+            aria-labelledby={ariaLabelledBy ?? (ariaLabel ? undefined : cellNameIds)}
             className={clsx(css.row, resolveStateClassName({ className, state: { row, rowIndex } }))}
             {...attributes}
         >

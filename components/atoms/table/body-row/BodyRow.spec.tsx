@@ -252,6 +252,29 @@ describe('BodyRow', () => {
         expect(row).toBeInTheDocument();
     });
 
+    it('is named by its cells when rowAttributes give an undefined aria-labelledby', () => {
+        render(
+            <table>
+                <tbody>
+                    <BodyRow
+                        row={JANE}
+                        rowIndex={0}
+                        rowName="Name"
+                        rowAttributes={{ 'aria-labelledby': undefined }}
+                        columns={[
+                            { label: 'Name', cellRenderer: ({ row }) => row.name },
+                            { label: 'Age', cellRenderer: ({ row }) => row.age },
+                        ]}
+                    />
+                </tbody>
+            </table>,
+        );
+
+        const row = screen.getByRole('row');
+
+        expect(row).toHaveAccessibleName('Jane Doe');
+    });
+
     it.each([
         { title: 'aria-label', rowAttributes: { 'aria-label': 'Team lead Jane' }, name: 'Select Team lead Jane' },
         { title: 'aria-labelledby', rowAttributes: { 'aria-labelledby': 'jane-age' }, name: 'Select 34' },
