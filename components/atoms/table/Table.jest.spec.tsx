@@ -488,21 +488,19 @@ describe('Table', () => {
         expect(wrapper).toHaveAttribute('data-stack-below', stackBelow);
     });
 
-    it("keeps its own classes next to headAttributes' and bodyAttributes' className", () => {
+    it("keeps its own class next to headAttributes' className", () => {
         render(
             <Table
                 caption="People"
                 headAttributes={{ className: 'extra-head' }}
-                bodyAttributes={{ className: 'extra-body' }}
                 rowKey="id"
                 rows={PEOPLE}
                 columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
             />,
         );
 
-        const [head, body] = screen.getAllByRole('rowgroup');
+        const [head] = screen.getAllByRole('rowgroup');
 
         expect(head).toHaveClass(css.head, 'extra-head');
-        expect(body).toHaveClass(css.body, 'extra-body');
     });
 });

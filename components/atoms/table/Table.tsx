@@ -69,7 +69,6 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
     const { className: wrapperClassName, ...wrapperElementAttributes } = wrapperAttributes ?? {};
     const { className: tableClassName, ...tableElementAttributes } = tableAttributes ?? {};
     const { className: headClassName, ...headElementAttributes } = headAttributes ?? {};
-    const { className: bodyClassName, ...bodyElementAttributes } = bodyAttributes ?? {};
 
     const hasRowNameColumn = columns.some(column => (column.alternativeKey ?? column.label) === rowName);
 
@@ -86,7 +85,7 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
             {...wrapperElementAttributes}
         >
             <table role="table" className={clsx(css.table, tableClassName)} {...tableElementAttributes}>
-                <caption className={clsx(css.caption, !showCaption && 'sr-only')}>{caption}</caption>
+                <caption className={clsx(!showCaption && 'sr-only')}>{caption}</caption>
 
                 <ColGroup columns={columns} isSelectable={!!selectable} />
 
@@ -94,7 +93,7 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
                     <HeadRow columns={columns} rows={rows} sortable={sortable} selectable={selectable} />
                 </thead>
 
-                <tbody role="rowgroup" className={clsx(css.body, bodyClassName)} {...bodyElementAttributes}>
+                <tbody role="rowgroup" {...bodyAttributes}>
                     {!rows.length && <EmptyRow columnCount={columnCount}>{noDataRender}</EmptyRow>}
 
                     {rows.map((row, rowIndex) => (
