@@ -2,12 +2,10 @@ import type { Row } from '../types/row';
 import type { TableSelectableConfig } from '../types/table-selectable-config';
 
 export function resolveSelection<R extends Row>(selectable: TableSelectableConfig<R>) {
-    const { selectedItems, disabledItems } = selectable;
-    const resolvedDisabledItems = typeof disabledItems === 'function' ? disabledItems() : disabledItems;
+    const { selectedItems, disabledItems = [] } = selectable;
 
     return {
         selectedItems: typeof selectedItems === 'function' ? selectedItems() : selectedItems,
-        disabledItems: Array.isArray(resolvedDisabledItems) ? resolvedDisabledItems : [],
-        areAllDisabled: resolvedDisabledItems === true,
+        disabledItems: typeof disabledItems === 'function' ? disabledItems() : disabledItems,
     };
 }

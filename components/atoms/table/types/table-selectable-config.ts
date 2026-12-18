@@ -22,8 +22,10 @@ type TableSelectableFieldConfig<R extends Row, F extends keyof R> = {
      * cleared, without disabled rows.
      */
     onSelectAll?: (change: { selectedItems: R[F][]; changedItems: R[F][]; checked: boolean }) => void;
-    /** `true` disables every checkbox, "select all" included. */
-    disabledItems?: R[F][] | (() => R[F][]) | boolean;
+    /** The rows that can't be selected. "Select all" skips them. */
+    disabledItems?: R[F][] | (() => R[F][]);
+    /** Disables every checkbox without changing what it shows, e.g. while the page saves. */
+    disabled?: boolean;
     rowCheckboxAttributes?: TableRowCheckboxAttributes | ((state: TableRowState<R>) => TableRowCheckboxAttributes);
     checkAllCheckboxAttributes?: TableCheckboxAttributes;
     checkAllCellAttributes?: ComponentProps<'th'>;

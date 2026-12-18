@@ -12,7 +12,7 @@ describe('resolveSelection', () => {
             onSelect: vi.fn(),
         });
 
-        expect(selection).toEqual({ selectedItems: [1], disabledItems: [2], areAllDisabled: false });
+        expect(selection).toEqual({ selectedItems: [1], disabledItems: [2] });
     });
 
     it('calls functions for their lists', () => {
@@ -23,23 +23,12 @@ describe('resolveSelection', () => {
             onSelect: vi.fn(),
         });
 
-        expect(selection).toEqual({ selectedItems: [1], disabledItems: [2], areAllDisabled: false });
-    });
-
-    it('disables everything when disabledItems is true', () => {
-        const selection = resolveSelection<Person>({
-            referenceField: 'id',
-            selectedItems: [],
-            disabledItems: true,
-            onSelect: vi.fn(),
-        });
-
-        expect(selection).toEqual({ selectedItems: [], disabledItems: [], areAllDisabled: true });
+        expect(selection).toEqual({ selectedItems: [1], disabledItems: [2] });
     });
 
     it('disables nothing without disabledItems', () => {
         const selection = resolveSelection<Person>({ referenceField: 'id', selectedItems: [], onSelect: vi.fn() });
 
-        expect(selection).toEqual({ selectedItems: [], disabledItems: [], areAllDisabled: false });
+        expect(selection).toEqual({ selectedItems: [], disabledItems: [] });
     });
 });

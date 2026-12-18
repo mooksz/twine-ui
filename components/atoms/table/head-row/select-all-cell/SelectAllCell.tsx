@@ -13,33 +13,27 @@ type SelectAllCellProps<R extends Row> = {
 
 export function SelectAllCell<R extends Row>(props: Readonly<SelectAllCellProps<R>>) {
     const { rows, selectable } = props;
-    const { referenceField, onSelectAll, checkAllCheckboxAttributes, checkAllCellAttributes } = selectable;
-    const { disabled, ...checkboxAttributes } = checkAllCheckboxAttributes ?? {};
+    const { referenceField, onSelectAll, disabled, checkAllCheckboxAttributes, checkAllCellAttributes } = selectable;
+    const { disabled: isCheckboxDisabled, ...checkboxAttributes } = checkAllCheckboxAttributes ?? {};
     const { className, ...cellAttributes } = checkAllCellAttributes ?? {};
 
-    const { selectedItems, disabledItems, areAllDisabled } = resolveSelection(selectable);
+    const { selectedItems, disabledItems } = resolveSelection(selectable);
     const rowKeys = rows.map(row => row[referenceField]);
-    const selectableRowKeys = areAllDisabled ? [] : rowKeys.filter(rowKey => !disabledItems.includes(rowKey));
+    const selectableRowKeys = rowKeys.filter(rowKey => !disabledItems.includes(rowKey));
 
     const isSelected = (rowKey: (typeof rowKeys)[number]) => selectedItems.includes(rowKey);
-    const hasRows = rows.length > 0;
-    const areAllRowsDisabled = selectableRowKeys.length === 0;
-
-    /*
-     * If all rows are disabled, we base the state on which rows are selected, even though they
-     * are disabled. Otherwise, we base it on the rows that are selectable.
-     */
-    const areSomeSelected = areAllRowsDisabled ? rowKeys.some(isSelected) : selectableRowKeys.some(isSelected);
-    const areAllSelected = areAllRowsDisabled ? rowKeys.every(isSelected) : selectableRowKeys.every(isSelected);
+    const hasSelectableRows = selectableRowKeys.length > 0;
+    const areSomeSelected = selectableRowKeys.some(isSelected);
+    const areAllSelected = selectableRowKeys.every(isSelected);
 
     return (
         <th scope="col" className={clsx(css.cell, className)} {...cellAttributes}>
             {onSelectAll ? (
                 <Checkbox
                     label={<span className="sr-only">{dictionary('table.selectAll')}</span>}
-                    checked={hasRows && areAllSelected}
+                    checked={hasSelectableRows && areAllSelected}
                     indeterminate={areSomeSelected && !areAllSelected}
-                    disabled={disabled || areAllRowsDisabled}
+                    disabled={disabled || isCheckboxDisabled || !hasSelectableRows}
                     onCheckedChange={checked => {
                         const changedKeys = selectableRowKeys.filter(rowKey => isSelected(rowKey) !== checked);
                         const newSelectedItems = checked

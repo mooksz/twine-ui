@@ -83,10 +83,10 @@ describe('SelectAllCell', () => {
         { title: 'only a disabled row is ticked', selectedItems: [3], disabledItems: [3], state: 'false' },
         { title: 'every enabled row is ticked', selectedItems: [1, 2], disabledItems: [3], state: 'true' },
         {
-            title: 'some rows are ticked and all are disabled',
-            selectedItems: [1],
-            disabledItems: true,
-            state: 'mixed',
+            title: 'every row is ticked but disabled',
+            selectedItems: [1, 2, 3],
+            disabledItems: [1, 2, 3],
+            state: 'false',
         },
     ])('has aria-checked $state when $title', ({ selectedItems, disabledItems, state }) => {
         render(
@@ -113,8 +113,34 @@ describe('SelectAllCell', () => {
         expect(checkbox).toHaveAttribute('aria-checked', state);
     });
 
+    it('is greyed out with disabled, but keeps its tick while a row in disabledItems is not ticked', () => {
+        render(
+            <table>
+                <thead>
+                    <tr>
+                        <SelectAllCell
+                            rows={PEOPLE}
+                            selectable={{
+                                referenceField: 'id',
+                                selectedItems: [1, 2],
+                                onSelect: vi.fn(),
+                                onSelectAll: vi.fn(),
+                                disabledItems: [3],
+                                disabled: true,
+                            }}
+                        />
+                    </tr>
+                </thead>
+            </table>,
+        );
+
+        const checkbox = screen.getByRole('checkbox');
+
+        expect(checkbox).toHaveAttribute('data-disabled');
+        expect(checkbox).toBeChecked();
+    });
+
     it.each([
-        { title: 'disabledItems is true', rows: PEOPLE, disabledItems: true },
         { title: 'every row shown is disabled', rows: PEOPLE, disabledItems: [1, 2, 3] },
         { title: 'there are no rows', rows: NOBODY, disabledItems: [] },
     ])('is disabled and unticked when $title', ({ rows, disabledItems }) => {

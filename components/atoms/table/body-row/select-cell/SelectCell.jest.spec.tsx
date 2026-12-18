@@ -67,8 +67,6 @@ describe('SelectCell', () => {
         { title: 'a list with its row', disabledItems: [1], isDisabled: true },
         { title: 'a list without its row', disabledItems: [2], isDisabled: false },
         { title: 'a function returning its row', disabledItems: () => [1], isDisabled: true },
-        { title: 'true', disabledItems: true, isDisabled: true },
-        { title: 'false', disabledItems: false, isDisabled: false },
     ])('is disabled: $isDisabled when disabledItems is $title', ({ disabledItems, isDisabled }) => {
         render(
             <table>
@@ -87,6 +85,32 @@ describe('SelectCell', () => {
         const checkbox = screen.getByRole('checkbox');
 
         expect(checkbox.hasAttribute('data-disabled')).toBe(isDisabled);
+    });
+
+    it('is greyed out with disabled, but keeps its tick', () => {
+        render(
+            <table>
+                <tbody>
+                    <tr>
+                        <SelectCell
+                            row={JANE}
+                            rowIndex={0}
+                            selectable={{
+                                referenceField: 'id',
+                                selectedItems: [1],
+                                onSelect: jest.fn(),
+                                disabled: true,
+                            }}
+                        />
+                    </tr>
+                </tbody>
+            </table>,
+        );
+
+        const checkbox = screen.getByRole('checkbox');
+
+        expect(checkbox).toHaveAttribute('data-disabled');
+        expect(checkbox).toBeChecked();
     });
 
     it('is named "Select" plus the elements that name the row', () => {

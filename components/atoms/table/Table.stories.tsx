@@ -59,12 +59,13 @@ function SortableOrders(props: Readonly<SortableOrdersProps>) {
 
 type SelectableOrdersProps = {
     initialSelectedItems: number[];
-    disabledItems?: number[] | boolean;
+    disabledItems?: number[];
+    disabled?: boolean;
     hasSelectAll?: boolean;
 };
 
 function SelectableOrders(props: Readonly<SelectableOrdersProps>) {
-    const { initialSelectedItems, disabledItems, hasSelectAll = true } = props;
+    const { initialSelectedItems, disabledItems, disabled, hasSelectAll = true } = props;
     const [selectedItems, setSelectedItems] = useState(initialSelectedItems);
 
     return (
@@ -79,6 +80,7 @@ function SelectableOrders(props: Readonly<SelectableOrdersProps>) {
                 onSelect: change => setSelectedItems(change.selectedItems),
                 onSelectAll: hasSelectAll ? change => setSelectedItems(change.selectedItems) : undefined,
                 disabledItems,
+                disabled,
             }}
             columns={[
                 { label: 'Order', cellRenderer: ({ row }) => row.number },
@@ -259,7 +261,7 @@ export const SelectableWithDisabledRows: Story = {
         <>
             <StoryExplanation>
                 Order #1043 is in disabledItems: its checkbox can&apos;t be ticked, and the header&apos;s checkbox skips
-                it. The header&apos;s state is based on the other rows only: it shows a tick once those are all
+                it. The header&apos;s state is based on the enabled rows only: it shows a tick once those are all
                 selected.
             </StoryExplanation>
             <SelectableOrders initialSelectedItems={[]} disabledItems={[2]} />
@@ -271,11 +273,10 @@ export const SelectableWithAllRowsDisabled: Story = {
     render: () => (
         <>
             <StoryExplanation>
-                With disabledItems set to true, every checkbox stays visible but can&apos;t be changed, the
-                header&apos;s included. Because all rows are disabled, the header&apos;s state is based on the disabled
-                rows: one of them is selected, so it shows a dash.
+                With disabled, every checkbox is greyed out but keeps showing what&apos;s selected, e.g. while the page
+                saves. The header still shows a tick: order #1043 is in disabledItems, so it doesn&apos;t count.
             </StoryExplanation>
-            <SelectableOrders initialSelectedItems={[1]} disabledItems />
+            <SelectableOrders initialSelectedItems={[1, 3]} disabledItems={[2]} disabled />
         </>
     ),
 };

@@ -20,7 +20,7 @@ type SelectCellProps<R extends Row> = {
 
 export function SelectCell<R extends Row>(props: Readonly<SelectCellProps<R>>) {
     const { row, rowIndex, selectable, rowNameIds, rowLabel } = props;
-    const { referenceField, onSelect, rowCheckboxAttributes, cellAttributes } = selectable;
+    const { referenceField, onSelect, disabled, rowCheckboxAttributes, cellAttributes } = selectable;
     const labelId = useId();
 
     const { className, ...attributes } =
@@ -28,7 +28,7 @@ export function SelectCell<R extends Row>(props: Readonly<SelectCellProps<R>>) {
     const checkboxAttributes =
         typeof rowCheckboxAttributes === 'function' ? rowCheckboxAttributes({ row, rowIndex }) : rowCheckboxAttributes;
 
-    const { selectedItems, disabledItems, areAllDisabled } = resolveSelection(selectable);
+    const { selectedItems, disabledItems } = resolveSelection(selectable);
     const rowKey = row[referenceField];
 
     function onCheckedChangeRowCheckbox(checked: boolean) {
@@ -49,7 +49,7 @@ export function SelectCell<R extends Row>(props: Readonly<SelectCellProps<R>>) {
                 }
                 aria-labelledby={clsx(labelId, rowNameIds)}
                 checked={selectedItems.includes(rowKey)}
-                disabled={areAllDisabled || disabledItems.includes(rowKey)}
+                disabled={disabled || disabledItems.includes(rowKey)}
                 onCheckedChange={onCheckedChangeRowCheckbox}
                 {...checkboxAttributes}
             />
