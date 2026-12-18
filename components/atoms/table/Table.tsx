@@ -17,6 +17,11 @@ export type TableProps<R extends Row, K extends string = string> = {
     /** Names the table for screen readers. Visually hidden, unless `showCaption` is set. */
     caption: string;
     showCaption?: boolean;
+    /**
+     * Below this breakpoint, a row's cells are stacked, each with its column's label before the value.
+     * Without it, the table never stacks: it scrolls sideways when its columns don't fit.
+     */
+    stackBelow?: 'phablet' | 'tablet' | 'laptop' | 'desktop';
     noDataRender?: ReactNode;
     tableAttributes?: ComponentProps<'table'>;
     wrapperAttributes?: ComponentProps<'div'>;
@@ -46,6 +51,7 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
     const {
         caption,
         showCaption,
+        stackBelow,
         noDataRender = dictionary('table.noResults'),
         sortable,
         selectable,
@@ -62,6 +68,7 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
 
     const { className: wrapperClassName, ...wrapperElementAttributes } = wrapperAttributes ?? {};
     const { className: tableClassName, ...tableElementAttributes } = tableAttributes ?? {};
+    const { className: headClassName, ...headElementAttributes } = headAttributes ?? {};
 
     const hasRowNameColumn = columns.some(column => (column.alternativeKey ?? column.label) === rowName);
 
@@ -72,17 +79,21 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
     const columnCount = columns.length + (selectable ? 1 : 0);
 
     return (
-        <div className={clsx(css.wrapper, wrapperClassName)} {...wrapperElementAttributes}>
-            <table className={clsx(css.table, tableClassName)} {...tableElementAttributes}>
+        <div
+            data-stack-below={stackBelow}
+            className={clsx(css.wrapper, wrapperClassName)}
+            {...wrapperElementAttributes}
+        >
+            <table role="table" className={clsx(css.table, tableClassName)} {...tableElementAttributes}>
                 <caption className={clsx(!showCaption && 'sr-only')}>{caption}</caption>
 
                 <ColGroup columns={columns} isSelectable={!!selectable} />
 
-                <thead {...headAttributes}>
+                <thead role="rowgroup" className={clsx(css.head, headClassName)} {...headElementAttributes}>
                     <HeadRow columns={columns} rows={rows} sortable={sortable} selectable={selectable} />
                 </thead>
 
-                <tbody {...bodyAttributes}>
+                <tbody role="rowgroup" {...bodyAttributes}>
                     {!rows.length && <EmptyRow columnCount={columnCount}>{noDataRender}</EmptyRow>}
 
                     {rows.map((row, rowIndex) => (

@@ -23,6 +23,7 @@ export function HeadCell<R extends Row, K extends string = string>(props: Readon
 
     return (
         <th
+            role="columnheader"
             scope="col"
             aria-sort={activeDirection ?? undefined}
             className={clsx(css.cell, className)}

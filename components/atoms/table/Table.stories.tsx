@@ -5,7 +5,7 @@ import { ForcedStateWrapper } from '@/.storybook/components/forced-state-wrapper
 import { StoryExplanation } from '@/.storybook/components/story-explanation/StoryExplanation';
 import type { SortDirection } from '@/types/sort-direction';
 import { Button } from '../button/Button';
-import { Table } from './Table';
+import { Table, type TableProps } from './Table';
 
 type Order = { id: number; number: string; customer: string; date: string; status: string; total: string };
 
@@ -62,15 +62,17 @@ type SelectableOrdersProps = {
     disabledItems?: number[];
     disabled?: boolean;
     hasSelectAll?: boolean;
+    stackBelow?: TableProps<Order>['stackBelow'];
 };
 
 function SelectableOrders(props: Readonly<SelectableOrdersProps>) {
-    const { initialSelectedItems, disabledItems, disabled, hasSelectAll = true } = props;
+    const { initialSelectedItems, disabledItems, disabled, hasSelectAll = true, stackBelow } = props;
     const [selectedItems, setSelectedItems] = useState(initialSelectedItems);
 
     return (
         <Table
             caption="Orders"
+            stackBelow={stackBelow}
             rowKey="id"
             rowName="Order"
             rows={ORDERS}
@@ -318,9 +320,6 @@ export const SelectableDisabledWhileSaving: Story = {
 };
 
 export const WiderThanItsContainer: Story = {
-    globals: {
-        viewport: { value: 'phablet', isRotated: false },
-    },
     args: {
         columns: [
             { label: 'Order', minWidth: '8rem', cellRenderer: ({ row }) => row.number },
@@ -333,10 +332,86 @@ export const WiderThanItsContainer: Story = {
     render: args => (
         <>
             <StoryExplanation>
-                The columns are wider together than the Phablet viewport this story opens in: the table scrolls sideways
-                in its own box, and the page around it doesn&apos;t.
+                The columns are 768px wide together. Test it with the viewport menu in the toolbar (the one that lists
+                Phone, Phablet, Tablet, Laptop and Desktop): on Phone, Phablet and Tablet the table scrolls sideways in
+                its own box, and the page around it doesn&apos;t. On Laptop and Desktop it fits.
             </StoryExplanation>
             <Table {...args} />
+        </>
+    ),
+};
+
+export const Stacked: Story = {
+    args: {
+        stackBelow: 'tablet',
+        rowName: 'Order',
+        columns: [
+            { label: 'Order', cellRenderer: ({ row }) => row.number },
+            { label: 'Customer', cellRenderer: ({ row }) => row.customer },
+            { label: 'Date', cellRenderer: ({ row }) => row.date },
+            { label: 'Status', cellRenderer: ({ row }) => row.status },
+            { label: 'Total', cellRenderer: ({ row }) => row.total },
+            {
+                label: 'Actions',
+                labelSrOnly: true,
+                omitFromRowName: true,
+                cellRenderer: () => <Button variant="secondary">Edit</Button>,
+            },
+        ],
+    },
+    render: args => (
+        <>
+            <StoryExplanation>
+                With stackBelow set to tablet, a row&apos;s cells are below each other on a screen under 768px, each
+                with its column&apos;s label before the value. Test it with the viewport menu in the toolbar (the one
+                that lists Phone, Phablet, Tablet, Laptop and Desktop): Phone and Phablet show the stacked rows, with a
+                thicker line where the next row starts. From Tablet up it&apos;s a normal table. The Edit button has no
+                label before it, because its column sets labelSrOnly. A screen reader still reads a table in both
+                layouts.
+            </StoryExplanation>
+            <Table {...args} />
+        </>
+    ),
+};
+
+export const StackedWithManyColumns: Story = {
+    args: {
+        stackBelow: 'desktop',
+        rowName: 'Order',
+        columns: [
+            { label: 'Order', minWidth: '8rem', cellRenderer: ({ row }) => row.number },
+            { label: 'Customer', minWidth: '12rem', cellRenderer: ({ row }) => row.customer },
+            { label: 'Date', minWidth: '10rem', cellRenderer: ({ row }) => row.date },
+            { label: 'Status', minWidth: '10rem', cellRenderer: ({ row }) => row.status },
+            { label: 'Payment', minWidth: '10rem', cellRenderer: () => 'Credit card' },
+            { label: 'Delivery', minWidth: '10rem', cellRenderer: () => 'Home address' },
+            { label: 'Total', minWidth: '8rem', cellRenderer: ({ row }) => row.total },
+        ],
+    },
+    render: args => (
+        <>
+            <StoryExplanation>
+                These columns are too wide together for a Laptop, so stackBelow is set to desktop. Test it with the
+                viewport menu in the toolbar (the one that lists Phone, Phablet, Tablet, Laptop and Desktop): the rows
+                are stacked from Phone to Laptop, and only Desktop shows a normal table. It never has to scroll
+                sideways.
+            </StoryExplanation>
+            <Table {...args} />
+        </>
+    ),
+};
+
+export const StackedSelectable: Story = {
+    render: () => (
+        <>
+            <StoryExplanation>
+                Test it with the viewport menu in the toolbar (the one that lists Phone, Phablet, Tablet, Laptop and
+                Desktop): on Phone and Phablet, each row starts with its checkbox, on a line of its own and without a
+                label. The header is hidden there, and the &quot;select all&quot; checkbox with it. From Tablet up
+                it&apos;s a normal table with &quot;select all&quot; in the header. Order #1043 is in disabledItems, so
+                it can&apos;t be selected.
+            </StoryExplanation>
+            <SelectableOrders initialSelectedItems={[1]} disabledItems={[2]} stackBelow="tablet" />
         </>
     ),
 };

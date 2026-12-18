@@ -10,8 +10,8 @@ export function EmptyRow(props: Readonly<EmptyRowProps>) {
     const { columnCount, children } = props;
 
     return (
-        <tr>
-            <td colSpan={columnCount} className={css.cell}>
+        <tr role="row">
+            <td role="cell" colSpan={columnCount} className={css.cell}>
                 {children}
             </td>
         </tr>

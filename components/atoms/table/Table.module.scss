@@ -1,3 +1,5 @@
+@use './stacked' as stacked-table;
+
 @layer atoms {
     .wrapper {
         overflow-x: auto;
@@ -8,5 +10,16 @@
         border-collapse: collapse;
         caption-side: bottom;
         color: var(--clr-foreground);
+    }
+
+    @include stacked-table.stacked {
+        .head {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
     }
 }

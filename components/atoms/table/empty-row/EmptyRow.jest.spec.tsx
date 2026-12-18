@@ -16,4 +16,20 @@ describe('EmptyRow', () => {
 
         expect(cell).toHaveAttribute('colspan', '3');
     });
+
+    it('gives its row and cell their explicit role', () => {
+        render(
+            <table>
+                <tbody>
+                    <EmptyRow columnCount={3}>Nobody here yet.</EmptyRow>
+                </tbody>
+            </table>,
+        );
+
+        const row = screen.getByRole('row');
+        const cell = screen.getByRole('cell');
+
+        expect(row).toHaveAttribute('role', 'row');
+        expect(cell).toHaveAttribute('role', 'cell');
+    });
 });

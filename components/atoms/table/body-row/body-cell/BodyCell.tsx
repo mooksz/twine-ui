@@ -14,7 +14,7 @@ type BodyCellProps<R extends Row> = {
 
 export function BodyCell<R extends Row>(props: Readonly<BodyCellProps<R>>) {
     const { id, row, rowIndex, column, isRowHeader } = props;
-    const { cellRenderer, cellAttributes } = column;
+    const { label, labelSrOnly, cellRenderer, cellAttributes } = column;
     const {
         id: cellId,
         className,
@@ -25,12 +25,18 @@ export function BodyCell<R extends Row>(props: Readonly<BodyCellProps<R>>) {
 
     return (
         <Cell
+            role={isRowHeader ? 'rowheader' : 'cell'}
             id={id ?? cellId}
             scope={isRowHeader ? 'row' : undefined}
+            /*
+             * The stacked layout shows this label before the value. A labelSrOnly label is left out, because
+             * it must stay invisible in every layout. Screen readers already get it from the column header.
+             */
+            data-label={labelSrOnly ? undefined : label}
             className={clsx(css.cell, resolveStateClassName({ className, state: { row, rowIndex } }))}
             {...attributes}
         >
-            {cellRenderer({ row, rowIndex })}
+            <div className={css.value}>{cellRenderer({ row, rowIndex })}</div>
         </Cell>
     );
 }

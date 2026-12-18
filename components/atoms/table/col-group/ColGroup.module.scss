@@ -1,5 +1,13 @@
+@use '../stacked' as stacked-table;
+
 @layer atoms {
     .checkbox-column {
         width: 3rem;
+    }
+
+    @include stacked-table.stacked {
+        .col-group {
+            display: none;
+        }
     }
 }

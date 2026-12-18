@@ -48,6 +48,7 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
 
     return (
         <tr
+            role="row"
             id={id}
             aria-label={ariaLabel}
             aria-labelledby={ariaLabelledBy ?? (ariaLabel ? undefined : cellNameIds)}

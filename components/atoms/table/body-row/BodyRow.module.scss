@@ -1,5 +1,14 @@
+@use '../stacked' as stacked-table;
+
 @layer atoms {
     .row {
         border-top: var(--border-width) solid var(--clr-border);
+    }
+
+    @include stacked-table.stacked {
+        .row {
+            display: block;
+            border-top-width: var(--border-width-thick);
+        }
     }
 }
