@@ -9,14 +9,24 @@
     }
 
     @include bp.below-tablet {
-        [data-narrow-layout='cards'] .cell {
-            display: block;
-            padding: 0;
+        [data-narrow-layout='stacked'] .cell {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+            gap: var(--spacing-md);
+            overflow-wrap: anywhere;
+        }
+
+        [data-narrow-layout='stacked'] .cell + .cell {
+            border-top: var(--border-width) solid var(--clr-border);
+        }
+
+        [data-narrow-layout='stacked'] .value {
+            grid-column: 2;
         }
 
         // The empty text after the slash keeps screen readers from reading the label: they have the column header.
-        [data-narrow-layout='cards'] .cell[data-label]::before {
-            content: attr(data-label) ': ' / '';
+        [data-narrow-layout='stacked'] .cell[data-label]::before {
+            content: attr(data-label) / '';
             font-weight: var(--font-weight-bold);
         }
     }

@@ -32,7 +32,7 @@ export function BodyCell<R extends Row>(props: Readonly<BodyCellProps<R>>) {
             className={clsx(css.cell, resolveStateClassName({ className, state: { row, rowIndex } }))}
             {...attributes}
         >
-            {cellRenderer({ row, rowIndex })}
+            <div className={css.value}>{cellRenderer({ row, rowIndex })}</div>
         </Cell>
     );
 }

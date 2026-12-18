@@ -6,12 +6,10 @@
     }
 
     @include bp.below-tablet {
-        [data-narrow-layout='cards'] .row {
+        [data-narrow-layout='stacked'] .row {
             display: grid;
-            gap: var(--spacing-sm);
-            padding: var(--spacing-lg);
-            border: var(--border-width) solid var(--clr-border);
-            border-radius: var(--radius-lg);
+            grid-template-columns: minmax(0, 1fr);
+            border-top-width: calc(3 * var(--border-width));
         }
     }
 }

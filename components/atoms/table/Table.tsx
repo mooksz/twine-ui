@@ -19,9 +19,9 @@ export type TableProps<R extends Row, K extends string = string> = {
     showCaption?: boolean;
     /**
      * The layout below the tablet breakpoint: `scroll` keeps the columns and scrolls sideways,
-     * `cards` shows each row as a card with the column's label before each value.
+     * `stacked` puts a row's cells below each other, each with its column's label before the value.
      */
-    narrowLayout?: 'scroll' | 'cards';
+    narrowLayout?: 'scroll' | 'stacked';
     noDataRender?: ReactNode;
     tableAttributes?: ComponentProps<'table'>;
     wrapperAttributes?: ComponentProps<'div'>;

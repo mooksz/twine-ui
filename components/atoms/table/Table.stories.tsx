@@ -341,12 +341,12 @@ export const WiderThanItsContainer: Story = {
     ),
 };
 
-export const Cards: Story = {
+export const Stacked: Story = {
     globals: {
         viewport: { value: 'phone', isRotated: false },
     },
     args: {
-        narrowLayout: 'cards',
+        narrowLayout: 'stacked',
         rowName: 'Order',
         columns: [
             { label: 'Order', cellRenderer: ({ row }) => row.number },
@@ -365,10 +365,10 @@ export const Cards: Story = {
     render: args => (
         <>
             <StoryExplanation>
-                With narrowLayout set to cards, each row is a card on Phone and Phablet, with the column&apos;s label
-                before each value. From Tablet up it&apos;s a normal table: switch the viewport in the toolbar to
-                compare. The Edit button has no label before it, because its column sets labelSrOnly. A screen reader
-                still reads a table in both layouts.
+                With narrowLayout set to stacked, a row&apos;s cells are below each other on Phone and Phablet, each
+                with its column&apos;s label before the value. A thicker line starts the next row. From Tablet up
+                it&apos;s a normal table: switch the viewport in the toolbar to compare. The Edit button has no label
+                before it, because its column sets labelSrOnly. A screen reader still reads a table in both layouts.
             </StoryExplanation>
             <Table {...args} />
         </>

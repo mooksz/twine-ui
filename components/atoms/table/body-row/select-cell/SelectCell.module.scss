@@ -8,9 +8,9 @@
     }
 
     @include bp.below-tablet {
-        [data-narrow-layout='cards'] .cell {
+        [data-narrow-layout='stacked'] .cell {
             display: block;
-            padding: 0;
+            padding-bottom: 0;
         }
     }
 }

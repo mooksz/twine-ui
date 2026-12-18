@@ -13,15 +13,16 @@
     }
 
     @include bp.below-tablet {
-        .table[data-narrow-layout='cards'] {
+        .table[data-narrow-layout='stacked'] {
             display: grid;
+            grid-template-columns: minmax(0, 1fr);
         }
 
-        [data-narrow-layout='cards'] .caption {
+        [data-narrow-layout='stacked'] .caption {
             order: 1;
         }
 
-        [data-narrow-layout='cards'] .head {
+        [data-narrow-layout='stacked'] .head {
             position: absolute;
             width: 1px;
             height: 1px;
@@ -30,9 +31,8 @@
             white-space: nowrap;
         }
 
-        [data-narrow-layout='cards'] .body {
-            display: grid;
-            gap: var(--spacing-md);
+        [data-narrow-layout='stacked'] .body {
+            display: block;
         }
     }
 }

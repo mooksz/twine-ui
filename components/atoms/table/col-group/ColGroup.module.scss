@@ -6,7 +6,7 @@
     }
 
     @include bp.below-tablet {
-        [data-narrow-layout='cards'] .col-group {
+        [data-narrow-layout='stacked'] .col-group {
             display: none;
         }
     }

@@ -426,7 +426,7 @@ describe('Table', () => {
         expect(emptyCell).toHaveAttribute('colspan', '2');
     });
 
-    it.each(['scroll', 'cards'] as const)(
+    it.each(['scroll', 'stacked'] as const)(
         'gives every element its explicit role with narrowLayout %s',
         narrowLayout => {
             render(
@@ -475,11 +475,11 @@ describe('Table', () => {
         expect(table).toHaveAttribute('data-narrow-layout', 'scroll');
     });
 
-    it('shows cards on narrow screens with narrowLayout cards', () => {
+    it('stacks the cells on narrow screens with narrowLayout stacked', () => {
         render(
             <Table
                 caption="People"
-                narrowLayout="cards"
+                narrowLayout="stacked"
                 rowKey="id"
                 rows={PEOPLE}
                 columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
@@ -488,7 +488,7 @@ describe('Table', () => {
 
         const table = screen.getByRole('table');
 
-        expect(table).toHaveAttribute('data-narrow-layout', 'cards');
+        expect(table).toHaveAttribute('data-narrow-layout', 'stacked');
     });
 
     it("keeps its own classes next to headAttributes' and bodyAttributes' className", () => {

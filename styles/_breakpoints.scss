@@ -1,7 +1,7 @@
 // Sass breakpoint variables & mixins.
 // CSS custom properties can't drive `@media` conditions, so breakpoints are
 // the one token type that lives in Sass instead of variables.css. Mobile
-// phone is the unprefixed base style; these mixins layer on top of it.
+// phone is the unprefixed base style; these mixins layer on top of it, except `below-tablet`.
 
 $breakpoint-phablet: 576px;
 $breakpoint-tablet: 768px;

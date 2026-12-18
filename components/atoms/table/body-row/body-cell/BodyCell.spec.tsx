@@ -174,7 +174,7 @@ describe('BodyCell', () => {
         expect(header).toHaveAttribute('scope', 'row');
     });
 
-    it("carries its column's label, to show before the value in a card", () => {
+    it("carries its column's label, to show before the value when stacked", () => {
         render(
             <table>
                 <tbody>

@@ -145,7 +145,7 @@ const eslintConfig = defineConfig([
      */
     { rules: jsxA11y.flatConfigs.recommended.rules },
     /*
-     * The Table's card mode lays its elements out with CSS grid, and some browsers then drop
+     * The Table's stacked layout lays its elements out with CSS grid, and some browsers then drop
      * their table roles. So the Table sets those roles itself, though they look redundant.
      */
     {
