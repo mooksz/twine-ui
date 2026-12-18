@@ -47,7 +47,7 @@ export function SelectCell<R extends Row>(props: Readonly<SelectCellProps<R>>) {
                         {dictionary('table.select')} {rowLabel}
                     </span>
                 }
-                aria-labelledby={clsx(labelId, rowNameIds)}
+                aria-labelledby={rowNameIds ? `${labelId} ${rowNameIds}` : labelId}
                 checked={selectedItems.includes(rowKey)}
                 disabled={disabled || disabledItems.includes(rowKey)}
                 onCheckedChange={onCheckedChangeRowCheckbox}
