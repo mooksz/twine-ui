@@ -9,6 +9,10 @@
         vertical-align: top;
     }
 
+    .loading {
+        color: var(--clr-disabled-foreground);
+    }
+
     .sort-button {
         display: inline-flex;
         align-items: center;
@@ -23,7 +27,6 @@
     }
 
     .sort-button[data-disabled] {
-        color: var(--clr-disabled-foreground);
         cursor: not-allowed;
     }
 

@@ -28,7 +28,7 @@ export function HeadCell<R extends Row, K extends string = string>(props: Readon
             role="columnheader"
             scope="col"
             aria-sort={activeDirection ?? undefined}
-            className={clsx(css.cell, className)}
+            className={clsx(css.cell, loading && css.loading, className)}
             style={{ minWidth, ...style }}
             {...attributes}
         >

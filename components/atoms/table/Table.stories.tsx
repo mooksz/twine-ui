@@ -361,10 +361,10 @@ export const SortableWithLoading: Story = {
     render: () => (
         <>
             <StoryExplanation>
-                Click a header: the sort takes two seconds, as if the rows come from a server. Meanwhile the sort
-                buttons are dimmed and do nothing, so quick clicks don&apos;t start several requests. The clicked one
-                keeps its keyboard focus. This only works because the story turns loading on in onSort itself, before
-                the request would start.
+                Click a header: the sort takes two seconds, as if the rows come from a server. Meanwhile every header is
+                dimmed and the sort buttons do nothing, so quick clicks don&apos;t start several requests. The clicked
+                one keeps its keyboard focus. This only works because the story turns loading on in onSort itself,
+                before the request would start.
             </StoryExplanation>
             <SortableOrders initialSortKey="number" isSlow />
         </>
