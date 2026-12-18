@@ -231,4 +231,24 @@ describe('BodyRow', () => {
 
         expect(row).toBeInTheDocument();
     });
+
+    it("is named by rowAttributes' aria-label instead of its cells", () => {
+        render(
+            <table>
+                <tbody>
+                    <BodyRow
+                        row={JANE}
+                        rowIndex={0}
+                        rowName="Name"
+                        rowAttributes={({ row }) => ({ 'aria-label': `Team lead ${row.name}` })}
+                        columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                    />
+                </tbody>
+            </table>,
+        );
+
+        const row = screen.getByRole('row', { name: 'Team lead Jane Doe' });
+
+        expect(row).toBeInTheDocument();
+    });
 });

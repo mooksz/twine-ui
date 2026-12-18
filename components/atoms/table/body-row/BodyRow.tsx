@@ -29,10 +29,11 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
     });
 
     const namingCells = cells.filter(({ key, column }) => (rowName ? key === rowName : !column.omitFromRowName));
+    const rowNameIds = namingCells.map(({ id }) => id).join(' ');
 
     return (
         <tr
-            aria-labelledby={namingCells.map(({ id }) => id).join(' ')}
+            aria-labelledby={attributes['aria-label'] ? undefined : rowNameIds}
             className={clsx(css.row, resolveStateClassName({ className, state: { row, rowIndex } }))}
             {...attributes}
         >
