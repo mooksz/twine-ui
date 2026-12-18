@@ -44,7 +44,11 @@ export function SelectCell<R extends Row>(props: Readonly<SelectCellProps<R>>) {
     }
 
     return (
-        <td className={clsx(css.cell, resolveStateClassName({ className, state: { row, rowIndex } }))} {...attributes}>
+        <td
+            role="cell"
+            className={clsx(css.cell, resolveStateClassName({ className, state: { row, rowIndex } }))}
+            {...attributes}
+        >
             <Checkbox
                 label={
                     <span id={labelId} className="sr-only">

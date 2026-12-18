@@ -1,5 +1,17 @@
+@use '../../../../styles/breakpoints' as bp;
+
 @layer atoms {
     .row {
         border-top: var(--border-width) solid var(--clr-border);
+    }
+
+    @include bp.below-tablet {
+        [data-narrow-layout='cards'] .row {
+            display: grid;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-lg);
+            border: var(--border-width) solid var(--clr-border);
+            border-radius: var(--radius-lg);
+        }
     }
 }

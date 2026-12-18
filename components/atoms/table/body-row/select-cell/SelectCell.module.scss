@@ -1,7 +1,16 @@
+@use '../../../../../styles/breakpoints' as bp;
+
 @layer atoms {
     .cell {
         padding: var(--spacing-md);
         padding-right: 0;
         vertical-align: middle;
+    }
+
+    @include bp.below-tablet {
+        [data-narrow-layout='cards'] .cell {
+            display: block;
+            padding: 0;
+        }
     }
 }

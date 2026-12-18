@@ -14,7 +14,7 @@ type BodyCellProps<R extends Row> = {
 
 export function BodyCell<R extends Row>(props: Readonly<BodyCellProps<R>>) {
     const { id, row, rowIndex, column, isRowHeader } = props;
-    const { cellRenderer, cellAttributes } = column;
+    const { label, labelSrOnly, cellRenderer, cellAttributes } = column;
     const {
         id: cellId,
         className,
@@ -25,8 +25,10 @@ export function BodyCell<R extends Row>(props: Readonly<BodyCellProps<R>>) {
 
     return (
         <Cell
+            role={isRowHeader ? 'rowheader' : 'cell'}
             id={id ?? cellId}
             scope={isRowHeader ? 'row' : undefined}
+            data-label={labelSrOnly ? undefined : label}
             className={clsx(css.cell, resolveStateClassName({ className, state: { row, rowIndex } }))}
             {...attributes}
         >

@@ -340,3 +340,37 @@ export const WiderThanItsContainer: Story = {
         </>
     ),
 };
+
+export const Cards: Story = {
+    globals: {
+        viewport: { value: 'phone', isRotated: false },
+    },
+    args: {
+        narrowLayout: 'cards',
+        rowName: 'Order',
+        columns: [
+            { label: 'Order', cellRenderer: ({ row }) => row.number },
+            { label: 'Customer', cellRenderer: ({ row }) => row.customer },
+            { label: 'Date', cellRenderer: ({ row }) => row.date },
+            { label: 'Status', cellRenderer: ({ row }) => row.status },
+            { label: 'Total', cellRenderer: ({ row }) => row.total },
+            {
+                label: 'Actions',
+                labelSrOnly: true,
+                omitFromRowName: true,
+                cellRenderer: () => <Button variant="secondary">Edit</Button>,
+            },
+        ],
+    },
+    render: args => (
+        <>
+            <StoryExplanation>
+                With narrowLayout set to cards, each row is a card on Phone and Phablet, with the column&apos;s label
+                before each value. From Tablet up it&apos;s a normal table: switch the viewport in the toolbar to
+                compare. The Edit button has no label before it, because its column sets labelSrOnly. A screen reader
+                still reads a table in both layouts.
+            </StoryExplanation>
+            <Table {...args} />
+        </>
+    ),
+};

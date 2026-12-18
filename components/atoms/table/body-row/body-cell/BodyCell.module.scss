@@ -1,8 +1,23 @@
+@use '../../../../../styles/breakpoints' as bp;
+
 @layer atoms {
     .cell {
         padding: var(--spacing-md);
         font-weight: var(--font-weight-regular);
         text-align: left;
         vertical-align: middle;
+    }
+
+    @include bp.below-tablet {
+        [data-narrow-layout='cards'] .cell {
+            display: block;
+            padding: 0;
+        }
+
+        // The empty text after the slash keeps screen readers from reading the label: they have the column header.
+        [data-narrow-layout='cards'] .cell[data-label]::before {
+            content: attr(data-label) ': ' / '';
+            font-weight: var(--font-weight-bold);
+        }
     }
 }

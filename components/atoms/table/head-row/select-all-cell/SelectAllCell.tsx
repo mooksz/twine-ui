@@ -33,7 +33,7 @@ export function SelectAllCell<R extends Row>(props: Readonly<SelectAllCellProps<
     const areAllSelected = selectableRowKeys.every(isSelected);
 
     return (
-        <th scope="col" className={clsx(css.cell, className)} {...cellAttributes}>
+        <th role="columnheader" scope="col" className={clsx(css.cell, className)} {...cellAttributes}>
             {onSelectAll && hasSelectableRows ? (
                 <Checkbox
                     label={<span className="sr-only">{dictionary('table.selectAll')}</span>}

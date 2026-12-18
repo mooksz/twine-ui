@@ -16,7 +16,7 @@ export function HeadRow<R extends Row, K extends string = string>(props: Readonl
     const { columns, rows, sortable, selectable } = props;
 
     return (
-        <tr>
+        <tr role="row">
             {selectable && <SelectAllCell rows={rows} selectable={selectable} />}
 
             {columns.map(column => (

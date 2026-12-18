@@ -173,4 +173,44 @@ describe('BodyCell', () => {
 
         expect(header).toHaveAttribute('scope', 'row');
     });
+
+    it("carries its column's label, to show before the value in a card", () => {
+        render(
+            <table>
+                <tbody>
+                    <tr>
+                        <BodyCell
+                            row={JANE}
+                            rowIndex={0}
+                            column={{ label: 'Name', cellRenderer: ({ row }) => row.name }}
+                        />
+                    </tr>
+                </tbody>
+            </table>,
+        );
+
+        const cell = screen.getByRole('cell');
+
+        expect(cell).toHaveAttribute('data-label', 'Name');
+    });
+
+    it('carries no label when the column only has one for screen readers', () => {
+        render(
+            <table>
+                <tbody>
+                    <tr>
+                        <BodyCell
+                            row={JANE}
+                            rowIndex={0}
+                            column={{ label: 'Name', labelSrOnly: true, cellRenderer: ({ row }) => row.name }}
+                        />
+                    </tr>
+                </tbody>
+            </table>,
+        );
+
+        const cell = screen.getByRole('cell');
+
+        expect(cell).not.toHaveAttribute('data-label');
+    });
 });

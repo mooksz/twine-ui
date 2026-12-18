@@ -1,5 +1,13 @@
+@use '../../../../styles/breakpoints' as bp;
+
 @layer atoms {
     .checkbox-column {
         width: 3rem;
+    }
+
+    @include bp.below-tablet {
+        [data-narrow-layout='cards'] .col-group {
+            display: none;
+        }
     }
 }

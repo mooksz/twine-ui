@@ -29,6 +29,13 @@ $breakpoints: (
     }
 }
 
+// For a layout that only exists on narrow screens, so `tablet` doesn't have to undo it.
+@mixin below-tablet {
+    @media (width < $breakpoint-tablet) {
+        @content;
+    }
+}
+
 @mixin laptop {
     @media (min-width: $breakpoint-laptop) {
         @content;

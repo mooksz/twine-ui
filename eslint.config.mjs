@@ -144,6 +144,17 @@ const eslintConfig = defineConfig([
      * flat config rejects a second registration of the same plugin name).
      */
     { rules: jsxA11y.flatConfigs.recommended.rules },
+    /*
+     * The Table's card mode lays its elements out with CSS grid, and some browsers then drop
+     * their table roles. So the Table sets those roles itself, though they look redundant.
+     */
+    {
+        files: ['components/atoms/table/**/*.tsx'],
+        rules: {
+            'jsx-a11y/no-redundant-roles': ['error', { thead: ['rowgroup'], tbody: ['rowgroup'] }],
+            'jsx-a11y/no-interactive-element-to-noninteractive-role': ['error', { td: ['cell'] }],
+        },
+    },
     // Flat config replaces a rule's options per file: the stories and spec blocks re-add REST_PROPS_LAST, DESTRUCTURE_IN_BODY, NAMED_UNIONS, NO_AS_PROP, CLSX_CLASS_NAMES and READONLY_PROPS.
     {
         files: ['**/*.{js,mjs,ts,tsx}'],

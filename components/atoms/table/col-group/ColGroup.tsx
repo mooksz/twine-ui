@@ -11,7 +11,7 @@ export function ColGroup<R extends Row>(props: Readonly<ColGroupProps<R>>) {
     const { columns, isSelectable } = props;
 
     return (
-        <colgroup>
+        <colgroup className={css['col-group']}>
             {isSelectable && <col className={css['checkbox-column']} />}
 
             {columns.map(column => (

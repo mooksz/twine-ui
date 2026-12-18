@@ -1,3 +1,5 @@
+@use '../../../styles/breakpoints' as bp;
+
 @layer atoms {
     .wrapper {
         overflow-x: auto;
@@ -8,5 +10,29 @@
         border-collapse: collapse;
         caption-side: bottom;
         color: var(--clr-foreground);
+    }
+
+    @include bp.below-tablet {
+        .table[data-narrow-layout='cards'] {
+            display: grid;
+        }
+
+        [data-narrow-layout='cards'] .caption {
+            order: 1;
+        }
+
+        [data-narrow-layout='cards'] .head {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+
+        [data-narrow-layout='cards'] .body {
+            display: grid;
+            gap: var(--spacing-md);
+        }
     }
 }

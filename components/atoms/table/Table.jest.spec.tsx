@@ -425,4 +425,87 @@ describe('Table', () => {
 
         expect(emptyCell).toHaveAttribute('colspan', '2');
     });
+
+    it.each(['scroll', 'cards'] as const)(
+        'gives every element its explicit role with narrowLayout %s',
+        narrowLayout => {
+            render(
+                <Table
+                    caption="People"
+                    narrowLayout={narrowLayout}
+                    rowKey="id"
+                    rowName="Name"
+                    rows={PEOPLE}
+                    selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn() }}
+                    columns={[
+                        { label: 'Name', cellRenderer: ({ row }) => row.name },
+                        { label: 'Age', cellRenderer: ({ row }) => row.age },
+                    ]}
+                />,
+            );
+
+            const table = screen.getByRole('table');
+            const rowGroups = screen.getAllByRole('rowgroup');
+            const rows = screen.getAllByRole('row');
+            const columnHeaders = screen.getAllByRole('columnheader');
+            const rowHeaders = screen.getAllByRole('rowheader');
+            const cells = screen.getAllByRole('cell');
+
+            expect(table).toHaveAttribute('role', 'table');
+            rowGroups.forEach(rowGroup => expect(rowGroup).toHaveAttribute('role', 'rowgroup'));
+            rows.forEach(row => expect(row).toHaveAttribute('role', 'row'));
+            columnHeaders.forEach(columnHeader => expect(columnHeader).toHaveAttribute('role', 'columnheader'));
+            rowHeaders.forEach(rowHeader => expect(rowHeader).toHaveAttribute('role', 'rowheader'));
+            cells.forEach(cell => expect(cell).toHaveAttribute('role', 'cell'));
+        },
+    );
+
+    it('scrolls sideways on narrow screens by default', () => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const table = screen.getByRole('table');
+
+        expect(table).toHaveAttribute('data-narrow-layout', 'scroll');
+    });
+
+    it('shows cards on narrow screens with narrowLayout cards', () => {
+        render(
+            <Table
+                caption="People"
+                narrowLayout="cards"
+                rowKey="id"
+                rows={PEOPLE}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const table = screen.getByRole('table');
+
+        expect(table).toHaveAttribute('data-narrow-layout', 'cards');
+    });
+
+    it("keeps its own classes next to headAttributes' and bodyAttributes' className", () => {
+        render(
+            <Table
+                caption="People"
+                headAttributes={{ className: 'extra-head' }}
+                bodyAttributes={{ className: 'extra-body' }}
+                rowKey="id"
+                rows={PEOPLE}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const [head, body] = screen.getAllByRole('rowgroup');
+
+        expect(head).toHaveClass(css.head, 'extra-head');
+        expect(body).toHaveClass(css.body, 'extra-body');
+    });
 });
