@@ -7,6 +7,7 @@ const STYLES = `
         @media (width < 576px) { .box { color: red; } }
     }
     @media (prefers-reduced-motion: reduce) { .box { transition: none; } }
+    @font-face { font-family: Example; src: url('example.woff2'); }
 `;
 
 function addStyles() {
