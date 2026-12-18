@@ -29,14 +29,14 @@ export function SelectCell<R extends Row>(props: Readonly<SelectCellProps<R>>) {
         typeof rowCheckboxAttributes === 'function' ? rowCheckboxAttributes({ row, rowIndex }) : rowCheckboxAttributes;
 
     const { selectedItems, disabledItems, areAllDisabled } = resolveSelection(selectable);
-    const rowItem = String(row[referenceField]);
+    const rowKey = String(row[referenceField]);
 
-    function onCheckedChangeRow(checked: boolean) {
+    function onCheckedChangeRowCheckbox(checked: boolean) {
         const newSelectedItems = checked
-            ? [...selectedItems, rowItem]
-            : selectedItems.filter(selectedItem => selectedItem !== rowItem);
+            ? [...selectedItems, rowKey]
+            : selectedItems.filter(selectedItem => selectedItem !== rowKey);
 
-        onSelect(newSelectedItems, rowItem, checked);
+        onSelect(newSelectedItems, rowKey, checked);
     }
 
     return (
@@ -48,9 +48,9 @@ export function SelectCell<R extends Row>(props: Readonly<SelectCellProps<R>>) {
                     </span>
                 }
                 aria-labelledby={clsx(labelId, rowNameIds)}
-                checked={selectedItems.includes(rowItem)}
-                disabled={areAllDisabled || disabledItems.includes(rowItem)}
-                onCheckedChange={onCheckedChangeRow}
+                checked={selectedItems.includes(rowKey)}
+                disabled={areAllDisabled || disabledItems.includes(rowKey)}
+                onCheckedChange={onCheckedChangeRowCheckbox}
                 {...checkboxAttributes}
             />
         </td>

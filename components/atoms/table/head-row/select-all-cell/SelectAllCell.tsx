@@ -16,18 +16,18 @@ export function SelectAllCell<R extends Row>(props: Readonly<SelectAllCellProps<
     const { disabled, ...checkboxAttributes } = checkAllCheckboxAttributes ?? {};
 
     const { selectedItems, disabledItems, areAllDisabled } = resolveSelection(selectable);
-    const rowItems = rows.map(row => String(row[referenceField]));
-    const enabledItems = areAllDisabled ? [] : rowItems.filter(rowItem => !disabledItems.includes(rowItem));
+    const rowKeys = rows.map(row => String(row[referenceField]));
+    const enabledKeys = areAllDisabled ? [] : rowKeys.filter(rowKey => !disabledItems.includes(rowKey));
 
     // Disabled rows only count when there are no enabled ones.
-    const countedItems = enabledItems.length ? enabledItems : rowItems;
-    const areSomeSelected = countedItems.some(item => selectedItems.includes(item));
-    const areAllSelected = areSomeSelected && countedItems.every(item => selectedItems.includes(item));
+    const countedKeys = enabledKeys.length ? enabledKeys : rowKeys;
+    const areSomeSelected = countedKeys.some(key => selectedItems.includes(key));
+    const areAllSelected = areSomeSelected && countedKeys.every(key => selectedItems.includes(key));
 
-    function onCheckedChangeAll(checked: boolean) {
+    function onCheckedChangeSelectAllCheckbox(checked: boolean) {
         const newSelectedItems = checked
-            ? [...new Set([...selectedItems, ...enabledItems])]
-            : selectedItems.filter(selectedItem => !enabledItems.includes(selectedItem));
+            ? [...new Set([...selectedItems, ...enabledKeys])]
+            : selectedItems.filter(selectedItem => !enabledKeys.includes(selectedItem));
 
         onSelect(newSelectedItems, '*', checked);
     }
@@ -38,8 +38,8 @@ export function SelectAllCell<R extends Row>(props: Readonly<SelectAllCellProps<
                 label={<span className="sr-only">{dictionary('table.selectAll')}</span>}
                 checked={areAllSelected}
                 indeterminate={areSomeSelected && !areAllSelected}
-                disabled={disabled || !enabledItems.length}
-                onCheckedChange={onCheckedChangeAll}
+                disabled={disabled || !enabledKeys.length}
+                onCheckedChange={onCheckedChangeSelectAllCheckbox}
                 {...checkboxAttributes}
             />
         </th>

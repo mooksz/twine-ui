@@ -9,7 +9,7 @@ type TableCheckboxAttributes = Omit<
     'label' | 'checked' | 'defaultChecked' | 'indeterminate' | 'onCheckedChange' | 'parent'
 >;
 
-type TableRowCheckboxAttributes = Omit<TableCheckboxAttributes, 'disabled'>;
+type TableRowCheckboxAttributes = Omit<TableCheckboxAttributes, 'disabled' | 'readOnly'>;
 
 export type TableSelectableConfig<R extends Row> = {
     /** The row field whose value, as a string, identifies a row in `selectedItems` and `disabledItems`. */
