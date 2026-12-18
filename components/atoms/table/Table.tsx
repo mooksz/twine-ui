@@ -11,17 +11,28 @@ import type { StringOrNumberPropertyValues } from '@/types/property-values';
 import type { Row, TableRowAttributes, TableRowState } from './types/row';
 
 export type TableProps<R extends Row> = {
+    /** Names the table for screen readers. Visually hidden, unless `showCaption` is set. */
     caption: string;
+    /** Shows the caption below the table. */
     showCaption?: boolean;
+    /** Shown in place of the rows when there are none. Defaults to the dictionary's `table.noResults`. */
     noDataText?: string;
     tableAttributes?: ComponentProps<'table'>;
+    /** Attributes for the box around the table, which scrolls sideways when the table is too wide. */
     wrapperAttributes?: ComponentProps<'div'>;
     headAttributes?: ComponentProps<'thead'>;
     bodyAttributes?: ComponentProps<'tbody'>;
     rowAttributes?: TableRowAttributes<R> | ((state: TableRowState<R>) => TableRowAttributes<R>);
     columns: TableColumn<R>[];
     rows: R[];
+    /** The row field that identifies each row, e.g. `id`. Its value must be unique. */
     rowKey: StringOrNumberPropertyValues<R>;
+    /**
+     * The column that names each row for screen readers, by its `alternativeKey` or else its `label`.
+     * Its cells become row headers, announced with the other cells in the row.
+     *
+     * By default, all cells together name the row, except those of columns with `omitFromRowName`.
+     */
     rowName?: string;
 };
 
