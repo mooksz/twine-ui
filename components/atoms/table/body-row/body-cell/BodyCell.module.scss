@@ -24,11 +24,14 @@
             grid-column: 2;
         }
 
-        // Shows the column's label before the value.
+        /*
+         * Shows the column's label before the value. The text after the slash is what a screen reader
+         * gets: nothing, because it already reads the column header.
+         * Browsers that don't know the slash skip that line and use the one above it. They still show
+         * the label, but may read it out too.
+         */
         [data-narrow-layout='stacked'] .cell[data-label]::before {
-            // Fallback for browsers that don't know the slash below. They may read the label out too.
             content: attr(data-label);
-            // Before the slash: what you see. After it: what a screen reader gets, here nothing, because it already reads the column header.
             content: attr(data-label) / '';
             font-weight: var(--font-weight-bold);
         }
