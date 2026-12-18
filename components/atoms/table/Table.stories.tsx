@@ -93,6 +93,28 @@ function SelectableOrders(props: Readonly<SelectableOrdersProps>) {
     );
 }
 
+function SavingOrders() {
+    const [isSaving, setIsSaving] = useState(false);
+
+    function onClickSaveButton() {
+        setIsSaving(true);
+        setTimeout(() => setIsSaving(false), 2000);
+    }
+
+    return (
+        <>
+            <ExampleGroup layout="full-width">
+                <SelectableOrders initialSelectedItems={[1, 3]} disabledItems={[2]} disabled={isSaving} />
+            </ExampleGroup>
+            <ExampleGroup>
+                <Button loading={isSaving} onClick={onClickSaveButton}>
+                    Save
+                </Button>
+            </ExampleGroup>
+        </>
+    );
+}
+
 const meta = {
     title: 'Atoms/Table',
     component: Table<Order>,
@@ -273,10 +295,24 @@ export const SelectableWithAllRowsDisabled: Story = {
     render: () => (
         <>
             <StoryExplanation>
-                With disabled, every checkbox is greyed out but keeps showing what&apos;s selected, e.g. while the page
-                saves. The header still shows a tick: order #1043 is in disabledItems, so it doesn&apos;t count.
+                Every order is in disabledItems, so no checkbox can be changed. The header&apos;s state is based on the
+                enabled rows only, and there are none: it&apos;s empty and greyed out, even though order #1042 is
+                selected.
             </StoryExplanation>
-            <SelectableOrders initialSelectedItems={[1, 3]} disabledItems={[2]} disabled />
+            <SelectableOrders initialSelectedItems={[1]} disabledItems={[1, 2, 3]} />
+        </>
+    ),
+};
+
+export const SelectableDisabledWhileSaving: Story = {
+    render: () => (
+        <>
+            <StoryExplanation>
+                Click Save: the story turns disabled on for two seconds. Every checkbox is greyed out, but keeps showing
+                what&apos;s selected, the header&apos;s included. Order #1043 is in disabledItems, so it can&apos;t be
+                selected before or after saving either.
+            </StoryExplanation>
+            <SavingOrders />
         </>
     ),
 };
