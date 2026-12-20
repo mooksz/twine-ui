@@ -16,15 +16,21 @@ type ToggleButtonProps = {
     rowNameIds: string;
     contentRowId: string;
     attributes?: TableToggleButtonAttributes;
+    onToggle?: (open: boolean) => void;
 };
 
 export function ToggleButton(props: Readonly<ToggleButtonProps>) {
-    const { rowKey, label, rowNameIds, contentRowId, attributes } = props;
+    const { rowKey, label, rowNameIds, contentRowId, attributes, onToggle } = props;
     const { className, ...buttonAttributes } = attributes ?? {};
     const { openRowKeys, toggleRow } = useContextOrDie(OpenRowsContext);
     const labelId = useId();
 
     const isOpen = openRowKeys.includes(rowKey);
+
+    function onClickToggleButton() {
+        toggleRow(rowKey);
+        onToggle?.(!isOpen);
+    }
 
     return (
         <Button
@@ -33,7 +39,7 @@ export function ToggleButton(props: Readonly<ToggleButtonProps>) {
             aria-labelledby={`${labelId} ${rowNameIds}`}
             aria-expanded={isOpen}
             aria-controls={contentRowId}
-            onClick={() => toggleRow(rowKey)}
+            onClick={onClickToggleButton}
             {...buttonAttributes}
         >
             <span id={labelId} className="sr-only">

@@ -1096,4 +1096,33 @@ describe('Table', () => {
 
         expect(toggleHeader).toBeInTheDocument();
     });
+
+    it('calls onToggle with the clicked row and whether it opened', async () => {
+        const user = userEvent.setup();
+        const onToggle = vi.fn();
+
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rowName="Name"
+                rows={PEOPLE}
+                collapsibleRow={{ renderer: ({ row }) => row.name, onToggle }}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const janeToggle = screen.getByRole('button', { name: 'More info about Jane Doe' });
+        const johnToggle = screen.getByRole('button', { name: 'More info about John Smith' });
+
+        await user.click(janeToggle);
+        expect(onToggle).toHaveBeenLastCalledWith({ row: PEOPLE[0], rowIndex: 0, open: true });
+
+        await user.click(johnToggle);
+        expect(onToggle).toHaveBeenLastCalledWith({ row: PEOPLE[1], rowIndex: 1, open: true });
+
+        await user.click(johnToggle);
+        expect(onToggle).toHaveBeenLastCalledWith({ row: PEOPLE[1], rowIndex: 1, open: false });
+        expect(onToggle).toHaveBeenCalledTimes(3);
+    });
 });

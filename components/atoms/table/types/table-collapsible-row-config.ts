@@ -46,6 +46,11 @@ export type TableCollapsibleRowConfig<R extends Row> = TableContentCellConfig<R>
     renderer: (state: TableRowState<R> & { columnCount: number }) => ReactNode;
     /** Lets several rows be open at once. By default, opening a row closes the other one. */
     multiple?: boolean;
+    /**
+     * Called when a visitor opens or closes a row, e.g. to fetch its content. Only for the clicked row:
+     * the one that closes because another opens isn't reported.
+     */
+    onToggle?: (change: TableRowState<R> & { open: boolean }) => void;
     /** The hidden text of the button, before the row's name: "More info about" by default. */
     label?: string;
     /** The hidden header of the column with the buttons: "More info" by default. */

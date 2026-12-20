@@ -18,7 +18,12 @@ type ToggleCellProps<R extends Row> = {
 
 export function ToggleCell<R extends Row>(props: Readonly<ToggleCellProps<R>>) {
     const { row, rowIndex, rowKey, rowNameIds, contentRowId, collapsibleRow } = props;
-    const { label = dictionary('table.moreInfoAbout'), buttonAttributes, buttonCellAttributes } = collapsibleRow;
+    const {
+        label = dictionary('table.moreInfoAbout'),
+        buttonAttributes,
+        buttonCellAttributes,
+        onToggle,
+    } = collapsibleRow;
 
     const { className, ...cellAttributes } =
         (typeof buttonCellAttributes === 'function' ? buttonCellAttributes({ row, rowIndex }) : buttonCellAttributes) ??
@@ -38,6 +43,8 @@ export function ToggleCell<R extends Row>(props: Readonly<ToggleCellProps<R>>) {
                 rowNameIds={rowNameIds}
                 contentRowId={contentRowId}
                 attributes={toggleAttributes}
+                // Only a function when there is an onToggle: a Server Component can't pass one to the button.
+                onToggle={onToggle && (open => onToggle({ row, rowIndex, open }))}
             />
         </td>
     );
