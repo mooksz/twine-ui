@@ -24,12 +24,10 @@
             grid-column: 2;
         }
 
-        /*
-         * Shows the column's label before the value. The text after the slash is what a screen reader
-         * gets: nothing, because it already reads the column header.
-         * Browsers that don't know the slash skip that line and use the one above it. They still show
-         * the label, but may read it out too.
-         */
+        // Shows the column's label before the value. The text after the slash is what a screen reader
+        // gets: nothing, because it already reads the column header.
+        // Browsers that don't know the slash skip that line and use the one above it. They still show
+        // the label, but may read it out too.
         .cell[data-label]::before {
             content: attr(data-label);
             content: attr(data-label) / '';
