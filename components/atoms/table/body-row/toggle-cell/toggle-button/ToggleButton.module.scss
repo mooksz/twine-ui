@@ -1,19 +1,16 @@
 @layer atoms {
     .button {
         display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 2rem;
-        height: 2rem;
-        border-radius: var(--radius-md);
 
         &:focus-visible {
-            outline: var(--focus-ring-width) solid var(--clr-ring);
-            outline-offset: var(--focus-ring-offset);
+            outline-offset: var(--focus-ring-offset-text);
         }
     }
 
-    .button[data-disabled] {
-        cursor: not-allowed;
+    .chevron {
+        width: 0.8em;
+        height: 0.5em;
+        margin: auto;
+        color: inherit;
     }
 }

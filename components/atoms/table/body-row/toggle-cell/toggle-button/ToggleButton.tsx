@@ -21,9 +21,9 @@ type ToggleButtonProps = {
 
 export function ToggleButton(props: Readonly<ToggleButtonProps>) {
     const { rowKey, label, rowNameIds, contentRowId, attributes, onToggle } = props;
-    const { className, ...buttonAttributes } = attributes ?? {};
+    const toggleId = useId();
+    const { id = toggleId, className, ...buttonAttributes } = attributes ?? {};
     const { openRowKeys, toggleRow } = useContextOrDie(OpenRowsContext);
-    const labelId = useId();
 
     const isOpen = openRowKeys.includes(rowKey);
 
@@ -34,18 +34,18 @@ export function ToggleButton(props: Readonly<ToggleButtonProps>) {
 
     return (
         <Button
-            variant="unstyled"
+            id={id}
+            variant="tertiary"
+            iconOnly
+            icon={<Chevron orientation={isOpen ? 'up' : 'down'} className={css.chevron} />}
             className={clsx(css.button, className)}
-            aria-labelledby={`${labelId} ${rowNameIds}`}
+            aria-label={label}
+            // Its own id stands for its aria-label, so the name is the label plus the row's name.
+            aria-labelledby={`${id} ${rowNameIds}`}
             aria-expanded={isOpen}
             aria-controls={contentRowId}
             onClick={onClickToggleButton}
             {...buttonAttributes}
-        >
-            <span id={labelId} className="sr-only">
-                {label}
-            </span>
-            <Chevron orientation={isOpen ? 'up' : 'down'} />
-        </Button>
+        />
     );
 }
