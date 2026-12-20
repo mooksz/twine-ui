@@ -558,8 +558,8 @@ export const CollapsibleWithUnwrap: Story = {
             unwrap: true,
             renderer: ({ row, columnCount }) => (
                 <>
-                    <td>Delivery</td>
-                    <td colSpan={columnCount - 1}>Sent to {row.customer} by standard post.</td>
+                    <td colSpan={2}>Delivery</td>
+                    <td colSpan={columnCount - 2}>Sent to {row.customer} by standard post.</td>
                 </>
             ),
         },
@@ -568,8 +568,8 @@ export const CollapsibleWithUnwrap: Story = {
         <>
             <StoryExplanation>
                 With unwrap, the table adds no cell around the content, so the renderer returns its own cells. Here the
-                first one is under Order, and the second spans the other columns, worked out from columnCount. These
-                cells have no styles of their own, because those are up to the page.
+                first one spans two columns, and the second spans the rest, worked out from columnCount. These cells
+                have no styles of their own, because those are up to the page.
             </StoryExplanation>
             <Table {...args} />
         </>
