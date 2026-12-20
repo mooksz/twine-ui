@@ -1,6 +1,7 @@
 import { clsx } from 'clsx';
 import { useId } from 'react';
 import { dictionary } from '@/dictionary/dictionary';
+import { isFunc } from '@/utils/is-func';
 import { resolveStateClassName } from '@/utils/resolve-state-class-name';
 import { Checkbox } from '../../../checkbox/Checkbox';
 import type { Row } from '../../types/row';
@@ -29,9 +30,10 @@ export function SelectCell<R extends Row>(props: Readonly<SelectCellProps<R>>) {
     const labelId = useId();
 
     const { className, ...attributes } =
-        (typeof cellAttributes === 'function' ? cellAttributes({ row, rowIndex }) : cellAttributes) ?? {};
-    const checkboxAttributes =
-        typeof rowCheckboxAttributes === 'function' ? rowCheckboxAttributes({ row, rowIndex }) : rowCheckboxAttributes;
+        (isFunc(cellAttributes) ? cellAttributes({ row, rowIndex }) : cellAttributes) ?? {};
+    const checkboxAttributes = isFunc(rowCheckboxAttributes)
+        ? rowCheckboxAttributes({ row, rowIndex })
+        : rowCheckboxAttributes;
 
     const rowKey = row[referenceField];
 

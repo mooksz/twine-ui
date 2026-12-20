@@ -1,5 +1,6 @@
 import { clsx } from 'clsx';
 import { dictionary } from '@/dictionary/dictionary';
+import { isFunc } from '@/utils/is-func';
 import { resolveStateClassName } from '@/utils/resolve-state-class-name';
 import type { Row } from '../../types/row';
 import type { TableCollapsibleRowConfig } from '../../types/table-collapsible-row-config';
@@ -26,10 +27,10 @@ export function CollapsibleButtonCell<R extends Row>(props: Readonly<Collapsible
     } = collapsibleRow;
 
     const { className, ...cellAttributes } =
-        (typeof buttonCellAttributes === 'function' ? buttonCellAttributes({ row, rowIndex }) : buttonCellAttributes) ??
-        {};
-    const collapsibleButtonAttributes =
-        typeof buttonAttributes === 'function' ? buttonAttributes({ row, rowIndex }) : buttonAttributes;
+        (isFunc(buttonCellAttributes) ? buttonCellAttributes({ row, rowIndex }) : buttonCellAttributes) ?? {};
+    const collapsibleButtonAttributes = isFunc(buttonAttributes)
+        ? buttonAttributes({ row, rowIndex })
+        : buttonAttributes;
 
     return (
         <td

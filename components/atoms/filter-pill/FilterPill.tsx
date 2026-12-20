@@ -9,6 +9,7 @@ import {
 } from '@/components/atoms/filter-pill-group/filter-pill-group-context';
 import { Pill } from '@/components/atoms/pill/Pill';
 import { dictionary } from '@/dictionary/dictionary';
+import { isFunc } from '@/utils/is-func';
 
 type FilterPillProps = ComponentProps<typeof Pill> & {
     count?: number;
@@ -16,7 +17,7 @@ type FilterPillProps = ComponentProps<typeof Pill> & {
 };
 
 function getCountText(count: number, countLabel: CountLabel | undefined) {
-    if (typeof countLabel === 'function') return countLabel(count);
+    if (isFunc(countLabel)) return countLabel(count);
     if (countLabel !== undefined) return countLabel;
 
     return count === 1 ? dictionary('filterPill.result', { count }) : dictionary('filterPill.results', { count });

@@ -1,4 +1,5 @@
 import { clsx } from 'clsx';
+import { isFunc } from '@/utils/is-func';
 import { resolveStateClassName } from '@/utils/resolve-state-class-name';
 import type { TableColumn } from '../../types/table-column';
 import type { Row } from '../../types/row';
@@ -19,7 +20,7 @@ export function BodyCell<R extends Row>(props: Readonly<BodyCellProps<R>>) {
         id: cellId,
         className,
         ...attributes
-    } = (typeof cellAttributes === 'function' ? cellAttributes({ row, rowIndex }) : cellAttributes) ?? {};
+    } = (isFunc(cellAttributes) ? cellAttributes({ row, rowIndex }) : cellAttributes) ?? {};
 
     const Cell = isRowHeader ? 'th' : 'td';
 

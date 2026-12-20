@@ -1,5 +1,6 @@
 import { clsx } from 'clsx';
 import { useId } from 'react';
+import { isFunc } from '@/utils/is-func';
 import { resolveStateClassName } from '@/utils/resolve-state-class-name';
 import type { TableCollapsibleRowConfig } from '../types/table-collapsible-row-config';
 import type { TableColumn } from '../types/table-column';
@@ -34,20 +35,20 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
         'aria-labelledby': ariaLabelledBy,
         className,
         ...attributes
-    } = (typeof rowAttributes === 'function' ? rowAttributes({ row, rowIndex }) : rowAttributes) ?? {};
+    } = (isFunc(rowAttributes) ? rowAttributes({ row, rowIndex }) : rowAttributes) ?? {};
 
     const {
         id: collapsibleRowId = `${rowId}-collapsible-row`,
         className: collapsibleRowClassName,
         ...collapsibleRowAttributes
-    } = (typeof collapsibleRow?.rowAttributes === 'function'
+    } = (isFunc(collapsibleRow?.rowAttributes)
         ? collapsibleRow.rowAttributes({ row, rowIndex })
         : collapsibleRow?.rowAttributes) ?? {};
 
     const cells = columns.map((column, columnIndex) => {
         const { cellAttributes } = column;
         const { id = `${rowId}-${columnIndex}` } =
-            (typeof cellAttributes === 'function' ? cellAttributes({ row, rowIndex }) : cellAttributes) ?? {};
+            (isFunc(cellAttributes) ? cellAttributes({ row, rowIndex }) : cellAttributes) ?? {};
 
         return { id, key: column.alternativeKey ?? column.label, column };
     });

@@ -1,4 +1,5 @@
 import { clsx } from 'clsx';
+import { isFunc } from '@/utils/is-func';
 import { resolveStateClassName } from '@/utils/resolve-state-class-name';
 import type { Row } from '../../types/row';
 import type { TableCollapsibleRowConfig } from '../../types/table-collapsible-row-config';
@@ -20,7 +21,7 @@ export function CollapsibleRowCell<R extends Row>(props: Readonly<CollapsibleRow
     if (unwrap) return content;
 
     const { className, ...attributes } =
-        (typeof cellAttributes === 'function' ? cellAttributes({ row, rowIndex }) : cellAttributes) ?? {};
+        (isFunc(cellAttributes) ? cellAttributes({ row, rowIndex }) : cellAttributes) ?? {};
 
     return (
         <td
