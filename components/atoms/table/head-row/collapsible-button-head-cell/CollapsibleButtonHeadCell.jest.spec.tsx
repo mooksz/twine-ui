@@ -1,14 +1,14 @@
+// Generated from CollapsibleButtonHeadCell.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
-import { ToggleHeadCell } from './ToggleHeadCell';
+import { CollapsibleButtonHeadCell } from './CollapsibleButtonHeadCell';
 
-describe('ToggleHeadCell', () => {
+describe('CollapsibleButtonHeadCell', () => {
     it('heads its column with a label for screen readers only', () => {
         render(
             <table>
                 <thead>
                     <tr>
-                        <ToggleHeadCell />
+                        <CollapsibleButtonHeadCell />
                     </tr>
                 </thead>
             </table>,

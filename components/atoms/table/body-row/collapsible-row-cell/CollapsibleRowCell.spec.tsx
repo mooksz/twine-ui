@@ -1,43 +1,35 @@
-// Generated from ContentRow.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
-import { OpenRowsProvider } from '../../open-rows-provider/OpenRowsProvider';
+import { describe, expect, it } from 'vitest';
 import type { TableCollapsibleRowConfig } from '../../types/table-collapsible-row-config';
-import { ContentRow } from './ContentRow';
-import css from './ContentRow.module.scss';
+import { CollapsibleRowCell } from './CollapsibleRowCell';
+import css from './CollapsibleRowCell.module.scss';
 
 type Person = { id: number; name: string };
 
 const JANE: Person = { id: 1, name: 'Jane Doe' };
 
-type JaneContentRowProps = {
+type JaneCollapsibleRowCellProps = {
     collapsibleRow: TableCollapsibleRowConfig<Person>;
 };
 
-function JaneContentRow(props: Readonly<JaneContentRowProps>) {
+function JaneCollapsibleRowCell(props: Readonly<JaneCollapsibleRowCellProps>) {
     const { collapsibleRow } = props;
 
     return (
-        <OpenRowsProvider>
-            <table>
-                <tbody>
-                    <ContentRow
-                        id="jane-content"
-                        row={JANE}
-                        rowIndex={3}
-                        rowKey="1"
-                        columnCount={4}
-                        collapsibleRow={collapsibleRow}
-                    />
-                </tbody>
-            </table>
-        </OpenRowsProvider>
+        <table>
+            <tbody>
+                <tr>
+                    <CollapsibleRowCell row={JANE} rowIndex={3} columnCount={4} collapsibleRow={collapsibleRow} />
+                </tr>
+            </tbody>
+        </table>
     );
 }
 
-describe('ContentRow', () => {
+describe('CollapsibleRowCell', () => {
     it('builds the content from the row, its index and the number of columns', () => {
         render(
-            <JaneContentRow
+            <JaneCollapsibleRowCell
                 collapsibleRow={{
                     renderer: ({ row, rowIndex, columnCount }) => `${row.name}, ${rowIndex}, ${columnCount}`,
                 }}
@@ -49,35 +41,27 @@ describe('ContentRow', () => {
         expect(content).toBeInTheDocument();
     });
 
-    it('passes rowAttributes on to the row and cellAttributes on to its cell', () => {
+    it('passes cellAttributes on to the cell', () => {
         render(
-            <JaneContentRow
+            <JaneCollapsibleRowCell
                 collapsibleRow={{
                     renderer: ({ row }) => row.name,
-                    rowAttributes: { 'aria-describedby': 'people-help', className: 'extra-row' },
                     cellAttributes: { id: 'jane-cell', className: 'extra-cell' },
                 }}
             />,
         );
 
-        const row = screen.getByRole('row', { hidden: true });
-        const cell = screen.getByRole('cell', { hidden: true });
+        const cell = screen.getByRole('cell');
 
-        expect(row).toHaveAttribute('aria-describedby', 'people-help');
-        expect(row).toHaveClass(css.row, 'extra-row');
         expect(cell).toHaveAttribute('id', 'jane-cell');
         expect(cell).toHaveClass(css.cell, 'extra-cell');
     });
 
-    it('builds rowAttributes and cellAttributes from the row when given functions', () => {
+    it('builds cellAttributes from the row when given a function', () => {
         render(
-            <JaneContentRow
+            <JaneCollapsibleRowCell
                 collapsibleRow={{
                     renderer: ({ row }) => row.name,
-                    rowAttributes: ({ rowIndex }) => ({
-                        'aria-describedby': `help-${rowIndex}`,
-                        className: ({ row }) => `person-${row.id}`,
-                    }),
                     cellAttributes: ({ row }) => ({
                         id: `cell-${row.id}`,
                         className: ({ rowIndex }) => `index-${rowIndex}`,
@@ -86,18 +70,15 @@ describe('ContentRow', () => {
             />,
         );
 
-        const row = screen.getByRole('row', { hidden: true });
-        const cell = screen.getByRole('cell', { hidden: true });
+        const cell = screen.getByRole('cell');
 
-        expect(row).toHaveAttribute('aria-describedby', 'help-3');
-        expect(row).toHaveClass(css.row, 'person-1');
         expect(cell).toHaveAttribute('id', 'cell-1');
         expect(cell).toHaveClass(css.cell, 'index-3');
     });
 
     it('renders only the cells of the renderer with unwrap', () => {
         render(
-            <JaneContentRow
+            <JaneCollapsibleRowCell
                 collapsibleRow={{
                     unwrap: true,
                     renderer: ({ row, columnCount }) => (
@@ -110,7 +91,7 @@ describe('ContentRow', () => {
             />,
         );
 
-        const cells = screen.getAllByRole('cell', { hidden: true });
+        const cells = screen.getAllByRole('cell');
         const teaCell = screen.getByText('Likes tea.');
 
         expect(cells).toHaveLength(2);

@@ -3,21 +3,21 @@ import { dictionary } from '@/dictionary/dictionary';
 import { resolveStateClassName } from '@/utils/resolve-state-class-name';
 import type { Row } from '../../types/row';
 import type { TableCollapsibleRowConfig } from '../../types/table-collapsible-row-config';
-import { ToggleButton } from './toggle-button/ToggleButton';
-import css from './ToggleCell.module.scss';
+import { CollapsibleButton } from './collapsible-button/CollapsibleButton';
+import css from './CollapsibleButtonCell.module.scss';
 
-type ToggleCellProps<R extends Row> = {
+type CollapsibleButtonCellProps<R extends Row> = {
     row: R;
     rowIndex: number;
     rowKey: string;
     /** The ids of the elements that name the row. */
     rowNameIds: string;
-    contentRowId: string;
+    collapsibleRowId: string;
     collapsibleRow: TableCollapsibleRowConfig<R>;
 };
 
-export function ToggleCell<R extends Row>(props: Readonly<ToggleCellProps<R>>) {
-    const { row, rowIndex, rowKey, rowNameIds, contentRowId, collapsibleRow } = props;
+export function CollapsibleButtonCell<R extends Row>(props: Readonly<CollapsibleButtonCellProps<R>>) {
+    const { row, rowIndex, rowKey, rowNameIds, collapsibleRowId, collapsibleRow } = props;
     const {
         label = dictionary('table.moreInfoAbout'),
         buttonAttributes,
@@ -28,7 +28,7 @@ export function ToggleCell<R extends Row>(props: Readonly<ToggleCellProps<R>>) {
     const { className, ...cellAttributes } =
         (typeof buttonCellAttributes === 'function' ? buttonCellAttributes({ row, rowIndex }) : buttonCellAttributes) ??
         {};
-    const toggleAttributes =
+    const collapsibleButtonAttributes =
         typeof buttonAttributes === 'function' ? buttonAttributes({ row, rowIndex }) : buttonAttributes;
 
     return (
@@ -37,12 +37,12 @@ export function ToggleCell<R extends Row>(props: Readonly<ToggleCellProps<R>>) {
             className={clsx(css.cell, resolveStateClassName({ className, state: { row, rowIndex } }))}
             {...cellAttributes}
         >
-            <ToggleButton
+            <CollapsibleButton
                 rowKey={rowKey}
                 label={label}
                 rowNameIds={rowNameIds}
-                contentRowId={contentRowId}
-                attributes={toggleAttributes}
+                collapsibleRowId={collapsibleRowId}
+                attributes={collapsibleButtonAttributes}
                 // Only a function when there is an onToggle: a Server Component can't pass one to the button.
                 onToggle={onToggle && (open => onToggle({ row, rowIndex, open }))}
             />

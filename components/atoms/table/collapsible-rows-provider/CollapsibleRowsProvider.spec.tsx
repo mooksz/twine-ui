@@ -2,11 +2,11 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { useContextOrDie } from '@/hooks/use-context-or-die/use-context-or-die';
-import { OpenRowsProvider } from './OpenRowsProvider';
-import { OpenRowsContext } from './open-rows-context';
+import { CollapsibleRowsProvider } from './CollapsibleRowsProvider';
+import { CollapsibleRowsContext } from './collapsible-rows-context';
 
 function OpenRows() {
-    const { openRowKeys, toggleRow } = useContextOrDie(OpenRowsContext);
+    const { openRowKeys, toggleRow } = useContextOrDie(CollapsibleRowsContext);
 
     return (
         <>
@@ -21,13 +21,13 @@ function OpenRows() {
     );
 }
 
-describe('OpenRowsProvider', () => {
+describe('CollapsibleRowsProvider', () => {
     it('has one open row at a time', async () => {
         const user = userEvent.setup();
         render(
-            <OpenRowsProvider>
+            <CollapsibleRowsProvider>
                 <OpenRows />
-            </OpenRowsProvider>,
+            </CollapsibleRowsProvider>,
         );
 
         const firstButton = screen.getByRole('button', { name: 'Toggle 1' });
@@ -47,9 +47,9 @@ describe('OpenRowsProvider', () => {
     it('has several open rows with multiple', async () => {
         const user = userEvent.setup();
         render(
-            <OpenRowsProvider multiple>
+            <CollapsibleRowsProvider multiple>
                 <OpenRows />
-            </OpenRowsProvider>,
+            </CollapsibleRowsProvider>,
         );
 
         const firstButton = screen.getByRole('button', { name: 'Toggle 1' });

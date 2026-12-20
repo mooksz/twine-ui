@@ -1,0 +1,9 @@
+@use '../../stacked' as stacked-table;
+
+@layer atoms {
+    @include stacked-table.stacked {
+        .row:not([hidden]) {
+            display: block;
+        }
+    }
+}

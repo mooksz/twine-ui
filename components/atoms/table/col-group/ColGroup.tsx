@@ -19,7 +19,7 @@ export function ColGroup<R extends Row>(props: Readonly<ColGroupProps<R>>) {
                 <col key={column.alternativeKey ?? column.label} style={{ width: column.width }} />
             ))}
 
-            {isCollapsible && <col className={css['toggle-column']} />}
+            {isCollapsible && <col className={css['collapsible-button-column']} />}
         </colgroup>
     );
 }

@@ -3,8 +3,8 @@ import type { Button } from '../../button/Button';
 import type { Row, TableRowAttributes, TableRowState } from './row';
 import type { TableCellAttributes } from './table-column';
 
-/** Without what makes the button a toggle, and other names: the `label` and the row's name are its name. */
-export type TableToggleButtonAttributes = Omit<
+/** Without what the table sets itself, like the button's name: that's the `label` and the row's name. */
+export type TableCollapsibleButtonAttributes = Omit<
     ComponentProps<typeof Button>,
     | 'aria-controls'
     | 'aria-expanded'
@@ -22,7 +22,7 @@ export type TableToggleButtonAttributes = Omit<
     | 'variant'
 > & { className?: string };
 
-type TableContentRowAttributes<R extends Row> = Omit<TableRowAttributes<R>, 'children' | 'hidden'>;
+type TableCollapsibleRowAttributes<R extends Row> = Omit<TableRowAttributes<R>, 'children' | 'hidden'>;
 
 type TableWrappedContent<R extends Row> = {
     unwrap?: false;
@@ -55,9 +55,10 @@ export type TableCollapsibleRowConfig<R extends Row> = TableContentCellConfig<R>
     label?: string;
     /** The hidden header of the column with the buttons: "More info" by default. */
     columnLabel?: string;
-    buttonAttributes?: TableToggleButtonAttributes | ((state: TableRowState<R>) => TableToggleButtonAttributes);
+    buttonAttributes?:
+        TableCollapsibleButtonAttributes | ((state: TableRowState<R>) => TableCollapsibleButtonAttributes);
     /** For the cell around the button. */
     buttonCellAttributes?: TableCellAttributes<R> | ((state: TableRowState<R>) => TableCellAttributes<R>);
     /** For the row that opens, not the one with the button. */
-    rowAttributes?: TableContentRowAttributes<R> | ((state: TableRowState<R>) => TableContentRowAttributes<R>);
+    rowAttributes?: TableCollapsibleRowAttributes<R> | ((state: TableRowState<R>) => TableCollapsibleRowAttributes<R>);
 };

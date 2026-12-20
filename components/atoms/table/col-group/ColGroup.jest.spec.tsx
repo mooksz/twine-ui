@@ -40,7 +40,7 @@ describe('ColGroup', () => {
         expect(nameColumn).toHaveStyle({ width: '30%' });
     });
 
-    it('ends with a column for the toggles when the rows can open', () => {
+    it('ends with a column for the buttons when the rows can open', () => {
         const { container } = render(
             <table>
                 <ColGroup<Person>
@@ -50,9 +50,9 @@ describe('ColGroup', () => {
             </table>,
         );
 
-        const [nameColumn, toggleColumn] = container.querySelectorAll('col');
+        const [nameColumn, buttonColumn] = container.querySelectorAll('col');
 
         expect(nameColumn).toHaveStyle({ width: '30%' });
-        expect(toggleColumn).toHaveClass(css['toggle-column']);
+        expect(buttonColumn).toHaveClass(css['collapsible-button-column']);
     });
 });

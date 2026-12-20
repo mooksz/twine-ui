@@ -1,14 +1,14 @@
 'use client';
 
 import { type ReactNode, useState } from 'react';
-import { OpenRowsContext } from './open-rows-context';
+import { CollapsibleRowsContext } from './collapsible-rows-context';
 
-type OpenRowsProviderProps = {
+type CollapsibleRowsProviderProps = {
     multiple?: boolean;
     children: ReactNode;
 };
 
-export function OpenRowsProvider(props: Readonly<OpenRowsProviderProps>) {
+export function CollapsibleRowsProvider(props: Readonly<CollapsibleRowsProviderProps>) {
     const { multiple, children } = props;
     const [openRowKeys, setOpenRowKeys] = useState<string[]>([]);
 
@@ -22,5 +22,5 @@ export function OpenRowsProvider(props: Readonly<OpenRowsProviderProps>) {
         });
     }
 
-    return <OpenRowsContext value={{ openRowKeys, toggleRow }}>{children}</OpenRowsContext>;
+    return <CollapsibleRowsContext value={{ openRowKeys, toggleRow }}>{children}</CollapsibleRowsContext>;
 }

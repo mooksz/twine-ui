@@ -5,7 +5,7 @@ import type { TableSortConfig } from '../types/table-sort-config';
 import type { Row } from '../types/row';
 import { HeadCell } from './head-cell/HeadCell';
 import { SelectAllCell } from './select-all-cell/SelectAllCell';
-import { ToggleHeadCell } from './toggle-head-cell/ToggleHeadCell';
+import { CollapsibleButtonHeadCell } from './collapsible-button-head-cell/CollapsibleButtonHeadCell';
 
 type HeadRowProps<R extends Row, K extends string> = {
     columns: TableColumn<R, K>[];
@@ -32,7 +32,7 @@ export function HeadRow<R extends Row, K extends string = string>(props: Readonl
                 />
             ))}
 
-            {collapsibleRow && <ToggleHeadCell label={collapsibleRow.columnLabel} />}
+            {collapsibleRow && <CollapsibleButtonHeadCell label={collapsibleRow.columnLabel} />}
         </tr>
     );
 }

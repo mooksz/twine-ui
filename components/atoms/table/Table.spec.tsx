@@ -899,7 +899,7 @@ describe('Table', () => {
         expect(selectAllCheckbox).toHaveAttribute('data-disabled');
     });
 
-    it('opens the row below with the toggle, and closes it again', async () => {
+    it('opens the row below with the button, and closes it again', async () => {
         const user = userEvent.setup();
 
         render(
@@ -916,25 +916,25 @@ describe('Table', () => {
             />,
         );
 
-        const toggle = screen.getByRole('button', { name: 'More info about Jane Doe' });
+        const button = screen.getByRole('button', { name: 'More info about Jane Doe' });
         const content = screen.getByText('Jane Doe likes tea.');
 
-        expect(toggle).toHaveAttribute('aria-expanded', 'false');
+        expect(button).toHaveAttribute('aria-expanded', 'false');
         expect(content).not.toBeVisible();
 
-        await user.click(toggle);
+        await user.click(button);
 
         const openRow = screen.getByRole('row', { name: 'Jane Doe likes tea.' });
         const contentCell = screen.getByRole('cell', { name: 'Jane Doe likes tea.' });
 
-        expect(toggle).toHaveAttribute('aria-expanded', 'true');
-        expect(toggle).toHaveAttribute('aria-controls', openRow.id);
-        expect(toggle).toHaveFocus();
+        expect(button).toHaveAttribute('aria-expanded', 'true');
+        expect(button).toHaveAttribute('aria-controls', openRow.id);
+        expect(button).toHaveFocus();
         expect(contentCell).toHaveAttribute('colspan', '3');
 
-        await user.click(toggle);
+        await user.click(button);
 
-        expect(toggle).toHaveAttribute('aria-expanded', 'false');
+        expect(button).toHaveAttribute('aria-expanded', 'false');
         expect(content).not.toBeVisible();
     });
 
@@ -952,14 +952,14 @@ describe('Table', () => {
             />,
         );
 
-        const janeToggle = screen.getByRole('button', { name: 'More info about Jane Doe' });
-        const johnToggle = screen.getByRole('button', { name: 'More info about John Smith' });
+        const janeButton = screen.getByRole('button', { name: 'More info about Jane Doe' });
+        const johnButton = screen.getByRole('button', { name: 'More info about John Smith' });
 
-        await user.click(janeToggle);
-        await user.click(johnToggle);
+        await user.click(janeButton);
+        await user.click(johnButton);
 
-        expect(janeToggle).toHaveAttribute('aria-expanded', 'false');
-        expect(johnToggle).toHaveAttribute('aria-expanded', 'true');
+        expect(janeButton).toHaveAttribute('aria-expanded', 'false');
+        expect(johnButton).toHaveAttribute('aria-expanded', 'true');
     });
 
     it('keeps the other rows open with multiple, and only closes the clicked one', async () => {
@@ -976,19 +976,19 @@ describe('Table', () => {
             />,
         );
 
-        const janeToggle = screen.getByRole('button', { name: 'More info about Jane Doe' });
-        const johnToggle = screen.getByRole('button', { name: 'More info about John Smith' });
+        const janeButton = screen.getByRole('button', { name: 'More info about Jane Doe' });
+        const johnButton = screen.getByRole('button', { name: 'More info about John Smith' });
 
-        await user.click(janeToggle);
-        await user.click(johnToggle);
+        await user.click(janeButton);
+        await user.click(johnButton);
 
-        expect(janeToggle).toHaveAttribute('aria-expanded', 'true');
-        expect(johnToggle).toHaveAttribute('aria-expanded', 'true');
+        expect(janeButton).toHaveAttribute('aria-expanded', 'true');
+        expect(johnButton).toHaveAttribute('aria-expanded', 'true');
 
-        await user.click(janeToggle);
+        await user.click(janeButton);
 
-        expect(janeToggle).toHaveAttribute('aria-expanded', 'false');
-        expect(johnToggle).toHaveAttribute('aria-expanded', 'true');
+        expect(janeButton).toHaveAttribute('aria-expanded', 'false');
+        expect(johnButton).toHaveAttribute('aria-expanded', 'true');
     });
 
     it('keeps a row open when the rows are sorted, also after loading', async () => {
@@ -1012,8 +1012,8 @@ describe('Table', () => {
 
         const { rerender } = render(<People rows={PEOPLE} />);
 
-        const toggle = screen.getByRole('button', { name: 'More info about Jane Doe' });
-        await user.click(toggle);
+        const button = screen.getByRole('button', { name: 'More info about Jane Doe' });
+        await user.click(button);
 
         rerender(<People rows={PEOPLE} loading />);
         rerender(<People rows={PEOPLE.toReversed()} />);
@@ -1025,7 +1025,7 @@ describe('Table', () => {
         expect(johnContent).not.toBeVisible();
     });
 
-    it('names the column of the toggles for screen readers only', () => {
+    it('names the column of the buttons for screen readers only', () => {
         render(
             <Table
                 caption="People"
@@ -1037,13 +1037,13 @@ describe('Table', () => {
             />,
         );
 
-        const toggleHeader = screen.getByRole('columnheader', { name: 'More info' });
-        const toggleHeaderLabel = within(toggleHeader).getByText('More info');
+        const buttonHeader = screen.getByRole('columnheader', { name: 'More info' });
+        const buttonHeaderLabel = within(buttonHeader).getByText('More info');
 
-        expect(toggleHeaderLabel).toHaveClass('sr-only');
+        expect(buttonHeaderLabel).toHaveClass('sr-only');
     });
 
-    it('spans the empty message over the column of the toggles too', () => {
+    it('spans the empty message over the column of the buttons too', () => {
         render(
             <Table
                 caption="People"
@@ -1059,7 +1059,7 @@ describe('Table', () => {
         expect(emptyCell).toHaveAttribute('colspan', '2');
     });
 
-    it("points the toggle at the row it opens when collapsibleRow's rowAttributes give that row an id", () => {
+    it("points the button at the row it opens when collapsibleRow's rowAttributes give that row an id", () => {
         render(
             <Table
                 caption="People"
@@ -1074,14 +1074,14 @@ describe('Table', () => {
             />,
         );
 
-        const toggle = screen.getByRole('button', { name: 'More info about Jane Doe' });
+        const button = screen.getByRole('button', { name: 'More info about Jane Doe' });
         const janeContent = screen.getByText('Jane Doe likes tea.');
 
-        expect(toggle).toHaveAttribute('aria-controls', 'content-1');
+        expect(button).toHaveAttribute('aria-controls', 'content-1');
         expect(janeContent.parentElement).toHaveAttribute('id', 'content-1');
     });
 
-    it("replaces the name of the toggles' column with columnLabel", () => {
+    it("replaces the name of the buttons' column with columnLabel", () => {
         render(
             <Table
                 caption="People"
@@ -1092,9 +1092,9 @@ describe('Table', () => {
             />,
         );
 
-        const toggleHeader = screen.getByRole('columnheader', { name: 'Contact details' });
+        const buttonHeader = screen.getByRole('columnheader', { name: 'Contact details' });
 
-        expect(toggleHeader).toBeInTheDocument();
+        expect(buttonHeader).toBeInTheDocument();
     });
 
     it('calls onToggle with the clicked row and whether it opened', async () => {
@@ -1112,17 +1112,40 @@ describe('Table', () => {
             />,
         );
 
-        const janeToggle = screen.getByRole('button', { name: 'More info about Jane Doe' });
-        const johnToggle = screen.getByRole('button', { name: 'More info about John Smith' });
+        const janeButton = screen.getByRole('button', { name: 'More info about Jane Doe' });
+        const johnButton = screen.getByRole('button', { name: 'More info about John Smith' });
 
-        await user.click(janeToggle);
+        await user.click(janeButton);
         expect(onToggle).toHaveBeenLastCalledWith({ row: PEOPLE[0], rowIndex: 0, open: true });
 
-        await user.click(johnToggle);
+        await user.click(johnButton);
         expect(onToggle).toHaveBeenLastCalledWith({ row: PEOPLE[1], rowIndex: 1, open: true });
 
-        await user.click(johnToggle);
+        await user.click(johnButton);
         expect(onToggle).toHaveBeenLastCalledWith({ row: PEOPLE[1], rowIndex: 1, open: false });
         expect(onToggle).toHaveBeenCalledTimes(3);
+    });
+
+    it('builds the attributes of the row that opens from the row', () => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={[PEOPLE[0]]}
+                collapsibleRow={{
+                    renderer: () => 'Likes tea.',
+                    rowAttributes: ({ rowIndex }) => ({
+                        'aria-describedby': `help-${rowIndex}`,
+                        className: ({ row }) => `person-${row.id}`,
+                    }),
+                }}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const collapsibleRow = screen.getByText('Likes tea.').closest('tr');
+
+        expect(collapsibleRow).toHaveAttribute('aria-describedby', 'help-0');
+        expect(collapsibleRow).toHaveClass(`person-${PEOPLE[0].id}`);
     });
 });

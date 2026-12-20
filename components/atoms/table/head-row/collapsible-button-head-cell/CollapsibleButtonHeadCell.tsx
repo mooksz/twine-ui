@@ -1,11 +1,11 @@
 import { dictionary } from '@/dictionary/dictionary';
-import css from './ToggleHeadCell.module.scss';
+import css from './CollapsibleButtonHeadCell.module.scss';
 
-type ToggleHeadCellProps = {
+type CollapsibleButtonHeadCellProps = {
     label?: string;
 };
 
-export function ToggleHeadCell(props: Readonly<ToggleHeadCellProps>) {
+export function CollapsibleButtonHeadCell(props: Readonly<CollapsibleButtonHeadCellProps>) {
     const { label = dictionary('table.moreInfo') } = props;
 
     return (

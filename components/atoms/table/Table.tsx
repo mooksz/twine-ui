@@ -6,7 +6,7 @@ import { ErrorMessage } from '../error-message/ErrorMessage';
 import { BodyRow } from './body-row/BodyRow';
 import { ColGroup } from './col-group/ColGroup';
 import { HeadRow } from './head-row/HeadRow';
-import { OpenRowsProvider } from './open-rows-provider/OpenRowsProvider';
+import { CollapsibleRowsProvider } from './collapsible-rows-provider/CollapsibleRowsProvider';
 import { LoadingIndicator } from './loading-indicator/LoadingIndicator';
 import { SpanningRow } from './spanning-row/SpanningRow';
 import { StackedControls } from './stacked-controls/StackedControls';
@@ -155,7 +155,7 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
 
                     {showEmpty && <SpanningRow columnCount={columnCount}>{noDataRender}</SpanningRow>}
 
-                    <OpenRowsProvider multiple={collapsibleRow?.multiple}>
+                    <CollapsibleRowsProvider multiple={collapsibleRow?.multiple}>
                         {showRows &&
                             rows.map((row, rowIndex) => (
                                 <BodyRow
@@ -171,7 +171,7 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
                                     columnCount={columnCount}
                                 />
                             ))}
-                    </OpenRowsProvider>
+                    </CollapsibleRowsProvider>
                 </tbody>
             </table>
         </div>

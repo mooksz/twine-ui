@@ -6,9 +6,10 @@ import type { TableColumn } from '../types/table-column';
 import type { TableSelectableConfig } from '../types/table-selectable-config';
 import type { Row, TableRowAttributes, TableRowState } from '../types/row';
 import { BodyCell } from './body-cell/BodyCell';
-import { ContentRow } from './content-row/ContentRow';
+import { CollapsibleRow } from './collapsible-row/CollapsibleRow';
+import { CollapsibleRowCell } from './collapsible-row-cell/CollapsibleRowCell';
 import { SelectCell } from './select-cell/SelectCell';
-import { ToggleCell } from './toggle-cell/ToggleCell';
+import { CollapsibleButtonCell } from './collapsible-button-cell/CollapsibleButtonCell';
 import css from './BodyRow.module.scss';
 
 type BodyRowProps<R extends Row> = {
@@ -35,10 +36,13 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
         ...attributes
     } = (typeof rowAttributes === 'function' ? rowAttributes({ row, rowIndex }) : rowAttributes) ?? {};
 
-    const contentRowAttributes = collapsibleRow?.rowAttributes;
-    const { id: contentRowId = `${rowId}-content` } =
-        (typeof contentRowAttributes === 'function' ? contentRowAttributes({ row, rowIndex }) : contentRowAttributes) ??
-        {};
+    const {
+        id: collapsibleRowId = `${rowId}-collapsible-row`,
+        className: collapsibleRowClassName,
+        ...collapsibleRowAttributes
+    } = (typeof collapsibleRow?.rowAttributes === 'function'
+        ? collapsibleRow.rowAttributes({ row, rowIndex })
+        : collapsibleRow?.rowAttributes) ?? {};
 
     const cells = columns.map((column, columnIndex) => {
         const { cellAttributes } = column;
@@ -53,7 +57,7 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
     const cellNameIds = namingCells.map(({ id }) => id).join(' ');
 
     /*
-     * The ids of the elements that name the row, for its checkbox and toggle: the row's own aria-labelledby,
+     * The ids of the elements that name the row, for its checkbox and chevron button: the row's own aria-labelledby,
      * or the row itself if it has an aria-label, otherwise the naming cells.
      */
     const rowNameIds = ariaLabelledBy ?? (ariaLabel ? id : cellNameIds);
@@ -84,26 +88,34 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
                 ))}
 
                 {collapsibleRow && (
-                    <ToggleCell
+                    <CollapsibleButtonCell
                         row={row}
                         rowIndex={rowIndex}
                         rowKey={rowKey}
                         rowNameIds={rowNameIds}
-                        contentRowId={contentRowId}
+                        collapsibleRowId={collapsibleRowId}
                         collapsibleRow={collapsibleRow}
                     />
                 )}
             </tr>
 
             {collapsibleRow && (
-                <ContentRow
-                    id={contentRowId}
-                    row={row}
-                    rowIndex={rowIndex}
+                <CollapsibleRow
+                    id={collapsibleRowId}
                     rowKey={rowKey}
-                    columnCount={columnCount}
-                    collapsibleRow={collapsibleRow}
-                />
+                    className={resolveStateClassName({
+                        className: collapsibleRowClassName,
+                        state: { row, rowIndex },
+                    })}
+                    {...collapsibleRowAttributes}
+                >
+                    <CollapsibleRowCell
+                        row={row}
+                        rowIndex={rowIndex}
+                        columnCount={columnCount}
+                        collapsibleRow={collapsibleRow}
+                    />
+                </CollapsibleRow>
             )}
         </>
     );
