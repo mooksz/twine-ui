@@ -4,6 +4,7 @@ import type { TableSortConfig } from '../types/table-sort-config';
 import type { Row } from '../types/row';
 import { HeadCell } from './head-cell/HeadCell';
 import { SelectAllCell } from './select-all-cell/SelectAllCell';
+import { ToggleHeadCell } from './toggle-head-cell/ToggleHeadCell';
 
 type HeadRowProps<R extends Row, K extends string> = {
     columns: TableColumn<R, K>[];
@@ -11,10 +12,11 @@ type HeadRowProps<R extends Row, K extends string> = {
     sortable?: TableSortConfig<K>;
     selectable?: TableSelectableConfig<R>;
     loading?: boolean;
+    isCollapsible?: boolean;
 };
 
 export function HeadRow<R extends Row, K extends string = string>(props: Readonly<HeadRowProps<R, K>>) {
-    const { columns, rows, sortable, selectable, loading } = props;
+    const { columns, rows, sortable, selectable, loading, isCollapsible } = props;
 
     return (
         <tr role="row">
@@ -28,6 +30,8 @@ export function HeadRow<R extends Row, K extends string = string>(props: Readonl
                     loading={loading}
                 />
             ))}
+
+            {isCollapsible && <ToggleHeadCell />}
         </tr>
     );
 }

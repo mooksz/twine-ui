@@ -1,24 +1,31 @@
 import { clsx } from 'clsx';
 import { useId } from 'react';
 import { resolveStateClassName } from '@/utils/resolve-state-class-name';
+import type { TableCollapsibleRowConfig } from '../types/table-collapsible-row-config';
 import type { TableColumn } from '../types/table-column';
 import type { TableSelectableConfig } from '../types/table-selectable-config';
 import type { Row, TableRowAttributes, TableRowState } from '../types/row';
 import { BodyCell } from './body-cell/BodyCell';
+import { ContentRow } from './content-row/ContentRow';
 import { SelectCell } from './select-cell/SelectCell';
+import { ToggleCell } from './toggle-cell/ToggleCell';
 import css from './BodyRow.module.scss';
 
 type BodyRowProps<R extends Row> = {
     row: R;
     rowIndex: number;
+    /** Identifies the row, to keep it open when the rows are sorted. */
+    rowKey: string;
     columns: TableColumn<R>[];
     rowName?: string;
     rowAttributes?: TableRowAttributes<R> | ((state: TableRowState<R>) => TableRowAttributes<R>);
     selectable?: TableSelectableConfig<R>;
+    collapsibleRow?: TableCollapsibleRowConfig<R>;
+    columnCount: number;
 };
 
 export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
-    const { row, rowIndex, columns, rowName, rowAttributes, selectable } = props;
+    const { row, rowIndex, rowKey, columns, rowName, rowAttributes, selectable, collapsibleRow, columnCount } = props;
     const rowId = useId();
     const {
         id = rowId,
@@ -27,6 +34,11 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
         className,
         ...attributes
     } = (typeof rowAttributes === 'function' ? rowAttributes({ row, rowIndex }) : rowAttributes) ?? {};
+
+    const contentRowAttributes = collapsibleRow?.rowAttributes;
+    const { id: contentRowId = `${rowId}-content` } =
+        (typeof contentRowAttributes === 'function' ? contentRowAttributes({ row, rowIndex }) : contentRowAttributes) ??
+        {};
 
     const cells = columns.map((column, columnIndex) => {
         const { cellAttributes } = column;
@@ -41,32 +53,58 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
     const cellNameIds = namingCells.map(({ id }) => id).join(' ');
 
     /*
-     * The ids of the elements that name the row, for its checkbox: the row's own aria-labelledby,
+     * The ids of the elements that name the row, for its checkbox and toggle: the row's own aria-labelledby,
      * or the row itself if it has an aria-label, otherwise the naming cells.
      */
     const rowNameIds = ariaLabelledBy ?? (ariaLabel ? id : cellNameIds);
 
     return (
-        <tr
-            role="row"
-            id={id}
-            aria-label={ariaLabel}
-            aria-labelledby={ariaLabelledBy ?? (ariaLabel ? undefined : cellNameIds)}
-            className={clsx(css.row, resolveStateClassName({ className, state: { row, rowIndex } }))}
-            {...attributes}
-        >
-            {selectable && <SelectCell row={row} rowIndex={rowIndex} selectable={selectable} rowNameIds={rowNameIds} />}
+        <>
+            <tr
+                role="row"
+                id={id}
+                aria-label={ariaLabel}
+                aria-labelledby={ariaLabelledBy ?? (ariaLabel ? undefined : cellNameIds)}
+                className={clsx(css.row, resolveStateClassName({ className, state: { row, rowIndex } }))}
+                {...attributes}
+            >
+                {selectable && (
+                    <SelectCell row={row} rowIndex={rowIndex} selectable={selectable} rowNameIds={rowNameIds} />
+                )}
 
-            {cells.map(({ id, key, column }) => (
-                <BodyCell
-                    key={key}
-                    id={id}
+                {cells.map(({ id, key, column }) => (
+                    <BodyCell
+                        key={key}
+                        id={id}
+                        row={row}
+                        rowIndex={rowIndex}
+                        column={column}
+                        isRowHeader={key === rowName}
+                    />
+                ))}
+
+                {collapsibleRow && (
+                    <ToggleCell
+                        row={row}
+                        rowIndex={rowIndex}
+                        rowKey={rowKey}
+                        rowNameIds={rowNameIds}
+                        contentRowId={contentRowId}
+                        collapsibleRow={collapsibleRow}
+                    />
+                )}
+            </tr>
+
+            {collapsibleRow && (
+                <ContentRow
+                    id={contentRowId}
                     row={row}
                     rowIndex={rowIndex}
-                    column={column}
-                    isRowHeader={key === rowName}
+                    rowKey={rowKey}
+                    columnCount={columnCount}
+                    collapsibleRow={collapsibleRow}
                 />
-            ))}
-        </tr>
+            )}
+        </>
     );
 }

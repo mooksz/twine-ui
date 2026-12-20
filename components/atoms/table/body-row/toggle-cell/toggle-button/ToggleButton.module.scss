@@ -1,0 +1,19 @@
+@layer atoms {
+    .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        border-radius: var(--radius-md);
+
+        &:focus-visible {
+            outline: var(--focus-ring-width) solid var(--clr-ring);
+            outline-offset: var(--focus-ring-offset);
+        }
+    }
+
+    .button[data-disabled] {
+        cursor: not-allowed;
+    }
+}

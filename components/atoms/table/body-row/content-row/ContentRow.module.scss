@@ -1,0 +1,15 @@
+@use '../../stacked' as stacked-table;
+
+@layer atoms {
+    .cell {
+        padding: var(--spacing-sm) var(--spacing-md) var(--spacing-lg);
+        text-align: left;
+    }
+
+    @include stacked-table.stacked {
+        .row:not([hidden]),
+        .cell {
+            display: block;
+        }
+    }
+}

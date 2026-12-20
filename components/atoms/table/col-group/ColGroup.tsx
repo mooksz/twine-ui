@@ -5,10 +5,11 @@ import css from './ColGroup.module.scss';
 type ColGroupProps<R extends Row> = {
     columns: TableColumn<R>[];
     isSelectable?: boolean;
+    isCollapsible?: boolean;
 };
 
 export function ColGroup<R extends Row>(props: Readonly<ColGroupProps<R>>) {
-    const { columns, isSelectable } = props;
+    const { columns, isSelectable, isCollapsible } = props;
 
     return (
         <colgroup className={css['col-group']}>
@@ -17,6 +18,8 @@ export function ColGroup<R extends Row>(props: Readonly<ColGroupProps<R>>) {
             {columns.map(column => (
                 <col key={column.alternativeKey ?? column.label} style={{ width: column.width }} />
             ))}
+
+            {isCollapsible && <col className={css['toggle-column']} />}
         </colgroup>
     );
 }

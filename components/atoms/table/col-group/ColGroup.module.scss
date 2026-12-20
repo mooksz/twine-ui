@@ -5,6 +5,10 @@
         width: 3rem;
     }
 
+    .toggle-column {
+        width: 4rem;
+    }
+
     @include stacked-table.stacked {
         .col-group {
             display: none;
