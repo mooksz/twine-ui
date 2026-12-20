@@ -3,12 +3,13 @@ import type { Button } from '../../button/Button';
 import type { Row, TableRowAttributes, TableRowState } from './row';
 import type { TableCellAttributes } from './table-column';
 
-/** Without what makes the button a toggle, and `aria-label`: the `label` and the row's name are its name. */
+/** Without what makes the button a toggle, and other names: the `label` and the row's name are its name. */
 export type TableToggleButtonAttributes = Omit<
     ComponentProps<typeof Button>,
     | 'aria-controls'
     | 'aria-expanded'
     | 'aria-label'
+    | 'aria-labelledby'
     | 'children'
     | 'className'
     | 'icon'
