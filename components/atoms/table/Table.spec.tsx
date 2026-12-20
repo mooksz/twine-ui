@@ -1080,4 +1080,20 @@ describe('Table', () => {
         expect(toggle).toHaveAttribute('aria-controls', 'content-1');
         expect(janeContent.parentElement).toHaveAttribute('id', 'content-1');
     });
+
+    it("replaces the name of the toggles' column with columnLabel", () => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                collapsibleRow={{ renderer: ({ row }) => row.name, columnLabel: 'Contact details' }}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const toggleHeader = screen.getByRole('columnheader', { name: 'Contact details' });
+
+        expect(toggleHeader).toBeInTheDocument();
+    });
 });

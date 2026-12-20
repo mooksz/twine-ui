@@ -48,6 +48,8 @@ export type TableCollapsibleRowConfig<R extends Row> = TableContentCellConfig<R>
     multiple?: boolean;
     /** The hidden text of the button, before the row's name: "More info about" by default. */
     label?: string;
+    /** The hidden header of the column with the buttons: "More info" by default. */
+    columnLabel?: string;
     buttonAttributes?: TableToggleButtonAttributes | ((state: TableRowState<R>) => TableToggleButtonAttributes);
     /** For the cell around the button. */
     buttonCellAttributes?: TableCellAttributes<R> | ((state: TableRowState<R>) => TableCellAttributes<R>);

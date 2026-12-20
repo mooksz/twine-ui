@@ -1,3 +1,4 @@
+import type { TableCollapsibleRowConfig } from '../types/table-collapsible-row-config';
 import type { TableColumn } from '../types/table-column';
 import type { TableSelectableConfig } from '../types/table-selectable-config';
 import type { TableSortConfig } from '../types/table-sort-config';
@@ -12,11 +13,11 @@ type HeadRowProps<R extends Row, K extends string> = {
     sortable?: TableSortConfig<K>;
     selectable?: TableSelectableConfig<R>;
     loading?: boolean;
-    isCollapsible?: boolean;
+    collapsibleRow?: TableCollapsibleRowConfig<R>;
 };
 
 export function HeadRow<R extends Row, K extends string = string>(props: Readonly<HeadRowProps<R, K>>) {
-    const { columns, rows, sortable, selectable, loading, isCollapsible } = props;
+    const { columns, rows, sortable, selectable, loading, collapsibleRow } = props;
 
     return (
         <tr role="row">
@@ -31,7 +32,7 @@ export function HeadRow<R extends Row, K extends string = string>(props: Readonl
                 />
             ))}
 
-            {isCollapsible && <ToggleHeadCell />}
+            {collapsibleRow && <ToggleHeadCell label={collapsibleRow.columnLabel} />}
         </tr>
     );
 }

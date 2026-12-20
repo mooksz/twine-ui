@@ -554,6 +554,7 @@ export const CollapsibleWithUnwrap: Story = {
         rowName: 'Order',
         collapsibleRow: {
             label: 'Delivery details of',
+            columnLabel: 'Delivery details',
             unwrap: true,
             renderer: ({ row, columnCount }) => (
                 <>
@@ -568,8 +569,9 @@ export const CollapsibleWithUnwrap: Story = {
             <StoryExplanation>
                 With unwrap, the table adds no cell around the content, so the renderer returns its own cells. Here the
                 first one is under Order, and the second spans the other columns, worked out from columnCount. These
-                cells have no styles of their own, because those are up to the page. The label is replaced too: a screen
-                reader hears &quot;Delivery details of #1042&quot;.
+                cells have no styles of their own, because those are up to the page. With label and columnLabel, a
+                screen reader hears the button as &quot;Delivery details of #1042&quot; and its column as &quot;Delivery
+                details&quot;.
             </StoryExplanation>
             <Table {...args} />
         </>

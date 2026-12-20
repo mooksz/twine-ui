@@ -144,7 +144,7 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
                         sortable={sortable}
                         selectable={selectable}
                         loading={loading}
-                        isCollapsible={!!collapsibleRow}
+                        collapsibleRow={collapsibleRow}
                     />
                 </thead>
 
