@@ -529,10 +529,12 @@ export const Collapsible: Story = {
         <>
             <StoryExplanation>
                 Click the arrow at the end of a row to open more content below it. One row is open at a time, so opening
-                a row closes the other one. Sort by Order or Customer: the open row stays open and moves along. By
-                default, a screen reader reads the button as &quot;More info about #1042&quot; and its column as
-                &quot;More info&quot;. With a label: &quot;Delivery details of&quot; and a columnLabel: &quot;Delivery
-                details&quot;, it will read &quot;Delivery details of #1042&quot; and &quot;Delivery details&quot;.
+                a row closes the other one. Sort by Order or Customer: the open row stays open and moves along. A screen
+                reader reads the button as &quot;More info about&quot; plus the row&apos;s name. Here rowName is
+                &quot;Order&quot;, so the first row&apos;s button is &quot;More info about #1042&quot;. The column is
+                read as &quot;More info&quot;. With a label: &quot;Delivery details of&quot; and a columnLabel:
+                &quot;Delivery details&quot;, it will read &quot;Delivery details of #1042&quot; and &quot;Delivery
+                details&quot;.
             </StoryExplanation>
             <CollapsibleOrders />
         </>
