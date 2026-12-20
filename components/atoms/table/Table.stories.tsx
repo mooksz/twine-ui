@@ -529,9 +529,10 @@ export const Collapsible: Story = {
         <>
             <StoryExplanation>
                 Click the arrow at the end of a row to open more content below it. One row is open at a time, so opening
-                a row closes the other one. Sort by Order or Customer: the open row stays open and moves along. A screen
-                reader hears each button as &quot;More info about&quot; plus the row&apos;s name, e.g. &quot;More info
-                about #1042&quot;.
+                a row closes the other one. Sort by Order or Customer: the open row stays open and moves along. By
+                default, a screen reader reads the button as &quot;More info about #1042&quot; and its column as
+                &quot;More info&quot;. With a label: &quot;Delivery details of&quot; and a columnLabel: &quot;Delivery
+                details&quot;, it will read &quot;Delivery details of #1042&quot; and &quot;Delivery details&quot;.
             </StoryExplanation>
             <CollapsibleOrders />
         </>
@@ -553,8 +554,6 @@ export const CollapsibleWithUnwrap: Story = {
     args: {
         rowName: 'Order',
         collapsibleRow: {
-            label: 'Delivery details of',
-            columnLabel: 'Delivery details',
             unwrap: true,
             renderer: ({ row, columnCount }) => (
                 <>
@@ -569,9 +568,7 @@ export const CollapsibleWithUnwrap: Story = {
             <StoryExplanation>
                 With unwrap, the table adds no cell around the content, so the renderer returns its own cells. Here the
                 first one is under Order, and the second spans the other columns, worked out from columnCount. These
-                cells have no styles of their own, because those are up to the page. With label and columnLabel, a
-                screen reader hears the button as &quot;Delivery details of #1042&quot; and its column as &quot;Delivery
-                details&quot;.
+                cells have no styles of their own, because those are up to the page.
             </StoryExplanation>
             <Table {...args} />
         </>
