@@ -27,6 +27,10 @@ export function CollapsibleButtonCell<R extends Row>(props: Readonly<Collapsible
         ? buttonAttributes({ row, rowIndex })
         : buttonAttributes;
 
+    function onToggleCollapsibleButton(open: boolean) {
+        onToggle?.({ row, rowIndex, open });
+    }
+
     return (
         <td
             role="cell"
@@ -40,7 +44,7 @@ export function CollapsibleButtonCell<R extends Row>(props: Readonly<Collapsible
                 collapsibleRowId={collapsibleRowId}
                 attributes={collapsibleButtonAttributes}
                 // Only a function when there is an onToggle: a Server Component can't pass one to the button.
-                onToggle={onToggle && (open => onToggle({ row, rowIndex, open }))}
+                onToggle={onToggle && onToggleCollapsibleButton}
             />
         </td>
     );
