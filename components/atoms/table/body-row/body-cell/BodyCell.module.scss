@@ -1,11 +1,11 @@
 @use '../../stacked' as stacked-table;
+@use '../../cell' as table-cell;
 
 @layer atoms {
     .cell {
-        padding: var(--spacing-md);
+        @include table-cell.cell;
         font-weight: var(--font-weight-regular);
         text-align: left;
-        vertical-align: middle;
     }
 
     @include stacked-table.stacked {

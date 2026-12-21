@@ -1,0 +1,5 @@
+// The base of every cell in the Table: its padding and alignment. A cell overrides only what differs.
+@mixin cell {
+    padding: var(--spacing-md);
+    vertical-align: middle;
+}
