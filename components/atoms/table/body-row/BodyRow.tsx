@@ -95,7 +95,7 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
                         rowKey={rowKey}
                         rowNameIds={rowNameIds}
                         collapsibleRowId={collapsibleRowId}
-                        collapsibleRow={collapsibleRow}
+                        config={collapsibleRow}
                     />
                 )}
             </tr>
@@ -114,7 +114,7 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
                         row={row}
                         rowIndex={rowIndex}
                         columnCount={columnCount}
-                        collapsibleRow={collapsibleRow}
+                        config={collapsibleRow}
                     />
                 </CollapsibleRow>
             )}

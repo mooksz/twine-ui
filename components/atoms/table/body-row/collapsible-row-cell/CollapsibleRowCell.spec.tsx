@@ -9,17 +9,17 @@ type Person = { id: number; name: string };
 const JANE: Person = { id: 1, name: 'Jane Doe' };
 
 type JaneCollapsibleRowCellProps = {
-    collapsibleRow: TableCollapsibleRowConfig<Person>;
+    config: TableCollapsibleRowConfig<Person>;
 };
 
 function JaneCollapsibleRowCell(props: Readonly<JaneCollapsibleRowCellProps>) {
-    const { collapsibleRow } = props;
+    const { config } = props;
 
     return (
         <table>
             <tbody>
                 <tr>
-                    <CollapsibleRowCell row={JANE} rowIndex={3} columnCount={4} collapsibleRow={collapsibleRow} />
+                    <CollapsibleRowCell row={JANE} rowIndex={3} columnCount={4} config={config} />
                 </tr>
             </tbody>
         </table>
@@ -30,7 +30,7 @@ describe('CollapsibleRowCell', () => {
     it('builds the content from the row, its index and the number of columns', () => {
         render(
             <JaneCollapsibleRowCell
-                collapsibleRow={{
+                config={{
                     renderer: ({ row, rowIndex, columnCount }) => `${row.name}, ${rowIndex}, ${columnCount}`,
                 }}
             />,
@@ -44,7 +44,7 @@ describe('CollapsibleRowCell', () => {
     it('passes cellAttributes on to the cell', () => {
         render(
             <JaneCollapsibleRowCell
-                collapsibleRow={{
+                config={{
                     renderer: ({ row }) => row.name,
                     cellAttributes: { id: 'jane-cell', className: 'extra-cell' },
                 }}
@@ -60,7 +60,7 @@ describe('CollapsibleRowCell', () => {
     it('builds cellAttributes from the row when given a function', () => {
         render(
             <JaneCollapsibleRowCell
-                collapsibleRow={{
+                config={{
                     renderer: ({ row }) => row.name,
                     cellAttributes: ({ row }) => ({
                         id: `cell-${row.id}`,
@@ -79,7 +79,7 @@ describe('CollapsibleRowCell', () => {
     it('renders only the cells of the renderer with unwrap', () => {
         render(
             <JaneCollapsibleRowCell
-                collapsibleRow={{
+                config={{
                     unwrap: true,
                     renderer: ({ row, columnCount }) => (
                         <>

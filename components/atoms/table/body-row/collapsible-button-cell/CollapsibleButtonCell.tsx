@@ -14,17 +14,12 @@ type CollapsibleButtonCellProps<R extends Row> = {
     /** The ids of the elements that name the row. */
     rowNameIds: string;
     collapsibleRowId: string;
-    collapsibleRow: TableCollapsibleRowConfig<R>;
+    config: TableCollapsibleRowConfig<R>;
 };
 
 export function CollapsibleButtonCell<R extends Row>(props: Readonly<CollapsibleButtonCellProps<R>>) {
-    const { row, rowIndex, rowKey, rowNameIds, collapsibleRowId, collapsibleRow } = props;
-    const {
-        label = dictionary('table.moreInfoButton'),
-        buttonAttributes,
-        buttonCellAttributes,
-        onToggle,
-    } = collapsibleRow;
+    const { row, rowIndex, rowKey, rowNameIds, collapsibleRowId, config } = props;
+    const { label = dictionary('table.moreInfoButton'), buttonAttributes, buttonCellAttributes, onToggle } = config;
 
     const { className, ...cellAttributes } =
         (isFunc(buttonCellAttributes) ? buttonCellAttributes({ row, rowIndex }) : buttonCellAttributes) ?? {};

@@ -25,7 +25,7 @@ function JaneCollapsibleButtonCell(props: Readonly<Partial<TableCollapsibleRowCo
                             rowKey="1"
                             rowNameIds="jane-name"
                             collapsibleRowId="jane-collapsible-row"
-                            collapsibleRow={{
+                            config={{
                                 renderer: ({ row }) => row.name,
                                 label,
                                 buttonAttributes,
