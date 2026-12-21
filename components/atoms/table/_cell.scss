@@ -10,3 +10,9 @@
     padding-top: calc(var(--spacing-lg) - var(--spacing-sm) - var(--border-width));
     padding-bottom: calc(var(--spacing-lg) - var(--spacing-sm) - var(--border-width));
 }
+
+// A stacked body cell is a line of its own, without the row's height to centre it in.
+@mixin stacked-body-cell {
+    padding-top: var(--spacing-lg);
+    padding-bottom: var(--spacing-lg);
+}

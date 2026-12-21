@@ -9,6 +9,7 @@
 
     @include stacked-table.stacked {
         .cell {
+            @include table-cell.stacked-body-cell;
             display: block;
             padding-bottom: 0;
         }
