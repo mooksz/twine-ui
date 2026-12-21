@@ -20,7 +20,7 @@ type CollapsibleButtonCellProps<R extends Row> = {
 export function CollapsibleButtonCell<R extends Row>(props: Readonly<CollapsibleButtonCellProps<R>>) {
     const { row, rowIndex, rowKey, rowNameIds, collapsibleRowId, collapsibleRow } = props;
     const {
-        label = dictionary('table.moreInfoAbout'),
+        label = dictionary('table.moreInfoButton'),
         buttonAttributes,
         buttonCellAttributes,
         onToggle,

@@ -6,7 +6,7 @@ type CollapsibleButtonHeadCellProps = {
 };
 
 export function CollapsibleButtonHeadCell(props: Readonly<CollapsibleButtonHeadCellProps>) {
-    const { label = dictionary('table.moreInfo') } = props;
+    const { label = dictionary('table.moreInfoHeader') } = props;
 
     return (
         <th role="columnheader" scope="col" className={css.cell}>
