@@ -123,7 +123,7 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
                     rows={rows}
                     sortable={sortable}
                     loading={loading}
-                    selectable={selectable}
+                    selectableConfig={selectable}
                 />
             )}
 
@@ -142,9 +142,9 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
                         columns={columns}
                         rows={rows}
                         sortable={sortable}
-                        selectable={selectable}
+                        selectableConfig={selectable}
                         loading={loading}
-                        collapsibleRow={collapsibleRow}
+                        collapsibleRowConfig={collapsibleRow}
                     />
                 </thead>
 
@@ -166,8 +166,8 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
                                     columns={columns}
                                     rowName={rowName}
                                     rowAttributes={rowAttributes}
-                                    selectable={selectable}
-                                    collapsibleRow={collapsibleRow}
+                                    selectableConfig={selectable}
+                                    collapsibleRowConfig={collapsibleRow}
                                     columnCount={columnCount}
                                 />
                             ))}

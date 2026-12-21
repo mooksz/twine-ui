@@ -11,17 +11,17 @@ type HeadRowProps<R extends Row, K extends string> = {
     columns: TableColumn<R, K>[];
     rows: R[];
     sortable?: TableSortConfig<K>;
-    selectable?: TableSelectableConfig<R>;
+    selectableConfig?: TableSelectableConfig<R>;
     loading?: boolean;
-    collapsibleRow?: TableCollapsibleRowConfig<R>;
+    collapsibleRowConfig?: TableCollapsibleRowConfig<R>;
 };
 
 export function HeadRow<R extends Row, K extends string = string>(props: Readonly<HeadRowProps<R, K>>) {
-    const { columns, rows, sortable, selectable, loading, collapsibleRow } = props;
+    const { columns, rows, sortable, selectableConfig, loading, collapsibleRowConfig } = props;
 
     return (
         <tr role="row">
-            {selectable && <SelectAllCell rows={rows} selectable={selectable} />}
+            {selectableConfig && <SelectAllCell rows={rows} selectableConfig={selectableConfig} />}
 
             {columns.map(column => (
                 <HeadCell
@@ -32,7 +32,7 @@ export function HeadRow<R extends Row, K extends string = string>(props: Readonl
                 />
             ))}
 
-            {collapsibleRow && <CollapsibleButtonHeadCell label={collapsibleRow.columnLabel} />}
+            {collapsibleRowConfig && <CollapsibleButtonHeadCell label={collapsibleRowConfig.columnLabel} />}
         </tr>
     );
 }

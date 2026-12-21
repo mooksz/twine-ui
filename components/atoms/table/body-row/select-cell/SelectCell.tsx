@@ -11,13 +11,13 @@ import css from './SelectCell.module.scss';
 type SelectCellProps<R extends Row> = {
     row: R;
     rowIndex: number;
-    selectable: TableSelectableConfig<R>;
+    selectableConfig: TableSelectableConfig<R>;
     /** The ids of the elements that name the row. */
     rowNameIds: string;
 };
 
 export function SelectCell<R extends Row>(props: Readonly<SelectCellProps<R>>) {
-    const { row, rowIndex, selectable, rowNameIds } = props;
+    const { row, rowIndex, selectableConfig, rowNameIds } = props;
     const {
         referenceField,
         selectedItems,
@@ -26,7 +26,7 @@ export function SelectCell<R extends Row>(props: Readonly<SelectCellProps<R>>) {
         disabled,
         rowCheckboxAttributes,
         cellAttributes,
-    } = selectable;
+    } = selectableConfig;
     const labelId = useId();
 
     const { className, ...attributes } =

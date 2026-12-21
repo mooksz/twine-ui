@@ -43,7 +43,7 @@ describe('StackedControls', () => {
                 stacked={{ stackBelow: 'tablet' }}
                 columns={COLUMNS}
                 rows={PEOPLE}
-                selectable={{ referenceField: 'id', selectedItems: [], onSelect: vi.fn(), onSelectAll: vi.fn() }}
+                selectableConfig={{ referenceField: 'id', selectedItems: [], onSelect: vi.fn(), onSelectAll: vi.fn() }}
             />,
         );
 
@@ -63,7 +63,7 @@ describe('StackedControls', () => {
                 stacked={{ stackBelow: 'tablet' }}
                 columns={COLUMNS}
                 rows={PEOPLE}
-                selectable={{
+                selectableConfig={{
                     referenceField: 'id',
                     selectedItems: [99, 1, 2, 3],
                     onSelect: vi.fn(),
@@ -86,7 +86,7 @@ describe('StackedControls', () => {
                 stacked={{ stackBelow: 'tablet' }}
                 columns={COLUMNS}
                 rows={PEOPLE}
-                selectable={{
+                selectableConfig={{
                     referenceField: 'id',
                     selectedItems: [],
                     onSelect: vi.fn(),
@@ -117,7 +117,7 @@ describe('StackedControls', () => {
                 columns={UNSORTABLE_COLUMNS}
                 rows={PEOPLE}
                 sortable={{ activeSortKey: null, activeSortDirection: null, onSort: vi.fn() }}
-                selectable={{ referenceField: 'id', selectedItems: [], onSelect: vi.fn() }}
+                selectableConfig={{ referenceField: 'id', selectedItems: [], onSelect: vi.fn() }}
             />,
         );
 

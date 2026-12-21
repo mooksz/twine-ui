@@ -7,13 +7,13 @@ import css from './SelectAllCheckbox.module.scss';
 
 type SelectAllCheckboxProps<R extends Row> = {
     rows: R[];
-    selectable: TableSelectableConfig<R>;
+    selectableConfig: TableSelectableConfig<R>;
     /** Hides the label visually, and the whole checkbox while the header is hidden. */
     isInHeader?: boolean;
 };
 
 export function SelectAllCheckbox<R extends Row>(props: Readonly<SelectAllCheckboxProps<R>>) {
-    const { rows, selectable, isInHeader } = props;
+    const { rows, selectableConfig, isInHeader } = props;
     const {
         referenceField,
         selectedItems,
@@ -21,7 +21,7 @@ export function SelectAllCheckbox<R extends Row>(props: Readonly<SelectAllCheckb
         onSelectAll,
         disabled,
         checkAllCheckboxAttributes,
-    } = selectable;
+    } = selectableConfig;
     const { disabled: isCheckboxDisabled, className, ...checkboxAttributes } = checkAllCheckboxAttributes ?? {};
 
     const rowKeys = rows.map(row => row[referenceField]);

@@ -7,12 +7,12 @@ import css from './SelectAllCell.module.scss';
 
 type SelectAllCellProps<R extends Row> = {
     rows: R[];
-    selectable: TableSelectableConfig<R>;
+    selectableConfig: TableSelectableConfig<R>;
 };
 
 export function SelectAllCell<R extends Row>(props: Readonly<SelectAllCellProps<R>>) {
-    const { rows, selectable } = props;
-    const { className, ...cellAttributes } = selectable.checkAllCellAttributes ?? {};
+    const { rows, selectableConfig } = props;
+    const { className, ...cellAttributes } = selectableConfig.checkAllCellAttributes ?? {};
 
     return (
         <th
@@ -22,7 +22,7 @@ export function SelectAllCell<R extends Row>(props: Readonly<SelectAllCellProps<
             className={clsx(css.cell, className)}
             {...cellAttributes}
         >
-            <SelectAllCheckbox isInHeader rows={rows} selectable={selectable} />
+            <SelectAllCheckbox isInHeader rows={rows} selectableConfig={selectableConfig} />
         </th>
     );
 }

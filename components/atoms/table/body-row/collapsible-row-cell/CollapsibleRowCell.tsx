@@ -9,12 +9,12 @@ type CollapsibleRowCellProps<R extends Row> = {
     row: R;
     rowIndex: number;
     columnCount: number;
-    config: TableCollapsibleRowConfig<R>;
+    collapsibleRowConfig: TableCollapsibleRowConfig<R>;
 };
 
 export function CollapsibleRowCell<R extends Row>(props: Readonly<CollapsibleRowCellProps<R>>) {
-    const { row, rowIndex, columnCount, config } = props;
-    const { renderer, cellAttributes, unwrap } = config;
+    const { row, rowIndex, columnCount, collapsibleRowConfig } = props;
+    const { renderer, cellAttributes, unwrap } = collapsibleRowConfig;
 
     const content = renderer({ row, rowIndex, columnCount });
 

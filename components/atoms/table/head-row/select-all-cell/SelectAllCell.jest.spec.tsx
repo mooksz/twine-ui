@@ -26,7 +26,7 @@ describe('SelectAllCell', () => {
                     <tr>
                         <SelectAllCell
                             rows={PEOPLE}
-                            selectable={{
+                            selectableConfig={{
                                 referenceField: 'id',
                                 selectedItems: [99, 1],
                                 onSelect: jest.fn(),
@@ -56,7 +56,7 @@ describe('SelectAllCell', () => {
                     <tr>
                         <SelectAllCell
                             rows={PEOPLE}
-                            selectable={{
+                            selectableConfig={{
                                 referenceField: 'id',
                                 selectedItems: [99, 1, 2, 3],
                                 onSelect: jest.fn(),
@@ -89,7 +89,7 @@ describe('SelectAllCell', () => {
                     <tr>
                         <SelectAllCell
                             rows={PEOPLE}
-                            selectable={{
+                            selectableConfig={{
                                 referenceField: 'id',
                                 selectedItems,
                                 onSelect: jest.fn(),
@@ -114,7 +114,7 @@ describe('SelectAllCell', () => {
                     <tr>
                         <SelectAllCell
                             rows={PEOPLE}
-                            selectable={{
+                            selectableConfig={{
                                 referenceField: 'id',
                                 selectedItems: [1, 2],
                                 onSelect: jest.fn(),
@@ -144,7 +144,7 @@ describe('SelectAllCell', () => {
                     <tr>
                         <SelectAllCell
                             rows={rows}
-                            selectable={{
+                            selectableConfig={{
                                 referenceField: 'id',
                                 selectedItems: [],
                                 onSelect: jest.fn(),
@@ -169,7 +169,7 @@ describe('SelectAllCell', () => {
                     <tr>
                         <SelectAllCell
                             rows={PEOPLE}
-                            selectable={{
+                            selectableConfig={{
                                 referenceField: 'id',
                                 selectedItems: [],
                                 onSelect: jest.fn(),
@@ -202,7 +202,7 @@ describe('SelectAllCell', () => {
                     <tr>
                         <SelectAllCell
                             rows={PEOPLE}
-                            selectable={{
+                            selectableConfig={{
                                 referenceField: 'id',
                                 selectedItems: [],
                                 onSelect: jest.fn(),
@@ -227,7 +227,7 @@ describe('SelectAllCell', () => {
                     <tr>
                         <SelectAllCell
                             rows={PEOPLE}
-                            selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn() }}
+                            selectableConfig={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn() }}
                         />
                     </tr>
                 </thead>
@@ -248,7 +248,7 @@ describe('SelectAllCell', () => {
                     <tr>
                         <SelectAllCell
                             rows={PEOPLE}
-                            selectable={{
+                            selectableConfig={{
                                 referenceField: 'id',
                                 selectedItems: [],
                                 onSelect: jest.fn(),

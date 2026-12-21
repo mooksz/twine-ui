@@ -21,13 +21,23 @@ type BodyRowProps<R extends Row> = {
     columns: TableColumn<R>[];
     rowName?: string;
     rowAttributes?: TableRowAttributes<R> | ((state: TableRowState<R>) => TableRowAttributes<R>);
-    selectable?: TableSelectableConfig<R>;
-    collapsibleRow?: TableCollapsibleRowConfig<R>;
+    selectableConfig?: TableSelectableConfig<R>;
+    collapsibleRowConfig?: TableCollapsibleRowConfig<R>;
     columnCount: number;
 };
 
 export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
-    const { row, rowIndex, rowKey, columns, rowName, rowAttributes, selectable, collapsibleRow, columnCount } = props;
+    const {
+        row,
+        rowIndex,
+        rowKey,
+        columns,
+        rowName,
+        rowAttributes,
+        selectableConfig,
+        collapsibleRowConfig,
+        columnCount,
+    } = props;
     const rowId = useId();
     const {
         id = rowId,
@@ -41,9 +51,9 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
         id: collapsibleRowId = `${rowId}-collapsible-row`,
         className: collapsibleRowClassName,
         ...collapsibleRowAttributes
-    } = (isFunc(collapsibleRow?.rowAttributes)
-        ? collapsibleRow.rowAttributes({ row, rowIndex })
-        : collapsibleRow?.rowAttributes) ?? {};
+    } = (isFunc(collapsibleRowConfig?.rowAttributes)
+        ? collapsibleRowConfig.rowAttributes({ row, rowIndex })
+        : collapsibleRowConfig?.rowAttributes) ?? {};
 
     const cells = columns.map((column, columnIndex) => {
         const { cellAttributes } = column;
@@ -73,8 +83,13 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
                 className={clsx(css.row, resolveStateClassName({ className, state: { row, rowIndex } }))}
                 {...attributes}
             >
-                {selectable && (
-                    <SelectCell row={row} rowIndex={rowIndex} selectable={selectable} rowNameIds={rowNameIds} />
+                {selectableConfig && (
+                    <SelectCell
+                        row={row}
+                        rowIndex={rowIndex}
+                        selectableConfig={selectableConfig}
+                        rowNameIds={rowNameIds}
+                    />
                 )}
 
                 {cells.map(({ id, key, column }) => (
@@ -88,19 +103,19 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
                     />
                 ))}
 
-                {collapsibleRow && (
+                {collapsibleRowConfig && (
                     <CollapsibleButtonCell
                         row={row}
                         rowIndex={rowIndex}
                         rowKey={rowKey}
                         rowNameIds={rowNameIds}
                         collapsibleRowId={collapsibleRowId}
-                        config={collapsibleRow}
+                        collapsibleRowConfig={collapsibleRowConfig}
                     />
                 )}
             </tr>
 
-            {collapsibleRow && (
+            {collapsibleRowConfig && (
                 <CollapsibleRow
                     id={collapsibleRowId}
                     rowKey={rowKey}
@@ -114,7 +129,7 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
                         row={row}
                         rowIndex={rowIndex}
                         columnCount={columnCount}
-                        config={collapsibleRow}
+                        collapsibleRowConfig={collapsibleRowConfig}
                     />
                 </CollapsibleRow>
             )}

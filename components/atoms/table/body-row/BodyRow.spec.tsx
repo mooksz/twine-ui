@@ -313,7 +313,7 @@ describe('BodyRow', () => {
                         columnCount={1}
                         rowName="Name"
                         rowAttributes={rowAttributes}
-                        selectable={{ referenceField: 'id', selectedItems: [], onSelect: vi.fn() }}
+                        selectableConfig={{ referenceField: 'id', selectedItems: [], onSelect: vi.fn() }}
                         columns={[
                             { label: 'Name', cellRenderer: ({ row }) => row.name },
                             {
