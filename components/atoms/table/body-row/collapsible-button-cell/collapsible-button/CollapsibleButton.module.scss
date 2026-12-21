@@ -1,10 +1,6 @@
 @layer atoms {
     .button {
         display: inline-flex;
-
-        &:focus-visible {
-            outline-offset: var(--focus-ring-offset-text);
-        }
     }
 
     .chevron {
