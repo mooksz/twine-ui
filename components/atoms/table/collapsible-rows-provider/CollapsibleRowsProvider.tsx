@@ -14,11 +14,13 @@ export function CollapsibleRowsProvider(props: Readonly<CollapsibleRowsProviderP
 
     function toggleRow(rowKey: string) {
         setOpenRowKeys(currentKeys => {
-            const otherKeys = currentKeys.filter(currentKey => currentKey !== rowKey);
+            const isOpen = currentKeys.includes(rowKey);
 
-            if (currentKeys.includes(rowKey)) return otherKeys;
+            if (isOpen) return currentKeys.filter(currentKey => currentKey !== rowKey);
 
-            return multiple ? [...otherKeys, rowKey] : [rowKey];
+            if (multiple) return [...currentKeys, rowKey];
+
+            return [rowKey];
         });
     }
 
