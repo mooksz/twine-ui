@@ -1,5 +1,12 @@
-// The base of every cell in the Table: its padding and alignment. A cell overrides only what differs.
+// The base of every cell in the Table: its padding and alignment.
 @mixin cell {
-    padding: var(--spacing-md);
+    padding: var(--spacing-lg);
     vertical-align: middle;
+}
+
+// A body cell fits a Button in the row's height, so a row with a Button is as tall as one with text.
+@mixin body-cell {
+    @include cell;
+    padding-top: calc(var(--spacing-lg) - var(--spacing-sm) - var(--border-width));
+    padding-bottom: calc(var(--spacing-lg) - var(--spacing-sm) - var(--border-width));
 }
