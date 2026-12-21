@@ -7,5 +7,5 @@ type CollapsibleRowsContextValue = {
     toggleRow: (rowKey: string) => void;
 };
 
-export const CollapsibleRowsContext = createContext<CollapsibleRowsContextValue | null>(null);
+export const CollapsibleRowsContext = createContext<CollapsibleRowsContextValue | undefined>(undefined);
 CollapsibleRowsContext.displayName = 'CollapsibleRowsContext';

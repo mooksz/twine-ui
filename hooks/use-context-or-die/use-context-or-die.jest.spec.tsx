@@ -3,9 +3,9 @@ import { renderHook } from '@testing-library/react';
 import { createContext, type ReactNode } from 'react';
 import { useContextOrDie } from './use-context-or-die';
 
-const ExampleContext = createContext<string | null>(null);
+const ExampleContext = createContext<string | null | undefined>(undefined);
 ExampleContext.displayName = 'ExampleContext';
-const UnnamedContext = createContext<string | null>(null);
+const UnnamedContext = createContext<string | undefined>(undefined);
 
 describe('useContextOrDie', () => {
     it('returns the value of the nearest provider', () => {
@@ -16,6 +16,16 @@ describe('useContextOrDie', () => {
         });
 
         expect(result.current).toBe('example');
+    });
+
+    it('returns null when the provider gives null', () => {
+        const { result } = renderHook(() => useContextOrDie(ExampleContext), {
+            wrapper: ({ children }: { children: ReactNode }) => (
+                <ExampleContext value={null}>{children}</ExampleContext>
+            ),
+        });
+
+        expect(result.current).toBeNull();
     });
 
     it('throws outside a provider, naming the context', () => {

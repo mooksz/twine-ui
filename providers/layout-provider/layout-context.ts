@@ -7,5 +7,5 @@ type LayoutContextValue = {
     setMobileNavigationOpen: (open: boolean) => void;
 };
 
-export const LayoutContext = createContext<LayoutContextValue | null>(null);
+export const LayoutContext = createContext<LayoutContextValue | undefined>(undefined);
 LayoutContext.displayName = 'LayoutContext';
