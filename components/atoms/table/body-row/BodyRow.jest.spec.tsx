@@ -17,6 +17,8 @@ describe('BodyRow', () => {
                     <BodyRow
                         row={JANE}
                         rowIndex={0}
+                        rowKey="1"
+                        columnCount={1}
                         columns={[
                             { label: 'Name', cellRenderer: ({ row }) => row.name },
                             { label: 'Age', cellRenderer: ({ row }) => row.age },
@@ -38,6 +40,8 @@ describe('BodyRow', () => {
                     <BodyRow
                         row={JANE}
                         rowIndex={0}
+                        rowKey="1"
+                        columnCount={1}
                         rowAttributes={{ 'aria-describedby': 'people-help' }}
                         columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
                     />
@@ -57,6 +61,8 @@ describe('BodyRow', () => {
                     <BodyRow
                         row={JOHN}
                         rowIndex={1}
+                        rowKey="1"
+                        columnCount={1}
                         rowAttributes={({ row, rowIndex }) => ({ id: `person-${row.id}-${rowIndex}` })}
                         columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
                     />
@@ -76,6 +82,8 @@ describe('BodyRow', () => {
                     <BodyRow
                         row={JANE}
                         rowIndex={0}
+                        rowKey="1"
+                        columnCount={1}
                         rowAttributes={{ className: 'highlighted' }}
                         columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
                     />
@@ -95,6 +103,8 @@ describe('BodyRow', () => {
                     <BodyRow
                         row={JANE}
                         rowIndex={0}
+                        rowKey="1"
+                        columnCount={1}
                         rowAttributes={{ className: ({ row }) => (row.age > 30 ? 'senior' : undefined) }}
                         columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
                     />
@@ -114,6 +124,8 @@ describe('BodyRow', () => {
                     <BodyRow
                         row={JOHN}
                         rowIndex={1}
+                        rowKey="1"
+                        columnCount={1}
                         rowAttributes={({ row }) => ({ className: row.age > 30 ? 'senior' : 'junior' })}
                         columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
                     />
@@ -133,6 +145,8 @@ describe('BodyRow', () => {
                     <BodyRow
                         row={JANE}
                         rowIndex={0}
+                        rowKey="1"
+                        columnCount={1}
                         rowName="Name"
                         columns={[
                             { label: 'Name', cellRenderer: ({ row }) => row.name },
@@ -159,6 +173,8 @@ describe('BodyRow', () => {
                     <BodyRow
                         row={JANE}
                         rowIndex={0}
+                        rowKey="1"
+                        columnCount={1}
                         columns={[
                             { label: 'Name', cellRenderer: ({ row }) => row.name },
                             { label: 'Age', cellRenderer: ({ row }) => row.age },
@@ -185,6 +201,8 @@ describe('BodyRow', () => {
                     <BodyRow
                         row={JANE}
                         rowIndex={0}
+                        rowKey="1"
+                        columnCount={1}
                         rowName="Name"
                         columns={[
                             {
@@ -213,6 +231,8 @@ describe('BodyRow', () => {
                     <BodyRow
                         row={JANE}
                         rowIndex={0}
+                        rowKey="1"
+                        columnCount={1}
                         rowName="Name"
                         columns={[
                             {
@@ -239,6 +259,8 @@ describe('BodyRow', () => {
                     <BodyRow
                         row={JANE}
                         rowIndex={0}
+                        rowKey="1"
+                        columnCount={1}
                         rowName="Name"
                         rowAttributes={({ row }) => ({ 'aria-label': `Team lead ${row.name}` })}
                         columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
@@ -259,6 +281,8 @@ describe('BodyRow', () => {
                     <BodyRow
                         row={JANE}
                         rowIndex={0}
+                        rowKey="1"
+                        columnCount={1}
                         rowName="Name"
                         rowAttributes={{ 'aria-labelledby': undefined }}
                         columns={[
@@ -285,9 +309,11 @@ describe('BodyRow', () => {
                     <BodyRow
                         row={JANE}
                         rowIndex={0}
+                        rowKey="1"
+                        columnCount={1}
                         rowName="Name"
                         rowAttributes={rowAttributes}
-                        selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn() }}
+                        selectableConfig={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn() }}
                         columns={[
                             { label: 'Name', cellRenderer: ({ row }) => row.name },
                             {

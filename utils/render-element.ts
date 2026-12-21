@@ -8,6 +8,7 @@ import {
     type ReactElement,
     type Ref,
 } from 'react';
+import { isFunc } from './is-func';
 
 type TagName = keyof JSX.IntrinsicElements;
 
@@ -22,10 +23,10 @@ type RenderElementOptions<Tag extends TagName> = {
 };
 
 function setRef(ref: NonNullable<Ref<HTMLElement>>, node: HTMLElement | null) {
-    if (typeof ref === 'function') {
+    if (isFunc(ref)) {
         const cleanup = ref(node);
 
-        return typeof cleanup === 'function' ? cleanup : () => ref(null);
+        return isFunc(cleanup) ? cleanup : () => ref(null);
     }
 
     ref.current = node;

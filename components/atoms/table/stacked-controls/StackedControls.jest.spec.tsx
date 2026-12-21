@@ -43,7 +43,12 @@ describe('StackedControls', () => {
                 stacked={{ stackBelow: 'tablet' }}
                 columns={COLUMNS}
                 rows={PEOPLE}
-                selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn(), onSelectAll: jest.fn() }}
+                selectableConfig={{
+                    referenceField: 'id',
+                    selectedItems: [],
+                    onSelect: jest.fn(),
+                    onSelectAll: jest.fn(),
+                }}
             />,
         );
 
@@ -63,7 +68,7 @@ describe('StackedControls', () => {
                 stacked={{ stackBelow: 'tablet' }}
                 columns={COLUMNS}
                 rows={PEOPLE}
-                selectable={{
+                selectableConfig={{
                     referenceField: 'id',
                     selectedItems: [99, 1, 2, 3],
                     onSelect: jest.fn(),
@@ -86,7 +91,7 @@ describe('StackedControls', () => {
                 stacked={{ stackBelow: 'tablet' }}
                 columns={COLUMNS}
                 rows={PEOPLE}
-                selectable={{
+                selectableConfig={{
                     referenceField: 'id',
                     selectedItems: [],
                     onSelect: jest.fn(),
@@ -117,7 +122,7 @@ describe('StackedControls', () => {
                 columns={UNSORTABLE_COLUMNS}
                 rows={PEOPLE}
                 sortable={{ activeSortKey: null, activeSortDirection: null, onSort: jest.fn() }}
-                selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn() }}
+                selectableConfig={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn() }}
             />,
         );
 

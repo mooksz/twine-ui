@@ -1,6 +1,7 @@
 import { clsx } from 'clsx';
 import { useId } from 'react';
 import { dictionary } from '@/dictionary/dictionary';
+import { isFunc } from '@/utils/is-func';
 import { resolveStateClassName } from '@/utils/resolve-state-class-name';
 import { Checkbox } from '../../../checkbox/Checkbox';
 import type { Row } from '../../types/row';
@@ -10,13 +11,13 @@ import css from './SelectCell.module.scss';
 type SelectCellProps<R extends Row> = {
     row: R;
     rowIndex: number;
-    selectable: TableSelectableConfig<R>;
+    selectableConfig: TableSelectableConfig<R>;
     /** The ids of the elements that name the row. */
     rowNameIds: string;
 };
 
 export function SelectCell<R extends Row>(props: Readonly<SelectCellProps<R>>) {
-    const { row, rowIndex, selectable, rowNameIds } = props;
+    const { row, rowIndex, selectableConfig, rowNameIds } = props;
     const {
         referenceField,
         selectedItems,
@@ -25,13 +26,14 @@ export function SelectCell<R extends Row>(props: Readonly<SelectCellProps<R>>) {
         disabled,
         rowCheckboxAttributes,
         cellAttributes,
-    } = selectable;
+    } = selectableConfig;
     const labelId = useId();
 
     const { className, ...attributes } =
-        (typeof cellAttributes === 'function' ? cellAttributes({ row, rowIndex }) : cellAttributes) ?? {};
-    const checkboxAttributes =
-        typeof rowCheckboxAttributes === 'function' ? rowCheckboxAttributes({ row, rowIndex }) : rowCheckboxAttributes;
+        (isFunc(cellAttributes) ? cellAttributes({ row, rowIndex }) : cellAttributes) ?? {};
+    const checkboxAttributes = isFunc(rowCheckboxAttributes)
+        ? rowCheckboxAttributes({ row, rowIndex })
+        : rowCheckboxAttributes;
 
     const rowKey = row[referenceField];
 

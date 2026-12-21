@@ -1,5 +1,6 @@
 import { Button as BaseUIButton } from '@base-ui/react/button';
 import type { BaseButtonProps } from '@/types/button';
+import { isFunc } from '@/utils/is-func';
 import css from './Button.module.scss';
 import { clsx } from 'clsx';
 import { Spinner } from '../spinner/Spinner';
@@ -56,7 +57,7 @@ export function Button(props: Readonly<ButtonProps>) {
                 clsx(
                     variant !== 'unstyled' && [css.button, iconOnly && css['icon-only']],
                     css[variant],
-                    typeof className === 'function' ? className(state) : className,
+                    isFunc(className) ? className(state) : className,
                 )
             }
             type={type}

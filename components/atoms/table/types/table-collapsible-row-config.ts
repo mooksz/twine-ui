@@ -1,0 +1,64 @@
+import type { ComponentProps, ReactNode } from 'react';
+import type { Button } from '../../button/Button';
+import type { Row, TableRowAttributes, TableRowState } from './row';
+import type { TableCellAttributes } from './table-column';
+
+/** Without what the table sets itself, like the button's name: that's the `label` and the row's name. */
+export type TableCollapsibleButtonAttributes = Omit<
+    ComponentProps<typeof Button>,
+    | 'aria-controls'
+    | 'aria-expanded'
+    | 'aria-label'
+    | 'aria-labelledby'
+    | 'children'
+    | 'className'
+    | 'icon'
+    | 'iconOnly'
+    | 'iconPosition'
+    | 'loading'
+    | 'nativeButton'
+    | 'onClick'
+    | 'render'
+    | 'variant'
+> & { className?: string };
+
+type TableCollapsibleRowAttributes<R extends Row> = Omit<TableRowAttributes<R>, 'children' | 'hidden'>;
+
+type TableWrappedContent<R extends Row> = {
+    unwrap?: false;
+    /** For the cell around the content. The cell of the button has `buttonCellAttributes`. */
+    cellAttributes?: TableCellAttributes<R> | ((state: TableRowState<R>) => TableCellAttributes<R>);
+};
+
+type TableUnwrappedContent = {
+    /**
+     * Leaves out the cell around the content: the `renderer` returns its own cells, `columnCount` wide together.
+     * Give them `role="cell"` in a `stacked` table, so a screen reader still reads them as cells.
+     */
+    unwrap: true;
+    cellAttributes?: never;
+};
+
+type TableContentCellConfig<R extends Row> = TableWrappedContent<R> | TableUnwrappedContent;
+
+export type TableCollapsibleRowConfig<R extends Row> = TableContentCellConfig<R> & {
+    /** The content of the row that opens. `columnCount` includes the columns the table adds itself. */
+    renderer: (state: TableRowState<R> & { columnCount: number }) => ReactNode;
+    /** Lets several rows be open at once. By default, opening a row closes the other one. */
+    multiple?: boolean;
+    /**
+     * Called when a visitor opens or closes a row, e.g. to fetch its content. Only for the clicked row:
+     * the one that closes because another opens isn't reported.
+     */
+    onToggle?: (change: TableRowState<R> & { open: boolean }) => void;
+    /** The hidden text of the button, before the row's name: "More info about" by default. */
+    label?: string;
+    /** The hidden header of the column with the buttons: "More info" by default. */
+    columnLabel?: string;
+    buttonAttributes?:
+        TableCollapsibleButtonAttributes | ((state: TableRowState<R>) => TableCollapsibleButtonAttributes);
+    /** For the cell around the button. */
+    buttonCellAttributes?: TableCellAttributes<R> | ((state: TableRowState<R>) => TableCellAttributes<R>);
+    /** For the row that opens, not the one with the button. */
+    rowAttributes?: TableCollapsibleRowAttributes<R> | ((state: TableRowState<R>) => TableCollapsibleRowAttributes<R>);
+};

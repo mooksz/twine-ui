@@ -12,21 +12,22 @@ type StackedControlsProps<R extends Row, K extends string> = {
     columns: TableColumn<R, K>[];
     rows: R[];
     sortable?: TableSortConfig<K>;
-    selectable?: TableSelectableConfig<R>;
+    selectableConfig?: TableSelectableConfig<R>;
     loading?: boolean;
 };
 
 /** Sorting and "select all" above the stacked rows, because the header that has them is hidden there. */
 export function StackedControls<R extends Row, K extends string = string>(props: Readonly<StackedControlsProps<R, K>>) {
-    const { stacked, columns, rows, sortable, selectable, loading } = props;
+    const { stacked, columns, rows, sortable, selectableConfig, loading } = props;
     const { hideSortSelect, hideSelectAll, hideControls } = stacked;
 
     const hasSortableColumns = columns.some(column => column.sortableKey);
     const showSortSelect = sortable && hasSortableColumns && !hideSortSelect;
-    const showSelectAll = selectable && !hideSelectAll;
+    const showSelectAll = selectableConfig && !hideSelectAll;
 
     // The header's checkbox already has these, and they can't be on two elements.
-    const { id, name, ref, inputRef, actionsRef, ...checkboxAttributes } = selectable?.checkAllCheckboxAttributes ?? {};
+    const { id, name, ref, inputRef, actionsRef, ...checkboxAttributes } =
+        selectableConfig?.checkAllCheckboxAttributes ?? {};
 
     if (hideControls) return null;
 
@@ -37,7 +38,7 @@ export function StackedControls<R extends Row, K extends string = string>(props:
             {showSelectAll && (
                 <SelectAllCheckbox
                     rows={rows}
-                    selectable={{ ...selectable, checkAllCheckboxAttributes: checkboxAttributes }}
+                    selectableConfig={{ ...selectableConfig, checkAllCheckboxAttributes: checkboxAttributes }}
                 />
             )}
         </div>

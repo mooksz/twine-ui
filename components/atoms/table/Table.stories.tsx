@@ -121,6 +121,66 @@ function SelectableOrders(props: Readonly<SelectableOrdersProps>) {
     );
 }
 
+type CollapsibleOrdersProps = {
+    multiple?: boolean;
+    isSelectable?: boolean;
+    stacked?: TableProps<Order>['stacked'];
+};
+
+function CollapsibleOrders(props: Readonly<CollapsibleOrdersProps>) {
+    const { multiple, isSelectable, stacked } = props;
+    const [sortKey, setSortKey] = useState<'number' | 'customer'>('number');
+    const [direction, setDirection] = useState<SortDirection>('ascending');
+    const [selectedItems, setSelectedItems] = useState<number[]>([]);
+
+    const sortedOrders = ORDERS.toSorted((orderA, orderB) => {
+        const order = orderA[sortKey].localeCompare(orderB[sortKey], 'en', { numeric: true });
+
+        return direction === 'descending' ? -order : order;
+    });
+
+    return (
+        <Table
+            caption="Orders"
+            stacked={stacked}
+            rowKey="id"
+            rowName="Order"
+            rows={sortedOrders}
+            sortable={{
+                activeSortKey: sortKey,
+                activeSortDirection: direction,
+                onSort: change => {
+                    setSortKey(change.sortKey);
+                    setDirection(change.direction);
+                },
+            }}
+            selectable={
+                isSelectable
+                    ? {
+                          referenceField: 'id',
+                          selectedItems,
+                          onSelect: change => setSelectedItems(change.selectedItems),
+                      }
+                    : undefined
+            }
+            collapsibleRow={{
+                multiple,
+                renderer: ({ row }) => (
+                    <Text noMarginBottom>
+                        {row.customer} placed this order on {row.date}. We send an e-mail when its status changes.
+                    </Text>
+                ),
+            }}
+            columns={[
+                { label: 'Order', sortableKey: 'number', cellRenderer: ({ row }) => row.number },
+                { label: 'Customer', sortableKey: 'customer', cellRenderer: ({ row }) => row.customer },
+                { label: 'Status', cellRenderer: ({ row }) => row.status },
+                { label: 'Total', cellRenderer: ({ row }) => row.total },
+            ]}
+        />
+    );
+}
+
 function SavingOrders() {
     const [isSaving, setIsSaving] = useState(false);
 
@@ -201,6 +261,7 @@ const meta = {
         noDataRender: { control: false },
         loadingRender: { control: false },
         errorRender: { control: false },
+        collapsibleRow: { control: false },
     },
 } satisfies Meta<typeof Table<Order>>;
 
@@ -463,6 +524,58 @@ export const SelectableDisabledWhileSaving: Story = {
     ),
 };
 
+export const Collapsible: Story = {
+    render: () => (
+        <>
+            <StoryExplanation>
+                Click the arrow at the end of a row to open more content below it. One row is open at a time, so opening
+                a row closes the other one. A screen reader reads the button as &quot;More info about&quot; plus the
+                row&apos;s name. Here rowName is &quot;Order&quot;, so the first row&apos;s button is &quot;More info
+                about #1042&quot;. The column is read as &quot;More info&quot;. With a label: &quot;Delivery details
+                of&quot; and a columnLabel: &quot;Delivery details&quot;, it will read &quot;Delivery details of
+                #1042&quot; and &quot;Delivery details&quot;.
+            </StoryExplanation>
+            <CollapsibleOrders />
+        </>
+    ),
+};
+
+export const CollapsibleWithMultiple: Story = {
+    render: () => (
+        <>
+            <StoryExplanation>
+                With multiple, opening a row leaves the others as they are, so several can be open at once.
+            </StoryExplanation>
+            <CollapsibleOrders multiple />
+        </>
+    ),
+};
+
+export const CollapsibleWithUnwrap: Story = {
+    args: {
+        rowName: 'Order',
+        collapsibleRow: {
+            unwrap: true,
+            renderer: ({ row, columnCount }) => (
+                <>
+                    <td colSpan={2}>Delivery</td>
+                    <td colSpan={columnCount - 2}>Sent to {row.customer} by standard post.</td>
+                </>
+            ),
+        },
+    },
+    render: args => (
+        <>
+            <StoryExplanation>
+                With unwrap, the table adds no cell around the content, so the renderer returns its own cells. Here the
+                first one spans two columns, and the second spans the rest, worked out from columnCount. These cells
+                have no styles of their own, because those are up to the page.
+            </StoryExplanation>
+            <Table {...args} />
+        </>
+    ),
+};
+
 export const WiderThanItsContainer: Story = {
     globals: {
         viewport: { value: 'phablet', isRotated: false },
@@ -568,6 +681,22 @@ export const StackedSortableAndSelectable: Story = {
                 itself to see the stacked rows. Status has no sortableKey, so it isn&apos;t in the Select.
             </StoryExplanation>
             <SortableOrders initialSortKey="number" isSelectable stacked={{ stackBelow: 'tablet' }} />
+        </>
+    ),
+};
+
+export const StackedCollapsible: Story = {
+    globals: {
+        viewport: { value: 'phablet', isRotated: false },
+    },
+    render: () => (
+        <>
+            <StoryExplanation>
+                Each row ends with its arrow, on a line of its own. The content opens right below it, before the thicker
+                line where the next row starts. This story is set to the Phablet viewport (576px). The docs page
+                isn&apos;t, so open the story itself to see the stacked rows.
+            </StoryExplanation>
+            <CollapsibleOrders isSelectable stacked={{ stackBelow: 'tablet' }} />
         </>
     ),
 };

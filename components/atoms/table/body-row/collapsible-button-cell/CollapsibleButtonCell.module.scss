@@ -1,0 +1,17 @@
+@use '../../stacked' as stacked-table;
+@use '../../cell' as table-cell;
+
+@layer atoms {
+    .cell {
+        @include table-cell.body-cell;
+        text-align: right;
+    }
+
+    @include stacked-table.stacked {
+        .cell {
+            @include table-cell.stacked-body-cell;
+            display: block;
+            border-top: var(--border-width) solid var(--clr-border);
+        }
+    }
+}

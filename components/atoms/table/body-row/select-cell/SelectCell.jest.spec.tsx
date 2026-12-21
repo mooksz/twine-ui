@@ -21,7 +21,7 @@ describe('SelectCell', () => {
                             row={JANE}
                             rowIndex={0}
                             rowNameIds="jane-name"
-                            selectable={{ referenceField: 'id', selectedItems: [2], onSelect }}
+                            selectableConfig={{ referenceField: 'id', selectedItems: [2], onSelect }}
                         />
                     </tr>
                 </tbody>
@@ -49,7 +49,7 @@ describe('SelectCell', () => {
                             row={JANE}
                             rowIndex={0}
                             rowNameIds="jane-name"
-                            selectable={{ referenceField: 'id', selectedItems: [1, 2], onSelect }}
+                            selectableConfig={{ referenceField: 'id', selectedItems: [1, 2], onSelect }}
                         />
                     </tr>
                 </tbody>
@@ -77,7 +77,12 @@ describe('SelectCell', () => {
                             row={JANE}
                             rowIndex={0}
                             rowNameIds="jane-name"
-                            selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn(), disabledItems }}
+                            selectableConfig={{
+                                referenceField: 'id',
+                                selectedItems: [],
+                                onSelect: jest.fn(),
+                                disabledItems,
+                            }}
                         />
                     </tr>
                 </tbody>
@@ -98,7 +103,7 @@ describe('SelectCell', () => {
                             row={JANE}
                             rowIndex={0}
                             rowNameIds="jane-name"
-                            selectable={{
+                            selectableConfig={{
                                 referenceField: 'id',
                                 selectedItems: [1],
                                 onSelect: jest.fn(),
@@ -125,7 +130,7 @@ describe('SelectCell', () => {
                             row={JANE}
                             rowIndex={0}
                             rowNameIds="jane-name"
-                            selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn() }}
+                            selectableConfig={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn() }}
                         />
                         <td id="jane-name">Jane Doe</td>
                     </tr>
@@ -147,7 +152,7 @@ describe('SelectCell', () => {
                             row={JANE}
                             rowIndex={0}
                             rowNameIds="jane-name"
-                            selectable={{
+                            selectableConfig={{
                                 referenceField: 'id',
                                 selectedItems: [],
                                 onSelect: jest.fn(),
@@ -177,7 +182,7 @@ describe('SelectCell', () => {
                             row={JANE}
                             rowIndex={3}
                             rowNameIds="jane-name"
-                            selectable={{
+                            selectableConfig={{
                                 referenceField: 'id',
                                 selectedItems: [],
                                 onSelect: jest.fn(),
@@ -213,7 +218,7 @@ describe('SelectCell', () => {
                             row={JANE}
                             rowIndex={0}
                             rowNameIds="jane-name"
-                            selectable={{ referenceField: 'name', selectedItems: [], onSelect }}
+                            selectableConfig={{ referenceField: 'name', selectedItems: [], onSelect }}
                         />
                     </tr>
                 </tbody>

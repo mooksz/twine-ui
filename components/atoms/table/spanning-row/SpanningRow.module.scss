@@ -1,6 +1,8 @@
+@use '../cell' as table-cell;
+
 @layer atoms {
     .cell {
-        padding: var(--spacing-md);
+        @include table-cell.cell;
         color: var(--clr-muted-foreground);
         text-align: left;
     }

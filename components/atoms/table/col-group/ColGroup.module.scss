@@ -5,6 +5,10 @@
         width: 3rem;
     }
 
+    .collapsible-button-column {
+        width: 4rem;
+    }
+
     @include stacked-table.stacked {
         .col-group {
             display: none;

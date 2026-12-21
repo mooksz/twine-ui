@@ -39,4 +39,20 @@ describe('ColGroup', () => {
         expect(checkboxColumn).toHaveClass(css['checkbox-column']);
         expect(nameColumn).toHaveStyle({ width: '30%' });
     });
+
+    it('ends with a column for the buttons when the rows can open', () => {
+        const { container } = render(
+            <table>
+                <ColGroup<Person>
+                    isCollapsible
+                    columns={[{ label: 'Name', width: '30%', cellRenderer: ({ row }) => row.name }]}
+                />
+            </table>,
+        );
+
+        const [nameColumn, buttonColumn] = container.querySelectorAll('col');
+
+        expect(nameColumn).toHaveStyle({ width: '30%' });
+        expect(buttonColumn).toHaveClass(css['collapsible-button-column']);
+    });
 });

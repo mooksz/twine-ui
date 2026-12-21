@@ -6,10 +6,12 @@ import { ErrorMessage } from '../error-message/ErrorMessage';
 import { BodyRow } from './body-row/BodyRow';
 import { ColGroup } from './col-group/ColGroup';
 import { HeadRow } from './head-row/HeadRow';
+import { CollapsibleRowsProvider } from './collapsible-rows-provider/CollapsibleRowsProvider';
 import { LoadingIndicator } from './loading-indicator/LoadingIndicator';
 import { SpanningRow } from './spanning-row/SpanningRow';
 import { StackedControls } from './stacked-controls/StackedControls';
 import css from './Table.module.scss';
+import type { TableCollapsibleRowConfig } from './types/table-collapsible-row-config';
 import type { TableColumn } from './types/table-column';
 import type { TableSelectableConfig } from './types/table-selectable-config';
 import type { TableSortConfig } from './types/table-sort-config';
@@ -46,6 +48,8 @@ export type TableProps<R extends Row, K extends string = string> = {
     sortable?: TableSortConfig<K>;
     /** Adds a first column of checkboxes to select rows with. The page keeps the selection. */
     selectable?: TableSelectableConfig<R>;
+    /** Adds a last column with a button per row, which opens a row with more content below it. */
+    collapsibleRow?: TableCollapsibleRowConfig<R>;
     columns: TableColumn<R, K>[];
     rows: R[];
     /** The row field that identifies each row, e.g. `id`. Its value must be unique. */
@@ -73,7 +77,8 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
         error,
         errorRender = <ErrorMessage role="alert">{dictionary('table.error')}</ErrorMessage>,
         sortable,
-        selectable: selectableConfig,
+        selectable,
+        collapsibleRow: collapsibleRowConfig,
         columns,
         rows,
         rowKey,
@@ -95,15 +100,15 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
         console.error(`Table "${caption}": no column has the rowName "${rowName}" as its alternativeKey or label.`);
     }
 
-    const selectable = selectableConfig && {
-        ...selectableConfig,
-        disabled: loading || error || selectableConfig.disabled,
+    const selectableConfig = selectable && {
+        ...selectable,
+        disabled: loading || error || selectable.disabled,
     };
     const showLoading = loading;
     const showError = error && !loading;
     const showEmpty = !rows.length && !error && !loading;
     const showRows = !!rows.length && !error && !loading;
-    const columnCount = columns.length + (selectable ? 1 : 0);
+    const columnCount = columns.length + (selectableConfig ? 1 : 0) + (collapsibleRowConfig ? 1 : 0);
 
     return (
         <div
@@ -118,7 +123,7 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
                     rows={rows}
                     sortable={sortable}
                     loading={loading}
-                    selectable={selectable}
+                    selectableConfig={selectableConfig}
                 />
             )}
 
@@ -130,15 +135,16 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
             >
                 <caption className={clsx(!showCaption && 'sr-only')}>{caption}</caption>
 
-                <ColGroup columns={columns} isSelectable={!!selectable} />
+                <ColGroup columns={columns} isSelectable={!!selectableConfig} isCollapsible={!!collapsibleRowConfig} />
 
                 <thead role="rowgroup" className={clsx(css.head, headClassName)} {...headElementAttributes}>
                     <HeadRow
                         columns={columns}
                         rows={rows}
                         sortable={sortable}
-                        selectable={selectable}
+                        selectableConfig={selectableConfig}
                         loading={loading}
+                        collapsibleRowConfig={collapsibleRowConfig}
                     />
                 </thead>
 
@@ -149,18 +155,23 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
 
                     {showEmpty && <SpanningRow columnCount={columnCount}>{noDataRender}</SpanningRow>}
 
-                    {showRows &&
-                        rows.map((row, rowIndex) => (
-                            <BodyRow
-                                key={String(row[rowKey])}
-                                row={row}
-                                rowIndex={rowIndex}
-                                columns={columns}
-                                rowName={rowName}
-                                rowAttributes={rowAttributes}
-                                selectable={selectable}
-                            />
-                        ))}
+                    <CollapsibleRowsProvider multiple={collapsibleRowConfig?.multiple}>
+                        {showRows &&
+                            rows.map((row, rowIndex) => (
+                                <BodyRow
+                                    key={String(row[rowKey])}
+                                    row={row}
+                                    rowIndex={rowIndex}
+                                    rowKey={String(row[rowKey])}
+                                    columns={columns}
+                                    rowName={rowName}
+                                    rowAttributes={rowAttributes}
+                                    selectableConfig={selectableConfig}
+                                    collapsibleRowConfig={collapsibleRowConfig}
+                                    columnCount={columnCount}
+                                />
+                            ))}
+                    </CollapsibleRowsProvider>
                 </tbody>
             </table>
         </div>

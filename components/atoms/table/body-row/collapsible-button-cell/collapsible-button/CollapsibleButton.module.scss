@@ -1,0 +1,12 @@
+@layer atoms {
+    .button {
+        display: inline-flex;
+    }
+
+    .chevron {
+        width: 0.8em;
+        height: 0.5em;
+        margin: auto;
+        color: inherit;
+    }
+}

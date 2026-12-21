@@ -22,7 +22,7 @@ describe('SelectAllCheckbox', () => {
         render(
             <SelectAllCheckbox
                 rows={PEOPLE}
-                selectable={{
+                selectableConfig={{
                     referenceField: 'id',
                     selectedItems: [99, 1],
                     onSelect: vi.fn(),
@@ -45,7 +45,7 @@ describe('SelectAllCheckbox', () => {
         const { container } = render(
             <SelectAllCheckbox
                 rows={PEOPLE}
-                selectable={{ referenceField: 'id', selectedItems: [], onSelect: vi.fn() }}
+                selectableConfig={{ referenceField: 'id', selectedItems: [], onSelect: vi.fn() }}
             />,
         );
 
@@ -56,7 +56,7 @@ describe('SelectAllCheckbox', () => {
         const { container } = render(
             <SelectAllCheckbox
                 rows={PEOPLE}
-                selectable={{
+                selectableConfig={{
                     referenceField: 'id',
                     selectedItems: [],
                     onSelect: vi.fn(),
@@ -70,19 +70,19 @@ describe('SelectAllCheckbox', () => {
     });
 
     it('only hides its label in the header', () => {
-        const selectable: TableSelectableConfig<Person> = {
+        const selectableConfig: TableSelectableConfig<Person> = {
             referenceField: 'id',
             selectedItems: [],
             onSelect: vi.fn(),
             onSelectAll: vi.fn(),
         };
-        const { rerender } = render(<SelectAllCheckbox rows={PEOPLE} selectable={selectable} />);
+        const { rerender } = render(<SelectAllCheckbox rows={PEOPLE} selectableConfig={selectableConfig} />);
 
         const label = screen.getByText(dictionary('table.selectAll'));
 
         expect(label).not.toHaveClass('sr-only');
 
-        rerender(<SelectAllCheckbox isInHeader rows={PEOPLE} selectable={selectable} />);
+        rerender(<SelectAllCheckbox isInHeader rows={PEOPLE} selectableConfig={selectableConfig} />);
 
         const headerCheckboxLabel = screen.getByRole('checkbox').closest('label');
 
