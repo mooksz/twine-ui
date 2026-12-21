@@ -27,6 +27,7 @@ export function CollapsibleButtonCell<R extends Row>(props: Readonly<Collapsible
         ? buttonAttributes({ row, rowIndex })
         : buttonAttributes;
 
+    // Adds the row here, so a Server Component Table doesn't send every row's data to the browser with its button.
     function onToggleCollapsibleButton(open: boolean) {
         onToggle?.({ row, rowIndex, open });
     }
@@ -43,7 +44,6 @@ export function CollapsibleButtonCell<R extends Row>(props: Readonly<Collapsible
                 rowNameIds={rowNameIds}
                 collapsibleRowId={collapsibleRowId}
                 attributes={collapsibleButtonAttributes}
-                // Only a function when there is an onToggle: a Server Component can't pass one to the button.
                 onToggle={onToggle && onToggleCollapsibleButton}
             />
         </td>
