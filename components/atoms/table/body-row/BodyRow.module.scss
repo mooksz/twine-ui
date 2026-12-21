@@ -1,7 +1,7 @@
 @use '../stacked' as stacked-table;
 
 @layer atoms {
-    // A table row's height is its minimum: text gets 16px above and below it, like in other cells.
+    // On a table row, height works like min-height: at least one line of text with 16px above and below.
     .row {
         height: calc(1lh + 2 * var(--spacing-lg));
         border-top: var(--border-width) solid var(--clr-border);
