@@ -37,11 +37,15 @@ When a field has several, all show: the field's `error`, the control's own, then
 
 <Canvas of={FormStories.WithFieldAndFormError} />
 
+## Required and optional fields
+
+Give every required control `required`. A required field doesn't say so; a field whose control has no `required` gets an "optional" marker in its label. `hideOptionalMarker` leaves it out of a field that isn't a question, like a search input.
+
+A CheckboxGroup can't be required natively ("at least one" is the app's rule), and a lone Checkbox never shows the marker.
+
 ## Native checks
 
 Native checks are the ones the browser can do itself: `required`, `type="email"`, `minLength`, …
-
-Give every required control `required`. A required field doesn't say so; a field whose control has no `required` gets an "optional" marker in its label. `hideOptionalMarker` leaves it out of a field that isn't a question, like a search input. A CheckboxGroup can't be required natively ("at least one" is the app's rule), and a lone Checkbox never shows the marker.
 
 What happens when a check fails on submit depends on the form and `noValidate`:
 
