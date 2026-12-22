@@ -6,11 +6,13 @@ import { FormField } from './FormField';
 import css from './FormField.module.scss';
 import { Form } from '../form/Form';
 import { Checkbox } from '../checkbox/Checkbox';
+import { CheckboxGroup } from '../checkbox-group/CheckboxGroup';
 import { DatePicker } from '../date-picker/DatePicker';
 import { EmailInput } from '../email-input/EmailInput';
 import { Input } from '../input/Input';
 import { NumberInput } from '../number-input/NumberInput';
 import { PhoneInput } from '../phone-input/PhoneInput';
+import { RadioGroup } from '../radio-group/RadioGroup';
 import { SearchInput } from '../search-input/SearchInput';
 import { Select } from '../select/Select';
 import { Textarea } from '../textarea/Textarea';
@@ -23,6 +25,8 @@ const DESCRIPTION = 'We only use this for your confirmation.';
 const ERROR = 'Choose a category.';
 const HINT = 'You can change this later.';
 const OWN_LABEL = 'Main category';
+const NEIGHBOUR_LABEL = 'No end date';
+const NEIGHBOUR_OPTIONS = [{ value: 'no-end-date', label: NEIGHBOUR_LABEL }];
 const FORM_ERROR = 'This email address is already in use.';
 
 const OPTIONAL_MARKER = `(${dictionary('label.optional')})`;
@@ -468,6 +472,14 @@ describe('FormField', () => {
         expect(labelledControl).toHaveAccessibleDescription(`${ERROR} Choose a date.`);
     });
 
+    it('marks the control invalid for an error without a text', () => {
+        render(<FormField label={LABEL} error="" control={<Input required />} />);
+
+        const labelledControl = screen.getByLabelText(LABEL);
+
+        expect(labelledControl).toHaveAttribute('aria-invalid', 'true');
+    });
+
     it("doesn't mark the control invalid for an empty list of errors", () => {
         render(<FormField label={LABEL} error={[]} control={<Input required />} />);
 
@@ -799,6 +811,75 @@ describe('FormField', () => {
 
             expect(trigger).toHaveAccessibleDescription(UNAVAILABLE_DATE);
             expect(messages).toHaveLength(1);
+        });
+
+        it.each([
+            { name: 'Checkbox', neighbour: <Checkbox label={NEIGHBOUR_LABEL} /> },
+            {
+                name: 'CheckboxGroup',
+                neighbour: <CheckboxGroup legend="Period" options={NEIGHBOUR_OPTIONS} />,
+            },
+            {
+                name: 'RadioGroup',
+                neighbour: <RadioGroup legend="Period" options={NEIGHBOUR_OPTIONS} />,
+            },
+        ])('shows the error once with a $name beside the control', ({ neighbour }) => {
+            render(
+                <FormField
+                    label={LABEL}
+                    control={unavailableDatePicker}
+                    wrapControl={control => (
+                        <>
+                            {control}
+                            {neighbour}
+                        </>
+                    )}
+                />,
+            );
+
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
+            const messages = screen.getAllByText(UNAVAILABLE_DATE);
+
+            expect(messages).toHaveLength(1);
+            expect(trigger).toHaveAccessibleDescription(UNAVAILABLE_DATE);
+        });
+
+        it('keeps the error with a second DatePicker without one beside the control', () => {
+            render(
+                <FormField
+                    label={LABEL}
+                    control={unavailableDatePicker}
+                    wrapControl={control => (
+                        <>
+                            {control}
+                            <DatePicker aria-label="End date" />
+                        </>
+                    )}
+                />,
+            );
+
+            const errorMessage = screen.getByText(UNAVAILABLE_DATE);
+
+            expect(errorMessage).toBeInTheDocument();
+        });
+
+        it('shows the error of a second DatePicker beside the control', () => {
+            render(
+                <FormField
+                    label={LABEL}
+                    control={<DatePicker />}
+                    wrapControl={control => (
+                        <>
+                            {control}
+                            {unavailableDatePicker}
+                        </>
+                    )}
+                />,
+            );
+
+            const errorMessage = screen.getByText(UNAVAILABLE_DATE);
+
+            expect(errorMessage).toBeInTheDocument();
         });
 
         it('marks the control invalid', () => {

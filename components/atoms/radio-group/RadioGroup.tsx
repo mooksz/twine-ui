@@ -1,3 +1,5 @@
+'use client';
+
 import { Field } from '@base-ui/react/field';
 import { Fieldset } from '@base-ui/react/fieldset';
 import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group';

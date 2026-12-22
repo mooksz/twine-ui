@@ -1,3 +1,5 @@
+'use client';
+
 import { Input as BaseInput } from '@base-ui/react/input';
 import css from './Input.module.scss';
 import type { ReactElement } from 'react';

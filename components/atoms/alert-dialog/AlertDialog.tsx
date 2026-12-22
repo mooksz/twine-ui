@@ -1,3 +1,5 @@
+'use client';
+
 import { AlertDialog as BaseAlertDialog } from '@base-ui/react/alert-dialog';
 import css from './AlertDialog.module.scss';
 import { useRef, useState, type ReactElement, type ReactNode } from 'react';

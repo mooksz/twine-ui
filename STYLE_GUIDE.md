@@ -58,7 +58,7 @@ Code, comments and documentation are in **English**. **User-facing** text (UI la
 - Group constants, types and utils into subdirectories once a directory gets crowded.
 - **Shared components** (root `components/`) are organized by component-library tier — `atoms/`, `molecules/` (see `CONTEXT.md`'s Design System vocabulary for what qualifies as each). **Feature-scoped components** (`features/*/components`) stay flat — a feature component isn't part of the shared library, so the tier split doesn't apply to it.
 - **Providers** (a component that holds shared state and the React context it fills) live in the root **`providers/`**, one directory per provider with its context next to it: `providers/my-provider/MyProvider.tsx` and `my-context.ts`. They're outside the component library's tiers, so an Atom may read a provider's context. Named in _PascalCase_, like components. A provider has no UI, so it gets a docs page instead of stories.
-- **Build an Atom on [Base UI](https://base-ui.com)** (headless, unstyled primitives) when it has a primitive for it, styled with our CSS Modules: the Atom gets its accessibility from Base UI.
+- **Build an Atom on [Base UI](https://base-ui.com)** (headless, unstyled primitives) when it has a primitive for it, styled with our CSS Modules: the Atom gets its accessibility from Base UI. When Base UI has no primitive for it, use a headless library if one fits (`DatePicker`'s calendar is [React DayPicker](https://daypicker.dev)); otherwise build it on native HTML (`Table` is a `<table>`), and the Atom adds the accessibility the HTML doesn't have by itself.
 - Base UI's compound components (e.g. `Select.Root` / `Select.Trigger` / `Select.Value` / ...) are **wrapped and flattened** into a single Atom exporting one component with one `{ComponentName}Props` type (e.g. `<Select options={...} value={...} onValueChange={...} />`), rather than re-exporting the compound parts. Keeps every Atom a single importable component regardless of what it's built on underneath, and isolates a future swap of the underlying primitive library to the Atom's internals.
 - **Icons** come from **[Lucide](https://lucide.dev)** (`lucide-react`), imported per icon (`import { ExternalLink } from 'lucide-react'`). They draw in `currentColor`, so a component colors an icon through `color`, never a literal `fill` or `stroke` color, and they're `aria-hidden` unless given an `aria-label`. No hand-drawn SVGs or second icon set: if Lucide lacks a shape, adapt the nearest icon. The one exception is a **brand logo** (a social network, a messaging app), which Lucide doesn't carry: it's an inline SVG of the brand's outline on Lucide's 24px grid, drawn in `currentColor` and `aria-hidden` like a Lucide icon.
 - **Copy lives in a `dictionary/`**, not in components: the shared copy in the root `dictionary/`, a feature's in `features/*/dictionary/`. Each file is one namespace, a typed `as const` object of strings (`ERRORS` in `errors.ts`). Values go in `{placeholders}`, not functions: `'Use at least {minLength} characters.'`. A message is only the text to translate: what frames it in the UI (parentheses, a separator, a colon after a label) goes in the component, so `'optional'`, not `'(optional)'`. Every namespace is registered in `dictionary/messages.ts`, the only root file that imports from features. Read a message with the one `dictionary()` function, by its dot-notation key: `dictionary('errors.tooShort', { minLength: 10 })`. TypeScript rejects a key without a message and a missing or extra placeholder value. It works anywhere: Server and Client Components and specs.
@@ -339,7 +339,7 @@ styles/
 
 ## 🎨 CSS Class Naming & Utility Function
 
-- **CSS Modules** are mandatory, written in **Sass** (`.module.scss`). The only plain class names are the global utilities in `styles/utilities.css` (see Styling Foundation).
+- **CSS Modules** are mandatory, written in **Sass** (`.module.scss`). Global utilities live in `styles/utilities.css` (see Styling Foundation). For styles only known at runtime there's the `Style` Atom.
 - Class names use **kebab-case**. Enforced by stylelint (`selector-class-pattern`).
 - Access styles via bracket notation when using dashes in the className: `css['email-button']`.
 - Use `clsx`-util function. ESLint (`no-restricted-syntax`) rejects a template literal or `+` in `className` or in a variable named `…className`.
@@ -428,7 +428,7 @@ Every stylesheet sits in one cascade layer, declared once in `styles/layers.css`
 @layer reset, tokens, atoms, molecules, organisms, templates, pages, utilities;
 ```
 
-A later layer wins over an earlier one whatever the specificity, so a `className` a tier passes to the tier below always wins, hover and other states included. Specificity only decides within one layer.
+A later layer wins over an earlier one whatever the specificity, so a `className` a tier passes to the tier below always wins over that tier's stylesheet, hover and other states included. Specificity only decides within one layer.
 
 | Layer       | Stylesheets                                                                |
 | ----------- | -------------------------------------------------------------------------- |
@@ -457,7 +457,9 @@ A stylesheet wraps all its CSS in its layer; `@use` stays above it. A partial wi
 }
 ```
 
-Unlayered CSS beats every layer. That's left for Storybook's own styles in `.storybook/`, which sit on top of the stories. Anything else unlayered is a mistake.
+**Inline styles overrule every `className`**, in every component: a value given to one element directly, through its `style` or a prop like `width`, is the most specific choice there is. So never use `!important` in a stylesheet to beat one. Styles only known at runtime that a component writes as CSS rules with the `Style` Atom count as inline styles, so they stay outside the layers.
+
+Unlayered CSS beats every layer. That's left for those runtime styles and for Storybook's own styles in `.storybook/`, which sit on top of the stories. Anything else unlayered is a mistake.
 
 Enforced via **stylelint** for the five component tiers (`project/tier-layer`, set per directory next to the nesting budget in `stylelint.config.mjs`). The global stylesheets in `styles/` are plain CSS that stylelint doesn't check, so their layers are kept by hand.
 

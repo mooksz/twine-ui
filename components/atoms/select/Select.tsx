@@ -1,3 +1,5 @@
+'use client';
+
 import { useFieldRootContext } from '@base-ui/react/internals/field-root-context';
 import { Select as BaseSelect } from '@base-ui/react/select';
 import css from './Select.module.scss';

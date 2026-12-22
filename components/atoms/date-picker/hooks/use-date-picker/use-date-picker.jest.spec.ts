@@ -1,6 +1,8 @@
 // Generated from use-date-picker.spec.ts by `pnpm jest:sync`: edit that file, not this one.
 import { act, renderHook } from '@testing-library/react';
+import { createElement, type ReactNode } from 'react';
 import { dictionary } from '@/dictionary/dictionary';
+import { ControlErrorContext } from '../../../form-field/form-field-root/control-error-context';
 import { useDatePicker } from './use-date-picker';
 
 const JUNE_10_2030 = new Date(2030, 5, 10);
@@ -190,5 +192,25 @@ describe('useDatePicker', () => {
         renderHook(() => useDatePicker({ ...OPTIONS, onErrorChange, disabledDays: JUNE_20_2030 }));
 
         expect(onErrorChange).toHaveBeenLastCalledWith(undefined);
+    });
+
+    it("reports an error to its FormField, and none once it's cleared", () => {
+        const setControlError = jest.fn();
+        const { result } = renderHook(
+            () => useDatePicker({ ...OPTIONS, defaultValue: JUNE_15_2030, disabledDays: JUNE_15_2030 }),
+            {
+                wrapper: ({ children }: { children: ReactNode }) =>
+                    createElement(ControlErrorContext, { value: { setControlError } }, children),
+            },
+        );
+
+        expect(setControlError).toHaveBeenLastCalledWith({
+            id: expect.any(String),
+            error: dictionary('datePicker.unavailableDate'),
+        });
+
+        act(() => result.current.clear());
+
+        expect(setControlError).toHaveBeenLastCalledWith({ id: expect.any(String), error: undefined });
     });
 });
