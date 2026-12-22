@@ -4,7 +4,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # CSPProvider
 
-Lets the components work on a page with a strict Content Security Policy (CSP): one that only allows a `<style>` tag with the page's nonce. You pass the nonce once, and every `<style>` tag our components and Base UI's render gets it. It has no UI of its own, so it gets this page instead of stories.
+Lets the components work on a page with a strict Content Security Policy (CSP): one that only allows a `<style>` tag with the page's nonce. You pass the nonce once, and every `<style>` tag our components and Base UI's render gets it.
 
 It's optional. Without it the `<style>` tags have no nonce, which is fine on a page whose CSP allows `'unsafe-inline'` for styles, or that has no CSP.
 

@@ -10,14 +10,10 @@ type CSPProviderProps = {
     children: ReactNode;
 };
 
-/**
- * Gives the page's nonce to every `<style>` tag that our components and Base UI's render.
- *
- * Keeps the first nonce it gets: a refresh of the route renders the layout with a new one, but the
- * browser goes by the CSP header the page was loaded with.
- */
+/** Gives the page's nonce to every `<style>` tag that our components and Base UI's render. */
 export function CSPProvider(props: Readonly<CSPProviderProps>) {
     const { nonce, children } = props;
+    // The browser only accepts the nonce the page was loaded with, so a later one is ignored.
     const [contextValue] = useState({ nonce });
 
     return (

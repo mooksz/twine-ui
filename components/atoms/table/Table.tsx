@@ -118,7 +118,6 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
             className={clsx(css.wrapper, wrapperClassName)}
             {...wrapperElementAttributes}
         >
-            {/* Matched by value, not by an id: useId can give two tables the same id in a Server Component. */}
             <Style
                 styles={columns.flatMap(({ width, minWidth }) => [
                     {

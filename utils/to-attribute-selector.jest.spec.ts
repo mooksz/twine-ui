@@ -6,10 +6,16 @@ describe('toAttributeSelector', () => {
         expect(toAttributeSelector({ attribute: 'data-width', value: '30%' })).toBe('[data-width="30%"]');
     });
 
+    it('returns nothing without a value', () => {
+        expect(toAttributeSelector({ attribute: 'data-width', value: undefined })).toBeUndefined();
+    });
+
     it.each(['a "quoted" value', 'a \\ backslash', 'two\nlines'])('matches an element with the value %j', value => {
         const element = document.createElement('div');
         element.setAttribute('data-value', value);
 
-        expect(element.matches(toAttributeSelector({ attribute: 'data-value', value }))).toBe(true);
+        const selector = toAttributeSelector({ attribute: 'data-value', value })!;
+
+        expect(element.matches(selector)).toBe(true);
     });
 });

@@ -2,6 +2,7 @@ import { clsx } from 'clsx';
 import Image from 'next/image';
 import type { ImageProps } from 'next/image';
 import type { ComponentProps } from 'react';
+import { toAttributeSelector } from '@/utils/to-attribute-selector';
 import { Style } from '../style/Style';
 import css from './ImageGrid.module.scss';
 import { type ColumnCount, getColumnSizes } from './utils/get-column-sizes';
@@ -44,10 +45,9 @@ export function ImageGrid(props: Readonly<ImageGridProps>) {
 
     return (
         <div className={clsx(isMasonry && css['masonry-container'], className)} {...rest}>
-            {/* Matched by value, not by an id: useId can give two grids the same id in a Server Component. */}
             <Style
                 styles={masonryRowSpans.map(rowSpan => ({
-                    selector: `[data-masonry-row-span="${rowSpan}"]`,
+                    selector: toAttributeSelector({ attribute: 'data-masonry-row-span', value: rowSpan }),
                     style: { gridRowEnd: `span ${rowSpan}` },
                 }))}
             />
