@@ -8,7 +8,7 @@ import { StepChip } from '@/components/atoms/step-chip/StepChip';
 import { Surface } from '@/components/atoms/surface/Surface';
 import { Text } from '@/components/atoms/text/Text';
 import type { ButtonVariant } from '@/types/button';
-import type { RenderElementProps } from '@/utils/render-element';
+import type { UseRenderProps } from '@/types/use-render-props';
 import css from './FeatureCard.module.scss';
 import { clsx } from 'clsx';
 
@@ -40,7 +40,7 @@ type FeatureCardChipProps = IconFeatureCardProps | StepFeatureCardProps;
 
 type FeatureCardActionProps = ActionFeatureCardProps | NoActionFeatureCardProps;
 
-type FeatureCardProps = Omit<RenderElementProps<'div'>, 'children' | 'title'> & {
+type FeatureCardProps = Omit<UseRenderProps<'div'>, 'children' | 'title'> & {
     title: string;
     headingLevel?: HeadingProps['level'];
     highlight?: string;

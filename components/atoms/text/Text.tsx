@@ -1,16 +1,17 @@
+import { useRender } from '@base-ui/react/use-render';
 import { clsx } from 'clsx';
-import { renderElement, type RenderElementProps } from '@/utils/render-element';
+import type { UseRenderProps } from '@/types/use-render-props';
 import css from './Text.module.scss';
 
-export type TextProps = RenderElementProps<'p'> & {
+export type TextProps = UseRenderProps<'p'> & {
     size?: 'lg' | 'md' | 'sm';
     muted?: boolean;
     noMarginBottom?: boolean;
 };
 
 export function Text(props: Readonly<TextProps>) {
-    const { size = 'md', muted, noMarginBottom, className, ...rest } = props;
-    const { render, children } = rest;
+    const { size = 'md', muted, noMarginBottom, render, className, ...rest } = props;
+    const { children } = rest;
     // A render element's content is only known once React renders it, so an empty one is hidden by :empty.
     const hasNoChildren =
         children === undefined ||
@@ -19,10 +20,10 @@ export function Text(props: Readonly<TextProps>) {
         children === '' ||
         (Array.isArray(children) && children.length === 0);
 
-    if (!render && hasNoChildren) return null;
-
-    return renderElement({
+    return useRender({
         defaultTagName: 'p',
+        enabled: Boolean(render) || !hasNoChildren,
+        render,
         props: {
             className: clsx(
                 css.text,

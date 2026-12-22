@@ -8,7 +8,7 @@ import { Link } from '@/components/atoms/link/Link';
 import { Surface } from '@/components/atoms/surface/Surface';
 import { Text } from '@/components/atoms/text/Text';
 import type { ButtonVariant } from '@/types/button';
-import type { RenderElementProps } from '@/utils/render-element';
+import type { UseRenderProps } from '@/types/use-render-props';
 import css from './Card.module.scss';
 
 const ONE_TO_FOUR_ACROSS_SIZES = '(min-width: 1200px) 25vw, (min-width: 992px) 33vw, (min-width: 768px) 50vw, 100vw';
@@ -33,7 +33,7 @@ type NoActionCardProps = {
 
 type CardActionProps = ActionCardProps | NoActionCardProps;
 
-export type CardProps = Omit<RenderElementProps<'article'>, 'title'> & {
+export type CardProps = Omit<UseRenderProps<'article'>, 'title'> & {
     title: string;
     headingLevel: HeadingProps['level'];
     image?: CardImageProps;

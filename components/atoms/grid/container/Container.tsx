@@ -1,11 +1,12 @@
+import { useRender } from '@base-ui/react/use-render';
 import { clsx } from 'clsx';
-import { renderElement, type RenderElementProps } from '@/utils/render-element';
+import type { UseRenderProps } from '@/types/use-render-props';
 import css from './Container.module.scss';
 
-type ContainerProps = RenderElementProps<'div'>;
+type ContainerProps = UseRenderProps<'div'>;
 
 export function Container(props: Readonly<ContainerProps>) {
-    const { className, ...rest } = props;
+    const { render, className, ...rest } = props;
 
-    return renderElement({ defaultTagName: 'div', props: { className: clsx(css.container, className), ...rest } });
+    return useRender({ defaultTagName: 'div', render, props: { className: clsx(css.container, className), ...rest } });
 }

@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import type { ComponentProps } from 'react';
+import { createRef, type ComponentProps } from 'react';
 import { describe, expect, it } from 'vitest';
 import { Column } from './Column';
 import css from './Column.module.scss';
@@ -100,5 +100,33 @@ describe('Column', () => {
         expect(column).toHaveAttribute('id', 'intro');
         expect(column).toHaveAttribute('aria-label', 'Intro');
         expect(column).toHaveClass(css.column, 'extra');
+    });
+
+    it("merges its class names with the render element's", () => {
+        render(
+            <Column render={<article className="rendered" />} className="own">
+                Content
+            </Column>,
+        );
+
+        const column = screen.getByRole('article');
+
+        expect(column).toHaveClass(css.column, 'own', 'rendered');
+    });
+
+    it("keeps its ref and the render element's", () => {
+        const ownRef = createRef<HTMLElement>();
+        const renderedRef = createRef<HTMLElement>();
+
+        render(
+            <Column render={<article ref={renderedRef} />} ref={ownRef}>
+                Content
+            </Column>,
+        );
+
+        const column = screen.getByRole('article');
+
+        expect(ownRef.current).toBe(column);
+        expect(renderedRef.current).toBe(column);
     });
 });
