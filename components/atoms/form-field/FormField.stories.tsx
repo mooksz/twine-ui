@@ -16,6 +16,7 @@ import { SearchInput } from '../search-input/SearchInput';
 import { Select } from '../select/Select';
 import { Textarea } from '../textarea/Textarea';
 import { TimeInput } from '../time-input/TimeInput';
+import { Checkbox } from '../checkbox/Checkbox';
 import { FormField } from './FormField';
 
 const meta = {
@@ -262,6 +263,37 @@ export const WithDatePicker: Story = {
             readOnlyControl={<DatePicker required defaultValue={new Date(2030, 5, 15)} readOnly />}
             invalidControl={<DatePicker required placeholder="Choose a date" />}
         />
+    ),
+};
+
+export const WithCheckboxBesideControl: Story = {
+    render: () => (
+        <>
+            <StoryExplanation>
+                This field has a second control below its date: a Checkbox, placed there with wrapControl. The chosen
+                date isn&apos;t available, so the DatePicker reports an error. The error belongs to the whole field, so
+                it shows once, at the bottom: the Checkbox doesn&apos;t repeat it. Clear the date or choose another one,
+                and the error goes away.
+            </StoryExplanation>
+            <FormControlWrapper>
+                <FormField
+                    label="End date"
+                    control={
+                        <DatePicker
+                            required
+                            defaultValue={new Date(2030, 5, 15)}
+                            disabledDays={new Date(2030, 5, 15)}
+                        />
+                    }
+                    wrapControl={control => (
+                        <>
+                            {control}
+                            <Checkbox label="No end date" />
+                        </>
+                    )}
+                />
+            </FormControlWrapper>
+        </>
     ),
 };
 

@@ -1,3 +1,5 @@
+'use client';
+
 import { Button as BaseUIButton } from '@base-ui/react/button';
 import type { BaseButtonProps } from '@/types/button';
 import { isFunc } from '@/utils/is-func';

@@ -1,3 +1,5 @@
+'use client';
+
 import { Dialog as BaseDialog } from '@base-ui/react/dialog';
 import css from './Dialog.module.scss';
 import { useRef, type ReactElement, type ReactNode } from 'react';
