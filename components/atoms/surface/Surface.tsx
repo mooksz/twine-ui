@@ -1,8 +1,9 @@
 import { useRender } from '@base-ui/react/use-render';
 import { clsx } from 'clsx';
+import type { UseRenderProps } from '@/types/use-render-props';
 import css from './Surface.module.scss';
 
-export type SurfaceProps = useRender.ComponentProps<'div'> & {
+export type SurfaceProps = UseRenderProps<'div'> & {
     padding?: 'sm' | 'md' | 'lg' | 'none';
 };
 

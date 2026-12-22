@@ -5,9 +5,10 @@ import { Heading, type HeadingProps } from '@/components/atoms/heading/Heading';
 import { IconChip } from '@/components/atoms/icon-chip/IconChip';
 import { Link } from '@/components/atoms/link/Link';
 import { StepChip } from '@/components/atoms/step-chip/StepChip';
-import { Surface, type SurfaceProps } from '@/components/atoms/surface/Surface';
+import { Surface } from '@/components/atoms/surface/Surface';
 import { Text } from '@/components/atoms/text/Text';
 import type { ButtonVariant } from '@/types/button';
+import type { UseRenderProps } from '@/types/use-render-props';
 import css from './FeatureCard.module.scss';
 import { clsx } from 'clsx';
 
@@ -39,7 +40,7 @@ type FeatureCardChipProps = IconFeatureCardProps | StepFeatureCardProps;
 
 type FeatureCardActionProps = ActionFeatureCardProps | NoActionFeatureCardProps;
 
-type FeatureCardProps = Omit<SurfaceProps, 'children' | 'padding' | 'title'> & {
+type FeatureCardProps = Omit<UseRenderProps<'div'>, 'children' | 'title'> & {
     title: string;
     headingLevel?: HeadingProps['level'];
     highlight?: string;

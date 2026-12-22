@@ -115,7 +115,7 @@ describe('Column', () => {
     });
 
     it("keeps its ref and the render element's", () => {
-        const ownRef = createRef<HTMLDivElement>();
+        const ownRef = createRef<HTMLElement>();
         const renderedRef = createRef<HTMLElement>();
 
         render(
