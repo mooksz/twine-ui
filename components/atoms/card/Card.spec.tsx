@@ -167,7 +167,7 @@ describe('Card', () => {
     });
 
     it('passes its ref on to the article', () => {
-        const ref = createRef<HTMLElement>();
+        const ref = createRef<HTMLDivElement>();
 
         render(<Card ref={ref} title={TITLE} headingLevel={3} />);
 

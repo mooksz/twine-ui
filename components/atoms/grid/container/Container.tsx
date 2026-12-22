@@ -1,9 +1,8 @@
 import { useRender } from '@base-ui/react/use-render';
 import { clsx } from 'clsx';
-import type { UseRenderProps } from '@/types/use-render-props';
 import css from './Container.module.scss';
 
-type ContainerProps = UseRenderProps<'div'>;
+type ContainerProps = useRender.ComponentProps<'div'>;
 
 export function Container(props: Readonly<ContainerProps>) {
     const { render, className, ...rest } = props;

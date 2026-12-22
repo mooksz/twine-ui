@@ -5,10 +5,9 @@ import { clsx } from 'clsx';
 import { Badge } from '@/components/atoms/badge/Badge';
 import { Heading, type HeadingProps } from '@/components/atoms/heading/Heading';
 import { Link } from '@/components/atoms/link/Link';
-import { Surface } from '@/components/atoms/surface/Surface';
+import { Surface, type SurfaceProps } from '@/components/atoms/surface/Surface';
 import { Text } from '@/components/atoms/text/Text';
 import type { ButtonVariant } from '@/types/button';
-import type { UseRenderProps } from '@/types/use-render-props';
 import css from './Card.module.scss';
 
 const ONE_TO_FOUR_ACROSS_SIZES = '(min-width: 1200px) 25vw, (min-width: 992px) 33vw, (min-width: 768px) 50vw, 100vw';
@@ -33,7 +32,7 @@ type NoActionCardProps = {
 
 type CardActionProps = ActionCardProps | NoActionCardProps;
 
-export type CardProps = Omit<UseRenderProps<'article'>, 'title'> & {
+export type CardProps = Omit<SurfaceProps, 'padding' | 'title'> & {
     title: string;
     headingLevel: HeadingProps['level'];
     image?: CardImageProps;

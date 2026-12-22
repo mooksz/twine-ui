@@ -98,7 +98,7 @@ describe('Surface', () => {
     });
 
     it('passes its ref on to the render element', () => {
-        const ref = createRef<HTMLElement>();
+        const ref = createRef<HTMLDivElement>();
 
         render(
             <Surface render={<section />} ref={ref} aria-label="Details">
@@ -219,7 +219,7 @@ describe('Surface', () => {
     });
 
     it("keeps its ref and the render element's", () => {
-        const ownRef = createRef<HTMLElement>();
+        const ownRef = createRef<HTMLDivElement>();
         const renderedRef = createRef<HTMLElement>();
 
         render(
