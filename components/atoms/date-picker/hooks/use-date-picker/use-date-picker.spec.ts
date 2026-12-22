@@ -204,10 +204,13 @@ describe('useDatePicker', () => {
             },
         );
 
-        expect(setControlError).toHaveBeenLastCalledWith(dictionary('datePicker.unavailableDate'));
+        expect(setControlError).toHaveBeenLastCalledWith({
+            id: expect.any(String),
+            error: dictionary('datePicker.unavailableDate'),
+        });
 
         act(() => result.current.clear());
 
-        expect(setControlError).toHaveBeenLastCalledWith(undefined);
+        expect(setControlError).toHaveBeenLastCalledWith({ id: expect.any(String), error: undefined });
     });
 });

@@ -8,10 +8,10 @@ type FormFieldRootErrorsProps = {
     error?: string | string[];
 };
 
-/** FormField's errors: its `error` and the one its control found itself, like a DatePicker's unavailable date. */
+/** FormField's errors: its `error` and those its controls found themselves, like a DatePicker's unavailable date. */
 export function FormFieldRootErrors(props: Readonly<FormFieldRootErrorsProps>) {
     const { error } = props;
-    const { controlError } = use(ControlErrorContext);
+    const { controlErrors } = use(ControlErrorContext);
 
-    return <FormFieldErrors error={[error ?? [], controlError ?? []].flat()} />;
+    return <FormFieldErrors error={[error ?? [], controlErrors ?? []].flat()} />;
 }

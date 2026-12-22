@@ -2,18 +2,25 @@
 
 import { Field } from '@base-ui/react/field';
 import { useState } from 'react';
-import { ControlErrorContext } from './control-error-context';
+import { type ControlError, ControlErrorContext } from './control-error-context';
 
 type FormFieldRootProps = Field.Root.Props;
 
-/** Keeps the error a control finds itself, so FormField can stay a Server Component. */
+/** Keeps the errors its controls find themselves, so FormField can stay a Server Component. */
 export function FormFieldRoot(props: Readonly<FormFieldRootProps>) {
     const { invalid, ...rest } = props;
-    const [controlError, setControlError] = useState<string>();
+    const [errorsByControlId, setErrorsByControlId] = useState<Record<string, string | undefined>>({});
+    const controlErrors = Object.values(errorsByControlId).filter(error => error !== undefined);
+
+    function setControlError(controlError: ControlError) {
+        const { id, error } = controlError;
+
+        setErrorsByControlId(previousErrors => ({ ...previousErrors, [id]: error }));
+    }
 
     return (
-        <ControlErrorContext value={{ controlError, setControlError }}>
-            <Field.Root invalid={invalid || !!controlError} {...rest} />
+        <ControlErrorContext value={{ controlErrors, setControlError }}>
+            <Field.Root invalid={invalid || controlErrors.length > 0} {...rest} />
         </ControlErrorContext>
     );
 }

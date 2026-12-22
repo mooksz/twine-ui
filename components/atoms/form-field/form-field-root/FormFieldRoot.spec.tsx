@@ -6,23 +6,34 @@ import { describe, expect, it } from 'vitest';
 import { ControlErrorContext } from './control-error-context';
 import { FormFieldRoot } from './FormFieldRoot';
 
-const CONTROL_ERROR = 'This date is not available.';
+const START_ERROR = 'The start date is not available.';
+const END_ERROR = 'The end date is not available.';
 
-function ControlWithOwnError() {
-    const { controlError, setControlError } = use(ControlErrorContext);
+type ControlWithOwnErrorProps = {
+    id: string;
+    error: string;
+};
+
+function ControlWithOwnError(props: Readonly<ControlWithOwnErrorProps>) {
+    const { id, error } = props;
+    const { setControlError } = use(ControlErrorContext);
 
     return (
         <>
-            <Field.Control />
-            <p>Error: {controlError}</p>
-            <button type="button" onClick={() => setControlError?.(CONTROL_ERROR)}>
-                Report
+            <button type="button" onClick={() => setControlError?.({ id, error })}>
+                Report {id}
             </button>
-            <button type="button" onClick={() => setControlError?.(undefined)}>
-                Clear
+            <button type="button" onClick={() => setControlError?.({ id, error: undefined })}>
+                Clear {id}
             </button>
         </>
     );
+}
+
+function SharedErrors() {
+    const { controlErrors } = use(ControlErrorContext);
+
+    return <p>Errors: {controlErrors?.join(' ')}</p>;
 }
 
 describe('FormFieldRoot', () => {
@@ -30,30 +41,58 @@ describe('FormFieldRoot', () => {
         const user = userEvent.setup();
         render(
             <FormFieldRoot>
-                <ControlWithOwnError />
+                <Field.Control />
+                <ControlWithOwnError id="start" error={START_ERROR} />
+                <SharedErrors />
             </FormFieldRoot>,
         );
 
         const control = screen.getByRole('textbox');
-        const sharedError = screen.getByText(/^Error:/);
-        const reportButton = screen.getByRole('button', { name: 'Report' });
-        const clearButton = screen.getByRole('button', { name: 'Clear' });
+        const sharedErrors = screen.getByText(/^Errors:/);
+        const reportButton = screen.getByRole('button', { name: 'Report start' });
+        const clearButton = screen.getByRole('button', { name: 'Clear start' });
 
         expect(control).not.toHaveAttribute('aria-invalid');
 
         await user.click(reportButton);
-        expect(sharedError).toHaveTextContent(`Error: ${CONTROL_ERROR}`);
+        expect(sharedErrors).toHaveTextContent(`Errors: ${START_ERROR}`);
         expect(control).toHaveAttribute('aria-invalid', 'true');
 
         await user.click(clearButton);
-        expect(sharedError).toHaveTextContent(/^Error:$/);
+        expect(sharedErrors).toHaveTextContent(/^Errors:$/);
         expect(control).not.toHaveAttribute('aria-invalid');
+    });
+
+    it('keeps the error of one control when another clears its own', async () => {
+        const user = userEvent.setup();
+        render(
+            <FormFieldRoot>
+                <Field.Control />
+                <ControlWithOwnError id="start" error={START_ERROR} />
+                <ControlWithOwnError id="end" error={END_ERROR} />
+                <SharedErrors />
+            </FormFieldRoot>,
+        );
+
+        const control = screen.getByRole('textbox');
+        const sharedErrors = screen.getByText(/^Errors:/);
+        const reportStartButton = screen.getByRole('button', { name: 'Report start' });
+        const reportEndButton = screen.getByRole('button', { name: 'Report end' });
+        const clearEndButton = screen.getByRole('button', { name: 'Clear end' });
+
+        await user.click(reportStartButton);
+        await user.click(reportEndButton);
+        expect(sharedErrors).toHaveTextContent(`Errors: ${START_ERROR} ${END_ERROR}`);
+
+        await user.click(clearEndButton);
+        expect(sharedErrors).toHaveTextContent(`Errors: ${START_ERROR}`);
+        expect(control).toHaveAttribute('aria-invalid', 'true');
     });
 
     it('is invalid without an error of its control with invalid', () => {
         render(
             <FormFieldRoot invalid>
-                <ControlWithOwnError />
+                <Field.Control />
             </FormFieldRoot>,
         );
 

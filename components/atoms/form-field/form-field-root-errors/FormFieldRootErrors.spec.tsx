@@ -11,15 +11,15 @@ const FORM_ERROR = 'This date is already booked.';
 
 type DateFieldProps = {
     error?: string | string[];
-    controlError?: string;
+    controlErrors?: string[];
 };
 
 function DateField(props: Readonly<DateFieldProps>) {
-    const { error, controlError } = props;
+    const { error, controlErrors } = props;
 
     return (
         <Form errors={{ date: FORM_ERROR }}>
-            <ControlErrorContext value={{ controlError }}>
+            <ControlErrorContext value={{ controlErrors }}>
                 <Field.Root>
                     <Field.Control name="date" />
                     <FormFieldRootErrors error={error} />
@@ -31,7 +31,7 @@ function DateField(props: Readonly<DateFieldProps>) {
 
 describe('FormFieldRootErrors', () => {
     it("shows the control's own error between the field's error and Form's", () => {
-        render(<DateField error={FIELD_ERROR} controlError={CONTROL_ERROR} />);
+        render(<DateField error={FIELD_ERROR} controlErrors={[CONTROL_ERROR]} />);
 
         const control = screen.getByRole('textbox');
 

@@ -844,6 +844,44 @@ describe('FormField', () => {
             expect(trigger).toHaveAccessibleDescription(UNAVAILABLE_DATE);
         });
 
+        it('keeps the error with a second DatePicker without one beside the control', () => {
+            render(
+                <FormField
+                    label={LABEL}
+                    control={unavailableDatePicker}
+                    wrapControl={control => (
+                        <>
+                            {control}
+                            <DatePicker aria-label="End date" />
+                        </>
+                    )}
+                />,
+            );
+
+            const errorMessage = screen.getByText(UNAVAILABLE_DATE);
+
+            expect(errorMessage).toBeInTheDocument();
+        });
+
+        it('shows the error of a second DatePicker beside the control', () => {
+            render(
+                <FormField
+                    label={LABEL}
+                    control={<DatePicker />}
+                    wrapControl={control => (
+                        <>
+                            {control}
+                            {unavailableDatePicker}
+                        </>
+                    )}
+                />,
+            );
+
+            const errorMessage = screen.getByText(UNAVAILABLE_DATE);
+
+            expect(errorMessage).toBeInTheDocument();
+        });
+
         it('marks the control invalid', () => {
             render(<FormField label={LABEL} control={unavailableDatePicker} />);
 
