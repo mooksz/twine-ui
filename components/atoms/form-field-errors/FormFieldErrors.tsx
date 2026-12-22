@@ -1,3 +1,5 @@
+'use client';
+
 import { Field } from '@base-ui/react/field';
 import { useFieldRootContext } from '@base-ui/react/internals/field-root-context';
 import { useFormContext } from '@base-ui/react/internals/form-context';

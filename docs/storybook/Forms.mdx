@@ -14,7 +14,7 @@ How the form Atoms work together: what wraps what, where an error message comes 
 - **[Form](?path=/docs/atoms-form--docs)** is the `<form>`. It checks every field on submit and hands errors to its fields by name.
 - **[FormField](?path=/docs/atoms-formfield--docs)** is one question: a label, its control, an optional description and the field's errors, linked together so a screen reader reads them with the control. Lay a form's fields out with `FormFieldRow` and a `FormFieldColumn` per field.
 - **A bare control**, like an `Input` without a FormField, has no label, description or errors of its own. Give it a name with `aria-label`, or put it in a FormField.
-- **Checkbox, CheckboxGroup and RadioGroup carry their own label and errors, so they don't go in a FormField.**
+- **Checkbox, CheckboxGroup and RadioGroup carry their own label and errors, so they can't be a FormField's `control`.** They can sit beside it, through `wrapControl`.
 
 Form's `errors` reaches a control only through the field it's in (a FormField, or Base UI's `Field.Root`), matched by the control's `name`. A bare control in a Form never shows Form's errors. Checkbox, CheckboxGroup and RadioGroup are the exception: they show both an `error` passed to them and Form's errors.
 
@@ -24,7 +24,7 @@ A field shows a message from three sources, all set by the app or by the control
 
 1. **Form's `errors[name]`**: `<Form errors={{ email: '…' }}>` reaches the field whose control has `name="email"`. It's cleared as soon as the visitor edits that field, so it suits errors from the server.
 2. **FormField's `error`**: a message, or a list of them, passed straight to the field. It needs no Form and no `name`, and it stays until the app clears it, so it suits validation the app runs itself.
-3. **The control's own error**: a check only the control can make, in the control's own words. A DatePicker reports a chosen day that's one of its `disabledDays`. It stays until the control clears it, and in a FormField it blocks the submit. Outside a FormField a control shows no error of its own: `onErrorChange` gives it to you, to show where you want, with `aria-describedby` on the control. A component that wraps a DatePicker passes `onErrorChange` on to it, so a FormField around it still gets the error.
+3. **The control's own error**: a check only the control can make, in the control's own words, like a DatePicker whose chosen day is one of its `disabledDays`. In a FormField the message shows by itself and blocks the submit, until another day is chosen or the date is cleared. Outside a FormField the message doesn't show. The DatePicker does pass it to its `onErrorChange` prop, so you can show it yourself and link it to the control with `aria-describedby`.
 
 Checkbox, CheckboxGroup and RadioGroup are a field of their own: they take `error` and read Form's errors themselves, the same way a FormField does.
 

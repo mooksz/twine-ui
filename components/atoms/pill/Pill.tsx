@@ -1,3 +1,5 @@
+'use client';
+
 import { Toggle as BaseToggle } from '@base-ui/react/toggle';
 import css from './Pill.module.scss';
 import type { ReactNode } from 'react';

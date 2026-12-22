@@ -1,6 +1,6 @@
 # Twine UI
 
-A project-agnostic component library for Next.js sites, built on Base UI. Projects copy its code in and own it from then on.
+A project-agnostic component library for Next.js sites, built mainly on Base UI, with React DayPicker or native HTML where Base UI has no primitive. Projects copy its code in and own it from then on.
 
 ## Design System
 

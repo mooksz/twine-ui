@@ -3,7 +3,6 @@ import { ArrowRight } from 'lucide-react';
 import type { Route } from 'next';
 import type { ComponentProps, ReactNode } from 'react';
 import { Badge } from '@/components/atoms/badge/Badge';
-import { Eyebrow } from '@/components/atoms/eyebrow/Eyebrow';
 import { Heading, type HeadingProps } from '@/components/atoms/heading/Heading';
 import { Link } from '@/components/atoms/link/Link';
 import { Text } from '@/components/atoms/text/Text';
@@ -32,7 +31,6 @@ type SectionHeaderProps = Omit<ComponentProps<'div'>, 'title' | 'children'> & {
     title: ReactNode;
     headingLevel: HeadingProps['level'];
     headingId?: string;
-    eyebrow?: ReactNode;
     badge?: ReactNode;
     intro?: ReactNode;
 } & SectionHeaderActionProps;
@@ -42,7 +40,6 @@ export function SectionHeader(props: Readonly<SectionHeaderProps>) {
         title,
         headingLevel,
         headingId,
-        eyebrow,
         badge,
         intro,
         href,
@@ -58,12 +55,9 @@ export function SectionHeader(props: Readonly<SectionHeaderProps>) {
         <div className={clsx(css['section-header'], className)} {...rest}>
             <div>
                 {badge && <Badge className={css.badge}>{badge}</Badge>}
-                <hgroup>
-                    {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-                    <Heading level={headingLevel} id={headingId} noMarginBottom={!intro}>
-                        {title}
-                    </Heading>
-                </hgroup>
+                <Heading level={headingLevel} id={headingId} noMarginBottom={!intro}>
+                    {title}
+                </Heading>
                 {intro && (
                     <Text size={headingLevel === 1 ? 'lg' : 'md'} muted className={css.intro}>
                         {intro}

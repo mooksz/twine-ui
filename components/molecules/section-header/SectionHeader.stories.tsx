@@ -9,7 +9,6 @@ const meta = {
     args: {
         title: 'Choose your plan',
         headingLevel: 2,
-        eyebrow: 'Plans',
         intro: 'Three plans, each with its own strengths. Compare them and pick the one that fits.',
     },
     argTypes: {
@@ -29,10 +28,10 @@ export const Section: Story = {
     render: args => (
         <>
             <StoryExplanation>
-                The header above a section: an eyebrow, a level 2 heading and an intro in body text. The intro stops at
-                a readable width. Test it with the viewport menu in the toolbar (the one that lists Phone, Phablet,
-                Tablet, Laptop and Desktop): Phone and Phablet wrap the intro across the full width, Tablet, Laptop and
-                Desktop stop it at 40rem, with room to its right.
+                The header above a section: a level 2 heading and an intro in body text. The intro stops at a readable
+                width. Test it with the viewport menu in the toolbar (the one that lists Phone, Phablet, Tablet, Laptop
+                and Desktop): Phone and Phablet wrap the intro across the full width, Tablet, Laptop and Desktop stop it
+                at 40rem, with room to its right.
             </StoryExplanation>
             <SectionHeader {...args} />
         </>
@@ -46,8 +45,8 @@ export const PageIntro: Story = {
     render: args => (
         <>
             <StoryExplanation>
-                The intro at the top of a page: a level 1 heading, without an eyebrow, and an intro in large text. It
-                looks the same at every size in the viewport menu (Phone … Desktop), apart from the intro wrapping.
+                The intro at the top of a page: a level 1 heading and an intro in large text. It looks the same at every
+                size in the viewport menu (Phone … Desktop), apart from the intro wrapping.
             </StoryExplanation>
             <SectionHeader {...args} />
         </>
@@ -55,7 +54,6 @@ export const PageIntro: Story = {
     args: {
         title: 'Our plans',
         headingLevel: 1,
-        eyebrow: undefined,
         intro: 'Every plan includes support and free updates. Compare them below and pick the one that fits.',
     },
 };
@@ -73,7 +71,6 @@ export const WithBadge: Story = {
     args: {
         title: 'Design your card',
         headingLevel: 1,
-        eyebrow: undefined,
         badge: 'Step 2 of 5',
         intro: 'Part of the ordering process: pick a design and make it your own.',
     },

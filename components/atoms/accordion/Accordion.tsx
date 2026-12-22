@@ -1,3 +1,5 @@
+'use client';
+
 import { Accordion as BaseAccordion } from '@base-ui/react/accordion';
 import css from './Accordion.module.scss';
 import type { ReactNode } from 'react';
