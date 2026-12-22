@@ -339,7 +339,7 @@ styles/
 
 ## 🎨 CSS Class Naming & Utility Function
 
-- **CSS Modules** are mandatory, written in **Sass** (`.module.scss`). The only plain class names are the global utilities in `styles/utilities.css` (see Styling Foundation).
+- **CSS Modules** are mandatory, written in **Sass** (`.module.scss`). The only plain class names are the global utilities in `styles/utilities.css` (see Styling Foundation) and a `useId` class for the `Style` Atom (see CSS Cascade Layers).
 - Class names use **kebab-case**. Enforced by stylelint (`selector-class-pattern`).
 - Access styles via bracket notation when using dashes in the className: `css['email-button']`.
 - Use `clsx`-util function. ESLint (`no-restricted-syntax`) rejects a template literal or `+` in `className` or in a variable named `…className`.
@@ -428,7 +428,7 @@ Every stylesheet sits in one cascade layer, declared once in `styles/layers.css`
 @layer reset, tokens, atoms, molecules, organisms, templates, pages, utilities;
 ```
 
-A later layer wins over an earlier one whatever the specificity, so a `className` a tier passes to the tier below always wins, hover and other states included. Specificity only decides within one layer.
+A later layer wins over an earlier one whatever the specificity, so a `className` a tier passes to the tier below always wins over that tier's stylesheet, hover and other states included. Specificity only decides within one layer.
 
 | Layer       | Stylesheets                                                                |
 | ----------- | -------------------------------------------------------------------------- |
@@ -457,7 +457,9 @@ A stylesheet wraps all its CSS in its layer; `@use` stays above it. A partial wi
 }
 ```
 
-Unlayered CSS beats every layer. That's left for Storybook's own styles in `.storybook/`, which sit on top of the stories. Anything else unlayered is a mistake.
+**Inline styles overrule every `className`**, in every component: a value given to one element directly, through its `style` or a prop like `width`, is the most specific choice there is. So never use `!important` in a stylesheet to beat one. Styles only known at runtime that a component writes as CSS rules with the `Style` Atom count as inline styles, so they stay outside the layers.
+
+Unlayered CSS beats every layer. That's left for those runtime styles and for Storybook's own styles in `.storybook/`, which sit on top of the stories. Anything else unlayered is a mistake.
 
 Enforced via **stylelint** for the five component tiers (`project/tier-layer`, set per directory next to the nesting budget in `stylelint.config.mjs`). The global stylesheets in `styles/` are plain CSS that stylelint doesn't check, so their layers are kept by hand.
 
