@@ -19,7 +19,7 @@ return (
 );
 ```
 
-- **`selector`** is any CSS selector, written in full: `.card` or `.card .title`. Use a class from `useId`, so the rule only reaches this one element, in a Client Component: in a Server Component the ids start over on every request, so two elements on a page could get the same one.
+- **`selector`** is any CSS selector, written in full: `.card` or `.card .title`. To style only one element, give it a unique class. `useId` makes one, but only use it in a Client Component. In a Server Component its ids start over on every request, so two elements on a page could get the same class.
 - **`style`** is the same object React's `style` prop takes: a number is in pixels, and a property without a value is left out. Without any values, Style renders nothing.
 
 The rules are in no cascade layer, so they win over every component's stylesheet, as a `style` prop does. For styles that are known beforehand, use the component's CSS module.
