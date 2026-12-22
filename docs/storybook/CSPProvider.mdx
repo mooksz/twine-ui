@@ -1,0 +1,29 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Providers/CSPProvider" />
+
+# CSPProvider
+
+Lets the components work on a page with a strict Content Security Policy (CSP): one that only allows a `<style>` tag with the page's nonce. You pass the nonce once, and every `<style>` tag our components and Base UI's render gets it.
+
+It's optional. Without it the `<style>` tags have no nonce, which is fine on a page whose CSP allows `'unsafe-inline'` for styles, or that has no CSP.
+
+## Where it goes
+
+Around the whole page, in the root layout. The nonce has to be new for every request, so create it where you set the CSP header and read it in the layout. [Next.js's CSP guide](https://nextjs.org/docs/app/guides/content-security-policy) shows how to do both.
+
+```tsx
+const nonce = (await headers()).get('x-nonce') ?? undefined;
+
+return (
+    <html lang="en">
+        <body>
+            <CSPProvider nonce={nonce}>{children}</CSPProvider>
+        </body>
+    </html>
+);
+```
+
+## Use Style, not a style attribute
+
+A nonce only works on a `<style>` tag. A strict CSP blocks every `style` attribute in server-rendered HTML, and no nonce can allow it. So write styles that are only known at runtime with [Style](?path=/docs/atoms-style--docs): it takes the nonce from this provider.

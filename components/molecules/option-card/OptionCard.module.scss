@@ -46,7 +46,12 @@
         height: 6rem;
     }
 
+    // next/image's fill sets this position in a style attribute, which a strict CSP blocks.
     .image {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
         object-fit: cover;
     }
 

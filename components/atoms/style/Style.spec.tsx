@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import { CSPProvider } from '@/providers/csp-provider/CSPProvider';
 import { Style } from './Style';
 
 describe('Style', () => {
@@ -64,6 +65,31 @@ describe('Style', () => {
         );
 
         expect(html).toBe('<style>.first { width: 50%; } .second { width: 25%; }</style>');
+    });
+
+    it('gives its style tag the nonce from the CSPProvider', () => {
+        const { container } = render(
+            <CSPProvider nonce="abc123">
+                <Style styles={[{ selector: '.box', style: { width: '50%' } }]} />
+            </CSPProvider>,
+        );
+
+        const styleTag = container.querySelector('style');
+
+        expect(styleTag).toHaveAttribute('nonce', 'abc123');
+    });
+
+    it('leaves out a rule without a selector', () => {
+        const html = renderToString(
+            <Style
+                styles={[
+                    { selector: undefined, style: { width: '50%' } },
+                    { selector: '.box', style: { width: '25%' } },
+                ]}
+            />,
+        );
+
+        expect(html).toBe('<style>.box { width: 25%; }</style>');
     });
 
     it('renders nothing without any values', () => {

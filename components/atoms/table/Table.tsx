@@ -2,7 +2,9 @@ import { clsx } from 'clsx';
 import type { ComponentProps, ReactNode } from 'react';
 import { dictionary } from '@/dictionary/dictionary';
 import { isProd } from '@/utils/is-prod';
+import { toAttributeSelector } from '@/utils/to-attribute-selector';
 import { ErrorMessage } from '../error-message/ErrorMessage';
+import { Style } from '../style/Style';
 import { BodyRow } from './body-row/BodyRow';
 import { ColGroup } from './col-group/ColGroup';
 import { HeadRow } from './head-row/HeadRow';
@@ -116,6 +118,19 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
             className={clsx(css.wrapper, wrapperClassName)}
             {...wrapperElementAttributes}
         >
+            <Style
+                styles={columns.flatMap(({ width, minWidth }) => [
+                    {
+                        selector: toAttributeSelector({ attribute: 'data-column-width', value: width }),
+                        style: { width },
+                    },
+                    {
+                        selector: toAttributeSelector({ attribute: 'data-column-min-width', value: minWidth }),
+                        style: { minWidth },
+                    },
+                ])}
+            />
+
             {stacked && (
                 <StackedControls
                     stacked={stacked}

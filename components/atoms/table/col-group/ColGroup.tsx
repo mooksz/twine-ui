@@ -16,7 +16,7 @@ export function ColGroup<R extends Row>(props: Readonly<ColGroupProps<R>>) {
             {isSelectable && <col className={css['checkbox-column']} />}
 
             {columns.map(column => (
-                <col key={column.alternativeKey ?? column.label} style={{ width: column.width }} />
+                <col key={column.alternativeKey ?? column.label} data-column-width={column.width} />
             ))}
 
             {isCollapsible && <col className={css['collapsible-button-column']} />}

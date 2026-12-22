@@ -45,6 +45,72 @@ describe('Table', () => {
         expect(johnRow).toBeInTheDocument();
     });
 
+    it('gives each column its width and minimum width, without a style attribute', () => {
+        const { container } = render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                columns={[
+                    { label: 'Name', width: '30%', minWidth: '200px', cellRenderer: ({ row }) => row.name },
+                    { label: 'Age', width: 'calc(70% - 16px)', cellRenderer: ({ row }) => row.age },
+                ]}
+            />,
+        );
+
+        const [nameColumn, ageColumn] = container.querySelectorAll('col');
+        const nameHeader = screen.getByRole('columnheader', { name: 'Name' });
+        const elementsWithStyle = container.querySelectorAll('[style]');
+
+        expect(nameColumn).toHaveStyle({ width: '30%' });
+        expect(ageColumn).toHaveStyle({ width: 'calc(70% - 16px)' });
+        expect(nameHeader).toHaveStyle({ minWidth: '200px' });
+        expect(elementsWithStyle).toHaveLength(0);
+    });
+
+    it('takes a width written over more than one line', () => {
+        const { container } = render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                columns={[
+                    { label: 'Name', width: 'calc(\n30% - 16px\n)', cellRenderer: ({ row }) => row.name },
+                    { label: 'Age', width: '60%', cellRenderer: ({ row }) => row.age },
+                ]}
+            />,
+        );
+
+        const [nameColumn, ageColumn] = container.querySelectorAll('col');
+
+        expect(nameColumn).toHaveStyle({ width: 'calc(30% - 16px)' });
+        expect(ageColumn).toHaveStyle({ width: '60%' });
+    });
+
+    it('keeps its own column widths next to another table', () => {
+        const { container } = render(
+            <>
+                <Table
+                    caption="People"
+                    rowKey="id"
+                    rows={PEOPLE}
+                    columns={[{ label: 'Name', width: '30%', cellRenderer: ({ row }) => row.name }]}
+                />
+                <Table
+                    caption="Members"
+                    rowKey="id"
+                    rows={PEOPLE}
+                    columns={[{ label: 'Name', width: '60%', cellRenderer: ({ row }) => row.name }]}
+                />
+            </>,
+        );
+
+        const [peopleColumn, membersColumn] = container.querySelectorAll('col');
+
+        expect(peopleColumn).toHaveStyle({ width: '30%' });
+        expect(membersColumn).toHaveStyle({ width: '60%' });
+    });
+
     it('names the table by its caption, hidden visually by default', () => {
         render(
             <Table
