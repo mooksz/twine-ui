@@ -14,8 +14,8 @@ import { Checkbox } from '../checkbox/Checkbox';
 import { DatePicker } from '../date-picker/DatePicker';
 import { TimeInput } from '../time-input/TimeInput';
 import { clsx } from 'clsx';
-import { FormFieldErrors } from '../form-field-errors/FormFieldErrors';
 import { FormFieldRoot } from './form-field-root/FormFieldRoot';
+import { FormFieldRootErrors } from './form-field-root-errors/FormFieldRootErrors';
 import { isObject } from '@/utils/is-object';
 
 type FormFieldBaseUIProps = Pick<
@@ -152,7 +152,7 @@ export function FormField(props: Readonly<FormFieldProps>) {
                         )}
                 </div>
 
-                <FormFieldErrors error={error} showControlError />
+                <FormFieldRootErrors error={error} />
             </div>
         </FormFieldRoot>
     );

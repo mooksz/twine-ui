@@ -3,7 +3,6 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { Form } from '../form/Form';
-import { ControlErrorContext } from '../form-field/form-field-root/control-error-context';
 import { FormFieldErrors } from './FormFieldErrors';
 import css from './FormFieldErrors.module.scss';
 
@@ -11,25 +10,23 @@ const LABEL = 'Email address';
 const FORM_ERROR = 'This email address is already in use.';
 const FIELD_ERROR = 'Use your work email address.';
 const REQUIRED_ERROR = 'Enter an email address.';
-const CONTROL_ERROR = 'Use a shorter email address.';
 const NAME_ERROR = 'Enter your name.';
 
 type EmailFieldProps = {
     errors: Record<string, string | string[]>;
     name?: string;
     error?: string | string[];
-    showControlError?: boolean;
 };
 
 function EmailField(props: Readonly<EmailFieldProps>) {
-    const { errors, name = 'email', error, showControlError } = props;
+    const { errors, name = 'email', error } = props;
 
     return (
         <Form errors={errors}>
             <Field.Root invalid={!!error?.length}>
                 <Field.Label>{LABEL}</Field.Label>
                 <Field.Control name={name} defaultValue="jane@example.com" />
-                <FormFieldErrors error={error} showControlError={showControlError} />
+                <FormFieldErrors error={error} />
             </Field.Root>
         </Form>
     );
@@ -166,30 +163,6 @@ describe('FormFieldErrors', () => {
         expect(labelledControl).toHaveAccessibleDescription(FIELD_ERROR);
         expect(fieldErrorMessageAfterEdit).toBeInTheDocument();
         expect(formErrorMessageAfterEdit).not.toBeInTheDocument();
-    });
-
-    it("shows the control's own error between the field error and Form's with showControlError", () => {
-        render(
-            <ControlErrorContext value={{ controlError: CONTROL_ERROR }}>
-                <EmailField errors={{ email: FORM_ERROR }} error={FIELD_ERROR} showControlError />
-            </ControlErrorContext>,
-        );
-
-        const labelledControl = screen.getByLabelText(LABEL);
-
-        expect(labelledControl).toHaveAccessibleDescription(`${FIELD_ERROR} ${CONTROL_ERROR} ${FORM_ERROR}`);
-    });
-
-    it("leaves out a surrounding FormField's control error by default", () => {
-        render(
-            <ControlErrorContext value={{ controlError: CONTROL_ERROR }}>
-                <EmailField errors={{}} error={FIELD_ERROR} />
-            </ControlErrorContext>,
-        );
-
-        const labelledControl = screen.getByLabelText(LABEL);
-
-        expect(labelledControl).toHaveAccessibleDescription(FIELD_ERROR);
     });
 
     it('adds its className to the element around the messages', () => {
