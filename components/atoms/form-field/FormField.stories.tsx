@@ -7,11 +7,8 @@ import { LabeledExample } from '@/.storybook/components/labeled-example/LabeledE
 import { StoryExplanation } from '@/.storybook/components/story-explanation/StoryExplanation';
 import { SELECT_TOPIC_OPTIONS } from '@/.storybook/consts/select-topic-options';
 import { withFormControlWrapper } from '@/.storybook/decorators/with-form-control-wrapper';
-import { Button } from '../button/Button';
 import { DatePicker } from '../date-picker/DatePicker';
 import { EmailInput } from '../email-input/EmailInput';
-import { FormFieldColumn } from '../form-grid/form-field-column/FormFieldColumn';
-import { FormFieldRow } from '../form-grid/form-field-row/FormFieldRow';
 import { Input } from '../input/Input';
 import { NumberInput } from '../number-input/NumberInput';
 import { PhoneInput } from '../phone-input/PhoneInput';
@@ -374,31 +371,5 @@ export const HiddenLabel: Story = {
         hideOptionalMarker: true,
         description: undefined,
         control: <Input type="search" placeholder="Search the site" />,
-    },
-};
-
-export const InNativeForm: Story = {
-    render: args => (
-        <>
-            <StoryExplanation>
-                This field is in a native form element, not in our Form component. Press Send with the field empty: the
-                browser blocks the submit and shows its own message in a popup. To handle the errors yourself, add
-                noValidate to the form element, check the values when it&apos;s submitted and pass your messages to
-                error. Our Form component has noValidate on by default.
-            </StoryExplanation>
-            <form onSubmit={event => event.preventDefault()}>
-                <FormFieldRow>
-                    <FormFieldColumn>
-                        <FormField {...args} />
-                    </FormFieldColumn>
-                </FormFieldRow>
-                <Button type="submit">Send</Button>
-            </form>
-        </>
-    ),
-    args: {
-        label: 'Name',
-        description: undefined,
-        control: <Input name="name" required autoComplete="name" placeholder="First and last name" />,
     },
 };
