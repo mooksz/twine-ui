@@ -1,6 +1,7 @@
+import type { useRender } from '@base-ui/react/use-render';
 import type { Route } from 'next';
 import Image, { type ImageProps } from 'next/image';
-import type { ReactNode } from 'react';
+import type { ReactNode, Ref } from 'react';
 import { clsx } from 'clsx';
 import { Badge } from '@/components/atoms/badge/Badge';
 import { Heading, type HeadingProps } from '@/components/atoms/heading/Heading';
@@ -8,7 +9,6 @@ import { Link } from '@/components/atoms/link/Link';
 import { Surface } from '@/components/atoms/surface/Surface';
 import { Text } from '@/components/atoms/text/Text';
 import type { ButtonVariant } from '@/types/button';
-import type { UseRenderProps } from '@/types/use-render-props';
 import css from './Card.module.scss';
 
 const ONE_TO_FOUR_ACROSS_SIZES = '(min-width: 1200px) 25vw, (min-width: 992px) 33vw, (min-width: 768px) 50vw, 100vw';
@@ -33,7 +33,7 @@ type NoActionCardProps = {
 
 type CardActionProps = ActionCardProps | NoActionCardProps;
 
-export type CardProps = Omit<UseRenderProps<'article'>, 'title'> & {
+export type CardProps = Omit<useRender.ComponentProps<'article'>, 'title'> & {
     title: string;
     headingLevel: HeadingProps['level'];
     image?: CardImageProps;
@@ -55,13 +55,21 @@ export function Card(props: Readonly<CardProps>) {
         actionVariant = 'primary',
         actionIcon,
         render = <article />,
+        ref,
         className,
         ...rest
     } = props;
     const { src, alt = '', shape = 'square', className: imageClassName, ...imageRest } = image ?? {};
 
     return (
-        <Surface render={render} padding="none" className={clsx(css.card, className)} {...rest}>
+        <Surface
+            render={render}
+            // Surface's own tag is a div, so its type doesn't take the article's ref.
+            ref={ref as Ref<HTMLDivElement>}
+            padding="none"
+            className={clsx(css.card, className)}
+            {...rest}
+        >
             {src && (
                 <div className={clsx(css['image-frame'], css[`image-frame-${shape}`])}>
                     <Image

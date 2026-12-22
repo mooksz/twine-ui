@@ -1,9 +1,8 @@
 import { useRender } from '@base-ui/react/use-render';
 import { clsx } from 'clsx';
-import type { UseRenderProps } from '@/types/use-render-props';
 import css from './Text.module.scss';
 
-export type TextProps = UseRenderProps<'p'> & {
+export type TextProps = useRender.ComponentProps<'p'> & {
     size?: 'lg' | 'md' | 'sm';
     muted?: boolean;
     noMarginBottom?: boolean;

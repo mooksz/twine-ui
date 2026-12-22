@@ -131,7 +131,7 @@ describe('Text', () => {
     });
 
     it("keeps its ref and the render element's", () => {
-        const ownRef = createRef<HTMLElement>();
+        const ownRef = createRef<HTMLParagraphElement>();
         const renderedRef = createRef<HTMLElement>();
 
         render(
