@@ -49,7 +49,7 @@ Native checks are the ones the browser can do itself: `required`, `type="email"`
 
 What happens when a check fails on submit depends on the form and `noValidate`:
 
-- **In our `Form`, `noValidate` is on by default. It only turns off the browser's messages, not the validation.** An empty `required` field still blocks the submit, turns invalid and gets the focus, but no message shows. So give the message yourself. We do this because the browser's popup doesn't always explain the problem the way we want, and it can't have our styling. `noValidate={false}` brings the popup back.
+- **In our `Form`, `noValidate` is on by default. It only turns off the browser's messages, not the validation.** An empty `required` field still blocks the submit, turns invalid and gets the focus, but no message shows. So give the message yourself. We do this because the browser's popup doesn't always explain the problem the way we want, and it can't have our styling. `noValidate={false}` brings the popup back. The check itself can't be turned off: if the form should always submit, use a native `<form>` with `noValidate`.
 - **On a native `<form>`, `noValidate` is off by default.** The browser blocks the submit and shows its popup. With `noValidate`, the check on submit is off too and the form is always submitted, so check the values in the submit handler, show your own messages, and move the focus to the first invalid field.
 
 <Canvas of={FormStories.WithFailedNativeCheck} />
