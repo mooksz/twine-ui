@@ -1,3 +1,5 @@
+'use client';
+
 import { Toast } from '@base-ui/react/toast';
 import css from './ToastList.module.scss';
 import { clsx } from 'clsx';

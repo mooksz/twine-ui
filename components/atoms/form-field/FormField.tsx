@@ -1,4 +1,4 @@
-import { cloneElement, createElement, type ReactElement, type ReactNode, useState } from 'react';
+import { createElement, type ReactElement, type ReactNode } from 'react';
 import css from './FormField.module.scss';
 import { Label } from '../label/Label';
 import { FieldDescription } from '../field-description/FieldDescription';
@@ -12,10 +12,10 @@ import { PhoneInput } from '../phone-input/PhoneInput';
 import { SearchInput } from '../search-input/SearchInput';
 import { Checkbox } from '../checkbox/Checkbox';
 import { DatePicker } from '../date-picker/DatePicker';
-import type { OnErrorChange } from '../date-picker/types/date-picker-props';
 import { TimeInput } from '../time-input/TimeInput';
 import { clsx } from 'clsx';
 import { FormFieldErrors } from '../form-field-errors/FormFieldErrors';
+import { FormFieldRoot } from './form-field-root/FormFieldRoot';
 import { isObject } from '@/utils/is-object';
 
 type FormFieldBaseUIProps = Pick<
@@ -61,9 +61,6 @@ const BASE_UI_CONTROLS: ReactElement['type'][] = [
  */
 const FIELD_CONTROL_WRAPPED_CONTROLS: ReactElement['type'][] = ['input', 'textarea', 'select'];
 
-// The controls that find an error of their own and report it through onErrorChange.
-const CONTROLS_WITH_OWN_ERROR: ReactElement['type'][] = [DatePicker];
-
 function isAllowedControl(control: ReactElement) {
     if (control.type === Checkbox)
         throw new Error('A Checkbox renders its own field and label, so render it without FormField.');
@@ -92,12 +89,6 @@ function isReadOnly(control: ReactElement) {
     return isObject(control.props) && control.props.readOnly === true;
 }
 
-function getOnErrorChange(control: ReactElement) {
-    if (!isObject(control.props) || typeof control.props.onErrorChange !== 'function') return undefined;
-
-    return control.props.onErrorChange as OnErrorChange;
-}
-
 export function FormField(props: Readonly<FormFieldProps>) {
     const {
         className,
@@ -114,27 +105,13 @@ export function FormField(props: Readonly<FormFieldProps>) {
         ...rest
     } = props;
 
-    const [controlError, setControlError] = useState<string>();
-
     isAllowedControl(control);
 
     const renderWithoutFieldControl = isBaseUIControl(control);
-    const errors = [error ?? [], controlError ?? []].flat();
-
-    function onErrorChangeControl(nextError: string | undefined) {
-        setControlError(nextError);
-        getOnErrorChange(control)?.(nextError);
-    }
-
-    const controlWithOnErrorChange = CONTROLS_WITH_OWN_ERROR.includes(control.type)
-        ? cloneElement(control as ReactElement<{ onErrorChange?: OnErrorChange }>, {
-              onErrorChange: onErrorChangeControl,
-          })
-        : control;
 
     return (
-        <Field.Root
-            invalid={invalid || !!errors.length}
+        <FormFieldRoot
+            invalid={invalid || !!error?.length}
             disabled={disabled || isDisabled(control)}
             className={clsx(css['form-field'], className)}
             {...rest}
@@ -164,7 +141,7 @@ export function FormField(props: Readonly<FormFieldProps>) {
 
             <div className={css['control-and-errors']}>
                 <div className={css.control}>
-                    {renderWithoutFieldControl && wrapControl(controlWithOnErrorChange)}
+                    {renderWithoutFieldControl && wrapControl(control)}
                     {!renderWithoutFieldControl &&
                         wrapControl(
                             <Field.Control
@@ -174,8 +151,8 @@ export function FormField(props: Readonly<FormFieldProps>) {
                         )}
                 </div>
 
-                <FormFieldErrors error={errors} />
+                <FormFieldErrors error={error} />
             </div>
-        </Field.Root>
+        </FormFieldRoot>
     );
 }
