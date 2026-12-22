@@ -45,7 +45,7 @@ export function useDatePicker<Value>(options: UseDatePickerOptions<Value>) {
         readOnly,
         onErrorChange,
     } = options;
-    const id = useId();
+    const controlId = useId();
     const triggerRef = useRef<HTMLButtonElement>(null);
     const [openState, setOpenState] = useState(defaultOpen);
     const { disabled: fieldDisabled } = useFieldRootContext();
@@ -79,7 +79,7 @@ export function useDatePicker<Value>(options: UseDatePickerOptions<Value>) {
     );
     const error = hasSelectedUnavailableDate ? dictionary('datePicker.unavailableDate') : undefined;
     const reportError = useEffectEvent((reportedError: string | undefined) => {
-        setControlError?.({ id, error: reportedError });
+        setControlError?.({ id: controlId, error: reportedError });
         onErrorChange?.(reportedError);
     });
 

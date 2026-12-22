@@ -863,6 +863,25 @@ describe('FormField', () => {
             expect(errorMessage).toBeInTheDocument();
         });
 
+        it('shows the error of a second DatePicker beside the control', () => {
+            render(
+                <FormField
+                    label={LABEL}
+                    control={<DatePicker />}
+                    wrapControl={control => (
+                        <>
+                            {control}
+                            {unavailableDatePicker}
+                        </>
+                    )}
+                />,
+            );
+
+            const errorMessage = screen.getByText(UNAVAILABLE_DATE);
+
+            expect(errorMessage).toBeInTheDocument();
+        });
+
         it('marks the control invalid', () => {
             render(<FormField label={LABEL} control={unavailableDatePicker} />);
 
