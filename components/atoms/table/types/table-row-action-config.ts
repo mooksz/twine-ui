@@ -1,4 +1,3 @@
-import type { Route } from 'next';
 import type { ComponentProps } from 'react';
 import type { Button } from '../../button/Button';
 import type { Link } from '../../link/Link';
@@ -7,16 +6,13 @@ import type { TableCellAttributes } from './table-column';
 
 /** What the table sets itself on the link or button, like its name: that's the `label` and the row's name. */
 type TableRowActionOwnProps =
-    'aria-label' | 'aria-labelledby' | 'children' | 'className' | 'icon' | 'iconOnly' | 'iconPosition' | 'variant';
+    'aria-label' | 'aria-labelledby' | 'children' | 'icon' | 'iconOnly' | 'iconPosition' | 'variant';
 
-type TableRowActionLinkProps = Omit<ComponentProps<typeof Link>, TableRowActionOwnProps | 'href'> & {
-    href: Route;
-    className?: string;
-};
+type TableRowActionLinkProps = Omit<ComponentProps<typeof Link>, TableRowActionOwnProps>;
 
 type TableRowActionButtonProps = Omit<
     ComponentProps<typeof Button>,
-    TableRowActionOwnProps | 'nativeButton' | 'render'
+    TableRowActionOwnProps | 'className' | 'nativeButton' | 'render'
 > & { className?: string };
 
 type TableRowLink<R extends Row> = {
