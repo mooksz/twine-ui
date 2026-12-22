@@ -24,8 +24,8 @@ export function Skeleton(props: Readonly<SkeletonProps>) {
         <>
             <Style
                 styles={[
-                    { selector: id, style },
-                    { selector: id, style: { width, height } },
+                    { selector: `.${id}`, style },
+                    { selector: `.${id}`, style: { width, height } },
                 ]}
             />
             <span className={clsx(css.skeleton, css[shape], id, className)} aria-hidden="true" {...rest} />

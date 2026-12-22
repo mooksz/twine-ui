@@ -3,7 +3,7 @@ import { styleToString } from '@/utils/style-to-string';
 
 type StyleRule = {
     style: CSSProperties;
-    /** A class name, without the dot. */
+    /** Any CSS selector, written in full: `.card`, `.card .title`. */
     selector: string;
 };
 
@@ -15,7 +15,7 @@ export function Style(props: Readonly<StyleProps>) {
     const rules = styles
         .map(({ selector, style }) => ({ selector, declarations: styleToString(style) }))
         .filter(({ declarations }) => declarations)
-        .map(({ selector, declarations }) => `.${selector} { ${declarations} }`)
+        .map(({ selector, declarations }) => `${selector} { ${declarations} }`)
         .join(' ');
 
     if (!rules) return null;
