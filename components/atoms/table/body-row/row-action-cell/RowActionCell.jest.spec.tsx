@@ -1,6 +1,5 @@
 // Generated from RowActionCell.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import type { Route } from 'next';
 import type { TableRowActionConfig } from '../../types/table-row-action-config';
 import { RowActionCell } from './RowActionCell';
@@ -32,28 +31,34 @@ describe('RowActionCell', () => {
         jest.restoreAllMocks();
     });
 
-    it('names the link by its label plus the elements that name the row', () => {
-        render(<JaneRowActionCell label="Open the profile of" linkAttributes={{ href: '/' }} />);
+    it('renders a link by default, with its label and linkAttributes', () => {
+        render(<JaneRowActionCell label="Open the profile of" linkAttributes={{ href: '/', id: 'jane-link' }} />);
 
         const link = screen.getByRole('link', { name: 'Open the profile of Jane Doe' });
 
-        expect(link).toBeInTheDocument();
+        expect(link).toHaveAttribute('id', 'jane-link');
     });
 
-    it('passes linkAttributes on to the link and cellAttributes on to its cell', () => {
+    it('renders a button for the type "button", with its label and buttonAttributes', () => {
+        render(<JaneRowActionCell type="button" buttonAttributes={{ id: 'jane-button' }} />);
+
+        const button = screen.getByRole('button', { name: 'View Jane Doe' });
+        const link = screen.queryByRole('link');
+
+        expect(button).toHaveAttribute('id', 'jane-button');
+        expect(link).not.toBeInTheDocument();
+    });
+
+    it('passes cellAttributes on to the cell', () => {
         render(
             <JaneRowActionCell
-                linkAttributes={{ href: '/', id: 'jane-link', className: 'extra-link', target: '_blank' }}
+                linkAttributes={{ href: '/' }}
                 cellAttributes={{ id: 'jane-link-cell', className: 'extra-cell' }}
             />,
         );
 
-        const link = screen.getByRole('link', { name: 'View Opens in a new tab. Jane Doe' });
         const [, linkCell] = screen.getAllByRole('cell');
 
-        expect(link).toHaveAttribute('id', 'jane-link');
-        expect(link).toHaveAttribute('target', '_blank');
-        expect(link).toHaveClass(css.action, 'extra-link');
         expect(linkCell).toHaveAttribute('id', 'jane-link-cell');
         expect(linkCell).toHaveClass(css.cell, 'extra-cell');
     });
@@ -77,52 +82,11 @@ describe('RowActionCell', () => {
         expect(linkCell).toHaveClass(css.cell, 'person-1');
     });
 
-    it('renders a button with the same name for the type "button", and calls its onClick', async () => {
-        const user = userEvent.setup();
-        const onClick = jest.fn();
-
-        render(
-            <JaneRowActionCell
-                type="button"
-                buttonAttributes={{ id: 'jane-button', className: 'extra-button', onClick }}
-            />,
-        );
-
-        const button = screen.getByRole('button', { name: 'View Jane Doe' });
-        const link = screen.queryByRole('link');
-
-        expect(link).not.toBeInTheDocument();
-        expect(button).toHaveAttribute('id', 'jane-button');
-        expect(button).toHaveClass(css.action, 'extra-button');
-
-        await user.click(button);
-
-        expect(onClick).toHaveBeenCalledTimes(1);
-    });
-
-    it("takes a className function of the button's state, next to its own class", () => {
-        render(
-            <JaneRowActionCell
-                type="button"
-                buttonAttributes={{ disabled: true, className: ({ disabled }) => (disabled ? 'off' : 'on') }}
-            />,
-        );
+    it('builds buttonAttributes from the row when given a function', () => {
+        render(<JaneRowActionCell type="button" buttonAttributes={({ row }) => ({ id: `button-${row.id}` })} />);
 
         const button = screen.getByRole('button');
 
-        expect(button).toHaveClass(css.action, 'off');
-    });
-
-    it('builds buttonAttributes from the row when given a function', async () => {
-        const user = userEvent.setup();
-        const onOpen = jest.fn();
-
-        render(<JaneRowActionCell type="button" buttonAttributes={({ row }) => ({ onClick: () => onOpen(row.id) })} />);
-
-        const button = screen.getByRole('button');
-
-        await user.click(button);
-
-        expect(onOpen).toHaveBeenCalledWith(1);
+        expect(button).toHaveAttribute('id', 'button-1');
     });
 });

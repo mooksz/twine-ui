@@ -8,9 +8,9 @@ import type { TableCellAttributes } from './table-column';
 type TableRowActionOwnAttributes =
     'aria-label' | 'aria-labelledby' | 'children' | 'icon' | 'iconOnly' | 'iconPosition' | 'variant';
 
-type TableRowActionLinkAttributes = Omit<ComponentProps<typeof Link>, TableRowActionOwnAttributes>;
+export type TableRowActionLinkAttributes = Omit<ComponentProps<typeof Link>, TableRowActionOwnAttributes>;
 
-type TableRowActionButtonAttributes = Omit<
+export type TableRowActionButtonAttributes = Omit<
     ComponentProps<typeof Button>,
     TableRowActionOwnAttributes | 'nativeButton' | 'render'
 >;

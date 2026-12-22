@@ -1,0 +1,14 @@
+// The click area shared by RowActionButton and RowActionLink. Each one's own module `@use`s this partial.
+
+@layer atoms {
+    .action {
+        display: inline-flex;
+    }
+
+    // Stretches the click area over the whole row, which is positioned.
+    .action:not([data-disabled])::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+    }
+}

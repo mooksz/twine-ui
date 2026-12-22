@@ -7,17 +7,6 @@
         text-align: right;
     }
 
-    .action {
-        display: inline-flex;
-    }
-
-    // Stretches the click area over the whole row, which is positioned.
-    .action:not([data-disabled])::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-    }
-
     @include stacked-table.stacked {
         .cell {
             @include table-cell.stacked-body-cell;
