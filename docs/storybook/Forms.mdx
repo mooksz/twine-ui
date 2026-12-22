@@ -17,7 +17,7 @@ How the form Atoms work together: what wraps what, where an error message comes 
 
 The `errors` you pass to our `Form` component only show in a FormField whose control has the matching `name`. A bare control has no errors slot, so show the errors yourself.
 
-Checkbox, CheckboxGroup and RadioGroup don't need a FormField for this. They have their own label and their own place for messages, so they show the errors from our `Form` themselves, and also an `error` you pass to them directly.
+Checkbox, CheckboxGroup and RadioGroup are the exception: they're already a field of their own, with a label and errors built in. They show the errors from our `Form` without a FormField, and also an `error` you pass to them directly.
 
 ## Where an error comes from
 
