@@ -54,8 +54,8 @@ export type TableProps<R extends Row, K extends string = string> = {
     /** Adds a column at the end with a button per row, which opens a row with more content below it. */
     collapsibleRow?: TableCollapsibleRowConfig<R>;
     /**
-     * Adds a last column with a link per row, and makes the whole row click through to it.
-     * The link covers the row, so give a button or link of your own in a cell `position: relative`
+     * Adds a last column with a link per row, or a button with `type: 'button'`, and makes the whole
+     * row clickable with it. It covers the row, so give a button or link of your own in a cell `position: relative`
      * and `z-index: 1`, or it can't be clicked.
      */
     rowAction?: TableRowActionConfig<R>;

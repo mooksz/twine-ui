@@ -6,6 +6,7 @@ import { ForcedStateWrapper } from '@/.storybook/components/forced-state-wrapper
 import { StoryExplanation } from '@/.storybook/components/story-explanation/StoryExplanation';
 import type { SortDirection } from '@/types/sort-direction';
 import { Button } from '../button/Button';
+import { Dialog } from '../dialog/Dialog';
 import { Text } from '../text/Text';
 import { Table, type TableProps } from './Table';
 
@@ -181,6 +182,47 @@ function CollapsibleOrders(props: Readonly<CollapsibleOrdersProps>) {
                 { label: 'Total', cellRenderer: ({ row }) => row.total },
             ]}
         />
+    );
+}
+
+type OrdersWithDialogProps = {
+    stacked?: TableProps<Order>['stacked'];
+};
+
+function OrdersWithDialog(props: Readonly<OrdersWithDialogProps>) {
+    const { stacked } = props;
+    const [openOrder, setOpenOrder] = useState<Order>(ORDERS[0]);
+    const [isOpen, setIsOpen] = useState(false);
+
+    function openDialog(order: Order) {
+        setOpenOrder(order);
+        setIsOpen(true);
+    }
+
+    return (
+        <>
+            <Table
+                caption="Orders"
+                stacked={stacked}
+                rowKey="id"
+                rowName="Order"
+                rows={ORDERS}
+                rowAction={{
+                    type: 'button',
+                    props: ({ row }) => ({ 'aria-haspopup': 'dialog', onClick: () => openDialog(row) }),
+                }}
+                columns={[
+                    { label: 'Order', cellRenderer: ({ row }) => row.number },
+                    { label: 'Customer', cellRenderer: ({ row }) => row.customer },
+                    { label: 'Total', cellRenderer: ({ row }) => row.total },
+                ]}
+            />
+            <Dialog open={isOpen} onOpenChange={setIsOpen} title={`Order ${openOrder.number}`}>
+                <Text noMarginBottom>
+                    {openOrder.customer} placed this order on {openOrder.date}.
+                </Text>
+            </Dialog>
+        </>
     );
 }
 
@@ -598,6 +640,19 @@ export const ClickableRows: Story = {
     ),
 };
 
+export const ClickableRowsWithButton: Story = {
+    render: () => (
+        <>
+            <StoryExplanation>
+                With type: &quot;button&quot;, a row does something on the page instead of leading to another one. Click
+                anywhere on a row to open a dialog about it. A screen reader reads the button like the link: &quot;View
+                #1042&quot;.
+            </StoryExplanation>
+            <OrdersWithDialog />
+        </>
+    ),
+};
+
 export const ClickableRowsWithCheckboxAndCollapsible: Story = {
     render: () => (
         <>
@@ -755,6 +810,21 @@ export const StackedClickableRows: Story = {
                 stacked={{ stackBelow: 'tablet' }}
                 rowAction={{ props: ({ row }) => ({ href: `/orders/${row.id}` as Route }) }}
             />
+        </>
+    ),
+};
+
+export const StackedClickableRowsWithButton: Story = {
+    globals: {
+        viewport: { value: 'phablet', isRotated: false },
+    },
+    render: () => (
+        <>
+            <StoryExplanation>
+                Click anywhere on a stacked row to open a dialog about it. This story is set to the Phablet viewport
+                (576px). The docs page isn&apos;t, so open the story itself to see the stacked rows.
+            </StoryExplanation>
+            <OrdersWithDialog stacked={{ stackBelow: 'tablet' }} />
         </>
     ),
 };

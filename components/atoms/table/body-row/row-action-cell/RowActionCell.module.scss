@@ -7,12 +7,12 @@
         text-align: right;
     }
 
-    .link {
+    .action {
         display: inline-flex;
     }
 
     // Stretches the click area over the whole row, which is positioned.
-    .link:not([data-disabled])::after {
+    .action:not([data-disabled])::after {
         content: '';
         position: absolute;
         inset: 0;

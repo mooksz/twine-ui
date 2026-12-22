@@ -8,7 +8,7 @@
     }
 
     /*
-     * Holds the stretched link of the row. Safari doesn't always position it in a table row, but in the table:
+     * Holds the stretched link or button of the row. Safari doesn't always position it in a table row, but in the table:
      * the clip-path then cuts its click area off at the row's edges.
      */
     .clickable {

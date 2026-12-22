@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import type { Route } from 'next';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { TableRowActionConfig } from '../../types/table-row-action-config';
@@ -52,7 +53,7 @@ describe('RowActionCell', () => {
 
         expect(link).toHaveAttribute('id', 'jane-link');
         expect(link).toHaveAttribute('target', '_blank');
-        expect(link).toHaveClass(css.link, 'extra-link');
+        expect(link).toHaveClass(css.action, 'extra-link');
         expect(linkCell).toHaveAttribute('id', 'jane-link-cell');
         expect(linkCell).toHaveClass(css.cell, 'extra-cell');
     });
@@ -74,5 +75,36 @@ describe('RowActionCell', () => {
         expect(link).toHaveAttribute('href', '/people/1');
         expect(linkCell).toHaveAttribute('id', 'link-cell-3');
         expect(linkCell).toHaveClass(css.cell, 'person-1');
+    });
+
+    it('renders a button with the same name for the type "button", and calls its onClick', async () => {
+        const user = userEvent.setup();
+        const onClick = vi.fn();
+
+        render(<JaneRowActionCell type="button" props={{ id: 'jane-button', className: 'extra-button', onClick }} />);
+
+        const button = screen.getByRole('button', { name: 'View Jane Doe' });
+        const link = screen.queryByRole('link');
+
+        expect(link).not.toBeInTheDocument();
+        expect(button).toHaveAttribute('id', 'jane-button');
+        expect(button).toHaveClass(css.action, 'extra-button');
+
+        await user.click(button);
+
+        expect(onClick).toHaveBeenCalledTimes(1);
+    });
+
+    it("builds the button's props from the row when given a function", async () => {
+        const user = userEvent.setup();
+        const onOpen = vi.fn();
+
+        render(<JaneRowActionCell type="button" props={({ row }) => ({ onClick: () => onOpen(row.id) })} />);
+
+        const button = screen.getByRole('button');
+
+        await user.click(button);
+
+        expect(onOpen).toHaveBeenCalledWith(1);
     });
 });
