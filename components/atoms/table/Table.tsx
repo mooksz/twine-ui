@@ -3,6 +3,7 @@ import type { ComponentProps, ReactNode } from 'react';
 import { dictionary } from '@/dictionary/dictionary';
 import { isProd } from '@/utils/is-prod';
 import { ErrorMessage } from '../error-message/ErrorMessage';
+import { Style } from '../style/Style';
 import { BodyRow } from './body-row/BodyRow';
 import { ColGroup } from './col-group/ColGroup';
 import { HeadRow } from './head-row/HeadRow';
@@ -116,6 +117,14 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
             className={clsx(css.wrapper, wrapperClassName)}
             {...wrapperElementAttributes}
         >
+            {/* Matched by value, not by an id: useId can give two tables the same id in a Server Component. */}
+            <Style
+                styles={columns.flatMap(({ width, minWidth }) => [
+                    { selector: `[data-column-width="${width}"]`, style: { width } },
+                    { selector: `[data-column-min-width="${minWidth}"]`, style: { minWidth } },
+                ])}
+            />
+
             {stacked && (
                 <StackedControls
                     stacked={stacked}

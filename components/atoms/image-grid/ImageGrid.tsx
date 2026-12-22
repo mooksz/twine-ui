@@ -2,6 +2,7 @@ import { clsx } from 'clsx';
 import Image from 'next/image';
 import type { ImageProps } from 'next/image';
 import type { ComponentProps } from 'react';
+import { Style } from '../style/Style';
 import css from './ImageGrid.module.scss';
 import { type ColumnCount, getColumnSizes } from './utils/get-column-sizes';
 import { getImageData } from './utils/get-image-data';
@@ -39,9 +40,18 @@ export function ImageGrid(props: Readonly<ImageGridProps>) {
         ...rest
     } = props;
     const isMasonry = layout === 'masonry';
+    const masonryRowSpans = isMasonry ? images.map(image => getMasonryRowSpan(getImageData(image))) : [];
 
     return (
         <div className={clsx(isMasonry && css['masonry-container'], className)} {...rest}>
+            {/* Matched by value, not by an id: useId can give two grids the same id in a Server Component. */}
+            <Style
+                styles={masonryRowSpans.map(rowSpan => ({
+                    selector: `[data-masonry-row-span="${rowSpan}"]`,
+                    style: { gridRowEnd: `span ${rowSpan}` },
+                }))}
+            />
+
             <ul
                 className={clsx(
                     css[layout],
@@ -52,14 +62,14 @@ export function ImageGrid(props: Readonly<ImageGridProps>) {
                     css[`desktop-columns-${columnsDesktop}`],
                 )}
             >
-                {images.map(image => {
+                {images.map((image, index) => {
                     const imageData = getImageData(image);
 
                     return (
                         <li
                             key={imageData.src}
                             className={isMasonry ? css['masonry-item'] : undefined}
-                            style={isMasonry ? { gridRowEnd: `span ${getMasonryRowSpan(imageData)}` } : undefined}
+                            data-masonry-row-span={masonryRowSpans[index]}
                         >
                             <Image
                                 {...image}

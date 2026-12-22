@@ -15,6 +15,8 @@ export function ColorSwatches(props: Readonly<ColorSwatchesProps>) {
         <ul className={css['color-swatches']}>
             {tokens.map(token => (
                 <li key={token} className={css['color-swatch']}>
+                    {/* Story-only code can't import the Style Atom. */}
+                    {/* eslint-disable-next-line no-restricted-syntax */}
                     <span className={css.swatch} style={{ backgroundColor: `var(${token})` }} />
                     <code className={css.name}>{token}</code>
                     <span className={css.value}>{rootStyle.getPropertyValue(token).trim()}</span>

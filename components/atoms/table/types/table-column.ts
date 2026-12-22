@@ -12,7 +12,7 @@ export type TableColumn<R extends Row, K extends string = string> = {
     sortableKey?: K;
     width?: string;
     minWidth?: string;
-    headerCellAttributes?: ComponentProps<'th'>;
+    headerCellAttributes?: Omit<ComponentProps<'th'>, 'style'>;
     cellRenderer: (state: TableRowState<R>) => ReactNode;
     cellAttributes?: TableCellAttributes<R> | ((state: TableRowState<R>) => TableCellAttributes<R>);
     /** Identifies the column instead of its `label`. Needed when two columns have the same label. */

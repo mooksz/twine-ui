@@ -6,24 +6,6 @@ import css from './ColGroup.module.scss';
 type Person = { id: number; name: string; age: number };
 
 describe('ColGroup', () => {
-    it('gives each column its width', () => {
-        const { container } = render(
-            <table>
-                <ColGroup<Person>
-                    columns={[
-                        { label: 'Name', width: '30%', cellRenderer: ({ row }) => row.name },
-                        { label: 'Age', cellRenderer: ({ row }) => row.age },
-                    ]}
-                />
-            </table>,
-        );
-
-        const [nameColumn, ageColumn] = container.querySelectorAll('col');
-
-        expect(nameColumn).toHaveStyle({ width: '30%' });
-        expect(ageColumn).not.toHaveAttribute('style');
-    });
-
     it('starts with a column for the checkboxes when the rows are selectable', () => {
         const { container } = render(
             <table>
@@ -37,7 +19,7 @@ describe('ColGroup', () => {
         const [checkboxColumn, nameColumn] = container.querySelectorAll('col');
 
         expect(checkboxColumn).toHaveClass(css['checkbox-column']);
-        expect(nameColumn).toHaveStyle({ width: '30%' });
+        expect(nameColumn).toHaveAttribute('data-column-width', '30%');
     });
 
     it('ends with a column for the buttons when the rows can open', () => {
@@ -52,7 +34,7 @@ describe('ColGroup', () => {
 
         const [nameColumn, buttonColumn] = container.querySelectorAll('col');
 
-        expect(nameColumn).toHaveStyle({ width: '30%' });
+        expect(nameColumn).toHaveAttribute('data-column-width', '30%');
         expect(buttonColumn).toHaveClass(css['collapsible-button-column']);
     });
 });

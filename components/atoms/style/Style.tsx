@@ -1,4 +1,7 @@
-import type { CSSProperties } from 'react';
+'use client';
+
+import { use, type CSSProperties } from 'react';
+import { CSPContext } from '@/providers/csp-provider/csp-context';
 import { styleToString } from '@/utils/style-to-string';
 
 type StyleRule = {
@@ -11,6 +14,7 @@ type StyleProps = { styles: StyleRule[] };
 
 export function Style(props: Readonly<StyleProps>) {
     const { styles } = props;
+    const { nonce } = use(CSPContext);
 
     const rules = styles
         .map(({ selector, style }) => ({ selector, declarations: styleToString(style) }))
@@ -20,5 +24,5 @@ export function Style(props: Readonly<StyleProps>) {
 
     if (!rules) return null;
 
-    return <style>{rules}</style>;
+    return <style nonce={nonce}>{rules}</style>;
 }

@@ -77,7 +77,7 @@ Take the components you want from `components/atoms/` and `components/molecules/
 | `dictionary/` and `features/*/dictionary/` | The `dictionary()` function, `messages.ts` and every namespace the components read their copy from                                                  |
 | `hooks/`, `utils/`, `types/`               | Helpers and types the components import                                                                                                             |
 | `consts/`                                  | The site name, locale, contact details and social accounts                                                                                          |
-| `providers/`                               | The `LayoutProvider`, which the navigation, Main and the Footer read                                                                                |
+| `providers/`                               | The `LayoutProvider`, which the navigation, Main and the Footer read, and the `CSPProvider`, whose nonce `Style` reads                              |
 | `features/layout/`                         | The main navigation's dictionary namespace always (`messages.ts` imports it); the Header, Footer and MainNavigation if you want the site layout too |
 
 The components import each other and these files through the `@/` alias (`tsconfig.json`'s `paths`), and their stylesheets sit in the cascade layers declared in `styles/layers.css`, which the root layout imports first. Links read `NEXT_PUBLIC_SITE_URL` to tell internal links from external ones, so add it to your environment (see `.env.example`). The copy is English: translate the dictionary namespaces into your site's language, and set the locale in `consts/locales.ts`.
@@ -151,7 +151,7 @@ components/
   atoms/                Atoms, each in its own directory with its CSS module, specs and stories
   molecules/            Molecules, same setup
 features/layout/        The site layout: Header, Footer and MainNavigation, as placeholders to fill in
-providers/              LayoutProvider: state the layout shares, like whether the mobile navigation is open
+providers/              LayoutProvider: state the layout shares, like whether the mobile navigation is open; CSPProvider: the page's CSP nonce
 dictionary/             The dictionary() function and the shared copy, one namespace per file
 consts/                 Site name, locale, contact details, social accounts
 hooks/, utils/, types/  Shared helpers and types

@@ -65,7 +65,8 @@ describe('ImageGrid', () => {
 
         const items = screen.getAllByRole('listitem');
 
-        expect(items.map(item => item.style.gridRowEnd)).toEqual(['span 105', 'span 155', 'span 72']);
+        expect(items.map(item => getComputedStyle(item).gridRowEnd)).toEqual(['span 105', 'span 155', 'span 72']);
+        expect(items.filter(item => item.hasAttribute('style'))).toHaveLength(0);
     });
 
     it('leaves the rows of even tiles to the grid', () => {
@@ -73,7 +74,7 @@ describe('ImageGrid', () => {
 
         const items = screen.getAllByRole('listitem');
 
-        expect(items.map(item => item.style.gridRowEnd)).toEqual(['', '', '']);
+        expect(items.map(item => getComputedStyle(item).gridRowEnd)).toEqual(['auto', 'auto', 'auto']);
     });
 
     it('crops the images to even tiles in the grid layout', () => {
@@ -189,7 +190,7 @@ describe('ImageGrid', () => {
 
         const item = screen.getByRole('listitem');
 
-        expect(item.style.gridRowEnd).toBe('span 80');
+        expect(item).toHaveStyle({ gridRowEnd: 'span 80' });
     });
 
     it('passes the props of each image on to it', () => {

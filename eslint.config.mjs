@@ -46,6 +46,12 @@ const CLSX_CLASS_NAMES = {
     message: 'Combine class names with clsx (STYLE_GUIDE.md → CSS Class Naming).',
 };
 
+// STYLE_GUIDE.md → CSS Class Naming: no `style` attribute on an element.
+const NO_STYLE_ATTRIBUTE = {
+    selector: "JSXOpeningElement[name.name=/^[a-z]/] > JSXAttribute[name.name='style']",
+    message: 'Write runtime styles with the Style Atom, not a style attribute (STYLE_GUIDE.md → CSS Class Naming).',
+};
+
 // STYLE_GUIDE.md → Storybook: a component's Default story is tagged '!dev'.
 const DEFAULT_STORY_TAG = {
     selector:
@@ -167,6 +173,7 @@ const eslintConfig = defineConfig([
                 ...NO_AS_PROP,
                 CLSX_CLASS_NAMES,
                 READONLY_PROPS,
+                NO_STYLE_ATTRIBUTE,
             ],
         },
     },
@@ -181,6 +188,7 @@ const eslintConfig = defineConfig([
                 ...NO_AS_PROP,
                 CLSX_CLASS_NAMES,
                 READONLY_PROPS,
+                NO_STYLE_ATTRIBUTE,
                 DEFAULT_STORY_TAG,
             ],
         },
