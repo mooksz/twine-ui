@@ -1,6 +1,7 @@
 import { Canvas, Meta } from '@storybook/addon-docs/blocks';
 import { Table } from '@/.storybook/components/table/Table';
 import * as FormStories from '../../components/atoms/form/Form.stories';
+import * as FormFieldStories from '../../components/atoms/form-field/FormField.stories';
 
 <Meta title="Docs/Forms" />
 
@@ -39,9 +40,13 @@ When a field has several, all show: the field's `error`, the control's own, then
 
 Fields are required by default, so a required field doesn't say so. Give every required control `required`. A field whose control has no `required` adds an "optional" marker to its label; `hideOptionalMarker` leaves it out of a field that isn't a question, like a search input. A CheckboxGroup can't be required natively ("at least one" is the app's rule), and a lone Checkbox never shows the marker.
 
-A failed native check (`required`, `type="email"`, `minLength`, …) blocks the submit and marks the field invalid, but shows **no message**: the browser's own message isn't in the site's words or language. So only add a native check where the app's validation checks the same thing, and let that validation's message explain it.
+In our `Form`, a failed native check (`required`, `type="email"`, `minLength`, …) blocks the submit and marks the field invalid, but shows **no message**: the browser's own message isn't in the site's words or language, so `Form` turns its popups off with `noValidate`. Only add a native check where the app's validation checks the same thing, and let that validation's message explain it.
 
 <Canvas of={FormStories.WithFailedNativeCheck} />
+
+**A plain `<form>` around our fields needs `noValidate`.** Without it, the browser runs its own checks on submit: a failed one blocks the submit and shows the browser's popup, in the browser's language. The submit handler doesn't run, so the app's own validation doesn't either. With `noValidate` the submit always goes through, and the app's validation shows its messages through FormField's `error`.
+
+<Canvas of={FormFieldStories.InPlainForm} />
 
 ## Disabled
 
