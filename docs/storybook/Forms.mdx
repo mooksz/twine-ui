@@ -23,7 +23,7 @@ A field shows a message from three sources, all set by the app or by the control
 
 1. **Form's `errors[name]`**: `<Form errors={{ email: '…' }}>` reaches the field whose control has `name="email"`. It's cleared as soon as the visitor edits that field, so it suits errors from the server.
 2. **FormField's `error`**: a message, or a list of them, passed straight to the field. It needs no Form and no `name`, and it stays until the app clears it, so it suits validation the app runs itself.
-3. **The control's own error**: a check only the control can make, in the control's own words. A DatePicker reports a chosen day that's one of its `disabledDays`. It stays until the control clears it, and in a FormField it blocks the submit. Outside a FormField a control shows no error of its own: `onErrorChange` gives it to you, to show where you want, with `aria-describedby` on the control. A component that wraps a DatePicker passes `onErrorChange` on to it, so a FormField around it still gets the error.
+3. **The control's own error**: a check only the control can make, in the control's own words. A DatePicker reports a chosen day that's one of its `disabledDays`. It stays until the control clears it, and in a FormField it blocks the submit. Outside a FormField a control shows no error of its own: `onErrorChange` gives it to you, to show where you want, with `aria-describedby` on the control. In a FormField, the field gets a DatePicker's error by itself, without `onErrorChange`.
 
 Checkbox, CheckboxGroup and RadioGroup are a field of their own: they take `error` and read Form's errors themselves, the same way a FormField does.
 

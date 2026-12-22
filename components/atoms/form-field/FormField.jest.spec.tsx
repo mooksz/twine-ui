@@ -6,11 +6,13 @@ import { FormField } from './FormField';
 import css from './FormField.module.scss';
 import { Form } from '../form/Form';
 import { Checkbox } from '../checkbox/Checkbox';
+import { CheckboxGroup } from '../checkbox-group/CheckboxGroup';
 import { DatePicker } from '../date-picker/DatePicker';
 import { EmailInput } from '../email-input/EmailInput';
 import { Input } from '../input/Input';
 import { NumberInput } from '../number-input/NumberInput';
 import { PhoneInput } from '../phone-input/PhoneInput';
+import { RadioGroup } from '../radio-group/RadioGroup';
 import { SearchInput } from '../search-input/SearchInput';
 import { Select } from '../select/Select';
 import { Textarea } from '../textarea/Textarea';
@@ -23,6 +25,8 @@ const DESCRIPTION = 'We only use this for your confirmation.';
 const ERROR = 'Choose a category.';
 const HINT = 'You can change this later.';
 const OWN_LABEL = 'Main category';
+const NEIGHBOUR_LABEL = 'No end date';
+const NEIGHBOUR_OPTIONS = [{ value: 'no-end-date', label: NEIGHBOUR_LABEL }];
 const FORM_ERROR = 'This email address is already in use.';
 
 const OPTIONAL_MARKER = `(${dictionary('label.optional')})`;
@@ -807,6 +811,41 @@ describe('FormField', () => {
 
             expect(trigger).toHaveAccessibleDescription(UNAVAILABLE_DATE);
             expect(messages).toHaveLength(1);
+        });
+
+        it.each([
+            { name: 'Checkbox', role: 'checkbox', neighbour: <Checkbox label={NEIGHBOUR_LABEL} /> },
+            {
+                name: 'CheckboxGroup',
+                role: 'checkbox',
+                neighbour: <CheckboxGroup legend="Period" options={NEIGHBOUR_OPTIONS} />,
+            },
+            {
+                name: 'RadioGroup',
+                role: 'radio',
+                neighbour: <RadioGroup legend="Period" options={NEIGHBOUR_OPTIONS} />,
+            },
+        ])('shows the error only under the control, not under a $name beside it', ({ neighbour, role }) => {
+            render(
+                <FormField
+                    label={LABEL}
+                    control={unavailableDatePicker}
+                    wrapControl={control => (
+                        <>
+                            {control}
+                            {neighbour}
+                        </>
+                    )}
+                />,
+            );
+
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
+            const neighbourControl = screen.getByRole(role, { name: NEIGHBOUR_LABEL });
+            const messages = screen.getAllByText(UNAVAILABLE_DATE);
+
+            expect(messages).toHaveLength(1);
+            expect(trigger).toHaveAccessibleDescription(UNAVAILABLE_DATE);
+            expect(neighbourControl).not.toHaveAccessibleDescription();
         });
 
         it('marks the control invalid', () => {

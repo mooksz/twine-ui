@@ -18,17 +18,18 @@ type EmailFieldProps = {
     errors: Record<string, string | string[]>;
     name?: string;
     error?: string | string[];
+    showControlError?: boolean;
 };
 
 function EmailField(props: Readonly<EmailFieldProps>) {
-    const { errors, name = 'email', error } = props;
+    const { errors, name = 'email', error, showControlError } = props;
 
     return (
         <Form errors={errors}>
             <Field.Root invalid={!!error?.length}>
                 <Field.Label>{LABEL}</Field.Label>
                 <Field.Control name={name} defaultValue="jane@example.com" />
-                <FormFieldErrors error={error} />
+                <FormFieldErrors error={error} showControlError={showControlError} />
             </Field.Root>
         </Form>
     );
@@ -167,16 +168,28 @@ describe('FormFieldErrors', () => {
         expect(formErrorMessageAfterEdit).not.toBeInTheDocument();
     });
 
-    it("shows the control's own error between the field error and Form's", () => {
+    it("shows the control's own error between the field error and Form's with showControlError", () => {
         render(
             <ControlErrorContext value={{ controlError: CONTROL_ERROR }}>
-                <EmailField errors={{ email: FORM_ERROR }} error={FIELD_ERROR} />
+                <EmailField errors={{ email: FORM_ERROR }} error={FIELD_ERROR} showControlError />
             </ControlErrorContext>,
         );
 
         const labelledControl = screen.getByLabelText(LABEL);
 
         expect(labelledControl).toHaveAccessibleDescription(`${FIELD_ERROR} ${CONTROL_ERROR} ${FORM_ERROR}`);
+    });
+
+    it("leaves out a surrounding FormField's control error by default", () => {
+        render(
+            <ControlErrorContext value={{ controlError: CONTROL_ERROR }}>
+                <EmailField errors={{}} error={FIELD_ERROR} />
+            </ControlErrorContext>,
+        );
+
+        const labelledControl = screen.getByLabelText(LABEL);
+
+        expect(labelledControl).toHaveAccessibleDescription(FIELD_ERROR);
     });
 
     it('adds its className to the element around the messages', () => {

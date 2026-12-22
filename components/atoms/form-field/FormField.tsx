@@ -152,7 +152,7 @@ export function FormField(props: Readonly<FormFieldProps>) {
                         )}
                 </div>
 
-                <FormFieldErrors error={error} />
+                <FormFieldErrors error={error} showControlError />
             </div>
         </FormFieldRoot>
     );
