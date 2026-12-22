@@ -44,7 +44,7 @@ In our `Form`, a failed native check (`required`, `type="email"`, `minLength`, â
 
 <Canvas of={FormStories.WithFailedNativeCheck} />
 
-**A plain `<form>` around our fields needs `noValidate`.** Without it, the browser runs its own checks on submit: a failed one blocks the submit and shows the browser's popup, in the browser's language. The submit handler doesn't run, so the app's own validation doesn't either. With `noValidate` the submit always goes through, and the app's validation shows its messages through FormField's `error`.
+**A plain `<form>` around our fields needs `noValidate`.** Without it, the browser runs its own checks on submit: a failed one blocks the submit and shows the browser's popup, in the browser's language. The submit handler doesn't run, so the app's own validation doesn't either. With `noValidate` the submit always goes through, and the app's validation shows its messages through FormField's `error`. After a failed submit our `Form` moves the focus to the first invalid field; in a plain form the app has to do that itself.
 
 <Canvas of={FormFieldStories.InPlainForm} />
 
