@@ -64,7 +64,10 @@ export function Card(props: Readonly<CardProps>) {
     return (
         <Surface
             render={render}
-            // Card's ref is for an <article>, but Surface's type only takes a ref to a <div>.
+            /*
+             * Card's ref is for an <article>. Surface only takes a <div> ref, because it
+             * renders a <div> by default and its type doesn't change with render.
+             */
             ref={ref as Ref<HTMLDivElement>}
             padding="none"
             className={clsx(css.card, className)}
