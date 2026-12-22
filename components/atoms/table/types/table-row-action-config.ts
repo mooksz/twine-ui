@@ -5,27 +5,27 @@ import type { Row, TableRowState } from './row';
 import type { TableCellAttributes } from './table-column';
 
 /** What the table sets itself on the link or button, like its name: that's the `label` and the row's name. */
-type TableRowActionOwnProps =
+type TableRowActionOwnAttributes =
     'aria-label' | 'aria-labelledby' | 'children' | 'icon' | 'iconOnly' | 'iconPosition' | 'variant';
 
-type TableRowActionLinkProps = Omit<ComponentProps<typeof Link>, TableRowActionOwnProps>;
+type TableRowActionLinkAttributes = Omit<ComponentProps<typeof Link>, TableRowActionOwnAttributes>;
 
-type TableRowActionButtonProps = Omit<
+type TableRowActionButtonAttributes = Omit<
     ComponentProps<typeof Button>,
-    TableRowActionOwnProps | 'className' | 'nativeButton' | 'render'
+    TableRowActionOwnAttributes | 'className' | 'nativeButton' | 'render'
 > & { className?: string };
 
 type TableRowLink<R extends Row> = {
     type?: 'link';
-    /** The props of the link. With `disabled`, the row isn't clickable. */
-    props: TableRowActionLinkProps | ((state: TableRowState<R>) => TableRowActionLinkProps);
+    /** With `disabled`, the row isn't clickable. */
+    linkAttributes: TableRowActionLinkAttributes | ((state: TableRowState<R>) => TableRowActionLinkAttributes);
 };
 
 type TableRowButton<R extends Row> = {
     /** For an `onClick` instead of a link, e.g. to open a Dialog. To go to a page, use a link. */
     type: 'button';
-    /** The props of the button. With `disabled` or `loading`, the row isn't clickable. */
-    props: TableRowActionButtonProps | ((state: TableRowState<R>) => TableRowActionButtonProps);
+    /** With `disabled` or `loading`, the row isn't clickable. */
+    buttonAttributes: TableRowActionButtonAttributes | ((state: TableRowState<R>) => TableRowActionButtonAttributes);
 };
 
 type TableRowLinkOrButton<R extends Row> = TableRowLink<R> | TableRowButton<R>;

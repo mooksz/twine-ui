@@ -337,7 +337,11 @@ describe('BodyRow', () => {
     });
 
     it.each([
-        { title: 'with rowActionConfig', rowActionConfig: { props: { href: '/' } } as const, isClickable: true },
+        {
+            title: 'with rowActionConfig',
+            rowActionConfig: { linkAttributes: { href: '/' } } as const,
+            isClickable: true,
+        },
         { title: 'without rowActionConfig', rowActionConfig: undefined, isClickable: false },
     ])('holds the click area of its link: $isClickable $title', ({ rowActionConfig, isClickable }) => {
         jest.replaceProperty(process, 'env', { ...process.env, NEXT_PUBLIC_SITE_URL: 'https://example.com' });

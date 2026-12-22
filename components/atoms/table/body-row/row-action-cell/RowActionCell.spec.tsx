@@ -33,17 +33,17 @@ describe('RowActionCell', () => {
     });
 
     it('names the link by its label plus the elements that name the row', () => {
-        render(<JaneRowActionCell label="Open the profile of" props={{ href: '/' }} />);
+        render(<JaneRowActionCell label="Open the profile of" linkAttributes={{ href: '/' }} />);
 
         const link = screen.getByRole('link', { name: 'Open the profile of Jane Doe' });
 
         expect(link).toBeInTheDocument();
     });
 
-    it('passes props on to the link and cellAttributes on to its cell', () => {
+    it('passes linkAttributes on to the link and cellAttributes on to its cell', () => {
         render(
             <JaneRowActionCell
-                props={{ href: '/', id: 'jane-link', className: 'extra-link', target: '_blank' }}
+                linkAttributes={{ href: '/', id: 'jane-link', className: 'extra-link', target: '_blank' }}
                 cellAttributes={{ id: 'jane-link-cell', className: 'extra-cell' }}
             />,
         );
@@ -58,10 +58,10 @@ describe('RowActionCell', () => {
         expect(linkCell).toHaveClass(css.cell, 'extra-cell');
     });
 
-    it('builds props and cellAttributes from the row when given functions', () => {
+    it('builds linkAttributes and cellAttributes from the row when given functions', () => {
         render(
             <JaneRowActionCell
-                props={({ row }) => ({ href: `/people/${row.id}` as Route })}
+                linkAttributes={({ row }) => ({ href: `/people/${row.id}` as Route })}
                 cellAttributes={({ rowIndex }) => ({
                     id: `link-cell-${rowIndex}`,
                     className: ({ row }) => `person-${row.id}`,
@@ -81,7 +81,12 @@ describe('RowActionCell', () => {
         const user = userEvent.setup();
         const onClick = vi.fn();
 
-        render(<JaneRowActionCell type="button" props={{ id: 'jane-button', className: 'extra-button', onClick }} />);
+        render(
+            <JaneRowActionCell
+                type="button"
+                buttonAttributes={{ id: 'jane-button', className: 'extra-button', onClick }}
+            />,
+        );
 
         const button = screen.getByRole('button', { name: 'View Jane Doe' });
         const link = screen.queryByRole('link');
@@ -95,11 +100,11 @@ describe('RowActionCell', () => {
         expect(onClick).toHaveBeenCalledTimes(1);
     });
 
-    it("builds the button's props from the row when given a function", async () => {
+    it('builds buttonAttributes from the row when given a function', async () => {
         const user = userEvent.setup();
         const onOpen = vi.fn();
 
-        render(<JaneRowActionCell type="button" props={({ row }) => ({ onClick: () => onOpen(row.id) })} />);
+        render(<JaneRowActionCell type="button" buttonAttributes={({ row }) => ({ onClick: () => onOpen(row.id) })} />);
 
         const button = screen.getByRole('button');
 

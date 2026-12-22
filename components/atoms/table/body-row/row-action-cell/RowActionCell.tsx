@@ -26,11 +26,11 @@ export function RowActionCell<R extends Row>(props: Readonly<RowActionCellProps<
     const { className, ...attributes } =
         (isFunc(cellAttributes) ? cellAttributes({ row, rowIndex }) : cellAttributes) ?? {};
 
-    function addOwnProps<P extends { id?: string; className?: string }>(actionProps: P) {
-        const { id = actionId, className: actionClassName } = actionProps;
+    function addOwnAttributes<P extends { id?: string; className?: string }>(actionAttributes: P) {
+        const { id = actionId, className: actionClassName } = actionAttributes;
 
         return {
-            ...actionProps,
+            ...actionAttributes,
             id,
             variant: 'tertiary',
             iconOnly: true,
@@ -50,18 +50,18 @@ export function RowActionCell<R extends Row>(props: Readonly<RowActionCellProps<
         >
             {rowActionConfig.type === 'button' ? (
                 <Button
-                    {...addOwnProps(
-                        isFunc(rowActionConfig.props)
-                            ? rowActionConfig.props({ row, rowIndex })
-                            : rowActionConfig.props,
+                    {...addOwnAttributes(
+                        isFunc(rowActionConfig.buttonAttributes)
+                            ? rowActionConfig.buttonAttributes({ row, rowIndex })
+                            : rowActionConfig.buttonAttributes,
                     )}
                 />
             ) : (
                 <Link
-                    {...addOwnProps(
-                        isFunc(rowActionConfig.props)
-                            ? rowActionConfig.props({ row, rowIndex })
-                            : rowActionConfig.props,
+                    {...addOwnAttributes(
+                        isFunc(rowActionConfig.linkAttributes)
+                            ? rowActionConfig.linkAttributes({ row, rowIndex })
+                            : rowActionConfig.linkAttributes,
                     )}
                 />
             )}

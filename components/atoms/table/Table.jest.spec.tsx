@@ -1230,7 +1230,7 @@ describe('Table', () => {
                 rowKey="id"
                 rowName="Name"
                 rows={PEOPLE}
-                rowAction={{ props: ({ row }) => ({ href: `/people/${row.id}` as Route }) }}
+                rowAction={{ linkAttributes: ({ row }) => ({ href: `/people/${row.id}` as Route }) }}
                 columns={[
                     { label: 'Name', cellRenderer: ({ row }) => row.name },
                     { label: 'Age', cellRenderer: ({ row }) => row.age },
@@ -1260,7 +1260,7 @@ describe('Table', () => {
                 caption="People"
                 rowKey="id"
                 rows={PEOPLE}
-                rowAction={{ props: { href: '/' }, columnLabel: 'Profile' }}
+                rowAction={{ linkAttributes: { href: '/' }, columnLabel: 'Profile' }}
                 columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
             />,
         );
@@ -1279,7 +1279,7 @@ describe('Table', () => {
                 caption="People"
                 rowKey="id"
                 rows={NOBODY}
-                rowAction={{ props: { href: '/' } }}
+                rowAction={{ linkAttributes: { href: '/' } }}
                 columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
             />,
         );
@@ -1301,7 +1301,7 @@ describe('Table', () => {
                 rows={PEOPLE}
                 selectable={{ referenceField: 'id', selectedItems: [], onSelect }}
                 collapsibleRow={{ renderer: ({ row }) => `${row.name} is ${row.age}` }}
-                rowAction={{ props: { href: '/' } }}
+                rowAction={{ linkAttributes: { href: '/' } }}
                 columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
             />,
         );

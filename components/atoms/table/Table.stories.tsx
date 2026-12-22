@@ -209,7 +209,7 @@ function OrdersWithDialog(props: Readonly<OrdersWithDialogProps>) {
                 rows={ORDERS}
                 rowAction={{
                     type: 'button',
-                    props: ({ row }) => ({ 'aria-haspopup': 'dialog', onClick: () => openDialog(row) }),
+                    buttonAttributes: ({ row }) => ({ 'aria-haspopup': 'dialog', onClick: () => openDialog(row) }),
                 }}
                 columns={[
                     { label: 'Order', cellRenderer: ({ row }) => row.number },
@@ -625,7 +625,7 @@ export const CollapsibleWithUnwrap: Story = {
 export const ClickableRows: Story = {
     args: {
         rowName: 'Order',
-        rowAction: { props: ({ row }) => ({ href: `/orders/${row.id}` as Route }) },
+        rowAction: { linkAttributes: ({ row }) => ({ href: `/orders/${row.id}` as Route }) },
     },
     render: args => (
         <>
@@ -662,7 +662,7 @@ export const ClickableRowsWithCheckboxAndCollapsible: Story = {
             </StoryExplanation>
             <CollapsibleOrders
                 isSelectable
-                rowAction={{ props: ({ row }) => ({ href: `/orders/${row.id}` as Route }) }}
+                rowAction={{ linkAttributes: ({ row }) => ({ href: `/orders/${row.id}` as Route }) }}
             />
         </>
     ),
@@ -808,7 +808,7 @@ export const StackedClickableRows: Story = {
             <CollapsibleOrders
                 isSelectable
                 stacked={{ stackBelow: 'tablet' }}
-                rowAction={{ props: ({ row }) => ({ href: `/orders/${row.id}` as Route }) }}
+                rowAction={{ linkAttributes: ({ row }) => ({ href: `/orders/${row.id}` as Route }) }}
             />
         </>
     ),
