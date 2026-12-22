@@ -1,6 +1,6 @@
 // Generated from Row.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
-import type { ComponentProps } from 'react';
+import { createRef, type ComponentProps } from 'react';
 import { Row } from './Row';
 import css from './Row.module.scss';
 
@@ -103,5 +103,33 @@ describe('Row', () => {
         expect(row).toHaveAttribute('id', 'features');
         expect(row).toHaveAttribute('aria-label', 'Features');
         expect(row).toHaveClass(css.row, 'extra');
+    });
+
+    it("merges its class names with the render element's", () => {
+        render(
+            <Row render={<section aria-label="Features" className="rendered" />} className="own">
+                Content
+            </Row>,
+        );
+
+        const row = screen.getByRole('region');
+
+        expect(row).toHaveClass(css.row, 'own', 'rendered');
+    });
+
+    it("keeps its ref and the render element's", () => {
+        const ownRef = createRef<HTMLDivElement>();
+        const renderedRef = createRef<HTMLElement>();
+
+        render(
+            <Row render={<section aria-label="Features" ref={renderedRef} />} ref={ownRef}>
+                Content
+            </Row>,
+        );
+
+        const row = screen.getByRole('region');
+
+        expect(ownRef.current).toBe(row);
+        expect(renderedRef.current).toBe(row);
     });
 });

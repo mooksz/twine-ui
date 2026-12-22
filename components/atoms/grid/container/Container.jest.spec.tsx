@@ -1,5 +1,6 @@
 // Generated from Container.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
+import { createRef } from 'react';
 import { Container } from './Container';
 import css from './Container.module.scss';
 
@@ -43,5 +44,33 @@ describe('Container', () => {
 
         expect(container).toHaveAttribute('id', 'intro');
         expect(container).toHaveClass(css.container, 'extra');
+    });
+
+    it("merges its class names with the render element's", () => {
+        render(
+            <Container render={<main className="rendered" />} className="own">
+                Content
+            </Container>,
+        );
+
+        const container = screen.getByRole('main');
+
+        expect(container).toHaveClass(css.container, 'own', 'rendered');
+    });
+
+    it("keeps its ref and the render element's", () => {
+        const ownRef = createRef<HTMLDivElement>();
+        const renderedRef = createRef<HTMLElement>();
+
+        render(
+            <Container render={<main ref={renderedRef} />} ref={ownRef}>
+                Content
+            </Container>,
+        );
+
+        const container = screen.getByRole('main');
+
+        expect(ownRef.current).toBe(container);
+        expect(renderedRef.current).toBe(container);
     });
 });
