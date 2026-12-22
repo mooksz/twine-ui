@@ -746,8 +746,9 @@ export const StackedClickableRows: Story = {
         <>
             <StoryExplanation>
                 Click anywhere on a stacked row to follow the link at its end. The checkbox and the button that opens
-                the row still work on their own. This story is set to the Phablet viewport (576px). The docs page
-                isn&apos;t, so open the story itself to see the stacked rows.
+                the row still work on their own. The content that opens below a row isn&apos;t part of the link. This
+                story is set to the Phablet viewport (576px). The docs page isn&apos;t, so open the story itself to see
+                the stacked rows.
             </StoryExplanation>
             <CollapsibleOrders
                 isSelectable
