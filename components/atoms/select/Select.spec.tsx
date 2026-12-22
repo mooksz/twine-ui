@@ -205,10 +205,6 @@ describe('Select', () => {
             expect(trigger).toHaveAttribute('aria-expanded', 'true');
         });
 
-        /*
-         * Base UI keeps a disabled option reachable with the arrow keys, as ARIA recommends,
-         * so a keyboard user still hears it's there.
-         */
         it('ignores Enter on the option and selects the next one', async () => {
             const user = userEvent.setup();
             const onValueChange = vi.fn();

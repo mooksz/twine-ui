@@ -377,14 +377,14 @@ export const HiddenLabel: Story = {
     },
 };
 
-export const InPlainForm: Story = {
+export const InNativeForm: Story = {
     render: args => (
         <>
             <StoryExplanation>
-                This field is in a plain form element, not in our Form. Press Send with the field empty: the browser
-                blocks the submit and shows its own message in a popup. To handle the errors yourself, add noValidate to
-                the form element, check the values when it&apos;s submitted and pass your messages to error. Our Form
-                has noValidate on by default.
+                This field is in a native form element, not in our Form component. Press Send with the field empty: the
+                browser blocks the submit and shows its own message in a popup. To handle the errors yourself, add
+                noValidate to the form element, check the values when it&apos;s submitted and pass your messages to
+                error. Our Form component has noValidate on by default.
             </StoryExplanation>
             <form onSubmit={event => event.preventDefault()}>
                 <FormFieldRow>

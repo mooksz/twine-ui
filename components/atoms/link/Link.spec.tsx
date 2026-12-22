@@ -111,7 +111,6 @@ describe('Link', () => {
 
             expect(link).toHaveAttribute('rel', 'me');
             expect(link).toHaveAttribute('target', '_self');
-            // Still external, but it no longer opens a new tab, so it doesn't say so.
             expect(externalText).toBeInTheDocument();
             expect(newTabText).not.toBeInTheDocument();
         });

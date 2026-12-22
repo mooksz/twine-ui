@@ -43,15 +43,15 @@ Fields are required by default, so a required field doesn't say so. Give every r
 Who explains a failed native check (`required`, `type="email"`, `minLength`, …), the browser or the app, is a choice you make with `noValidate`:
 
 - **With `noValidate`** the browser shows nothing, and the app shows its own messages in the fields. It's on by default in our `Form`, because the browser's popup doesn't always explain the problem well or the way we want, and it can't have our styling.
-- **Without `noValidate`** the browser blocks the submit and shows its own message in a popup. It's the default of a plain `<form>`. In our `Form`, `noValidate={false}` does the same.
+- **Without `noValidate`** the browser blocks the submit and shows its own message in a popup. It's the default of a native `<form>`. In our `Form`, `noValidate={false}` does the same.
 
 In our `Form`, a failed native check still blocks the submit, marks the field invalid and moves the focus to it, but shows **no message**. So only add a native check where the app's validation checks the same thing, and let that validation's message explain it.
 
 <Canvas of={FormStories.WithFailedNativeCheck} />
 
-**To handle the errors yourself in a plain `<form>`, add `noValidate`.** The submit then always goes through: check the values in the submit handler, pass your messages to each FormField's `error`, and move the focus to the first invalid field.
+**To handle the errors yourself in a native `<form>`, add `noValidate`.** The submit then always goes through: check the values in the submit handler, pass your messages to each FormField's `error`, and move the focus to the first invalid field.
 
-<Canvas of={FormFieldStories.InPlainForm} />
+<Canvas of={FormFieldStories.InNativeForm} />
 
 ## Disabled
 
