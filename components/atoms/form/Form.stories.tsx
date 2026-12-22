@@ -295,10 +295,10 @@ export const WithFailedNativeCheck: Story = {
         <>
             <StoryExplanation>
                 Press Send with the field empty, or with john@ in it. The control&apos;s required and type=email checks
-                fail, so it turns invalid, but no message shows: Form turns the browser&apos;s popups off (it sets
-                noValidate), because the browser&apos;s own message isn&apos;t in our words or language. So only use a
-                native check where the app&apos;s own validation checks the same thing: its message, passed to error or
-                Form&apos;s errors, then says what&apos;s wrong.
+                fail, so it turns invalid, but no message shows: Form has noValidate on by default, which turns the
+                browser&apos;s popups off. They don&apos;t always explain the problem the way we want, and they
+                can&apos;t have our styling. So only use a native check where the app&apos;s own validation checks the
+                same thing: its message, passed to error or Form&apos;s errors, then says what&apos;s wrong.
             </StoryExplanation>
             <Form {...args} />
         </>

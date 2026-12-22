@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs';
-import { type ReactElement, type SubmitEvent, useState } from 'react';
+import type { ReactElement } from 'react';
 import { ForcedStateWrapper } from '@/.storybook/components/forced-state-wrapper/ForcedStateWrapper';
 import { ExampleGroup } from '@/.storybook/components/example-group/ExampleGroup';
 import { FormControlWrapper } from '@/.storybook/components/form-control-wrapper/FormControlWrapper';
@@ -12,8 +12,6 @@ import { DatePicker } from '../date-picker/DatePicker';
 import { EmailInput } from '../email-input/EmailInput';
 import { FormFieldColumn } from '../form-grid/form-field-column/FormFieldColumn';
 import { FormFieldRow } from '../form-grid/form-field-row/FormFieldRow';
-import { Column } from '../grid/column/Column';
-import { Row } from '../grid/row/Row';
 import { Input } from '../input/Input';
 import { NumberInput } from '../number-input/NumberInput';
 import { PhoneInput } from '../phone-input/PhoneInput';
@@ -347,65 +345,28 @@ export const HiddenLabel: Story = {
     },
 };
 
-type PlainFormErrors = {
-    name?: string;
-    message?: string;
-};
-
-function PlainFormExample() {
-    const [errors, setErrors] = useState<PlainFormErrors>({});
-
-    function onSubmitForm(event: SubmitEvent<HTMLFormElement>) {
-        event.preventDefault();
-
-        const formData = new FormData(event.currentTarget);
-
-        setErrors({
-            name: formData.get('name') ? undefined : 'Enter your name.',
-            message: formData.get('message') ? undefined : 'Enter your message.',
-        });
-    }
-
-    return (
-        <form noValidate onSubmit={onSubmitForm}>
-            <FormFieldRow>
-                <FormFieldColumn>
-                    <FormField
-                        label="Name"
-                        error={errors.name}
-                        control={<Input name="name" required autoComplete="name" placeholder="First and last name" />}
-                    />
-                </FormFieldColumn>
-                <FormFieldColumn>
-                    <FormField
-                        label="Message"
-                        error={errors.message}
-                        control={<Textarea name="message" required placeholder="Type your message" />}
-                    />
-                </FormFieldColumn>
-            </FormFieldRow>
-            <Row>
-                <Column>
-                    <Row justify="end">
-                        <Button type="submit">Send</Button>
-                    </Row>
-                </Column>
-            </Row>
-        </form>
-    );
-}
-
 export const InPlainForm: Story = {
-    render: () => (
+    render: args => (
         <>
             <StoryExplanation>
-                These fields are in a plain form element with noValidate, not in our Form. Press Send with a field
-                empty: the submit goes through, the app checks the values itself and passes its messages to each
-                field&apos;s error. Without noValidate the browser runs its own checks first: it blocks the submit and
-                shows its own popup, in the browser&apos;s language. The submit handler doesn&apos;t run then, so the
-                app&apos;s messages never show.
+                This field is in a plain form element, not in our Form. Press Send with the field empty: the browser
+                blocks the submit and shows its own message in a popup. To handle the errors yourself, add noValidate to
+                the form element, check the values when it&apos;s submitted and pass your messages to error. Our Form
+                has noValidate on by default.
             </StoryExplanation>
-            <PlainFormExample />
+            <form onSubmit={event => event.preventDefault()}>
+                <FormFieldRow>
+                    <FormFieldColumn>
+                        <FormField {...args} />
+                    </FormFieldColumn>
+                </FormFieldRow>
+                <Button type="submit">Send</Button>
+            </form>
         </>
     ),
+    args: {
+        label: 'Name',
+        description: undefined,
+        control: <Input name="name" required autoComplete="name" placeholder="First and last name" />,
+    },
 };

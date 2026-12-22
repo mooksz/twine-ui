@@ -40,11 +40,16 @@ When a field has several, all show: the field's `error`, the control's own, then
 
 Fields are required by default, so a required field doesn't say so. Give every required control `required`. A field whose control has no `required` adds an "optional" marker to its label; `hideOptionalMarker` leaves it out of a field that isn't a question, like a search input. A CheckboxGroup can't be required natively ("at least one" is the app's rule), and a lone Checkbox never shows the marker.
 
-In our `Form`, a failed native check (`required`, `type="email"`, `minLength`, …) blocks the submit and marks the field invalid, but shows **no message**: the browser's own message isn't in the site's words or language, so `Form` turns its popups off with `noValidate`. Only add a native check where the app's validation checks the same thing, and let that validation's message explain it.
+Who explains a failed native check (`required`, `type="email"`, `minLength`, …), the browser or the app, is a choice you make with `noValidate`:
+
+- **With `noValidate`** the browser shows nothing, and the app shows its own messages in the fields. It's on by default in our `Form`, because the browser's popup doesn't always explain the problem well or the way we want, and it can't have our styling.
+- **Without `noValidate`** the browser blocks the submit and shows its own message in a popup. It's the default of a plain `<form>`. In our `Form`, `noValidate={false}` does the same.
+
+In our `Form`, a failed native check still blocks the submit, marks the field invalid and moves the focus to it, but shows **no message**. So only add a native check where the app's validation checks the same thing, and let that validation's message explain it.
 
 <Canvas of={FormStories.WithFailedNativeCheck} />
 
-**A plain `<form>` around our fields needs `noValidate`.** Without it, the browser runs its own checks on submit: a failed one blocks the submit and shows the browser's popup, in the browser's language. The submit handler doesn't run, so the app's own validation doesn't either. With `noValidate` the submit always goes through, and the app's validation shows its messages through FormField's `error`. After a failed submit our `Form` moves the focus to the first invalid field; in a plain form the app has to do that itself.
+**To handle the errors yourself in a plain `<form>`, add `noValidate`.** The submit then always goes through: check the values in the submit handler, pass your messages to each FormField's `error`, and move the focus to the first invalid field.
 
 <Canvas of={FormFieldStories.InPlainForm} />
 
