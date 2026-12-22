@@ -6,18 +6,18 @@ import { ControlErrorContext } from './control-error-context';
 const CONTROL_ERROR = 'This date is not available.';
 
 describe('ControlErrorContext', () => {
-    it("gives the control's error of the surrounding field", () => {
+    it("gives the control's errors of the surrounding field", () => {
         const { result } = renderHook(() => use(ControlErrorContext), {
             wrapper: ({ children }: { children: ReactNode }) =>
-                createElement(ControlErrorContext, { value: { controlError: CONTROL_ERROR } }, children),
+                createElement(ControlErrorContext, { value: { controlErrors: [CONTROL_ERROR] } }, children),
         });
 
-        expect(result.current.controlError).toBe(CONTROL_ERROR);
+        expect(result.current.controlErrors).toEqual([CONTROL_ERROR]);
     });
 
-    it('has no error outside a FormField', () => {
+    it('has no errors outside a FormField', () => {
         const { result } = renderHook(() => use(ControlErrorContext));
 
-        expect(result.current.controlError).toBeUndefined();
+        expect(result.current.controlErrors).toBeUndefined();
     });
 });
