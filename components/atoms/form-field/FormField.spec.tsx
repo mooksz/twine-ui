@@ -823,7 +823,7 @@ describe('FormField', () => {
                 name: 'RadioGroup',
                 neighbour: <RadioGroup legend="Period" options={NEIGHBOUR_OPTIONS} />,
             },
-        ])('shows the error only under the control, not under a $name beside it', ({ neighbour }) => {
+        ])('shows the error once with a $name beside the control', ({ neighbour }) => {
             render(
                 <FormField
                     label={LABEL}

@@ -17,13 +17,14 @@ type FormFieldErrorsProps = {
 };
 
 /**
- * All of a field's messages: its error, then its control's own error (with showControlError), then Base UI Form's
- * errors for the surrounding Field, by the name its control registers. Base UI only
- * shows Form's errors through a Field.Error without match, which also shows the
- * browser's own message, so they're read here and always shown. Base UI drops one
- * when the visitor edits its field. One Field.Error holds them all: Base UI adds
- * each Field.Error to the control's description when it mounts, so one per
- * message would be read in the order they arrived, not the order shown.
+ * All of a field's messages: its error, then its control's own error (with
+ * showControlError), then Base UI Form's errors for the surrounding Field, by the name
+ * its control registers. Base UI only shows Form's errors through a Field.Error
+ * without match, which also shows the browser's own message, so they're read here and
+ * always shown. Base UI drops one when the visitor edits its field. One Field.Error
+ * holds them all: Base UI adds each Field.Error to the control's description when it
+ * mounts, so one per message would be read in the order they arrived, not the order
+ * shown.
  */
 export function FormFieldErrors(props: Readonly<FormFieldErrorsProps>) {
     const { error, showControlError, className } = props;

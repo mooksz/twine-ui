@@ -270,10 +270,10 @@ export const WithCheckboxBesideControl: Story = {
     render: () => (
         <>
             <StoryExplanation>
-                This field has a second control beside its date: a Checkbox, placed there with wrapControl. The chosen
-                date isn&apos;t available, so the DatePicker reports an error. It shows once, at the bottom of the
-                field: the Checkbox doesn&apos;t repeat it. Clear the date or choose another one, and the error goes
-                away.
+                This field has a second control below its date: a Checkbox, placed there with wrapControl. The chosen
+                date isn&apos;t available, so the DatePicker reports an error. The error belongs to the whole field, so
+                it shows once, at the bottom: the Checkbox doesn&apos;t repeat it. Clear the date or choose another one,
+                and the error goes away.
             </StoryExplanation>
             <FormControlWrapper>
                 <FormField
