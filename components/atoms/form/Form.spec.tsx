@@ -46,7 +46,6 @@ describe('Form', () => {
         expect(nameInput).not.toHaveAccessibleDescription();
     });
 
-    // Base UI 1 has no `onClearErrors`: its Form clears a field's error itself once the field changes.
     it("clears a field's error when that field changes, and keeps the others", async () => {
         const user = userEvent.setup();
         render(

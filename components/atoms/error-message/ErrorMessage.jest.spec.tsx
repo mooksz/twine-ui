@@ -27,7 +27,6 @@ describe('ErrorMessage', () => {
 
         const emailInput = screen.getByRole('textbox', { name: 'Email address' });
 
-        // The description is what a screen reader reads after the field's name. The icon adds nothing to it.
         expect(emailInput).toHaveAccessibleDescription(MESSAGE);
     });
 

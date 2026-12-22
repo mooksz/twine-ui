@@ -786,7 +786,6 @@ describe('FormField', () => {
         expect(datePicker).toHaveFocus();
     });
 
-    // The app's own messages explain it; the browser's isn't in our words or language.
     it('marks a failed native check invalid without a message', async () => {
         const user = userEvent.setup();
         render(<FormField label={LABEL} validationMode="onBlur" control={<Input type="email" required />} />);

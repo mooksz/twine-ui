@@ -15,7 +15,9 @@ How the form Atoms work together: what wraps what, where an error message comes 
 - **A bare control**, like an `Input` without a FormField, has no label, description or errors of its own. Give it a name with `aria-label`, or put it in a FormField.
 - **Checkbox, CheckboxGroup and RadioGroup carry their own label and errors, so they can't be a FormField's `control`.** They can sit beside it, through `wrapControl`.
 
-Form's `errors` reaches a control only through the field it's in (a FormField, or Base UI's `Field.Root`), matched by the control's `name`. A bare control in a Form never shows Form's errors. Checkbox, CheckboxGroup and RadioGroup are the exception: they show both an `error` passed to them and Form's errors.
+The `errors` you pass to our `Form` component only show in a FormField whose control has the matching `name`. A bare control has no errors slot, so show the errors yourself.
+
+Checkbox, CheckboxGroup and RadioGroup are the exception: they're already a field of their own, with a label and errors built in. They show the errors from our `Form` without a FormField, and also an `error` you pass to them directly.
 
 ## Where an error comes from
 
@@ -35,11 +37,20 @@ When a field has several, all show: the field's `error`, the control's own, then
 
 <Canvas of={FormStories.WithFieldAndFormError} />
 
-## Required fields and native checks
+## Required and optional fields
 
-Fields are required by default, so a required field doesn't say so. Give every required control `required`. A field whose control has no `required` adds an "optional" marker to its label; `hideOptionalMarker` leaves it out of a field that isn't a question, like a search input. A CheckboxGroup can't be required natively ("at least one" is the app's rule), and a lone Checkbox never shows the marker.
+By design, twine-ui assumes that most fields are required, so only an optional field says so. Every field whose control has no `required` prop shows "(optional)" behind its label. `hideOptionalMarker` hides it for a field that isn't a question, like a search input.
 
-A failed native check (`required`, `type="email"`, `minLength`, …) blocks the submit and marks the field invalid, but shows **no message**: the browser's own message isn't in the site's words or language. So only add a native check where the app's validation checks the same thing, and let that validation's message explain it.
+A CheckboxGroup can't be required natively: to check that at least one is selected, you have to validate it yourself. A lone Checkbox shows neither an optional nor a required (asterisk) marker.
+
+## Native checks
+
+Native checks are the ones the browser can do itself: `required`, `type="email"`, `minLength`, …
+
+What happens when a check fails on submit depends on the form and `noValidate`:
+
+- **In our `Form`, `noValidate` is on by default. It only turns off the browser's messages, not the validation.** An empty `required` field still blocks the submit, turns invalid and gets the focus, but no message shows. So give the message yourself. We do this because the browser's popup doesn't always explain the problem the way we want, and it can't have our styling. `noValidate={false}` brings the popup back. The check itself can't be turned off: if the form should always submit, use a native `<form>` with `noValidate`.
+- **On a native `<form>`, `noValidate` is off by default.** The browser blocks the submit and shows its popup. With `noValidate`, the check on submit is off too and the form is always submitted, so check the values in the submit handler, show your own messages, and move the focus to the first invalid field.
 
 <Canvas of={FormStories.WithFailedNativeCheck} />
 
@@ -47,7 +58,7 @@ A failed native check (`required`, `type="email"`, `minLength`, …) blocks the 
 
 - **`disabled` on a FormField or on its control** disables the whole field: its label dims with the control.
 
-Either way, a disabled control submits nothing and isn't checked: a required, empty one doesn't block the submit. Its errors still show.
+Either way, a disabled control submits nothing and isn't checked: a required, empty one doesn't block the submit. If you pass any errors, they still show.
 
 ## What a submit gives you
 
