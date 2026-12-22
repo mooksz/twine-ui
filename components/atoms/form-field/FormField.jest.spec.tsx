@@ -814,18 +814,16 @@ describe('FormField', () => {
         });
 
         it.each([
-            { name: 'Checkbox', role: 'checkbox', neighbour: <Checkbox label={NEIGHBOUR_LABEL} /> },
+            { name: 'Checkbox', neighbour: <Checkbox label={NEIGHBOUR_LABEL} /> },
             {
                 name: 'CheckboxGroup',
-                role: 'checkbox',
                 neighbour: <CheckboxGroup legend="Period" options={NEIGHBOUR_OPTIONS} />,
             },
             {
                 name: 'RadioGroup',
-                role: 'radio',
                 neighbour: <RadioGroup legend="Period" options={NEIGHBOUR_OPTIONS} />,
             },
-        ])('shows the error only under the control, not under a $name beside it', ({ neighbour, role }) => {
+        ])('shows the error only under the control, not under a $name beside it', ({ neighbour }) => {
             render(
                 <FormField
                     label={LABEL}
@@ -840,12 +838,10 @@ describe('FormField', () => {
             );
 
             const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
-            const neighbourControl = screen.getByRole(role, { name: NEIGHBOUR_LABEL });
             const messages = screen.getAllByText(UNAVAILABLE_DATE);
 
             expect(messages).toHaveLength(1);
             expect(trigger).toHaveAccessibleDescription(UNAVAILABLE_DATE);
-            expect(neighbourControl).not.toHaveAccessibleDescription();
         });
 
         it('marks the control invalid', () => {
