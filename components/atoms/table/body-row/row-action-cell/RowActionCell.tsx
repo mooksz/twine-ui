@@ -26,20 +26,57 @@ export function RowActionCell<R extends Row>(props: Readonly<RowActionCellProps<
     const { className, ...attributes } =
         (isFunc(cellAttributes) ? cellAttributes({ row, rowIndex }) : cellAttributes) ?? {};
 
-    function addOwnAttributes<P extends { id?: string; className?: string }>(actionAttributes: P) {
-        const { id = actionId, className: actionClassName } = actionAttributes;
+    const ownAttributes = {
+        variant: 'tertiary',
+        iconOnly: true,
+        icon: <ArrowRight />,
+        'aria-label': label,
+    } as const;
 
-        return {
-            ...actionAttributes,
-            id,
-            variant: 'tertiary',
-            iconOnly: true,
-            icon: <ArrowRight />,
-            className: clsx(css.action, actionClassName),
-            'aria-label': label,
-            // Its own id stands for its aria-label, so the name is the label plus the row's name.
-            'aria-labelledby': `${id} ${rowNameIds}`,
-        } as const;
+    // Its own id stands for its aria-label, so the name is the label plus the row's name.
+    const getLabelledBy = (id: string) => `${id} ${rowNameIds}`;
+
+    function renderButton(config: Extract<TableRowActionConfig<R>, { type: 'button' }>) {
+        const { buttonAttributes } = config;
+        const {
+            id = actionId,
+            className: buttonClassName,
+            ...rest
+        } = isFunc(buttonAttributes) ? buttonAttributes({ row, rowIndex }) : buttonAttributes;
+
+        return (
+            <Button
+                {...ownAttributes}
+                id={id}
+                // Only a function when the consumer passes one: a Server Component can't pass a function on to Button.
+                className={
+                    isFunc(buttonClassName)
+                        ? state => clsx(css.action, buttonClassName(state))
+                        : clsx(css.action, buttonClassName)
+                }
+                aria-labelledby={getLabelledBy(id)}
+                {...rest}
+            />
+        );
+    }
+
+    function renderLink(config: Exclude<TableRowActionConfig<R>, { type: 'button' }>) {
+        const { linkAttributes } = config;
+        const {
+            id = actionId,
+            className: linkClassName,
+            ...rest
+        } = isFunc(linkAttributes) ? linkAttributes({ row, rowIndex }) : linkAttributes;
+
+        return (
+            <Link
+                {...ownAttributes}
+                id={id}
+                className={clsx(css.action, linkClassName)}
+                aria-labelledby={getLabelledBy(id)}
+                {...rest}
+            />
+        );
     }
 
     return (
@@ -48,23 +85,7 @@ export function RowActionCell<R extends Row>(props: Readonly<RowActionCellProps<
             className={clsx(css.cell, resolveStateClassName({ className, state: { row, rowIndex } }))}
             {...attributes}
         >
-            {rowActionConfig.type === 'button' ? (
-                <Button
-                    {...addOwnAttributes(
-                        isFunc(rowActionConfig.buttonAttributes)
-                            ? rowActionConfig.buttonAttributes({ row, rowIndex })
-                            : rowActionConfig.buttonAttributes,
-                    )}
-                />
-            ) : (
-                <Link
-                    {...addOwnAttributes(
-                        isFunc(rowActionConfig.linkAttributes)
-                            ? rowActionConfig.linkAttributes({ row, rowIndex })
-                            : rowActionConfig.linkAttributes,
-                    )}
-                />
-            )}
+            {rowActionConfig.type === 'button' ? renderButton(rowActionConfig) : renderLink(rowActionConfig)}
         </td>
     );
 }

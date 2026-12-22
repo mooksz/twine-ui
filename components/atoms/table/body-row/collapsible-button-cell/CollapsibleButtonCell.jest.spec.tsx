@@ -65,6 +65,18 @@ describe('CollapsibleButtonCell', () => {
         expect(buttonCell).toHaveClass(css.cell, 'extra-cell');
     });
 
+    it("takes a className function of the button's state, next to its own class", () => {
+        render(
+            <JaneCollapsibleButtonCell
+                buttonAttributes={{ disabled: true, className: ({ disabled }) => (disabled ? 'off' : 'on') }}
+            />,
+        );
+
+        const button = screen.getByRole('button');
+
+        expect(button).toHaveClass(buttonCss.button, 'off');
+    });
+
     it('builds buttonAttributes and buttonCellAttributes from the row when given functions', () => {
         render(
             <JaneCollapsibleButtonCell

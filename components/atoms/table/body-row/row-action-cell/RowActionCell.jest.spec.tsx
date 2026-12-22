@@ -100,6 +100,19 @@ describe('RowActionCell', () => {
         expect(onClick).toHaveBeenCalledTimes(1);
     });
 
+    it("takes a className function of the button's state, next to its own class", () => {
+        render(
+            <JaneRowActionCell
+                type="button"
+                buttonAttributes={{ disabled: true, className: ({ disabled }) => (disabled ? 'off' : 'on') }}
+            />,
+        );
+
+        const button = screen.getByRole('button');
+
+        expect(button).toHaveClass(css.action, 'off');
+    });
+
     it('builds buttonAttributes from the row when given a function', async () => {
         const user = userEvent.setup();
         const onOpen = jest.fn();

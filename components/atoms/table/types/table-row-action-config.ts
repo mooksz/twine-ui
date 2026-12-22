@@ -12,8 +12,8 @@ type TableRowActionLinkAttributes = Omit<ComponentProps<typeof Link>, TableRowAc
 
 type TableRowActionButtonAttributes = Omit<
     ComponentProps<typeof Button>,
-    TableRowActionOwnAttributes | 'className' | 'nativeButton' | 'render'
-> & { className?: string };
+    TableRowActionOwnAttributes | 'nativeButton' | 'render'
+>;
 
 type TableRowLink<R extends Row> = {
     type?: 'link';

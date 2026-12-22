@@ -3,6 +3,7 @@
 import { clsx } from 'clsx';
 import { useId } from 'react';
 import { useContextOrDie } from '@/hooks/use-context-or-die/use-context-or-die';
+import { resolveStateClassName } from '@/utils/resolve-state-class-name';
 import { Button } from '../../../../button/Button';
 import { Chevron } from '../../../../chevron/Chevron';
 import { CollapsibleRowsContext } from '../../../collapsible-rows-provider/collapsible-rows-context';
@@ -38,7 +39,7 @@ export function CollapsibleButton(props: Readonly<CollapsibleButtonProps>) {
             variant="tertiary"
             iconOnly
             icon={<Chevron orientation={isOpen ? 'up' : 'down'} className={css.chevron} />}
-            className={clsx(css.button, className)}
+            className={state => clsx(css.button, resolveStateClassName({ className, state }))}
             aria-label={label}
             // Its own id stands for its aria-label, so the name is the label plus the row's name.
             aria-labelledby={`${id} ${rowNameIds}`}
