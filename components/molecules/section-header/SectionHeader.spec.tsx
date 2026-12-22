@@ -3,7 +3,6 @@ import { Send } from 'lucide-react';
 import type { Route } from 'next';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import badgeCss from '@/components/atoms/badge/Badge.module.scss';
-import eyebrowCss from '@/components/atoms/eyebrow/Eyebrow.module.scss';
 import headingCss from '@/components/atoms/heading/Heading.module.scss';
 import linkCss from '@/components/atoms/link/Link.module.scss';
 import textCss from '@/components/atoms/text/Text.module.scss';
@@ -32,15 +31,6 @@ describe('SectionHeader', () => {
         expect(heading).toHaveAttribute('id', 'section-title');
     });
 
-    it('shows the eyebrow above the title', () => {
-        render(<SectionHeader title={TITLE} headingLevel={2} eyebrow="Category" />);
-
-        const heading = screen.getByRole('heading', { name: TITLE });
-        const eyebrow = screen.getByText('Category');
-
-        expect(eyebrow.nextElementSibling).toBe(heading);
-    });
-
     it('drops the title margin without an intro', () => {
         render(<SectionHeader title={TITLE} headingLevel={2} />);
 
@@ -57,38 +47,13 @@ describe('SectionHeader', () => {
         expect(heading).not.toHaveClass(headingCss['no-margin-bottom']);
     });
 
-    it('groups its title in an hgroup', () => {
-        render(<SectionHeader title={TITLE} headingLevel={2} />);
-
-        const heading = screen.getByRole('heading', { name: TITLE });
-
-        expect(heading.parentElement?.tagName).toBe('HGROUP');
-    });
-
-    it('groups the eyebrow with the title', () => {
-        render(<SectionHeader title={TITLE} headingLevel={2} eyebrow="Category" />);
-
-        const heading = screen.getByRole('heading', { name: TITLE });
-        const eyebrow = screen.getByText('Category');
-
-        expect(eyebrow.parentElement).toBe(heading.parentElement);
-    });
-
-    it('shows the eyebrow as an Eyebrow', () => {
-        render(<SectionHeader title={TITLE} headingLevel={2} eyebrow="Category" />);
-
-        const eyebrow = screen.getByText('Category');
-
-        expect(eyebrow).toHaveClass(eyebrowCss.eyebrow);
-    });
-
     it('shows the badge above the title', () => {
         render(<SectionHeader title={TITLE} headingLevel={2} badge="Step 1 of 3" />);
 
         const heading = screen.getByRole('heading', { name: TITLE });
         const badge = screen.getByText('Step 1 of 3');
 
-        expect(badge.nextElementSibling).toBe(heading.parentElement);
+        expect(badge.nextElementSibling).toBe(heading);
     });
 
     it('shows the badge as a Badge', () => {
@@ -105,7 +70,7 @@ describe('SectionHeader', () => {
         const heading = screen.getByRole('heading', { name: TITLE });
         const intro = screen.getByText(INTRO);
 
-        expect(heading.parentElement?.nextElementSibling).toBe(intro);
+        expect(heading.nextElementSibling).toBe(intro);
     });
 
     it('shows the intro at a readable width', () => {
