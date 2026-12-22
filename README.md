@@ -1,6 +1,6 @@
 # Twine UI
 
-A component library for Next.js sites, built on [Base UI](https://base-ui.com)'s headless primitives. Like threads twisted into one cord, Twine UI stitches those primitives together into components that work: the markup, the logic, the accessibility and the copy wired up and tested, so a project starts from working components instead of loose parts. Styling is kept light, in a CSS module per component, so it's yours to make your own.
+A component library for Next.js sites, built mainly on [Base UI](https://base-ui.com)'s headless primitives. What Base UI doesn't have comes from elsewhere: the DatePicker's calendar is [React DayPicker](https://daypicker.dev), and components such as the Table are our own, built on native HTML. Like threads twisted into one cord, Twine UI stitches it all together into components that work: the markup, the logic, the accessibility and the copy wired up and tested, so a project starts from working components instead of loose parts. Styling is kept light, in a CSS module per component, so it's yours to make your own.
 
 It isn't a package and never will be: your project always owns the code.
 
@@ -28,7 +28,7 @@ Twine UI is about how the components work, not how they look. The components com
 
 ## Why I made it
 
-I built Twine UI for my own projects, so I don't have to rebuild the same components and logic on top of Base UI every time. Instead, I start from a versatile, ready-to-go set of components with the most common markup, patterns and logic, and the setup around them I'd otherwise copy from my last project. It's public so anyone can use it, for free, under the [MIT licence](LICENSE).
+I built Twine UI for my own projects, so I don't have to rebuild the same components and logic on top of Base UI, React DayPicker and native HTML every time. Instead, I start from a versatile, ready-to-go set of components with the most common markup, patterns and logic, and the setup around them I'd otherwise copy from my last project. It's public so anyone can use it, for free, under the [MIT licence](LICENSE).
 
 ## What it's written for
 
@@ -37,7 +37,7 @@ Every choice in this repo puts these first:
 - **Maintainability.** Every component is a small wrapper with its styles in a CSS module next to it (`Button.module.scss` beside `Button.tsx`), plus its specs and stories. Tests run at 100% coverage, and ESLint, stylelint and Knip enforce the conventions, so the code stays easy to change long after it's copied in.
 - **Clear code.** One [style guide](STYLE_GUIDE.md) for naming, structure, styling and typing, applied everywhere. Descriptive names, no nested `else`, props spread last. Architecture decisions are written down in [`docs/adr/`](docs/adr/), so the _why_ doesn't get lost.
 - **Consistency.** Small, reusable components that share styles and tokens where it makes sense, so the same thing looks and behaves the same everywhere. The copy works the same way: a message lives in one place, so changing it changes it everywhere it's used.
-- **Accessibility.** Base UI's primitives are accessible, but many come as several parts that have to be put together right. Twine UI does that once: one component assembles the parts, so a page gets the accessibility without wiring it up each time. Storybook's [Accessibility](docs/storybook/Accessibility.mdx) page lists what's covered and what's still up to the page.
+- **Accessibility.** Base UI's primitives are accessible, but many come as several parts that have to be put together right. Twine UI does that once: one component assembles the parts. React DayPicker brings an accessible calendar, and our own components, such as the Table, add the accessibility native HTML doesn't have by itself. Either way, a page gets the accessibility without wiring it up each time. Storybook's [Accessibility](docs/storybook/Accessibility.mdx) page lists what's covered and what's still up to the page.
 
 ## What's in the repo
 
@@ -56,7 +56,7 @@ More than components: everything they're built with comes along, and any part ca
 | **CI**                        | `.github/workflows/`                        | The GitHub Actions pipeline this repo runs on every PR, a base for any TypeScript project (see [CI](#ci))                                            |
 | **Conventions and decisions** | `STYLE_GUIDE.md`, `CONTEXT.md`, `docs/adr/` | The code conventions, the glossary and the architecture decisions                                                                                    |
 
-**Stack:** Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Sass CSS Modules · [Base UI](https://base-ui.com) · [Lucide](https://lucide.dev) icons · Vitest or Jest + React Testing Library · Storybook.
+**Stack:** Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Sass CSS Modules · [Base UI](https://base-ui.com) · [React DayPicker](https://daypicker.dev) · [Lucide](https://lucide.dev) icons · Vitest or Jest + React Testing Library · Storybook.
 
 ## Ways to use it
 
