@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs';
+import type { Route } from 'next';
 import { useState } from 'react';
 import { ExampleGroup } from '@/.storybook/components/example-group/ExampleGroup';
 import { ForcedStateWrapper } from '@/.storybook/components/forced-state-wrapper/ForcedStateWrapper';
@@ -122,13 +123,14 @@ function SelectableOrders(props: Readonly<SelectableOrdersProps>) {
 }
 
 type CollapsibleOrdersProps = {
+    rowAction?: TableProps<Order>['rowAction'];
     multiple?: boolean;
     isSelectable?: boolean;
     stacked?: TableProps<Order>['stacked'];
 };
 
 function CollapsibleOrders(props: Readonly<CollapsibleOrdersProps>) {
-    const { multiple, isSelectable, stacked } = props;
+    const { rowAction, multiple, isSelectable, stacked } = props;
     const [sortKey, setSortKey] = useState<'number' | 'customer'>('number');
     const [direction, setDirection] = useState<SortDirection>('ascending');
     const [selectedItems, setSelectedItems] = useState<number[]>([]);
@@ -163,6 +165,7 @@ function CollapsibleOrders(props: Readonly<CollapsibleOrdersProps>) {
                       }
                     : undefined
             }
+            rowAction={rowAction}
             collapsibleRow={{
                 multiple,
                 renderer: ({ row }) => (
@@ -262,6 +265,7 @@ const meta = {
         loadingRender: { control: false },
         errorRender: { control: false },
         collapsibleRow: { control: false },
+        rowAction: { control: false },
     },
 } satisfies Meta<typeof Table<Order>>;
 
@@ -576,6 +580,39 @@ export const CollapsibleWithUnwrap: Story = {
     ),
 };
 
+export const ClickableRows: Story = {
+    args: {
+        rowName: 'Order',
+        rowAction: { props: ({ row }) => ({ href: `/orders/${row.id}` as Route }) },
+    },
+    render: args => (
+        <>
+            <StoryExplanation>
+                Click anywhere on a row to follow the link at its end. The keyboard and a screen reader find one link
+                per row, read as &quot;View&quot; plus the row&apos;s name, so the first one is &quot;View #1042&quot;.
+                The column is read as &quot;View&quot;. Both texts can be replaced, with label and columnLabel. The
+                links lead to pages that don&apos;t exist in Storybook.
+            </StoryExplanation>
+            <Table {...args} />
+        </>
+    ),
+};
+
+export const ClickableRowsWithCheckboxAndCollapsible: Story = {
+    render: () => (
+        <>
+            <StoryExplanation>
+                The checkbox and the button that opens the row sit above the link: clicking them doesn&apos;t follow it.
+                A click anywhere else on the row does, except in the content that opens below it.
+            </StoryExplanation>
+            <CollapsibleOrders
+                isSelectable
+                rowAction={{ props: ({ row }) => ({ href: `/orders/${row.id}` as Route }) }}
+            />
+        </>
+    ),
+};
+
 export const WiderThanItsContainer: Story = {
     globals: {
         viewport: { value: 'phablet', isRotated: false },
@@ -697,6 +734,26 @@ export const StackedCollapsible: Story = {
                 isn&apos;t, so open the story itself to see the stacked rows.
             </StoryExplanation>
             <CollapsibleOrders isSelectable stacked={{ stackBelow: 'tablet' }} />
+        </>
+    ),
+};
+
+export const StackedClickableRows: Story = {
+    globals: {
+        viewport: { value: 'phablet', isRotated: false },
+    },
+    render: () => (
+        <>
+            <StoryExplanation>
+                Click anywhere on a stacked row to follow the link at its end. The checkbox and the button that opens
+                the row still work on their own. This story is set to the Phablet viewport (576px). The docs page
+                isn&apos;t, so open the story itself to see the stacked rows.
+            </StoryExplanation>
+            <CollapsibleOrders
+                isSelectable
+                stacked={{ stackBelow: 'tablet' }}
+                rowAction={{ props: ({ row }) => ({ href: `/orders/${row.id}` as Route }) }}
+            />
         </>
     ),
 };

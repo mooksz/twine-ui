@@ -6,10 +6,11 @@ type ColGroupProps<R extends Row> = {
     columns: TableColumn<R>[];
     isSelectable?: boolean;
     isCollapsible?: boolean;
+    hasRowAction?: boolean;
 };
 
 export function ColGroup<R extends Row>(props: Readonly<ColGroupProps<R>>) {
-    const { columns, isSelectable, isCollapsible } = props;
+    const { columns, isSelectable, isCollapsible, hasRowAction } = props;
 
     return (
         <colgroup className={css['col-group']}>
@@ -20,6 +21,8 @@ export function ColGroup<R extends Row>(props: Readonly<ColGroupProps<R>>) {
             ))}
 
             {isCollapsible && <col className={css['collapsible-button-column']} />}
+
+            {hasRowAction && <col className={css['row-action-column']} />}
         </colgroup>
     );
 }

@@ -1,5 +1,8 @@
 @layer atoms {
+    // Positioned to stay above the stretched link of a clickable row.
     .button {
+        position: relative;
+        z-index: 1;
         display: inline-flex;
     }
 

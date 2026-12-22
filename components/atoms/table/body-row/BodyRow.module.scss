@@ -7,6 +7,15 @@
         border-top: var(--border-width) solid var(--clr-border);
     }
 
+    /*
+     * Holds the stretched link of the row. Safari doesn't always position it in a table row, but in the table:
+     * the clip-path then cuts its click area off at the row's edges.
+     */
+    .clickable {
+        position: relative;
+        clip-path: inset(0);
+    }
+
     @include stacked-table.stacked {
         .row {
             display: block;

@@ -1,0 +1,28 @@
+@use '../../stacked' as stacked-table;
+@use '../../cell' as table-cell;
+
+@layer atoms {
+    .cell {
+        @include table-cell.body-cell;
+        text-align: right;
+    }
+
+    .link {
+        display: inline-flex;
+    }
+
+    // Stretches the click area over the whole row, which is positioned.
+    .link:not([data-disabled])::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+    }
+
+    @include stacked-table.stacked {
+        .cell {
+            @include table-cell.stacked-body-cell;
+            display: block;
+            border-top: var(--border-width) solid var(--clr-border);
+        }
+    }
+}
