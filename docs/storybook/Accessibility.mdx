@@ -15,7 +15,7 @@ What every component takes care of, and what's still up to the page that uses it
 - **The mobile navigation is a modal disclosure.** It's a [disclosure](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/) (a button with `aria-expanded` that shows and hides the navigation) and the page behind it is inert while it's open, but the header stays usable and focusable, so its buttons can still be reached with Tab. [LayoutProvider](?path=/docs/providers-layoutprovider--docs) explains why.
 - **Messages are announced.** A Toast is read out when it appears, without moving focus.
 - **Disabled means disabled.** A disabled control can't be used or changed and is announced as such; its colours come from the `--clr-disabled` tokens.
-- **Motion can be reduced.** For a visitor who asks for reduced motion, the mobile navigation and a turning chevron don't animate, and a loading button's spinner turns slower.
+- **Motion can be reduced.** For a visitor who asks for reduced motion, the mobile navigation and a turning chevron don't animate, a Skeleton doesn't pulse, and a loading button's spinner turns slower.
 - **Readable status colours.** Text on a solid status colour is white, and every status colour reaches WCAG AA's contrast with it.
 
 ## What the page still owes

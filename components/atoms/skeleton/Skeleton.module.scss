@@ -1,0 +1,39 @@
+@layer atoms {
+    .skeleton {
+        background-color: var(--clr-border);
+        animation: pulse var(--duration-pulse) ease-in-out infinite;
+    }
+
+    // Laid out like a word: each full-width one takes a line of the text around it.
+    .text {
+        display: inline-block;
+        width: 100%;
+        height: 1em;
+        border-radius: var(--radius-sm);
+        vertical-align: text-bottom;
+    }
+
+    .rectangle {
+        display: block;
+        border-radius: var(--radius-md);
+    }
+
+    .circle {
+        display: block;
+        flex-shrink: 0;
+        aspect-ratio: 1;
+        border-radius: 50%;
+    }
+
+    @keyframes pulse {
+        50% {
+            opacity: 0.5;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .skeleton {
+            animation: none;
+        }
+    }
+}
