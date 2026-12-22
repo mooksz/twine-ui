@@ -1,0 +1,23 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Atoms/Style" />
+
+# Style
+
+Writes styles that are only known at runtime, like a width from a prop, as CSS rules in a `<style>` element. It has nothing to see itself, so it gets this page instead of stories.
+
+```tsx
+const id = useId();
+
+return (
+    <>
+        <Style styles={[{ selector: id, style: { width, height } }]} />
+        <span className={id} />
+    </>
+);
+```
+
+- **`selector`** is a class name, without the dot. Take it from `useId`, so the rule only reaches this one element.
+- **`style`** is the same object React's `style` prop takes: a number is in pixels, and a property without a value is left out. Without any values, Style renders nothing.
+
+The rules are in no cascade layer, so they win over every component's stylesheet, as a `style` prop does. For styles that are known beforehand, use the component's CSS module.

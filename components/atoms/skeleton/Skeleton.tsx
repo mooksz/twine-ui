@@ -1,7 +1,7 @@
 import { useId, type ComponentProps, type CSSProperties } from 'react';
 import { clsx } from 'clsx';
-import css from './Skeleton.module.scss';
 import { Style } from '../style/Style';
+import css from './Skeleton.module.scss';
 
 type SkeletonProps = Omit<ComponentProps<'span'>, 'children' | 'aria-hidden'> & {
     /** `text` takes one line of the Text it's in, `rectangle` stands in for an image or block, `circle` for an avatar. */
@@ -20,7 +20,12 @@ export function Skeleton(props: Readonly<SkeletonProps>) {
 
     return (
         <>
-            <Style styles={[{ style: { ...style, width, height }, selector: id }]} />
+            <Style
+                styles={[
+                    { selector: id, style },
+                    { selector: id, style: { width, height } },
+                ]}
+            />
             <span className={clsx(css.skeleton, css[shape], id, className)} aria-hidden="true" {...rest} />
         </>
     );

@@ -1,27 +1,24 @@
+import type { CSSProperties } from 'react';
 import { styleToString } from '@/utils/style-to-string';
-import { CSSProperties } from 'react';
 
-type Style = {
+type StyleRule = {
     style: CSSProperties;
+    /** A class name, without the dot. */
     selector: string;
 };
 
-type StyleProps = { styles: Style[] };
+type StyleProps = { styles: StyleRule[] };
 
 export function Style(props: Readonly<StyleProps>) {
     const { styles } = props;
 
-    return (
-        <style>
-            {styles.map(style => {
-                const { style: styles, selector } = style;
+    const css = styles
+        .map(({ selector, style }) => ({ selector, declarations: styleToString(style) }))
+        .filter(({ declarations }) => declarations)
+        .map(({ selector, declarations }) => `.${selector} { ${declarations} }`)
+        .join(' ');
 
-                const styleString = styleToString(styles);
+    if (!css) return null;
 
-                if (!styleString) return null;
-
-                return `.${selector} { ${styleString} }`;
-            })}
-        </style>
-    );
+    return <style>{css}</style>;
 }
