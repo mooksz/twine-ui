@@ -35,20 +35,18 @@ When a field has several, all show: the field's `error`, the control's own, then
 
 <Canvas of={FormStories.WithFieldAndFormError} />
 
-## Required fields and native checks
+## Native checks
 
-Fields are required by default, so a required field doesn't say so. Give every required control `required`. A field whose control has no `required` adds an "optional" marker to its label; `hideOptionalMarker` leaves it out of a field that isn't a question, like a search input. A CheckboxGroup can't be required natively ("at least one" is the app's rule), and a lone Checkbox never shows the marker.
+Native checks are the ones the browser can do itself: `required`, `type="email"`, `minLength`, …
 
-Who explains a failed native check (`required`, `type="email"`, `minLength`, …), the browser or the app, is a choice you make with `noValidate`:
+Give every required control `required`. A required field doesn't say so; a field whose control has no `required` gets an "optional" marker in its label. `hideOptionalMarker` leaves it out of a field that isn't a question, like a search input. A CheckboxGroup can't be required natively ("at least one" is the app's rule), and a lone Checkbox never shows the marker.
 
-- **With `noValidate`** the browser shows nothing, and the app shows its own messages in the fields. It's on by default in our `Form`, because the browser's popup doesn't always explain the problem well or the way we want, and it can't have our styling.
-- **Without `noValidate`** the browser blocks the submit and shows its own message in a popup. It's the default of a native `<form>`. In our `Form`, `noValidate={false}` does the same.
+What happens when a check fails on submit depends on the form and `noValidate`:
 
-In our `Form`, a failed native check still blocks the submit, marks the field invalid and moves the focus to it, but shows **no message**. So only add a native check where the app's validation checks the same thing, and let that validation's message explain it.
+- **In our `Form`, `noValidate` is on by default. It only turns off the browser's messages, not the validation.** An empty `required` field still blocks the submit, turns invalid and gets the focus, but no message shows. So give the message yourself. We do this because the browser's popup doesn't always explain the problem the way we want, and it can't have our styling. `noValidate={false}` brings the popup back.
+- **On a native `<form>`, `noValidate` is off by default.** The browser blocks the submit and shows its popup. With `noValidate`, the check on submit is off too and the form is always submitted, so check the values in the submit handler, show your own messages, and move the focus to the first invalid field.
 
 <Canvas of={FormStories.WithFailedNativeCheck} />
-
-**To handle the errors yourself in a native `<form>`, add `noValidate`.** The submit then always goes through: check the values in the submit handler, pass your messages to each FormField's `error`, and move the focus to the first invalid field.
 
 ## Disabled
 
