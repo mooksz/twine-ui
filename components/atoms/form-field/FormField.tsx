@@ -108,10 +108,11 @@ export function FormField(props: Readonly<FormFieldProps>) {
     isAllowedControl(control);
 
     const renderWithoutFieldControl = isBaseUIControl(control);
+    const errors = [error ?? []].flat();
 
     return (
         <FormFieldRoot
-            invalid={invalid || !!error?.length}
+            invalid={invalid || !!errors.length}
             disabled={disabled || isDisabled(control)}
             className={clsx(css['form-field'], className)}
             {...rest}
