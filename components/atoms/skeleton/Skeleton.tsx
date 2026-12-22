@@ -1,3 +1,5 @@
+'use client';
+
 import { useId, type ComponentProps, type CSSProperties } from 'react';
 import { clsx } from 'clsx';
 import { Style } from '../style/Style';

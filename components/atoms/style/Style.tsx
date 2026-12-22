@@ -12,13 +12,13 @@ type StyleProps = { styles: StyleRule[] };
 export function Style(props: Readonly<StyleProps>) {
     const { styles } = props;
 
-    const css = styles
+    const rules = styles
         .map(({ selector, style }) => ({ selector, declarations: styleToString(style) }))
         .filter(({ declarations }) => declarations)
         .map(({ selector, declarations }) => `.${selector} { ${declarations} }`)
         .join(' ');
 
-    if (!css) return null;
+    if (!rules) return null;
 
-    return <style>{css}</style>;
+    return <style>{rules}</style>;
 }

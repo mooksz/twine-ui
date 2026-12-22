@@ -70,8 +70,8 @@ export const CardLoader: Story = {
             <StoryExplanation>
                 Three cards that are still loading, each with an image, an avatar next to a title, and text lines. A
                 screen reader skips every Skeleton; the section around the cards has aria-busy, which says it is
-                loading. Pick Tablet or larger in the toolbar&apos;s viewport menu to see the cards side by side; on a
-                Phone they stack.
+                loading. Pick a size in the toolbar&apos;s viewport menu: on a Phone and a Phablet the cards stack, on a
+                Tablet there are two next to each other, and from Laptop up all three.
             </StoryExplanation>
             <Row render={<section aria-label="Articles" aria-busy="true" />}>
                 {CARDS.map(card => (
