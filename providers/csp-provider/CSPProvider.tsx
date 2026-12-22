@@ -1,7 +1,7 @@
 'use client';
 
 import { CSPProvider as BaseCSPProvider } from '@base-ui/react/csp-provider';
-import { type ReactNode, useMemo } from 'react';
+import { type ReactNode, useState } from 'react';
 import { CSPContext } from './csp-context';
 
 type CSPProviderProps = {
@@ -10,14 +10,19 @@ type CSPProviderProps = {
     children: ReactNode;
 };
 
-/** Gives the page's nonce to every `<style>` tag that our components and Base UI's render. */
+/**
+ * Gives the page's nonce to every `<style>` tag that our components and Base UI's render.
+ *
+ * Keeps the first nonce it gets: a refresh of the route renders the layout with a new one, but the
+ * browser goes by the CSP header the page was loaded with.
+ */
 export function CSPProvider(props: Readonly<CSPProviderProps>) {
     const { nonce, children } = props;
-    const contextValue = useMemo(() => ({ nonce }), [nonce]);
+    const [contextValue] = useState({ nonce });
 
     return (
         <CSPContext value={contextValue}>
-            <BaseCSPProvider nonce={nonce}>{children}</BaseCSPProvider>
+            <BaseCSPProvider nonce={contextValue.nonce}>{children}</BaseCSPProvider>
         </CSPContext>
     );
 }

@@ -68,6 +68,25 @@ describe('Table', () => {
         expect(elementsWithStyle).toHaveLength(0);
     });
 
+    it('takes a width written over more than one line', () => {
+        const { container } = render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                columns={[
+                    { label: 'Name', width: 'calc(\n30% - 16px\n)', cellRenderer: ({ row }) => row.name },
+                    { label: 'Age', width: '60%', cellRenderer: ({ row }) => row.age },
+                ]}
+            />,
+        );
+
+        const [nameColumn, ageColumn] = container.querySelectorAll('col');
+
+        expect(nameColumn).toHaveStyle({ width: 'calc(30% - 16px)' });
+        expect(ageColumn).toHaveStyle({ width: '60%' });
+    });
+
     it('keeps its own column widths next to another table', () => {
         const { container } = render(
             <>

@@ -340,7 +340,7 @@ styles/
 ## 🎨 CSS Class Naming & Utility Function
 
 - **CSS Modules** are mandatory, written in **Sass** (`.module.scss`). Global utilities live in `styles/utilities.css` (see Styling Foundation).
-- **No `style` attributes**: a strict Content Security Policy blocks them in server-rendered HTML. Write styles only known at runtime with the `Style` Atom. Enforced by ESLint (`no-restricted-syntax`), specs excepted.
+- **No `style` attributes** on elements, except in specs and `.storybook/`: a strict Content Security Policy blocks them in server-rendered HTML. Write styles only known at runtime with the `Style` Atom. Enforced by ESLint (`no-restricted-syntax`).
 - Class names use **kebab-case**. Enforced by stylelint (`selector-class-pattern`).
 - Access styles via bracket notation when using dashes in the className: `css['email-button']`.
 - Use `clsx`-util function. ESLint (`no-restricted-syntax`) rejects a template literal or `+` in `className` or in a variable named `…className`.

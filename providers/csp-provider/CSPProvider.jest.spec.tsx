@@ -32,4 +32,15 @@ describe('CSPProvider', () => {
 
         expect(styleTag).toHaveAttribute('nonce', NONCE);
     });
+
+    it('keeps the first nonce when it gets a new one', () => {
+        const styleElement = <Style styles={[{ selector: '.box', style: { width: '50%' } }]} />;
+        const { container, rerender } = render(<CSPProvider nonce={NONCE}>{styleElement}</CSPProvider>);
+
+        rerender(<CSPProvider nonce="def456">{styleElement}</CSPProvider>);
+
+        const styleTag = container.querySelector('style');
+
+        expect(styleTag).toHaveAttribute('nonce', NONCE);
+    });
 });
