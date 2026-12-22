@@ -15,7 +15,9 @@ How the form Atoms work together: what wraps what, where an error message comes 
 - **A bare control**, like an `Input` without a FormField, has no label, description or errors of its own. Give it a name with `aria-label`, or put it in a FormField.
 - **Checkbox, CheckboxGroup and RadioGroup carry their own label and errors, so they can't be a FormField's `control`.** They can sit beside it, through `wrapControl`.
 
-Form's `errors` reaches a control only through the field it's in (a FormField, or Base UI's `Field.Root`), matched by the control's `name`. A bare control in a Form never shows Form's errors. Checkbox, CheckboxGroup and RadioGroup are the exception: they show both an `error` passed to them and Form's errors.
+The `errors` you pass to our `Form` component only show in a field: each message goes to the FormField whose control has the matching `name`. A bare control has no place to show a message, so it never shows them.
+
+Checkbox, CheckboxGroup and RadioGroup don't need a FormField for this. They have their own label and their own place for messages, so they show the errors from our `Form` themselves, and also an `error` you pass to them directly.
 
 ## Where an error comes from
 
