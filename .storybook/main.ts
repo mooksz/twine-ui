@@ -7,7 +7,6 @@ const config: StorybookConfig = {
         '../components/molecules/**/*.stories.tsx',
         '../features/*/components/**/*.stories.tsx',
         '../styles/**/*.stories.tsx',
-        '../utils/**/*.stories.tsx',
     ],
     addons: ['@storybook/addon-docs', 'storybook-addon-pseudo-states', '@whitespace/storybook-addon-html'],
     /**

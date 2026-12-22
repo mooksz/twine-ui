@@ -1,16 +1,17 @@
+import { useRender } from '@base-ui/react/use-render';
 import { clsx } from 'clsx';
-import { renderElement, type RenderElementProps } from '@/utils/render-element';
 import css from './Surface.module.scss';
 
-export type SurfaceProps = RenderElementProps<'div'> & {
+export type SurfaceProps = useRender.ComponentProps<'div'> & {
     padding?: 'sm' | 'md' | 'lg' | 'none';
 };
 
 export function Surface(props: Readonly<SurfaceProps>) {
-    const { padding = 'md', className, ...rest } = props;
+    const { padding = 'md', render, className, ...rest } = props;
 
-    return renderElement({
+    return useRender({
         defaultTagName: 'div',
+        render,
         props: { className: clsx(css.surface, css[`padding-${padding}`], className), ...rest },
     });
 }

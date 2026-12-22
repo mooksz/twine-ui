@@ -27,7 +27,6 @@ const preview: Preview = {
                     'Organisms',
                     'Providers',
                     'Internals',
-                    'Utilities',
                 ],
             },
         },

@@ -1,5 +1,5 @@
+import { useRender } from '@base-ui/react/use-render';
 import { clsx } from 'clsx';
-import { renderElement, type RenderElementProps } from '@/utils/render-element';
 import css from './Column.module.scss';
 
 /** Columns to cover, or `auto` to be as wide as its content. */
@@ -12,7 +12,7 @@ type ColumnOffset = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11;
  * Per breakpoint (styles/_breakpoints.scss): the base value holds on a phone
  * and up, until a larger breakpoint's value takes over.
  */
-type ColumnProps = RenderElementProps<'div'> & {
+type ColumnProps = useRender.ComponentProps<'div'> & {
     span?: ColumnSpan;
     spanPhablet?: ColumnSpan;
     spanTablet?: ColumnSpan;
@@ -38,12 +38,14 @@ export function Column(props: Readonly<ColumnProps>) {
         offsetTablet,
         offsetLaptop,
         offsetDesktop,
+        render,
         className,
         ...rest
     } = props;
 
-    return renderElement({
+    return useRender({
         defaultTagName: 'div',
+        render,
         props: {
             className: clsx(
                 css.column,

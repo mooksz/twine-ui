@@ -1,5 +1,5 @@
+import { useRender } from '@base-ui/react/use-render';
 import { clsx } from 'clsx';
-import { renderElement, type RenderElementProps } from '@/utils/render-element';
 import css from './Row.module.scss';
 
 type RowWrap = 'wrap' | 'nowrap' | 'wrap-reverse';
@@ -10,7 +10,7 @@ type RowAlign = 'start' | 'center' | 'end' | 'stretch' | 'baseline';
  * Per breakpoint (styles/_breakpoints.scss): the base value holds on a phone
  * and up, until a larger breakpoint's value takes over.
  */
-type RowProps = RenderElementProps<'div'> & {
+type RowProps = useRender.ComponentProps<'div'> & {
     /** Whether columns that don't fit go to the next line (default `wrap`). */
     wrap?: RowWrap;
     wrapPhablet?: RowWrap;
@@ -67,12 +67,14 @@ export function Row(props: Readonly<RowProps>) {
         alignTablet,
         alignLaptop,
         alignDesktop,
+        render,
         className,
         ...rest
     } = props;
 
-    return renderElement({
+    return useRender({
         defaultTagName: 'div',
+        render,
         props: {
             className: clsx(
                 css.row,

@@ -1,5 +1,5 @@
 // Generated from Text.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
-import type { ComponentProps } from 'react';
+import { createRef, type ComponentProps } from 'react';
 import { render, screen } from '@testing-library/react';
 import { Text } from './Text';
 import css from './Text.module.scss';
@@ -116,5 +116,51 @@ describe('Text', () => {
 
         expect(paragraph).toHaveAttribute('id', 'intro');
         expect(paragraph).toHaveClass(css.text, 'extra');
+    });
+
+    it("merges its class names with the render element's", () => {
+        render(
+            <Text render={<strong className="rendered" />} className="own">
+                Content
+            </Text>,
+        );
+
+        const text = screen.getByRole('strong');
+
+        expect(text).toHaveClass(css.text, 'own', 'rendered');
+    });
+
+    it("keeps its ref and the render element's", () => {
+        const ownRef = createRef<HTMLParagraphElement>();
+        const renderedRef = createRef<HTMLElement>();
+
+        render(
+            <Text render={<strong ref={renderedRef} />} ref={ownRef}>
+                Content
+            </Text>,
+        );
+
+        const text = screen.getByRole('strong');
+
+        expect(ownRef.current).toBe(text);
+        expect(renderedRef.current).toBe(text);
+    });
+
+    it('renders a paragraph once it gets children', () => {
+        const { rerender } = render(<Text />);
+
+        rerender(<Text>{CONTENT}</Text>);
+
+        const paragraph = screen.getByRole('paragraph');
+
+        expect(paragraph).toHaveTextContent(CONTENT);
+    });
+
+    it('renders nothing once it loses its children', () => {
+        const { container, rerender } = render(<Text>{CONTENT}</Text>);
+
+        rerender(<Text />);
+
+        expect(container).toBeEmptyDOMElement();
     });
 });
