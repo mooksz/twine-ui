@@ -653,6 +653,25 @@ export const ClickableRowsWithButton: Story = {
     ),
 };
 
+export const ClickableRowsWithDisabledAndLoadingRows: Story = {
+    args: {
+        rowName: 'Order',
+        rowAction: {
+            type: 'button',
+            buttonAttributes: ({ row }) => (row.id === 3 ? { loading: true } : { disabled: row.id === 2 }),
+        },
+    },
+    render: args => (
+        <>
+            <StoryExplanation>
+                Only the first row is clickable. The button of #1043 is disabled and the one of #1044 is loading, so a
+                click elsewhere on those rows does nothing either. A link can be disabled the same way.
+            </StoryExplanation>
+            <Table {...args} />
+        </>
+    ),
+};
+
 export const ClickableRowsWithCheckboxAndCollapsible: Story = {
     render: () => (
         <>

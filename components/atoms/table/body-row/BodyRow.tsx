@@ -72,8 +72,8 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
     const cellNameIds = namingCells.map(({ id }) => id).join(' ');
 
     /*
-     * The ids of the elements that name the row, for its checkbox, chevron button and action: the row's own aria-labelledby,
-     * or the row itself if it has an aria-label, otherwise the naming cells.
+     * The ids of the elements that name the row, for its checkbox, chevron button and action: the row's own
+     * aria-labelledby, or the row itself if it has an aria-label, otherwise the naming cells.
      */
     const rowNameIds = ariaLabelledBy ?? (ariaLabel ? id : cellNameIds);
 

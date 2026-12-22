@@ -19,18 +19,23 @@ type TableRowLink<R extends Row> = {
     type?: 'link';
     /** With `disabled`, the row isn't clickable. */
     linkAttributes: TableRowActionLinkAttributes | ((state: TableRowState<R>) => TableRowActionLinkAttributes);
+    buttonAttributes?: never;
 };
 
 type TableRowButton<R extends Row> = {
     /** For an `onClick` instead of a link, e.g. to open a Dialog. To go to a page, use a link. */
     type: 'button';
-    /** With `disabled` or `loading`, the row isn't clickable. */
+    /**
+     * With `disabled` or `loading`, the row isn't clickable. Like on Button, an explicit `disabled: false`
+     * keeps it clickable while loading.
+     */
     buttonAttributes: TableRowActionButtonAttributes | ((state: TableRowState<R>) => TableRowActionButtonAttributes);
+    linkAttributes?: never;
 };
 
-type TableRowLinkOrButton<R extends Row> = TableRowLink<R> | TableRowButton<R>;
+type TableRowActionElementConfig<R extends Row> = TableRowLink<R> | TableRowButton<R>;
 
-export type TableRowActionConfig<R extends Row> = TableRowLinkOrButton<R> & {
+export type TableRowActionConfig<R extends Row> = TableRowActionElementConfig<R> & {
     /** The hidden text of the link or button, before the row's name: "View" by default. */
     label?: string;
     /** The hidden header of the column with the links or buttons: "View" by default. */

@@ -38,7 +38,7 @@ describe('ColGroup', () => {
         expect(buttonColumn).toHaveClass(css['collapsible-button-column']);
     });
 
-    it('ends with a column for the links when the rows have an action', () => {
+    it('ends with a column for the row action when the rows have an action', () => {
         const { container } = render(
             <table>
                 <ColGroup<Person>
@@ -49,10 +49,10 @@ describe('ColGroup', () => {
             </table>,
         );
 
-        const [nameColumn, buttonColumn, linkColumn] = container.querySelectorAll('col');
+        const [nameColumn, buttonColumn, rowActionColumn] = container.querySelectorAll('col');
 
         expect(nameColumn).toHaveAttribute('data-column-width', '30%');
         expect(buttonColumn).toHaveClass(css['collapsible-button-column']);
-        expect(linkColumn).toHaveClass(css['row-action-column']);
+        expect(rowActionColumn).toHaveClass(css['row-action-column']);
     });
 });
