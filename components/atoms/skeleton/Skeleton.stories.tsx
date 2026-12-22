@@ -40,6 +40,8 @@ export const Shapes: Story = {
     ),
 };
 
+const TEXT_SIZES = ['lg', 'md', 'sm'] as const;
+
 export const TextLines: Story = {
     render: () => (
         <>
@@ -47,27 +49,15 @@ export const TextLines: Story = {
                 Inside a Text, every text line takes exactly one line of that Text, so three of them are as high as
                 three lines of the real text. A width makes the last line shorter.
             </StoryExplanation>
-            <ExampleGroup title="size lg" layout="full-width">
-                <Text size="lg">
-                    <Skeleton />
-                    <Skeleton />
-                    <Skeleton width="60%" />
-                </Text>
-            </ExampleGroup>
-            <ExampleGroup title="size md" layout="full-width">
-                <Text size="md">
-                    <Skeleton />
-                    <Skeleton />
-                    <Skeleton width="60%" />
-                </Text>
-            </ExampleGroup>
-            <ExampleGroup title="size sm" layout="full-width">
-                <Text size="sm">
-                    <Skeleton />
-                    <Skeleton />
-                    <Skeleton width="60%" />
-                </Text>
-            </ExampleGroup>
+            {TEXT_SIZES.map(size => (
+                <ExampleGroup key={size} title={`size ${size}`} layout="full-width">
+                    <Text size={size}>
+                        <Skeleton />
+                        <Skeleton />
+                        <Skeleton width="60%" />
+                    </Text>
+                </ExampleGroup>
+            ))}
         </>
     ),
 };

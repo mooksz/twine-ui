@@ -21,6 +21,9 @@
     .circle {
         display: block;
         flex-shrink: 0;
+        // Unlike auto, a flex parent can't stretch it into an oval.
+        width: fit-content;
+        height: fit-content;
         aspect-ratio: 1;
         border-radius: 50%;
     }
