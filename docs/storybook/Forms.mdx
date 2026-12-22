@@ -39,9 +39,9 @@ When a field has several, all show: the field's `error`, the control's own, then
 
 ## Required and optional fields
 
-Give every required control `required`. A required field doesn't say so; a field whose control has no `required` gets an "optional" marker in its label. `hideOptionalMarker` leaves it out of a field that isn't a question, like a search input.
+Every field whose control has no `required` prop shows "(optional)" behind its label. `hideOptionalMarker` hides it for a field that isn't a question, like a search input.
 
-A CheckboxGroup can't be required natively ("at least one" is the app's rule), and a lone Checkbox never shows the marker.
+A CheckboxGroup can't be required natively: to check that at least one is selected, you have to validate it yourself. A lone Checkbox never shows a marker, whether it's required or optional.
 
 ## Native checks
 
