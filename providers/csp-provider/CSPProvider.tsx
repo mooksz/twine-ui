@@ -14,9 +14,9 @@ type CSPProviderProps = {
 export function CSPProvider(props: Readonly<CSPProviderProps>) {
     const { nonce, children } = props;
     /*
-     * The browser only accepts the nonce the page was loaded with. router.refresh() is a new request:
-     * it re-renders the layout, which reads the headers again and passes in the nonce of that request.
-     * So this state keeps the first.
+     * router.refresh() is a new request: it re-renders the layout, which reads the headers again and
+     * passes in the nonce of that request. The browser doesn't respect that new nonce, only the one the
+     * page was loaded with. So we explicitly ignore it, by keeping the first nonce in state.
      */
     const [contextValue] = useState({ nonce });
 
