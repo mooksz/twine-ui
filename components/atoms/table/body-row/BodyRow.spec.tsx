@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { BodyRow } from './BodyRow';
 import css from './BodyRow.module.scss';
 
@@ -10,6 +10,10 @@ const JANE: Person = { id: 1, name: 'Jane Doe', age: 34 };
 const JOHN: Person = { id: 2, name: 'John Smith', age: 27 };
 
 describe('BodyRow', () => {
+    afterEach(() => {
+        vi.unstubAllEnvs();
+    });
+
     it('renders a cell per column', () => {
         render(
             <table>
@@ -330,5 +334,35 @@ describe('BodyRow', () => {
         const checkbox = screen.getByRole('checkbox', { name });
 
         expect(checkbox).toBeInTheDocument();
+    });
+
+    it.each([
+        {
+            title: 'with rowActionConfig',
+            rowActionConfig: { linkAttributes: { href: '/' } } as const,
+            isClickable: true,
+        },
+        { title: 'without rowActionConfig', rowActionConfig: undefined, isClickable: false },
+    ])('holds the click area of its link: $isClickable $title', ({ rowActionConfig, isClickable }) => {
+        vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://example.com');
+
+        render(
+            <table>
+                <tbody>
+                    <BodyRow
+                        row={JANE}
+                        rowIndex={0}
+                        rowKey="1"
+                        columnCount={2}
+                        rowActionConfig={rowActionConfig}
+                        columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                    />
+                </tbody>
+            </table>,
+        );
+
+        const row = screen.getByRole('row');
+
+        expect(row.classList.contains(css.clickable)).toBe(isClickable);
     });
 });

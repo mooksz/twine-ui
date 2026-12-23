@@ -9,4 +9,5 @@ export const TABLE = {
     select: 'Select',
     selectAll: 'Select all',
     sortBy: 'Sort by',
+    view: 'View',
 } as const;

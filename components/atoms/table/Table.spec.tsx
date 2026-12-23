@@ -1,6 +1,7 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { Route } from 'next';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { dictionary } from '@/dictionary/dictionary';
 import { Table } from './Table';
 import css from './Table.module.scss';
@@ -17,7 +18,12 @@ const PEOPLE: Person[] = [
 const NOBODY: Person[] = [];
 
 describe('Table', () => {
+    beforeEach(() => {
+        vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://example.com');
+    });
+
     afterEach(() => {
+        vi.unstubAllEnvs();
         vi.restoreAllMocks();
     });
 
@@ -1213,5 +1219,101 @@ describe('Table', () => {
 
         expect(collapsibleRow).toHaveAttribute('aria-describedby', 'help-0');
         expect(collapsibleRow).toHaveClass(`person-${PEOPLE[0].id}`);
+    });
+
+    it('ends each row with a link named after the row, its only extra tab stop', async () => {
+        const user = userEvent.setup();
+
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rowName="Name"
+                rows={PEOPLE}
+                rowAction={{ linkAttributes: ({ row }) => ({ href: `/people/${row.id}` as Route }) }}
+                columns={[
+                    { label: 'Name', cellRenderer: ({ row }) => row.name },
+                    { label: 'Age', cellRenderer: ({ row }) => row.age },
+                ]}
+            />,
+        );
+
+        const janeLink = screen.getByRole('link', { name: 'View Jane Doe' });
+        const johnLink = screen.getByRole('link', { name: 'View John Smith' });
+
+        expect(janeLink).toHaveAttribute('href', '/people/1');
+        expect(johnLink).toHaveAttribute('href', '/people/2');
+
+        await user.tab();
+        expect(janeLink).toHaveFocus();
+
+        await user.tab();
+        expect(johnLink).toHaveFocus();
+
+        await user.tab();
+        expect(document.body).toHaveFocus();
+    });
+
+    it('names the column of the links for screen readers only', () => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                rowAction={{ linkAttributes: { href: '/' }, columnLabel: 'Profile' }}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const headers = screen.getAllByRole('columnheader');
+        const linkHeaderLabel = screen.getByText('Profile');
+
+        expect(headers).toHaveLength(2);
+        expect(headers[1]).toContainElement(linkHeaderLabel);
+        expect(linkHeaderLabel).toHaveClass('sr-only');
+    });
+
+    it('spans the empty message over the column of the links too', () => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={NOBODY}
+                rowAction={{ linkAttributes: { href: '/' } }}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const emptyCell = screen.getByRole('cell', { name: 'No results.' });
+
+        expect(emptyCell).toHaveAttribute('colspan', '2');
+    });
+
+    it('keeps the checkbox and the button that opens the row working next to the link', async () => {
+        const user = userEvent.setup();
+        const onSelect = vi.fn();
+
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rowName="Name"
+                rows={PEOPLE}
+                selectable={{ referenceField: 'id', selectedItems: [], onSelect }}
+                collapsibleRow={{ renderer: ({ row }) => `${row.name} is ${row.age}` }}
+                rowAction={{ linkAttributes: { href: '/' } }}
+                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const janeCheckbox = screen.getByRole('checkbox', { name: 'Select Jane Doe' });
+        const janeButton = screen.getByRole('button', { name: 'More info about Jane Doe' });
+        const janeContent = screen.getByText('Jane Doe is 34');
+
+        await user.click(janeCheckbox);
+        expect(onSelect).toHaveBeenCalledWith({ selectedItems: [1], changedItem: 1, checked: true });
+
+        await user.click(janeButton);
+        expect(janeContent).toBeVisible();
     });
 });

@@ -156,7 +156,10 @@ describe('SelectCell', () => {
                                 referenceField: 'id',
                                 selectedItems: [],
                                 onSelect: vi.fn(),
-                                rowCheckboxAttributes: { 'aria-describedby': 'people-help' },
+                                rowCheckboxAttributes: {
+                                    'aria-describedby': 'people-help',
+                                    className: 'extra-checkbox',
+                                },
                                 cellAttributes: { id: 'select-cell', className: 'extra' },
                             }}
                         />
@@ -166,9 +169,11 @@ describe('SelectCell', () => {
         );
 
         const checkbox = screen.getByRole('checkbox');
+        const checkboxLabel = checkbox.closest('label');
         const cell = screen.getByRole('cell');
 
         expect(checkbox).toHaveAttribute('aria-describedby', 'people-help');
+        expect(checkboxLabel).toHaveClass(css.checkbox, 'extra-checkbox');
         expect(cell).toHaveAttribute('id', 'select-cell');
         expect(cell).toHaveClass(css.cell, 'extra');
     });

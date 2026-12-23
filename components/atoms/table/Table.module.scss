@@ -5,7 +5,9 @@
         overflow-x: auto;
     }
 
+    // Positioned for the stretched link or button of a clickable row, where Safari doesn't position it in the row.
     .table {
+        position: relative;
         width: 100%;
         border-collapse: collapse;
         caption-side: bottom;

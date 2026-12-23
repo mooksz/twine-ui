@@ -1,11 +1,13 @@
+import { dictionary } from '@/dictionary/dictionary';
 import type { TableCollapsibleRowConfig } from '../types/table-collapsible-row-config';
 import type { TableColumn } from '../types/table-column';
+import type { TableRowActionConfig } from '../types/table-row-action-config';
 import type { TableSelectableConfig } from '../types/table-selectable-config';
 import type { TableSortConfig } from '../types/table-sort-config';
 import type { Row } from '../types/row';
 import { HeadCell } from './head-cell/HeadCell';
 import { SelectAllCell } from './select-all-cell/SelectAllCell';
-import { CollapsibleButtonHeadCell } from './collapsible-button-head-cell/CollapsibleButtonHeadCell';
+import { SrOnlyHeadCell } from './sr-only-head-cell/SrOnlyHeadCell';
 
 type HeadRowProps<R extends Row, K extends string> = {
     columns: TableColumn<R, K>[];
@@ -14,10 +16,11 @@ type HeadRowProps<R extends Row, K extends string> = {
     selectableConfig?: TableSelectableConfig<R>;
     loading?: boolean;
     collapsibleRowConfig?: TableCollapsibleRowConfig<R>;
+    rowActionConfig?: TableRowActionConfig<R>;
 };
 
 export function HeadRow<R extends Row, K extends string = string>(props: Readonly<HeadRowProps<R, K>>) {
-    const { columns, rows, sortable, selectableConfig, loading, collapsibleRowConfig } = props;
+    const { columns, rows, sortable, selectableConfig, loading, collapsibleRowConfig, rowActionConfig } = props;
 
     return (
         <tr role="row">
@@ -32,7 +35,11 @@ export function HeadRow<R extends Row, K extends string = string>(props: Readonl
                 />
             ))}
 
-            {collapsibleRowConfig && <CollapsibleButtonHeadCell label={collapsibleRowConfig.columnLabel} />}
+            {collapsibleRowConfig && (
+                <SrOnlyHeadCell label={collapsibleRowConfig.columnLabel ?? dictionary('table.moreInfo')} />
+            )}
+
+            {rowActionConfig && <SrOnlyHeadCell label={rowActionConfig.columnLabel ?? dictionary('table.view')} />}
         </tr>
     );
 }

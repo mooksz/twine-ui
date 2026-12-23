@@ -15,6 +15,7 @@ import { StackedControls } from './stacked-controls/StackedControls';
 import css from './Table.module.scss';
 import type { TableCollapsibleRowConfig } from './types/table-collapsible-row-config';
 import type { TableColumn } from './types/table-column';
+import type { TableRowActionConfig } from './types/table-row-action-config';
 import type { TableSelectableConfig } from './types/table-selectable-config';
 import type { TableSortConfig } from './types/table-sort-config';
 import type { TableStackedConfig } from './types/table-stacked-config';
@@ -50,8 +51,14 @@ export type TableProps<R extends Row, K extends string = string> = {
     sortable?: TableSortConfig<K>;
     /** Adds a first column of checkboxes to select rows with. The page keeps the selection. */
     selectable?: TableSelectableConfig<R>;
-    /** Adds a last column with a button per row, which opens a row with more content below it. */
+    /** Adds a column at the end with a button per row, which opens a row with more content below it. */
     collapsibleRow?: TableCollapsibleRowConfig<R>;
+    /**
+     * Adds a last column with a link per row, or a button with `type: 'button'`, and makes the whole
+     * row clickable with it. It covers the row, so give a button or link of your own in a cell `position: relative`
+     * and `z-index: 1`, or it can't be clicked.
+     */
+    rowAction?: TableRowActionConfig<R>;
     columns: TableColumn<R, K>[];
     rows: R[];
     /** The row field that identifies each row, e.g. `id`. Its value must be unique. */
@@ -81,6 +88,7 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
         sortable,
         selectable,
         collapsibleRow: collapsibleRowConfig,
+        rowAction: rowActionConfig,
         columns,
         rows,
         rowKey,
@@ -110,7 +118,8 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
     const showError = error && !loading;
     const showEmpty = !rows.length && !error && !loading;
     const showRows = !!rows.length && !error && !loading;
-    const columnCount = columns.length + (selectableConfig ? 1 : 0) + (collapsibleRowConfig ? 1 : 0);
+    const columnCount =
+        columns.length + (selectableConfig ? 1 : 0) + (collapsibleRowConfig ? 1 : 0) + (rowActionConfig ? 1 : 0);
 
     return (
         <div
@@ -150,7 +159,12 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
             >
                 <caption className={clsx(!showCaption && 'sr-only')}>{caption}</caption>
 
-                <ColGroup columns={columns} isSelectable={!!selectableConfig} isCollapsible={!!collapsibleRowConfig} />
+                <ColGroup
+                    columns={columns}
+                    isSelectable={!!selectableConfig}
+                    isCollapsible={!!collapsibleRowConfig}
+                    hasRowAction={!!rowActionConfig}
+                />
 
                 <thead role="rowgroup" className={clsx(css.head, headClassName)} {...headElementAttributes}>
                     <HeadRow
@@ -160,6 +174,7 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
                         selectableConfig={selectableConfig}
                         loading={loading}
                         collapsibleRowConfig={collapsibleRowConfig}
+                        rowActionConfig={rowActionConfig}
                     />
                 </thead>
 
@@ -183,6 +198,7 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
                                     rowAttributes={rowAttributes}
                                     selectableConfig={selectableConfig}
                                     collapsibleRowConfig={collapsibleRowConfig}
+                                    rowActionConfig={rowActionConfig}
                                     columnCount={columnCount}
                                 />
                             ))}

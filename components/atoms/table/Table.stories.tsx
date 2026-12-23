@@ -1,10 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/nextjs';
+import type { Route } from 'next';
 import { useState } from 'react';
 import { ExampleGroup } from '@/.storybook/components/example-group/ExampleGroup';
 import { ForcedStateWrapper } from '@/.storybook/components/forced-state-wrapper/ForcedStateWrapper';
 import { StoryExplanation } from '@/.storybook/components/story-explanation/StoryExplanation';
 import type { SortDirection } from '@/types/sort-direction';
 import { Button } from '../button/Button';
+import { Dialog } from '../dialog/Dialog';
 import { Text } from '../text/Text';
 import { Table, type TableProps } from './Table';
 
@@ -122,13 +124,14 @@ function SelectableOrders(props: Readonly<SelectableOrdersProps>) {
 }
 
 type CollapsibleOrdersProps = {
+    rowAction?: TableProps<Order>['rowAction'];
     multiple?: boolean;
     isSelectable?: boolean;
     stacked?: TableProps<Order>['stacked'];
 };
 
 function CollapsibleOrders(props: Readonly<CollapsibleOrdersProps>) {
-    const { multiple, isSelectable, stacked } = props;
+    const { rowAction, multiple, isSelectable, stacked } = props;
     const [sortKey, setSortKey] = useState<'number' | 'customer'>('number');
     const [direction, setDirection] = useState<SortDirection>('ascending');
     const [selectedItems, setSelectedItems] = useState<number[]>([]);
@@ -163,6 +166,7 @@ function CollapsibleOrders(props: Readonly<CollapsibleOrdersProps>) {
                       }
                     : undefined
             }
+            rowAction={rowAction}
             collapsibleRow={{
                 multiple,
                 renderer: ({ row }) => (
@@ -178,6 +182,47 @@ function CollapsibleOrders(props: Readonly<CollapsibleOrdersProps>) {
                 { label: 'Total', cellRenderer: ({ row }) => row.total },
             ]}
         />
+    );
+}
+
+type OrdersWithDialogProps = {
+    stacked?: TableProps<Order>['stacked'];
+};
+
+function OrdersWithDialog(props: Readonly<OrdersWithDialogProps>) {
+    const { stacked } = props;
+    const [openOrder, setOpenOrder] = useState<Order>(ORDERS[0]);
+    const [isOpen, setIsOpen] = useState(false);
+
+    function openDialog(order: Order) {
+        setOpenOrder(order);
+        setIsOpen(true);
+    }
+
+    return (
+        <>
+            <Table
+                caption="Orders"
+                stacked={stacked}
+                rowKey="id"
+                rowName="Order"
+                rows={ORDERS}
+                rowAction={{
+                    type: 'button',
+                    buttonAttributes: ({ row }) => ({ 'aria-haspopup': 'dialog', onClick: () => openDialog(row) }),
+                }}
+                columns={[
+                    { label: 'Order', cellRenderer: ({ row }) => row.number },
+                    { label: 'Customer', cellRenderer: ({ row }) => row.customer },
+                    { label: 'Total', cellRenderer: ({ row }) => row.total },
+                ]}
+            />
+            <Dialog open={isOpen} onOpenChange={setIsOpen} title={`Order ${openOrder.number}`}>
+                <Text noMarginBottom>
+                    {openOrder.customer} placed this order on {openOrder.date}.
+                </Text>
+            </Dialog>
+        </>
     );
 }
 
@@ -262,6 +307,7 @@ const meta = {
         loadingRender: { control: false },
         errorRender: { control: false },
         collapsibleRow: { control: false },
+        rowAction: { control: false },
     },
 } satisfies Meta<typeof Table<Order>>;
 
@@ -358,9 +404,12 @@ export const RowName: Story = {
     render: args => (
         <>
             <StoryExplanation>
-                The Order column names every row. Screen reader users move through a table cell by cell, with their
-                screen reader&apos;s own keys. Going down the Total column, they can then hear which order each amount
-                belongs to: &quot;#1043, €129.00&quot; instead of only &quot;€129.00&quot;.
+                rowName is set to &quot;Order&quot;, so the Order column names every row: the first one is
+                &quot;#1042&quot;. Without rowName, all cells together do, see the Column Omitted From Row Name story.
+                The table also puts this name in its checkboxes, buttons and links, like &quot;Select #1042&quot;.
+                Screen reader users move through a table cell by cell, with their screen reader&apos;s own keys. Going
+                down the Total column, they can then hear which order each amount belongs to: &quot;#1043, €129.00&quot;
+                instead of only &quot;€129.00&quot;.
             </StoryExplanation>
             <Table {...args} />
         </>
@@ -466,8 +515,9 @@ export const Selectable: Story = {
             <StoryExplanation>
                 Tick a row to select it, or the checkbox in the header to select every row shown. The header&apos;s
                 checkbox shows a dash while only some rows are ticked. The table only reports the change through
-                onSelect and onSelectAll; this story keeps the selection. A screen reader hears each checkbox as
-                &quot;Select&quot; plus the row&apos;s name, e.g. &quot;Select #1042&quot;.
+                onSelect and onSelectAll; this story keeps the selection. The table names each checkbox for screen
+                readers: &quot;Select&quot; plus the row&apos;s name. Here rowName is &quot;Order&quot;, so the first
+                one is &quot;Select #1042&quot;. See the Row Name story for how to choose the row&apos;s name.
             </StoryExplanation>
             <SelectableOrders initialSelectedItems={[1]} />
         </>
@@ -529,11 +579,11 @@ export const Collapsible: Story = {
         <>
             <StoryExplanation>
                 Click the arrow at the end of a row to open more content below it. One row is open at a time, so opening
-                a row closes the other one. A screen reader reads the button as &quot;More info about&quot; plus the
-                row&apos;s name. Here rowName is &quot;Order&quot;, so the first row&apos;s button is &quot;More info
-                about #1042&quot;. The column is read as &quot;More info&quot;. With a label: &quot;Delivery details
-                of&quot; and a columnLabel: &quot;Delivery details&quot;, it will read &quot;Delivery details of
-                #1042&quot; and &quot;Delivery details&quot;.
+                a row closes the other one. The table names each button for screen readers: &quot;More info about&quot;
+                plus the row&apos;s name. Here rowName is &quot;Order&quot;, so the first one is &quot;More info about
+                #1042&quot;. See the Row Name story for how to choose the row&apos;s name. The column is read as
+                &quot;More info&quot;. With a label: &quot;Delivery details of&quot; and a columnLabel: &quot;Delivery
+                details&quot;, it will read &quot;Delivery details of #1042&quot; and &quot;Delivery details&quot;.
             </StoryExplanation>
             <CollapsibleOrders />
         </>
@@ -572,6 +622,74 @@ export const CollapsibleWithUnwrap: Story = {
                 have no styles of their own, because those are up to the page.
             </StoryExplanation>
             <Table {...args} />
+        </>
+    ),
+};
+
+export const ClickableRows: Story = {
+    args: {
+        rowName: 'Order',
+        rowAction: { linkAttributes: ({ row }) => ({ href: `/orders/${row.id}` as Route }) },
+    },
+    render: args => (
+        <>
+            <StoryExplanation>
+                Click anywhere on a row to follow the link at its end. The keyboard and a screen reader find one link
+                per row. The table names it for screen readers: &quot;View&quot; plus the row&apos;s name. Here rowName
+                is &quot;Order&quot;, so the first one is &quot;View #1042&quot;. See the Row Name story for how to
+                choose the row&apos;s name. The column is read as &quot;View&quot;. Both texts can be replaced, with
+                label and columnLabel. The links lead to pages that don&apos;t exist in Storybook.
+            </StoryExplanation>
+            <Table {...args} />
+        </>
+    ),
+};
+
+export const ClickableRowsWithButton: Story = {
+    render: () => (
+        <>
+            <StoryExplanation>
+                With type: &quot;button&quot;, a row does something on the page instead of leading to another one. Click
+                anywhere on a row to open a dialog about it. The table names each button for screen readers:
+                &quot;View&quot; plus the row&apos;s name. Here rowName is &quot;Order&quot;, so the first one is
+                &quot;View #1042&quot;. See the Row Name story for how to choose the row&apos;s name.
+            </StoryExplanation>
+            <OrdersWithDialog />
+        </>
+    ),
+};
+
+export const ClickableRowsWithDisabledAndLoadingRows: Story = {
+    args: {
+        rowName: 'Order',
+        rowAction: {
+            type: 'button',
+            buttonAttributes: ({ row }) => (row.id === 3 ? { loading: true } : { disabled: row.id === 2 }),
+        },
+    },
+    render: args => (
+        <>
+            <StoryExplanation>
+                Only the first row is clickable, so only that one lights up when you hover it. The button of #1043 is
+                disabled and the one of #1044 is loading, so a click elsewhere on those rows does nothing either. A link
+                can be disabled the same way.
+            </StoryExplanation>
+            <Table {...args} />
+        </>
+    ),
+};
+
+export const ClickableRowsWithCheckboxAndCollapsible: Story = {
+    render: () => (
+        <>
+            <StoryExplanation>
+                The checkbox and the button that opens the row sit above the link: clicking them doesn&apos;t follow it.
+                A click anywhere else on the row does, except in the content that opens below it.
+            </StoryExplanation>
+            <CollapsibleOrders
+                isSelectable
+                rowAction={{ linkAttributes: ({ row }) => ({ href: `/orders/${row.id}` as Route }) }}
+            />
         </>
     ),
 };
@@ -697,6 +815,42 @@ export const StackedCollapsible: Story = {
                 isn&apos;t, so open the story itself to see the stacked rows.
             </StoryExplanation>
             <CollapsibleOrders isSelectable stacked={{ stackBelow: 'tablet' }} />
+        </>
+    ),
+};
+
+export const StackedClickableRows: Story = {
+    globals: {
+        viewport: { value: 'phablet', isRotated: false },
+    },
+    render: () => (
+        <>
+            <StoryExplanation>
+                Click anywhere on a stacked row to follow the link at its end. The checkbox and the button that opens
+                the row still work on their own. The content that opens below a row isn&apos;t part of the link. This
+                story is set to the Phablet viewport (576px). The docs page isn&apos;t, so open the story itself to see
+                the stacked rows.
+            </StoryExplanation>
+            <CollapsibleOrders
+                isSelectable
+                stacked={{ stackBelow: 'tablet' }}
+                rowAction={{ linkAttributes: ({ row }) => ({ href: `/orders/${row.id}` as Route }) }}
+            />
+        </>
+    ),
+};
+
+export const StackedClickableRowsWithButton: Story = {
+    globals: {
+        viewport: { value: 'phablet', isRotated: false },
+    },
+    render: () => (
+        <>
+            <StoryExplanation>
+                Click anywhere on a stacked row to open a dialog about it. This story is set to the Phablet viewport
+                (576px). The docs page isn&apos;t, so open the story itself to see the stacked rows.
+            </StoryExplanation>
+            <OrdersWithDialog stacked={{ stackBelow: 'tablet' }} />
         </>
     ),
 };

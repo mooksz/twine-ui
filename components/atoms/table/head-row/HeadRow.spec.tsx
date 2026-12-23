@@ -24,4 +24,23 @@ describe('HeadRow', () => {
 
         expect(row).toBeInTheDocument();
     });
+
+    it('heads the columns of the collapsible buttons and the row links by default', () => {
+        render(
+            <table>
+                <thead>
+                    <HeadRow<Person>
+                        rows={[]}
+                        columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                        collapsibleRowConfig={{ renderer: ({ row }) => row.age }}
+                        rowActionConfig={{ linkAttributes: { href: '/' } }}
+                    />
+                </thead>
+            </table>,
+        );
+
+        const row = screen.getByRole('row', { name: 'Name More info View' });
+
+        expect(row).toBeInTheDocument();
+    });
 });

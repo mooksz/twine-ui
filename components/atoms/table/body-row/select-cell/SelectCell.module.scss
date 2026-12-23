@@ -7,6 +7,12 @@
         padding-right: 0;
     }
 
+    // Keeps the checkbox above the stretched link or button of a clickable row.
+    .checkbox {
+        position: relative;
+        z-index: 1;
+    }
+
     @include stacked-table.stacked {
         .cell {
             @include table-cell.stacked-body-cell;

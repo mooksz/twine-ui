@@ -31,9 +31,8 @@ export function SelectCell<R extends Row>(props: Readonly<SelectCellProps<R>>) {
 
     const { className, ...attributes } =
         (isFunc(cellAttributes) ? cellAttributes({ row, rowIndex }) : cellAttributes) ?? {};
-    const checkboxAttributes = isFunc(rowCheckboxAttributes)
-        ? rowCheckboxAttributes({ row, rowIndex })
-        : rowCheckboxAttributes;
+    const { className: checkboxClassName, ...checkboxAttributes } =
+        (isFunc(rowCheckboxAttributes) ? rowCheckboxAttributes({ row, rowIndex }) : rowCheckboxAttributes) ?? {};
 
     const rowKey = row[referenceField];
 
@@ -57,6 +56,7 @@ export function SelectCell<R extends Row>(props: Readonly<SelectCellProps<R>>) {
                         {dictionary('table.select')}
                     </span>
                 }
+                className={clsx(css.checkbox, checkboxClassName)}
                 aria-labelledby={`${labelId} ${rowNameIds}`}
                 checked={selectedItems.includes(rowKey)}
                 disabled={disabled || disabledItems.includes(rowKey)}

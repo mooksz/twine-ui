@@ -7,6 +7,21 @@
         border-top: var(--border-width) solid var(--clr-border);
     }
 
+    /*
+     * Holds the stretched link or button of the row. Safari doesn't always position it in a table row, but in
+     * the table: the clip-path then cuts its click area off at the row's edges.
+     */
+    .clickable {
+        position: relative;
+        clip-path: inset(0);
+        transition: background-color var(--duration-fast);
+    }
+
+    // Only while its link or button isn't disabled: a loading button is, unless it has `disabled: false`.
+    .clickable:hover:has([data-row-action]:not([data-disabled])) {
+        background-color: var(--clr-primary-soft);
+    }
+
     @include stacked-table.stacked {
         .row {
             display: block;

@@ -11,7 +11,6 @@ export type TableCollapsibleButtonAttributes = Omit<
     | 'aria-label'
     | 'aria-labelledby'
     | 'children'
-    | 'className'
     | 'icon'
     | 'iconOnly'
     | 'iconPosition'
@@ -20,7 +19,7 @@ export type TableCollapsibleButtonAttributes = Omit<
     | 'onClick'
     | 'render'
     | 'variant'
-> & { className?: string };
+>;
 
 type TableCollapsibleRowAttributes<R extends Row> = Omit<TableRowAttributes<R>, 'children' | 'hidden'>;
 

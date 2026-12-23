@@ -9,6 +9,10 @@
         width: 4rem;
     }
 
+    .row-action-column {
+        width: 4rem;
+    }
+
     @include stacked-table.stacked {
         .col-group {
             display: none;
