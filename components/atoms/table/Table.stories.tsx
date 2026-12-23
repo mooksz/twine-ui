@@ -819,10 +819,11 @@ export const StackedSelectable: Story = {
     render: () => (
         <>
             <StoryExplanation>
-                Each row starts with its checkbox, on a line of its own and without a header before it. The header row
-                is hidden, so &quot;Select all&quot; is above the rows. This story is set to the Phablet viewport
-                (576px). The docs page isn&apos;t, so open the story itself to see the stacked rows. Order #1043 is in
-                disabledItems, so it can&apos;t be selected.
+                Each row&apos;s checkbox is beside its data, at the top. To align it differently, give its cell a
+                className that sets align-self, with selectable.cellAttributes. The header row is hidden, so
+                &quot;Select all&quot; is above the rows. This story is set to the Phablet viewport (576px). The docs
+                page isn&apos;t, so open the story itself to see the stacked rows. Order #1043 is in disabledItems, so
+                it can&apos;t be selected.
             </StoryExplanation>
             <SelectableOrders initialSelectedItems={[1]} disabledItems={[2]} stacked={{ stackBelow: 'tablet' }} />
         </>
@@ -852,11 +853,64 @@ export const StackedCollapsible: Story = {
     render: () => (
         <>
             <StoryExplanation>
-                Each row ends with its arrow, on a line of its own. The content opens right below it, before the thicker
-                line where the next row starts. This story is set to the Phablet viewport (576px). The docs page
-                isn&apos;t, so open the story itself to see the stacked rows.
+                The checkbox is beside the data at the top, and the button that opens the row in the middle. To align
+                the button differently, give its cell a className that sets align-self, with
+                collapsibleRow.buttonCellAttributes. The content opens below the whole row, before the thicker line
+                where the next row starts. This story is set to the Phablet viewport (576px). The docs page isn&apos;t,
+                so open the story itself to see the stacked rows.
             </StoryExplanation>
             <CollapsibleOrders isSelectable stacked={{ stackBelow: 'tablet' }} />
+        </>
+    ),
+};
+
+export const StackedWithCheckboxOnOwnLine: Story = {
+    globals: {
+        viewport: { value: 'phablet', isRotated: false },
+    },
+    render: () => (
+        <>
+            <StoryExplanation>
+                checkboxOnOwnLine puts each row&apos;s checkbox on its own line above the data. The button that opens
+                the row stays beside the data. This story is set to the Phablet viewport (576px). The docs page
+                isn&apos;t, so open the story itself to see the stacked rows.
+            </StoryExplanation>
+            <CollapsibleOrders isSelectable stacked={{ stackBelow: 'tablet', checkboxOnOwnLine: true }} />
+        </>
+    ),
+};
+
+export const StackedWithCollapsibleButtonOnOwnLine: Story = {
+    globals: {
+        viewport: { value: 'phablet', isRotated: false },
+    },
+    render: () => (
+        <>
+            <StoryExplanation>
+                collapsibleButtonOnOwnLine puts the button that opens a row on its own line below the data. The checkbox
+                stays beside the data. This story is set to the Phablet viewport (576px). The docs page isn&apos;t, so
+                open the story itself to see the stacked rows.
+            </StoryExplanation>
+            <CollapsibleOrders isSelectable stacked={{ stackBelow: 'tablet', collapsibleButtonOnOwnLine: true }} />
+        </>
+    ),
+};
+
+export const StackedWithCheckboxAndCollapsibleButtonOnOwnLine: Story = {
+    globals: {
+        viewport: { value: 'phablet', isRotated: false },
+    },
+    render: () => (
+        <>
+            <StoryExplanation>
+                With checkboxOnOwnLine and collapsibleButtonOnOwnLine, the checkbox is above the data and the button
+                that opens the row below it. This story is set to the Phablet viewport (576px). The docs page
+                isn&apos;t, so open the story itself to see the stacked rows.
+            </StoryExplanation>
+            <CollapsibleOrders
+                isSelectable
+                stacked={{ stackBelow: 'tablet', checkboxOnOwnLine: true, collapsibleButtonOnOwnLine: true }}
+            />
         </>
     ),
 };
@@ -868,14 +922,34 @@ export const StackedClickableRows: Story = {
     render: () => (
         <>
             <StoryExplanation>
-                Click anywhere on a stacked row to follow the link at its end. The checkbox and the button that opens
-                the row still work on their own. The content that opens below a row isn&apos;t part of the link. This
-                story is set to the Phablet viewport (576px). The docs page isn&apos;t, so open the story itself to see
-                the stacked rows.
+                Click anywhere on a stacked row to follow the link beside its data. The checkbox and the button that
+                opens the row still work on their own. The content that opens below a row isn&apos;t part of the link.
+                This story is set to the Phablet viewport (576px). The docs page isn&apos;t, so open the story itself to
+                see the stacked rows.
             </StoryExplanation>
             <CollapsibleOrders
                 isSelectable
                 stacked={{ stackBelow: 'tablet' }}
+                rowAction={{ linkAttributes: ({ row }) => ({ href: `/orders/${row.id}` as Route }) }}
+            />
+        </>
+    ),
+};
+
+export const StackedWithRowActionOnOwnLine: Story = {
+    globals: {
+        viewport: { value: 'phablet', isRotated: false },
+    },
+    render: () => (
+        <>
+            <StoryExplanation>
+                rowActionOnOwnLine puts a row&apos;s link on its own line below the data. The checkbox and the button
+                that opens the row stay beside the data, and the whole row is still clickable. This story is set to the
+                Phablet viewport (576px). The docs page isn&apos;t, so open the story itself to see the stacked rows.
+            </StoryExplanation>
+            <CollapsibleOrders
+                isSelectable
+                stacked={{ stackBelow: 'tablet', rowActionOnOwnLine: true }}
                 rowAction={{ linkAttributes: ({ row }) => ({ href: `/orders/${row.id}` as Route }) }}
             />
         </>

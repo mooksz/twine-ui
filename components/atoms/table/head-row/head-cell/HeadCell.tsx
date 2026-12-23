@@ -14,7 +14,7 @@ type HeadCellProps<R extends Row, K extends string> = {
 
 export function HeadCell<R extends Row, K extends string = string>(props: Readonly<HeadCellProps<R, K>>) {
     const { column, sortable, loading } = props;
-    const { header, headerSrOnly, sortableKey, minWidth, headerCellAttributes } = column;
+    const { header, headerSrOnly, sortableKey, width, minWidth, headerCellAttributes } = column;
     const { className, ...attributes } = headerCellAttributes ?? {};
 
     const activeDirection =
@@ -29,6 +29,7 @@ export function HeadCell<R extends Row, K extends string = string>(props: Readon
             scope="col"
             aria-sort={activeDirection ?? undefined}
             className={clsx(css.cell, loading && css.loading, className)}
+            data-column-width={width}
             data-column-min-width={minWidth}
             {...attributes}
         >

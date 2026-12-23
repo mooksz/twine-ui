@@ -5,8 +5,12 @@ import type { Route } from 'next';
 import { dictionary } from '@/dictionary/dictionary';
 import { Table } from './Table';
 import css from './Table.module.scss';
+import collapsibleButtonCellCss from './body-row/collapsible-button-cell/CollapsibleButtonCell.module.scss';
+import rowActionCellCss from './body-row/row-action-cell/RowActionCell.module.scss';
+import selectCellCss from './body-row/select-cell/SelectCell.module.scss';
 import type { TableColumn } from './types/table-column';
 import type { TableSortConfig } from './types/table-sort-config';
+import type { TableStackedConfig } from './types/table-stacked-config';
 
 type Person = { id: number; name: string; age: number };
 
@@ -16,6 +20,25 @@ const PEOPLE: Person[] = [
 ];
 
 const NOBODY: Person[] = [];
+
+type StackedPeopleProps = { stacked: TableStackedConfig };
+
+function StackedPeople(props: Readonly<StackedPeopleProps>) {
+    const { stacked } = props;
+
+    return (
+        <Table
+            caption="People"
+            stacked={stacked}
+            rowKey="id"
+            rows={PEOPLE}
+            selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn() }}
+            collapsibleRow={{ renderer: 'Extra content' }}
+            rowAction={{ type: 'button', buttonAttributes: { onClick: jest.fn() } }}
+            columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
+        />
+    );
+}
 
 describe('Table', () => {
     beforeEach(() => {
@@ -64,18 +87,17 @@ describe('Table', () => {
             />,
         );
 
-        const [nameColumn, ageColumn] = container.querySelectorAll('col');
         const nameHeader = screen.getByRole('columnheader', { name: 'Name' });
+        const ageHeader = screen.getByRole('columnheader', { name: 'Age' });
         const elementsWithStyle = container.querySelectorAll('[style]');
 
-        expect(nameColumn).toHaveStyle({ width: '30%' });
-        expect(ageColumn).toHaveStyle({ width: 'calc(70% - 16px)' });
-        expect(nameHeader).toHaveStyle({ minWidth: '200px' });
+        expect(nameHeader).toHaveStyle({ width: '30%', minWidth: '200px' });
+        expect(ageHeader).toHaveStyle({ width: 'calc(70% - 16px)' });
         expect(elementsWithStyle).toHaveLength(0);
     });
 
     it('takes a width written over more than one line', () => {
-        const { container } = render(
+        render(
             <Table
                 caption="People"
                 rowKey="id"
@@ -87,14 +109,14 @@ describe('Table', () => {
             />,
         );
 
-        const [nameColumn, ageColumn] = container.querySelectorAll('col');
+        const [nameHeader, ageHeader] = screen.getAllByRole('columnheader');
 
-        expect(nameColumn).toHaveStyle({ width: 'calc(30% - 16px)' });
-        expect(ageColumn).toHaveStyle({ width: '60%' });
+        expect(nameHeader).toHaveStyle({ width: 'calc(30% - 16px)' });
+        expect(ageHeader).toHaveStyle({ width: '60%' });
     });
 
     it('keeps its own column widths next to another table', () => {
-        const { container } = render(
+        render(
             <>
                 <Table
                     caption="People"
@@ -111,10 +133,10 @@ describe('Table', () => {
             </>,
         );
 
-        const [peopleColumn, membersColumn] = container.querySelectorAll('col');
+        const [peopleHeader, membersHeader] = screen.getAllByRole('columnheader');
 
-        expect(peopleColumn).toHaveStyle({ width: '30%' });
-        expect(membersColumn).toHaveStyle({ width: '60%' });
+        expect(peopleHeader).toHaveStyle({ width: '30%' });
+        expect(membersHeader).toHaveStyle({ width: '60%' });
     });
 
     it('names the table by its caption, hidden visually by default', () => {
@@ -563,6 +585,90 @@ describe('Table', () => {
         const wrapper = screen.getByRole('table').parentElement;
 
         expect(wrapper).toHaveAttribute('data-stack-below', stackBelow);
+    });
+
+    it('has the checkbox and the collapsible row button beside the stacked data by default', () => {
+        render(<StackedPeople stacked={{ stackBelow: 'tablet' }} />);
+
+        const checkboxCell = screen.getByRole('cell', { name: 'Select Jane Doe' });
+        const buttonCell = screen.getByRole('cell', { name: 'More info about Jane Doe' });
+
+        expect(checkboxCell).not.toHaveClass(selectCellCss['on-own-line']);
+        expect(buttonCell).not.toHaveClass(collapsibleButtonCellCss['on-own-line']);
+    });
+
+    it('only puts the stacked checkbox on its own line with checkboxOnOwnLine', () => {
+        render(<StackedPeople stacked={{ stackBelow: 'tablet', checkboxOnOwnLine: true }} />);
+
+        const checkboxCell = screen.getByRole('cell', { name: 'Select Jane Doe' });
+        const buttonCell = screen.getByRole('cell', { name: 'More info about Jane Doe' });
+
+        expect(checkboxCell).toHaveClass(selectCellCss['on-own-line']);
+        expect(buttonCell).not.toHaveClass(collapsibleButtonCellCss['on-own-line']);
+    });
+
+    it('only puts the stacked collapsible row button on its own line with collapsibleButtonOnOwnLine', () => {
+        render(<StackedPeople stacked={{ stackBelow: 'tablet', collapsibleButtonOnOwnLine: true }} />);
+
+        const checkboxCell = screen.getByRole('cell', { name: 'Select Jane Doe' });
+        const buttonCell = screen.getByRole('cell', { name: 'More info about Jane Doe' });
+
+        expect(checkboxCell).not.toHaveClass(selectCellCss['on-own-line']);
+        expect(buttonCell).toHaveClass(collapsibleButtonCellCss['on-own-line']);
+    });
+
+    it('puts both on their own line with checkboxOnOwnLine and collapsibleButtonOnOwnLine', () => {
+        render(
+            <StackedPeople
+                stacked={{ stackBelow: 'tablet', checkboxOnOwnLine: true, collapsibleButtonOnOwnLine: true }}
+            />,
+        );
+
+        const checkboxCell = screen.getByRole('cell', { name: 'Select Jane Doe' });
+        const buttonCell = screen.getByRole('cell', { name: 'More info about Jane Doe' });
+
+        expect(checkboxCell).toHaveClass(selectCellCss['on-own-line']);
+        expect(buttonCell).toHaveClass(collapsibleButtonCellCss['on-own-line']);
+    });
+
+    it('has the row action beside the stacked data by default', () => {
+        render(<StackedPeople stacked={{ stackBelow: 'tablet' }} />);
+
+        const actionCell = screen.getByRole('cell', { name: 'View Jane Doe' });
+
+        expect(actionCell).not.toHaveClass(rowActionCellCss['on-own-line']);
+    });
+
+    it('only puts the stacked row action on its own line with rowActionOnOwnLine', () => {
+        render(<StackedPeople stacked={{ stackBelow: 'tablet', rowActionOnOwnLine: true }} />);
+
+        const checkboxCell = screen.getByRole('cell', { name: 'Select Jane Doe' });
+        const buttonCell = screen.getByRole('cell', { name: 'More info about Jane Doe' });
+        const actionCell = screen.getByRole('cell', { name: 'View Jane Doe' });
+
+        expect(checkboxCell).not.toHaveClass(selectCellCss['on-own-line']);
+        expect(buttonCell).not.toHaveClass(collapsibleButtonCellCss['on-own-line']);
+        expect(actionCell).toHaveClass(rowActionCellCss['on-own-line']);
+    });
+
+    it('makes the cells beside the data as many lines tall as there are columns', () => {
+        render(
+            <Table
+                caption="People"
+                stacked={{ stackBelow: 'tablet' }}
+                rowKey="id"
+                rows={PEOPLE}
+                selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn() }}
+                columns={[
+                    { header: 'Name', renderer: ({ row }) => row.name },
+                    { header: 'Age', renderer: ({ row }) => row.age },
+                ]}
+            />,
+        );
+
+        const wrapper = screen.getByRole('table').parentElement;
+
+        expect(wrapper).toHaveStyle('--stacked-line-count: 2');
     });
 
     it("keeps its own class next to headAttributes' className", () => {

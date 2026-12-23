@@ -14,10 +14,12 @@ type SelectCellProps<R extends Row> = {
     selectableConfig: TableSelectableConfig<R>;
     /** The ids of the elements that name the row. */
     rowNameIds: string;
+    /** In a stacked row, above the data instead of beside it. */
+    isOnOwnLine?: boolean;
 };
 
 export function SelectCell<R extends Row>(props: Readonly<SelectCellProps<R>>) {
-    const { row, rowIndex, selectableConfig, rowNameIds } = props;
+    const { row, rowIndex, selectableConfig, rowNameIds, isOnOwnLine } = props;
     const {
         referenceField,
         selectedItems,
@@ -46,7 +48,11 @@ export function SelectCell<R extends Row>(props: Readonly<SelectCellProps<R>>) {
     return (
         <td
             role="cell"
-            className={clsx(css.cell, resolveStateClassName({ className, state: { row, rowIndex } }))}
+            className={clsx(
+                css.cell,
+                isOnOwnLine && css['on-own-line'],
+                resolveStateClassName({ className, state: { row, rowIndex } }),
+            )}
             {...attributes}
         >
             <Checkbox

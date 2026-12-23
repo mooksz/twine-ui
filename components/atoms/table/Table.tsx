@@ -1,12 +1,11 @@
 import { clsx } from 'clsx';
-import type { ComponentProps, ReactNode } from 'react';
+import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 import { dictionary } from '@/dictionary/dictionary';
 import { isProd } from '@/utils/is-prod';
 import { toAttributeSelector } from '@/utils/to-attribute-selector';
 import { ErrorMessage } from '../error-message/ErrorMessage';
 import { Style } from '../style/Style';
 import { BodyRow } from './body-row/BodyRow';
-import { ColGroup } from './col-group/ColGroup';
 import { FootRow } from './foot-row/FootRow';
 import { HeadRow } from './head-row/HeadRow';
 import { CollapsibleRowsProvider } from './collapsible-rows-provider/CollapsibleRowsProvider';
@@ -133,23 +132,36 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
     const columnCount =
         columns.length + (selectableConfig ? 1 : 0) + (collapsibleRowConfig ? 1 : 0) + (rowActionConfig ? 1 : 0);
 
+    // How many lines a stacked row's data takes: one per column.
+    const stackedLineCount = stacked && columns.length;
+
     return (
         <div
             data-stack-below={stacked?.stackBelow}
+            data-stacked-line-count={stackedLineCount}
             className={clsx(css.wrapper, wrapperClassName)}
             {...wrapperElementAttributes}
         >
             <Style
-                styles={columns.flatMap(({ width, minWidth }) => [
+                styles={[
                     {
-                        selector: toAttributeSelector({ attribute: 'data-column-width', value: width }),
-                        style: { width },
+                        selector: toAttributeSelector({
+                            attribute: 'data-stacked-line-count',
+                            value: stackedLineCount,
+                        }),
+                        style: { '--stacked-line-count': stackedLineCount } as CSSProperties,
                     },
-                    {
-                        selector: toAttributeSelector({ attribute: 'data-column-min-width', value: minWidth }),
-                        style: { minWidth },
-                    },
-                ])}
+                    ...columns.flatMap(({ width, minWidth }) => [
+                        {
+                            selector: toAttributeSelector({ attribute: 'data-column-width', value: width }),
+                            style: { width },
+                        },
+                        {
+                            selector: toAttributeSelector({ attribute: 'data-column-min-width', value: minWidth }),
+                            style: { minWidth },
+                        },
+                    ]),
+                ]}
             />
 
             {stacked && (
@@ -173,13 +185,6 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
                 <caption>
                     <span className={clsx(!showCaption && 'sr-only')}>{caption}</span>
                 </caption>
-
-                <ColGroup
-                    columns={columns}
-                    isSelectable={!!selectableConfig}
-                    isCollapsible={!!collapsibleRowConfig}
-                    hasRowAction={!!rowActionConfig}
-                />
 
                 <thead role="rowgroup" className={clsx(css.head, headClassName)} {...headElementAttributes}>
                     <HeadRow
@@ -214,6 +219,7 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
                                     selectableConfig={selectableConfig}
                                     collapsibleRowConfig={collapsibleRowConfig}
                                     rowActionConfig={rowActionConfig}
+                                    stacked={stacked}
                                     columnCount={columnCount}
                                 />
                             ))}

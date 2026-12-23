@@ -6,6 +6,7 @@ import type { TableCollapsibleRowConfig } from '../types/table-collapsible-row-c
 import type { TableColumn } from '../types/table-column';
 import type { TableRowActionConfig } from '../types/table-row-action-config';
 import type { TableSelectableConfig } from '../types/table-selectable-config';
+import type { TableStackedConfig } from '../types/table-stacked-config';
 import type { Row, TableRowAttributes, TableRowState } from '../types/row';
 import { BodyCell } from './body-cell/BodyCell';
 import { CollapsibleRow } from './collapsible-row/CollapsibleRow';
@@ -26,6 +27,7 @@ type BodyRowProps<R extends Row> = {
     selectableConfig?: TableSelectableConfig<R>;
     collapsibleRowConfig?: TableCollapsibleRowConfig<R>;
     rowActionConfig?: TableRowActionConfig<R>;
+    stacked?: TableStackedConfig;
     columnCount: number;
 };
 
@@ -40,6 +42,7 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
         selectableConfig,
         collapsibleRowConfig,
         rowActionConfig,
+        stacked,
         columnCount,
     } = props;
     const rowId = useId();
@@ -95,6 +98,7 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
                         rowIndex={rowIndex}
                         selectableConfig={selectableConfig}
                         rowNameIds={rowNameIds}
+                        isOnOwnLine={stacked?.checkboxOnOwnLine}
                     />
                 )}
 
@@ -117,6 +121,7 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
                         rowNameIds={rowNameIds}
                         collapsibleRowId={collapsibleRowId}
                         collapsibleRowConfig={collapsibleRowConfig}
+                        isOnOwnLine={stacked?.collapsibleButtonOnOwnLine}
                     />
                 )}
 
@@ -126,6 +131,7 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
                         rowIndex={rowIndex}
                         rowNameIds={rowNameIds}
                         rowActionConfig={rowActionConfig}
+                        isOnOwnLine={stacked?.rowActionOnOwnLine}
                     />
                 )}
             </tr>

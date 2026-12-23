@@ -67,9 +67,11 @@ const tierLayer = stylelint.createPlugin(TIER_LAYER, layer => (root, result) => 
         const isModuleRule = node.type === 'atrule' && ['use', 'forward'].includes(node.name);
         // A mixin outputs nothing itself: its CSS lands in the layer of the `@include`.
         const isMixin = node.type === 'atrule' && node.name === 'mixin';
+        // Nor does a Sass variable: its value lands where it's used.
+        const isSassVariable = node.type === 'decl' && node.prop.startsWith('$');
         const isTierLayer = node.type === 'atrule' && node.name === 'layer' && node.params === layer && !!node.nodes;
 
-        if (isComment || isModuleRule || isMixin || isTierLayer) return;
+        if (isComment || isModuleRule || isMixin || isSassVariable || isTierLayer) return;
 
         stylelint.utils.report({ ruleName: TIER_LAYER, result, node, message: tierLayerMessages.outside(layer) });
     });

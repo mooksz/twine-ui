@@ -1,6 +1,9 @@
+// The padding of every cell. The minimum height of a row follows it.
+$cell-padding: var(--spacing-lg);
+
 // The base of every cell in the Table: its padding and alignment.
 @mixin cell {
-    padding: var(--spacing-lg);
+    padding: $cell-padding;
     text-align: left;
     vertical-align: middle;
 }
@@ -8,12 +11,6 @@
 // A body cell fits a Button in the row's height, so a row with a Button is as tall as one with text.
 @mixin body-cell {
     @include cell;
-    padding-top: calc(var(--spacing-lg) - var(--spacing-sm) - var(--border-width));
-    padding-bottom: calc(var(--spacing-lg) - var(--spacing-sm) - var(--border-width));
-}
-
-// A stacked body cell is a line of its own, without the row's height to centre it in.
-@mixin stacked-body-cell {
-    padding-top: var(--spacing-lg);
-    padding-bottom: var(--spacing-lg);
+    padding-top: calc($cell-padding - var(--spacing-sm) - var(--border-width));
+    padding-bottom: calc($cell-padding - var(--spacing-sm) - var(--border-width));
 }
