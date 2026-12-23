@@ -3,5 +3,6 @@
 @layer atoms {
     .cell {
         @include table-cell.cell;
+        width: 4rem;
     }
 }

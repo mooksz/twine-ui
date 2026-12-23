@@ -87,18 +87,17 @@ describe('Table', () => {
             />,
         );
 
-        const [nameColumn, ageColumn] = container.querySelectorAll('col');
         const nameHeader = screen.getByRole('columnheader', { name: 'Name' });
+        const ageHeader = screen.getByRole('columnheader', { name: 'Age' });
         const elementsWithStyle = container.querySelectorAll('[style]');
 
-        expect(nameColumn).toHaveStyle({ width: '30%' });
-        expect(ageColumn).toHaveStyle({ width: 'calc(70% - 16px)' });
-        expect(nameHeader).toHaveStyle({ minWidth: '200px' });
+        expect(nameHeader).toHaveStyle({ width: '30%', minWidth: '200px' });
+        expect(ageHeader).toHaveStyle({ width: 'calc(70% - 16px)' });
         expect(elementsWithStyle).toHaveLength(0);
     });
 
     it('takes a width written over more than one line', () => {
-        const { container } = render(
+        render(
             <Table
                 caption="People"
                 rowKey="id"
@@ -110,14 +109,14 @@ describe('Table', () => {
             />,
         );
 
-        const [nameColumn, ageColumn] = container.querySelectorAll('col');
+        const [nameHeader, ageHeader] = screen.getAllByRole('columnheader');
 
-        expect(nameColumn).toHaveStyle({ width: 'calc(30% - 16px)' });
-        expect(ageColumn).toHaveStyle({ width: '60%' });
+        expect(nameHeader).toHaveStyle({ width: 'calc(30% - 16px)' });
+        expect(ageHeader).toHaveStyle({ width: '60%' });
     });
 
     it('keeps its own column widths next to another table', () => {
-        const { container } = render(
+        render(
             <>
                 <Table
                     caption="People"
@@ -134,10 +133,10 @@ describe('Table', () => {
             </>,
         );
 
-        const [peopleColumn, membersColumn] = container.querySelectorAll('col');
+        const [peopleHeader, membersHeader] = screen.getAllByRole('columnheader');
 
-        expect(peopleColumn).toHaveStyle({ width: '30%' });
-        expect(membersColumn).toHaveStyle({ width: '60%' });
+        expect(peopleHeader).toHaveStyle({ width: '30%' });
+        expect(membersHeader).toHaveStyle({ width: '60%' });
     });
 
     it('names the table by its caption, hidden visually by default', () => {

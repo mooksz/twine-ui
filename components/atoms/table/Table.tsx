@@ -6,7 +6,6 @@ import { toAttributeSelector } from '@/utils/to-attribute-selector';
 import { ErrorMessage } from '../error-message/ErrorMessage';
 import { Style } from '../style/Style';
 import { BodyRow } from './body-row/BodyRow';
-import { ColGroup } from './col-group/ColGroup';
 import { FootRow } from './foot-row/FootRow';
 import { HeadRow } from './head-row/HeadRow';
 import { CollapsibleRowsProvider } from './collapsible-rows-provider/CollapsibleRowsProvider';
@@ -186,13 +185,6 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
                 <caption>
                     <span className={clsx(!showCaption && 'sr-only')}>{caption}</span>
                 </caption>
-
-                <ColGroup
-                    columns={columns}
-                    isSelectable={!!selectableConfig}
-                    isCollapsible={!!collapsibleRowConfig}
-                    hasRowAction={!!rowActionConfig}
-                />
 
                 <thead role="rowgroup" className={clsx(css.head, headClassName)} {...headElementAttributes}>
                     <HeadRow

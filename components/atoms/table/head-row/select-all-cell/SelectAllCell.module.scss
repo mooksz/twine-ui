@@ -3,6 +3,7 @@
 @layer atoms {
     .cell {
         @include table-cell.cell;
+        width: 3rem;
         padding-right: 0;
         vertical-align: top;
     }
