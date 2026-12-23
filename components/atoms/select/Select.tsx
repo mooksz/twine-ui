@@ -79,7 +79,7 @@ export function Select<TOption extends Option, Value, Multiple extends boolean |
         onBlur,
         ...rest
     } = props;
-    const { ariaAndDataProps, otherProps } = splitAriaAndDataProps(rest);
+    const { ariaProps, dataProps, otherProps } = splitAriaAndDataProps(rest);
     // multiple is a runtime boolean, so TypeScript can't link it to the Multiple type: hence the cast.
     const emptyValue = (multiple ? [] : null) as SelectValue<Value, Multiple>;
     // The Select keeps its own value too, so the X can empty an uncontrolled Select (Base UI has no clear action).
@@ -203,7 +203,8 @@ export function Select<TOption extends Option, Value, Multiple extends boolean |
                             resolveStateClassName({ className, state }),
                         )
                     }
-                    {...ariaAndDataProps}
+                    {...ariaProps}
+                    {...dataProps}
                 >
                     {icon && (
                         <span className={css.icon} aria-hidden="true">

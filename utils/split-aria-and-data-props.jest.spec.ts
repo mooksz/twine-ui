@@ -2,12 +2,13 @@
 import { splitAriaAndDataProps } from './split-aria-and-data-props';
 
 describe('splitAriaAndDataProps', () => {
-    it('splits the aria and data props from the other props', () => {
+    it('splits props into the aria props, the data props and the other props', () => {
         const props = { id: 'quantity', 'aria-label': 'Quantity', 'data-track': 'quantity', min: 1 };
 
-        const { ariaAndDataProps, otherProps } = splitAriaAndDataProps(props);
+        const { ariaProps, dataProps, otherProps } = splitAriaAndDataProps(props);
 
-        expect(ariaAndDataProps).toEqual({ 'aria-label': 'Quantity', 'data-track': 'quantity' });
+        expect(ariaProps).toEqual({ 'aria-label': 'Quantity' });
+        expect(dataProps).toEqual({ 'data-track': 'quantity' });
         expect(otherProps).toEqual({ id: 'quantity', min: 1 });
     });
 });
