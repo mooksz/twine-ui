@@ -12,6 +12,7 @@
             @include table-cell.stacked-body-cell;
             grid-row: auto;
             grid-column: 1 / -1;
+            padding-left: var(--spacing-lg);
             border-top: var(--border-width) solid var(--clr-border);
         }
     }
