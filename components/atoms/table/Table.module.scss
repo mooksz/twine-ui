@@ -14,6 +14,10 @@
         color: var(--clr-foreground);
     }
 
+    .head {
+        border-bottom: var(--border-width-thick) solid var(--clr-border);
+    }
+
     .foot {
         border-top: var(--border-width-thick) solid var(--clr-border);
     }
