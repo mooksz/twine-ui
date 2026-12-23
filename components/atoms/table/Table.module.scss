@@ -14,6 +14,10 @@
         color: var(--clr-foreground);
     }
 
+    .foot {
+        border-top: var(--border-width-thick) solid var(--clr-border);
+    }
+
     @include stacked-table.stacked {
         .head {
             position: absolute;
