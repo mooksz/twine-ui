@@ -10,6 +10,7 @@ import { Button } from '../button/Button';
 import { Dialog } from '../dialog/Dialog';
 import { Text } from '../text/Text';
 import { Table, type TableProps } from './Table';
+import type { TableSortConfig } from './types/table-sort-config';
 
 type Order = { id: number; number: string; customer: string; date: string; status: string; total: string };
 
@@ -29,8 +30,8 @@ type SortableOrdersProps = {
     isSlow?: boolean;
     initialIsLoading?: boolean;
     stacked?: TableProps<Order>['stacked'];
-    sortButtonAttributes?: NonNullable<TableProps<Order, OrderSortKey>['sortable']>['sortButtonAttributes'];
-    sortSelectAttributes?: NonNullable<TableProps<Order, OrderSortKey>['sortable']>['sortSelectAttributes'];
+    sortButtonAttributes?: TableSortConfig<Order, OrderSortKey>['sortButtonAttributes'];
+    sortSelectAttributes?: TableSortConfig<Order, OrderSortKey>['sortSelectAttributes'];
 };
 
 function SortableOrders(props: Readonly<SortableOrdersProps>) {

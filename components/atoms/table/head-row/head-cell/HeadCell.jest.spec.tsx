@@ -321,6 +321,30 @@ describe('HeadCell', () => {
         expect(sortButton).toHaveAttribute('data-track', 'sort-name');
     });
 
+    it('does not ask for sort button attributes for a column without a sortableKey', () => {
+        const sortButtonAttributes = jest.fn(() => ({}));
+
+        render(
+            <table>
+                <thead>
+                    <tr>
+                        <HeadCell<Person>
+                            column={{ header: 'Name', renderer: ({ row }) => row.name }}
+                            sortable={{
+                                activeSortKey: null,
+                                activeSortDirection: null,
+                                onSort: jest.fn(),
+                                sortButtonAttributes,
+                            }}
+                        />
+                    </tr>
+                </thead>
+            </table>,
+        );
+
+        expect(sortButtonAttributes).not.toHaveBeenCalled();
+    });
+
     it('is only dimmed while loading, also without a sortableKey', () => {
         const column: TableColumn<Person> = { header: 'Name', renderer: ({ row }) => row.name };
 

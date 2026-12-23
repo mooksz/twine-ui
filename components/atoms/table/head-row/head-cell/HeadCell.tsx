@@ -19,7 +19,7 @@ export function HeadCell<R extends Row, K extends string = string>(props: Readon
     const { header, headerSrOnly, sortableKey, width, minWidth, headerCellAttributes } = column;
     const { className, ...attributes } = headerCellAttributes ?? {};
     const { className: sortButtonClassName, ...sortButtonAttributes } =
-        resolveStateProps({ props: sortable?.sortButtonAttributes, state: { column } }) ?? {};
+        resolveStateProps({ props: sortableKey && sortable?.sortButtonAttributes, state: { column } }) ?? {};
 
     const activeDirection =
         sortableKey && sortable?.activeSortKey === sortableKey ? sortable.activeSortDirection : null;
