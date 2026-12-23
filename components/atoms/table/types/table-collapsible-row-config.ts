@@ -1,10 +1,11 @@
 import type { ComponentProps, ReactNode } from 'react';
+import type { OmitStrict } from '@/types/omit-strict';
 import type { Button } from '../../button/Button';
 import type { Row, TableRowAttributes, TableRowState } from './row';
 import type { TableCellAttributes, TableHeaderCellAttributes } from './table-column';
 
 /** Without what the table sets itself, like the button's name: that's the `label` and the row's name. */
-export type TableCollapsibleButtonAttributes = Omit<
+export type TableCollapsibleButtonAttributes = OmitStrict<
     ComponentProps<typeof Button>,
     | 'aria-controls'
     | 'aria-expanded'
@@ -21,7 +22,7 @@ export type TableCollapsibleButtonAttributes = Omit<
     | 'variant'
 >;
 
-type TableCollapsibleRowAttributes<R extends Row> = Omit<TableRowAttributes<R>, 'children' | 'hidden'>;
+type TableCollapsibleRowAttributes<R extends Row> = OmitStrict<TableRowAttributes<R>, 'children' | 'hidden'>;
 
 type TableWrappedContent<R extends Row> = {
     unwrap?: false;

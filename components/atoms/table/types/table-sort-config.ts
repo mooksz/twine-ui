@@ -1,4 +1,5 @@
 import type { ComponentProps } from 'react';
+import type { OmitStrict } from '@/types/omit-strict';
 import type { SortDirection } from '@/types/sort-direction';
 import type { Button } from '../../button/Button';
 import type { Select } from '../../select/Select';
@@ -20,9 +21,7 @@ type TableSortButtonOwnAttributes =
     | 'render'
     | 'variant';
 
-/** `never`, because TypeScript doesn't report a prop that's only left out when a callback returns it. */
-type TableSortButtonAttributes = Omit<ComponentProps<typeof Button>, TableSortButtonOwnAttributes> &
-    Partial<Record<TableSortButtonOwnAttributes, never>>;
+type TableSortButtonAttributes = OmitStrict<ComponentProps<typeof Button>, TableSortButtonOwnAttributes>;
 
 /** Without what makes sorting work: the table sets that itself. */
 type TableSortSelectAttributes = Omit<

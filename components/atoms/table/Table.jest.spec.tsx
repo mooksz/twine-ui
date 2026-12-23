@@ -9,6 +9,9 @@ import collapsibleButtonCellCss from './body-row/collapsible-button-cell/Collaps
 import rowActionCellCss from './body-row/row-action-cell/RowActionCell.module.scss';
 import selectCellCss from './body-row/select-cell/SelectCell.module.scss';
 import type { TableColumn } from './types/table-column';
+import type { TableCollapsibleRowConfig } from './types/table-collapsible-row-config';
+import type { TableRowActionConfig } from './types/table-row-action-config';
+import type { TableSelectableConfig } from './types/table-selectable-config';
 import type { TableSortConfig } from './types/table-sort-config';
 import type { TableStackedConfig } from './types/table-stacked-config';
 
@@ -474,6 +477,41 @@ describe('Table', () => {
         ];
 
         expect(configs).toBeDefined();
+    });
+
+    it('only types attributes from a callback that the table does not set itself', () => {
+        const rowCheckboxAttributes: TableSelectableConfig<Person>['rowCheckboxAttributes'][] = [
+            // @ts-expect-error: selectedItems decides which rows are checked
+            () => ({ id: 'select', checked: true }),
+            // @ts-expect-error: disabledItems decides which rows are disabled
+            () => ({ id: 'select', disabled: true }),
+        ];
+        // @ts-expect-error: the button opens the row on click
+        const collapsibleButtonAttributes: TableCollapsibleRowConfig<Person>['buttonAttributes'] = () => ({
+            id: 'open',
+            onClick: jest.fn(),
+        });
+        // @ts-expect-error: the button decides whether the row is open
+        const collapsibleRowAttributes: TableCollapsibleRowConfig<Person>['rowAttributes'] = () => ({
+            id: 'more',
+            hidden: true,
+        });
+        // @ts-expect-error: the label and the row name the link
+        const linkAttributes: TableRowActionConfig<Person>['linkAttributes'] = () => ({
+            href: '/',
+            'aria-label': 'View',
+        });
+        // @ts-expect-error: the label and the row name the button
+        const buttonAttributes: TableRowActionConfig<Person>['buttonAttributes'] = () => ({
+            id: 'view',
+            'aria-label': 'View',
+        });
+
+        expect(rowCheckboxAttributes).toBeDefined();
+        expect(collapsibleButtonAttributes).toBeDefined();
+        expect(collapsibleRowAttributes).toBeDefined();
+        expect(linkAttributes).toBeDefined();
+        expect(buttonAttributes).toBeDefined();
     });
 
     it('has no checkboxes without selectable', () => {

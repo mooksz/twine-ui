@@ -1,4 +1,5 @@
 import type { ComponentProps } from 'react';
+import type { OmitStrict } from '@/types/omit-strict';
 import type { Button } from '../../button/Button';
 import type { Link } from '../../link/Link';
 import type { Row, TableRowState } from './row';
@@ -8,9 +9,9 @@ import type { TableCellAttributes, TableHeaderCellAttributes } from './table-col
 type TableRowActionOwnAttributes =
     'aria-label' | 'aria-labelledby' | 'children' | 'icon' | 'iconOnly' | 'iconPosition' | 'variant';
 
-export type TableRowActionLinkAttributes = Omit<ComponentProps<typeof Link>, TableRowActionOwnAttributes>;
+export type TableRowActionLinkAttributes = OmitStrict<ComponentProps<typeof Link>, TableRowActionOwnAttributes>;
 
-export type TableRowActionButtonAttributes = Omit<
+export type TableRowActionButtonAttributes = OmitStrict<
     ComponentProps<typeof Button>,
     TableRowActionOwnAttributes | 'nativeButton' | 'render'
 >;
