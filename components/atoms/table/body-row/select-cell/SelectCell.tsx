@@ -1,8 +1,8 @@
 import { clsx } from 'clsx';
 import { useId } from 'react';
 import { dictionary } from '@/dictionary/dictionary';
-import { isFunc } from '@/utils/is-func';
 import { resolveStateClassName } from '@/utils/resolve-state-class-name';
+import { resolveStateProps } from '@/utils/resolve-state-props';
 import { Checkbox } from '../../../checkbox/Checkbox';
 import type { Row } from '../../types/row';
 import type { TableSelectableConfig } from '../../types/table-selectable-config';
@@ -29,10 +29,9 @@ export function SelectCell<R extends Row>(props: Readonly<SelectCellProps<R>>) {
     } = selectableConfig;
     const labelId = useId();
 
-    const { className, ...attributes } =
-        (isFunc(cellAttributes) ? cellAttributes({ row, rowIndex }) : cellAttributes) ?? {};
+    const { className, ...attributes } = resolveStateProps({ props: cellAttributes, state: { row, rowIndex } }) ?? {};
     const { className: checkboxClassName, ...checkboxAttributes } =
-        (isFunc(rowCheckboxAttributes) ? rowCheckboxAttributes({ row, rowIndex }) : rowCheckboxAttributes) ?? {};
+        resolveStateProps({ props: rowCheckboxAttributes, state: { row, rowIndex } }) ?? {};
 
     const rowKey = row[referenceField];
 

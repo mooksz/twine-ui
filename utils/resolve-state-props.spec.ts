@@ -1,0 +1,32 @@
+import { describe, expect, it } from 'vitest';
+import { resolveStateProps } from './resolve-state-props';
+
+type State = { pressed: boolean };
+type ButtonProps = { id?: string; title?: string };
+
+const PRESSED: State = { pressed: true };
+const NOT_PRESSED: State = { pressed: false };
+
+function pickPressedProps(state: State): ButtonProps | undefined {
+    return state.pressed ? { id: 'pressed' } : undefined;
+}
+
+describe('resolveStateProps', () => {
+    it('returns an object as it is', () => {
+        const props: ButtonProps = { id: 'custom', title: 'Custom' };
+
+        expect(resolveStateProps({ props, state: PRESSED })).toBe(props);
+    });
+
+    it('calls a callback with the state and returns its result', () => {
+        expect(resolveStateProps({ props: pickPressedProps, state: PRESSED })).toEqual({ id: 'pressed' });
+    });
+
+    it('returns undefined without props', () => {
+        expect(resolveStateProps({ props: undefined, state: PRESSED })).toBeUndefined();
+    });
+
+    it('returns undefined when the callback does', () => {
+        expect(resolveStateProps({ props: pickPressedProps, state: NOT_PRESSED })).toBeUndefined();
+    });
+});
