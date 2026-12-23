@@ -1,5 +1,7 @@
 import { clsx } from 'clsx';
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
+import { resolveStateClassName } from '@/utils/resolve-state-class-name';
+import { resolveStateProps } from '@/utils/resolve-state-props';
 import { Button } from '../../../button/Button';
 import type { TableColumn } from '../../types/table-column';
 import type { TableSortConfig } from '../../types/table-sort-config';
@@ -8,7 +10,7 @@ import css from './HeadCell.module.scss';
 
 type HeadCellProps<R extends Row, K extends string> = {
     column: TableColumn<R, K>;
-    sortable?: TableSortConfig<K>;
+    sortable?: TableSortConfig<R, K>;
     loading?: boolean;
 };
 
@@ -16,6 +18,8 @@ export function HeadCell<R extends Row, K extends string = string>(props: Readon
     const { column, sortable, loading } = props;
     const { header, headerSrOnly, sortableKey, width, minWidth, headerCellAttributes } = column;
     const { className, ...attributes } = headerCellAttributes ?? {};
+    const { className: sortButtonClassName, ...sortButtonAttributes } =
+        resolveStateProps({ props: sortableKey && sortable?.sortButtonAttributes, state: { column } }) ?? {};
 
     const activeDirection =
         sortableKey && sortable?.activeSortKey === sortableKey ? sortable.activeSortDirection : null;
@@ -36,10 +40,13 @@ export function HeadCell<R extends Row, K extends string = string>(props: Readon
             {sortable && sortableKey ? (
                 <Button
                     variant="unstyled"
-                    className={css['sort-button']}
+                    className={state =>
+                        clsx(css['sort-button'], resolveStateClassName({ className: sortButtonClassName, state }))
+                    }
                     disabled={loading}
                     focusableWhenDisabled
                     onClick={() => sortable.onSort({ sortKey: sortableKey, direction: nextDirection })}
+                    {...sortButtonAttributes}
                 >
                     {headerText}
                     {!activeDirection && <ArrowUpDown className={css['sort-icon']} />}

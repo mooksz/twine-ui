@@ -1,16 +1,17 @@
 import type { ComponentProps } from 'react';
+import type { OmitStrict } from '@/types/omit-strict';
 import type { StringOrNumberPropertyValues } from '@/types/property-values';
 import type { Checkbox } from '../../checkbox/Checkbox';
 import type { Row, TableRowState } from './row';
 import type { TableCellAttributes, TableHeaderCellAttributes } from './table-column';
 
-type TableCheckboxAttributes = Omit<
+type TableCheckboxAttributes = OmitStrict<
     ComponentProps<typeof Checkbox>,
     'label' | 'checked' | 'defaultChecked' | 'indeterminate' | 'onCheckedChange' | 'parent'
 >;
 
 /** Without `disabled` and `readOnly`: "select all" only skips rows in `disabledItems`. */
-type TableRowCheckboxAttributes = Omit<TableCheckboxAttributes, 'disabled' | 'readOnly'>;
+type TableRowCheckboxAttributes = OmitStrict<TableCheckboxAttributes, 'disabled' | 'readOnly'>;
 
 type TableSelectableFieldConfig<R extends Row, F extends StringOrNumberPropertyValues<R>> = {
     /** The row field whose value identifies a row in `selectedItems` and `disabledItems`. */

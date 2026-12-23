@@ -9,6 +9,9 @@ import collapsibleButtonCellCss from './body-row/collapsible-button-cell/Collaps
 import rowActionCellCss from './body-row/row-action-cell/RowActionCell.module.scss';
 import selectCellCss from './body-row/select-cell/SelectCell.module.scss';
 import type { TableColumn } from './types/table-column';
+import type { TableCollapsibleRowConfig } from './types/table-collapsible-row-config';
+import type { TableRowActionConfig } from './types/table-row-action-config';
+import type { TableSelectableConfig } from './types/table-selectable-config';
 import type { TableSortConfig } from './types/table-sort-config';
 import type { TableStackedConfig } from './types/table-stacked-config';
 
@@ -416,6 +419,99 @@ describe('Table', () => {
         expect(onSort).toHaveBeenCalledWith({ sortKey: 'age', direction: 'ascending' });
         expect(nameHeader).toHaveAttribute('aria-sort', 'ascending');
         expect(ageHeader).not.toHaveAttribute('aria-sort');
+    });
+
+    it('passes sortButtonAttributes on to every sort button and sortSelectAttributes on to the "Sort by" Select', () => {
+        render(
+            <Table
+                caption="People"
+                stacked={{ stackBelow: 'tablet' }}
+                rowKey="id"
+                rows={PEOPLE}
+                sortable={{
+                    activeSortKey: 'name',
+                    activeSortDirection: 'ascending',
+                    onSort: vi.fn(),
+                    sortButtonAttributes: { 'aria-describedby': 'sort-help' },
+                    sortSelectAttributes: { id: 'sort-select' },
+                }}
+                columns={[
+                    { header: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name },
+                    { header: 'Age', sortableKey: 'age', renderer: ({ row }) => row.age },
+                ]}
+            />,
+        );
+
+        const nameSortButton = screen.getByRole('button', { name: 'Name' });
+        const ageSortButton = screen.getByRole('button', { name: 'Age' });
+        const sortSelect = screen.getByRole('combobox');
+
+        expect(nameSortButton).toHaveAttribute('aria-describedby', 'sort-help');
+        expect(ageSortButton).toHaveAttribute('aria-describedby', 'sort-help');
+        expect(sortSelect).toHaveAttribute('id', 'sort-select');
+    });
+
+    it('only types sort attributes that the table does not set itself', () => {
+        const sortable = { activeSortKey: null, activeSortDirection: null, onSort: vi.fn() };
+        const configs: TableSortConfig<Person>[] = [
+            // @ts-expect-error: the table sorts on click
+            { ...sortable, sortButtonAttributes: { onClick: vi.fn() } },
+            // @ts-expect-error: the table disables the buttons while loading
+            { ...sortable, sortButtonAttributes: () => ({ id: 'sort', disabled: true }) },
+            // @ts-expect-error: the table keeps the focus on a disabled button
+            { ...sortable, sortButtonAttributes: () => ({ focusableWhenDisabled: false }) },
+            // @ts-expect-error: the button's text is the column's header
+            { ...sortable, sortButtonAttributes: () => ({ children: 'Sort' }) },
+            // @ts-expect-error: the options are the sortable columns
+            { ...sortable, sortSelectAttributes: { options: [] } },
+            // @ts-expect-error: the value is the active sort
+            { ...sortable, sortSelectAttributes: { value: 'name-ascending' } },
+            // @ts-expect-error: the table controls the value
+            { ...sortable, sortSelectAttributes: { defaultValue: 'name-ascending' } },
+            // @ts-expect-error: the table sorts when the value changes
+            { ...sortable, sortSelectAttributes: { onValueChange: vi.fn() } },
+            // @ts-expect-error: the table makes the Select read-only while loading
+            { ...sortable, sortSelectAttributes: { readOnly: true } },
+            // @ts-expect-error: a sort can't be cleared
+            { ...sortable, sortSelectAttributes: { clearable: true } },
+        ];
+
+        expect(configs).toBeDefined();
+    });
+
+    it('only types attributes from a callback that the table does not set itself', () => {
+        const rowCheckboxAttributes: TableSelectableConfig<Person>['rowCheckboxAttributes'][] = [
+            // @ts-expect-error: selectedItems decides which rows are checked
+            () => ({ id: 'select', checked: true }),
+            // @ts-expect-error: disabledItems decides which rows are disabled
+            () => ({ id: 'select', disabled: true }),
+        ];
+        // @ts-expect-error: the button opens the row on click
+        const collapsibleButtonAttributes: TableCollapsibleRowConfig<Person>['buttonAttributes'] = () => ({
+            id: 'open',
+            onClick: vi.fn(),
+        });
+        // @ts-expect-error: the button decides whether the row is open
+        const collapsibleRowAttributes: TableCollapsibleRowConfig<Person>['rowAttributes'] = () => ({
+            id: 'more',
+            hidden: true,
+        });
+        // @ts-expect-error: the label and the row name the link
+        const linkAttributes: TableRowActionConfig<Person>['linkAttributes'] = () => ({
+            href: '/',
+            'aria-label': 'View',
+        });
+        // @ts-expect-error: the label and the row name the button
+        const buttonAttributes: TableRowActionConfig<Person>['buttonAttributes'] = () => ({
+            id: 'view',
+            'aria-label': 'View',
+        });
+
+        expect(rowCheckboxAttributes).toBeDefined();
+        expect(collapsibleButtonAttributes).toBeDefined();
+        expect(collapsibleRowAttributes).toBeDefined();
+        expect(linkAttributes).toBeDefined();
+        expect(buttonAttributes).toBeDefined();
     });
 
     it('has no checkboxes without selectable', () => {
@@ -917,7 +1013,7 @@ describe('Table', () => {
         const columns: TableColumn<Person, 'name'>[] = [
             { header: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name },
         ];
-        const sortable: TableSortConfig<'name'> = { activeSortKey: null, activeSortDirection: null, onSort };
+        const sortable: TableSortConfig<Person, 'name'> = { activeSortKey: null, activeSortDirection: null, onSort };
 
         const { rerender } = render(
             <Table caption="People" rowKey="id" rows={PEOPLE} sortable={sortable} columns={columns} />,

@@ -11,7 +11,7 @@ type StackedControlsProps<R extends Row, K extends string> = {
     stacked: TableStackedConfig;
     columns: TableColumn<R, K>[];
     rows: R[];
-    sortable?: TableSortConfig<K>;
+    sortable?: TableSortConfig<R, K>;
     selectableConfig?: TableSelectableConfig<R>;
     loading?: boolean;
 };

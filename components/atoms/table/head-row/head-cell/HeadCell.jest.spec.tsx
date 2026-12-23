@@ -272,6 +272,79 @@ describe('HeadCell', () => {
         expect(icon).not.toHaveClass(css.active);
     });
 
+    it("adds sortButtonAttributes to the sort button, next to the table's own class", () => {
+        render(
+            <table>
+                <thead>
+                    <tr>
+                        <HeadCell<Person>
+                            column={{ header: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }}
+                            sortable={{
+                                activeSortKey: null,
+                                activeSortDirection: null,
+                                onSort: jest.fn(),
+                                sortButtonAttributes: { 'aria-describedby': 'sort-help', className: 'sort' },
+                            }}
+                        />
+                    </tr>
+                </thead>
+            </table>,
+        );
+
+        const sortButton = screen.getByRole('button');
+
+        expect(sortButton).toHaveAttribute('aria-describedby', 'sort-help');
+        expect(sortButton).toHaveClass(css['sort-button'], 'sort');
+    });
+
+    it('builds the attributes of the sort button from its column', () => {
+        render(
+            <table>
+                <thead>
+                    <tr>
+                        <HeadCell<Person>
+                            column={{ header: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }}
+                            sortable={{
+                                activeSortKey: null,
+                                activeSortDirection: null,
+                                onSort: jest.fn(),
+                                sortButtonAttributes: ({ column }) => ({ id: `sort-${column.sortableKey}` }),
+                            }}
+                        />
+                    </tr>
+                </thead>
+            </table>,
+        );
+
+        const sortButton = screen.getByRole('button');
+
+        expect(sortButton).toHaveAttribute('id', 'sort-name');
+    });
+
+    it('does not ask for sort button attributes for a column without a sortableKey', () => {
+        const sortButtonAttributes = jest.fn(() => ({}));
+
+        render(
+            <table>
+                <thead>
+                    <tr>
+                        <HeadCell<Person>
+                            column={{ header: 'Name', renderer: ({ row }) => row.name }}
+                            sortable={{
+                                activeSortKey: null,
+                                activeSortDirection: null,
+                                onSort: jest.fn(),
+                                sortButtonAttributes,
+                            }}
+                        />
+                    </tr>
+                </thead>
+            </table>,
+        );
+
+        expect(sortButtonAttributes).not.toHaveBeenCalled();
+    });
+
     it('is only dimmed while loading, also without a sortableKey', () => {
         const column: TableColumn<Person> = { header: 'Name', renderer: ({ row }) => row.name };
 

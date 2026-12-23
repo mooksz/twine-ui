@@ -49,7 +49,7 @@ export type TableProps<R extends Row, K extends string = string> = {
     headAttributes?: ComponentProps<'thead'>;
     bodyAttributes?: ComponentProps<'tbody'>;
     rowAttributes?: TableRowAttributes<R> | ((state: TableRowState<R>) => TableRowAttributes<R>);
-    sortable?: TableSortConfig<K>;
+    sortable?: TableSortConfig<R, K>;
     /** Adds a first column of checkboxes to select rows with. The page keeps the selection. */
     selectable?: TableSelectableConfig<R>;
     /** Adds a column at the end with a button per row, which opens a row with more content below it. */
