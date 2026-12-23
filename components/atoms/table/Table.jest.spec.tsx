@@ -669,7 +669,7 @@ describe('Table', () => {
 
         const wrapper = screen.getByRole('table').parentElement;
 
-        expect(wrapper).toHaveStyle('--stacked-lines: 2');
+        expect(wrapper).toHaveStyle('--stacked-line-count: 2');
     });
 
     it("keeps its own class next to headAttributes' className", () => {

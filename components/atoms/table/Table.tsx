@@ -134,20 +134,23 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
         columns.length + (selectableConfig ? 1 : 0) + (collapsibleRowConfig ? 1 : 0) + (rowActionConfig ? 1 : 0);
 
     // How many lines a stacked row's data takes: one per column.
-    const stackedLines = stacked && columns.length;
+    const stackedLineCount = stacked && columns.length;
 
     return (
         <div
             data-stack-below={stacked?.stackBelow}
-            data-stacked-lines={stackedLines}
+            data-stacked-line-count={stackedLineCount}
             className={clsx(css.wrapper, wrapperClassName)}
             {...wrapperElementAttributes}
         >
             <Style
                 styles={[
                     {
-                        selector: toAttributeSelector({ attribute: 'data-stacked-lines', value: stackedLines }),
-                        style: { '--stacked-lines': stackedLines } as CSSProperties,
+                        selector: toAttributeSelector({
+                            attribute: 'data-stacked-line-count',
+                            value: stackedLineCount,
+                        }),
+                        style: { '--stacked-line-count': stackedLineCount } as CSSProperties,
                     },
                     ...columns.flatMap(({ width, minWidth }) => [
                         {

@@ -11,7 +11,7 @@
 
     @include stacked-table.stacked {
         .cell {
-            grid-row: span var(--stacked-lines);
+            grid-row: span var(--stacked-line-count);
             align-self: center;
             display: block;
             padding-left: 0;
