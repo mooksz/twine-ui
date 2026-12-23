@@ -2,7 +2,7 @@ import type { ComponentProps } from 'react';
 import type { StringOrNumberPropertyValues } from '@/types/property-values';
 import type { Checkbox } from '../../checkbox/Checkbox';
 import type { Row, TableRowState } from './row';
-import type { TableCellAttributes } from './table-column';
+import type { TableCellAttributes, TableHeaderCellAttributes } from './table-column';
 
 type TableCheckboxAttributes = Omit<
     ComponentProps<typeof Checkbox>,
@@ -29,7 +29,7 @@ type TableSelectableFieldConfig<R extends Row, F extends StringOrNumberPropertyV
     rowCheckboxAttributes?: TableRowCheckboxAttributes | ((state: TableRowState<R>) => TableRowCheckboxAttributes);
     /** Also go to the "select all" checkbox above stacked rows, except `id`, `name` and the refs. */
     checkAllCheckboxAttributes?: TableCheckboxAttributes;
-    checkAllCellAttributes?: ComponentProps<'th'>;
+    headerCellAttributes?: TableHeaderCellAttributes;
     cellAttributes?: TableCellAttributes<R> | ((state: TableRowState<R>) => TableCellAttributes<R>);
 };
 

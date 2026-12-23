@@ -19,7 +19,7 @@ describe('BodyCell', () => {
                             row={JOHN}
                             rowIndex={1}
                             column={{
-                                label: 'Name',
+                                header: 'Name',
                                 renderer: ({ row, rowIndex }) => `${rowIndex}. ${row.name}`,
                             }}
                         />
@@ -42,7 +42,7 @@ describe('BodyCell', () => {
                             row={JANE}
                             rowIndex={0}
                             column={{
-                                label: 'Name',
+                                header: 'Name',
                                 cellAttributes: { headers: 'name-header' },
                                 renderer: ({ row }) => row.name,
                             }}
@@ -66,7 +66,7 @@ describe('BodyCell', () => {
                             row={JOHN}
                             rowIndex={1}
                             column={{
-                                label: 'Name',
+                                header: 'Name',
                                 cellAttributes: ({ row, rowIndex }) => ({ id: `name-${row.id}-${rowIndex}` }),
                                 renderer: ({ row }) => row.name,
                             }}
@@ -90,7 +90,7 @@ describe('BodyCell', () => {
                             row={JANE}
                             rowIndex={0}
                             column={{
-                                label: 'Name',
+                                header: 'Name',
                                 cellAttributes: { className: 'name' },
                                 renderer: ({ row }) => row.name,
                             }}
@@ -114,7 +114,7 @@ describe('BodyCell', () => {
                             row={JANE}
                             rowIndex={0}
                             column={{
-                                label: 'Age',
+                                header: 'Age',
                                 cellAttributes: { className: ({ row }) => (row.age > 30 ? 'senior' : undefined) },
                                 renderer: ({ row }) => row.age,
                             }}
@@ -138,7 +138,7 @@ describe('BodyCell', () => {
                             row={JOHN}
                             rowIndex={1}
                             column={{
-                                label: 'Age',
+                                header: 'Age',
                                 cellAttributes: ({ row }) => ({ className: row.age > 30 ? 'senior' : 'junior' }),
                                 renderer: ({ row }) => row.age,
                             }}
@@ -162,7 +162,7 @@ describe('BodyCell', () => {
                             row={JANE}
                             rowIndex={0}
                             isRowHeader
-                            column={{ label: 'Name', renderer: ({ row }) => row.name }}
+                            column={{ header: 'Name', renderer: ({ row }) => row.name }}
                         />
                     </tr>
                 </tbody>
@@ -174,23 +174,7 @@ describe('BodyCell', () => {
         expect(header).toHaveAttribute('scope', 'row');
     });
 
-    it("carries its column's label, to show before the value when stacked", () => {
-        render(
-            <table>
-                <tbody>
-                    <tr>
-                        <BodyCell row={JANE} rowIndex={0} column={{ label: 'Name', renderer: ({ row }) => row.name }} />
-                    </tr>
-                </tbody>
-            </table>,
-        );
-
-        const cell = screen.getByRole('cell');
-
-        expect(cell).toHaveAttribute('data-label', 'Name');
-    });
-
-    it('carries no label when the column only has one for screen readers', () => {
+    it("carries its column's header, to show before the value when stacked", () => {
         render(
             <table>
                 <tbody>
@@ -198,7 +182,7 @@ describe('BodyCell', () => {
                         <BodyCell
                             row={JANE}
                             rowIndex={0}
-                            column={{ label: 'Name', labelSrOnly: true, renderer: ({ row }) => row.name }}
+                            column={{ header: 'Name', renderer: ({ row }) => row.name }}
                         />
                     </tr>
                 </tbody>
@@ -207,7 +191,27 @@ describe('BodyCell', () => {
 
         const cell = screen.getByRole('cell');
 
-        expect(cell).not.toHaveAttribute('data-label');
+        expect(cell).toHaveAttribute('data-header', 'Name');
+    });
+
+    it('carries no header when the column only has one for screen readers', () => {
+        render(
+            <table>
+                <tbody>
+                    <tr>
+                        <BodyCell
+                            row={JANE}
+                            rowIndex={0}
+                            column={{ header: 'Name', headerSrOnly: true, renderer: ({ row }) => row.name }}
+                        />
+                    </tr>
+                </tbody>
+            </table>,
+        );
+
+        const cell = screen.getByRole('cell');
+
+        expect(cell).not.toHaveAttribute('data-header');
     });
 
     it('renders content that does not depend on the row', () => {
@@ -218,7 +222,7 @@ describe('BodyCell', () => {
                         <BodyCell<Person>
                             row={JANE}
                             rowIndex={0}
-                            column={{ label: 'Actions', renderer: <button type="button">Edit</button> }}
+                            column={{ header: 'Actions', renderer: <button type="button">Edit</button> }}
                         />
                     </tr>
                 </tbody>

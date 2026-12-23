@@ -195,7 +195,7 @@ describe('SelectAllCell', () => {
         expect(checkbox).toHaveAttribute('data-disabled');
     });
 
-    it('passes checkAllCellAttributes on to its cell, next to its own class', () => {
+    it('passes headerCellAttributes on to its cell, next to its own class', () => {
         render(
             <table>
                 <thead>
@@ -206,7 +206,7 @@ describe('SelectAllCell', () => {
                                 referenceField: 'id',
                                 selectedItems: [],
                                 onSelect: jest.fn(),
-                                checkAllCellAttributes: { id: 'select-all-cell', className: 'extra' },
+                                headerCellAttributes: { id: 'select-all-cell', className: 'extra' },
                             }}
                         />
                     </tr>

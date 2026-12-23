@@ -8,9 +8,9 @@ import { SortSelect } from './SortSelect';
 type Person = { id: number; name: string; age: number; city: string };
 
 const COLUMNS: TableColumn<Person, 'name' | 'age'>[] = [
-    { label: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name },
-    { label: 'Age', sortableKey: 'age', renderer: ({ row }) => row.age },
-    { label: 'City', renderer: ({ row }) => row.city },
+    { header: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name },
+    { header: 'Age', sortableKey: 'age', renderer: ({ row }) => row.age },
+    { header: 'City', renderer: ({ row }) => row.city },
 ];
 
 describe('SortSelect', () => {

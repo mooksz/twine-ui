@@ -2,7 +2,7 @@ import type { ComponentProps } from 'react';
 import type { Button } from '../../button/Button';
 import type { Link } from '../../link/Link';
 import type { Row, TableRowState } from './row';
-import type { TableCellAttributes } from './table-column';
+import type { TableCellAttributes, TableHeaderCellAttributes } from './table-column';
 
 /** What the table sets itself on the link or button, like its name: that's the `label` and the row's name. */
 type TableRowActionOwnAttributes =
@@ -39,7 +39,8 @@ export type TableRowActionConfig<R extends Row> = TableRowActionElementConfig<R>
     /** The hidden text of the link or button, before the row's name: "View" by default. */
     label?: string;
     /** The hidden header of the column with the links or buttons: "View" by default. */
-    columnLabel?: string;
+    header?: string;
+    headerCellAttributes?: TableHeaderCellAttributes;
     /** For the cell around the link or button. */
     cellAttributes?: TableCellAttributes<R> | ((state: TableRowState<R>) => TableCellAttributes<R>);
 };

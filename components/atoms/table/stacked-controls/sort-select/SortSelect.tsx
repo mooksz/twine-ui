@@ -18,11 +18,11 @@ export function SortSelect<R extends Row, K extends string = string>(props: Read
     const { columns, sortable, loading } = props;
     const { activeSortKey, activeSortDirection, onSort } = sortable;
 
-    const options = columns.flatMap(({ label, sortableKey }) => {
+    const options = columns.flatMap(({ header, sortableKey }) => {
         if (!sortableKey) return [];
 
         return SORT_DIRECTIONS.map(direction => ({
-            label: `${label} (${dictionary(`table.${direction}`)})`,
+            label: `${header} (${dictionary(`table.${direction}`)})`,
             value: `${sortableKey}-${direction}`,
             sortKey: sortableKey,
             direction,

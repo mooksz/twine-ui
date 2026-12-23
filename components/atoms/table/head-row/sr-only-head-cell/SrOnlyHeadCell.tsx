@@ -1,16 +1,20 @@
+import { clsx } from 'clsx';
+import type { TableHeaderCellAttributes } from '../../types/table-column';
 import css from './SrOnlyHeadCell.module.scss';
 
 type SrOnlyHeadCellProps = {
-    label: string;
+    header: string;
+    attributes?: TableHeaderCellAttributes;
 };
 
 /** The header of a column without a visible one, like the column of the collapsible buttons. */
 export function SrOnlyHeadCell(props: Readonly<SrOnlyHeadCellProps>) {
-    const { label } = props;
+    const { header, attributes } = props;
+    const { className, ...cellAttributes } = attributes ?? {};
 
     return (
-        <th role="columnheader" scope="col" className={css.cell}>
-            <span className="sr-only">{label}</span>
+        <th role="columnheader" scope="col" className={clsx(css.cell, className)} {...cellAttributes}>
+            <span className="sr-only">{header}</span>
         </th>
     );
 }
