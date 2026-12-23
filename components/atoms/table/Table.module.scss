@@ -14,12 +14,8 @@
         color: var(--clr-foreground);
     }
 
-    .head {
-        border-bottom: var(--border-width-medium) solid var(--clr-border);
-    }
-
     .foot {
-        border-top: var(--border-width-medium) solid var(--clr-border);
+        border-top: calc(2 * var(--border-width)) solid var(--clr-border);
     }
 
     @include stacked-table.stacked {
