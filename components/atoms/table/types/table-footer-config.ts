@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from 'react';
 
 /** `columnCount` includes the columns the table adds itself, like the one with checkboxes. */
-export type TableFooterState = { columnCount: number };
+type TableFooterState = { columnCount: number };
 
 export type TableFooterCell = {
     renderer: ReactNode | ((state: TableFooterState) => ReactNode);
