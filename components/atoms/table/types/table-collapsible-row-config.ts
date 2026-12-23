@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from 'react';
 import type { Button } from '../../button/Button';
 import type { Row, TableRowAttributes, TableRowState } from './row';
-import type { TableCellAttributes } from './table-column';
+import type { TableCellAttributes, TableHeaderCellAttributes } from './table-column';
 
 /** Without what the table sets itself, like the button's name: that's the `label` and the row's name. */
 export type TableCollapsibleButtonAttributes = Omit<
@@ -53,7 +53,8 @@ export type TableCollapsibleRowConfig<R extends Row> = TableContentCellConfig<R>
     /** The hidden text of the button, before the row's name: "More info about" by default. */
     label?: string;
     /** The hidden header of the column with the buttons: "More info" by default. */
-    columnLabel?: string;
+    header?: string;
+    headerCellAttributes?: TableHeaderCellAttributes;
     buttonAttributes?:
         TableCollapsibleButtonAttributes | ((state: TableRowState<R>) => TableCollapsibleButtonAttributes);
     /** For the cell around the button. */

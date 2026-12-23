@@ -62,7 +62,7 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
         const { id = `${rowId}-${columnIndex}` } =
             resolveStateProps({ props: cellAttributes, state: { row, rowIndex } }) ?? {};
 
-        return { id, key: column.alternativeKey ?? column.label, column };
+        return { id, key: column.alternativeKey ?? column.header, column };
     });
 
     // With a rowName, only that column's cell names the row. Otherwise all cells do, except omitFromRowName ones.

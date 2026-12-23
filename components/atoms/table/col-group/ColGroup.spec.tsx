@@ -11,7 +11,7 @@ describe('ColGroup', () => {
             <table>
                 <ColGroup<Person>
                     isSelectable
-                    columns={[{ label: 'Name', width: '30%', renderer: ({ row }) => row.name }]}
+                    columns={[{ header: 'Name', width: '30%', renderer: ({ row }) => row.name }]}
                 />
             </table>,
         );
@@ -27,7 +27,7 @@ describe('ColGroup', () => {
             <table>
                 <ColGroup<Person>
                     isCollapsible
-                    columns={[{ label: 'Name', width: '30%', renderer: ({ row }) => row.name }]}
+                    columns={[{ header: 'Name', width: '30%', renderer: ({ row }) => row.name }]}
                 />
             </table>,
         );
@@ -44,7 +44,7 @@ describe('ColGroup', () => {
                 <ColGroup<Person>
                     isCollapsible
                     hasRowAction
-                    columns={[{ label: 'Name', width: '30%', renderer: ({ row }) => row.name }]}
+                    columns={[{ header: 'Name', width: '30%', renderer: ({ row }) => row.name }]}
                 />
             </table>,
         );

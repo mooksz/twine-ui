@@ -28,7 +28,7 @@ export function HeadRow<R extends Row, K extends string = string>(props: Readonl
 
             {columns.map(column => (
                 <HeadCell
-                    key={column.alternativeKey ?? column.label}
+                    key={column.alternativeKey ?? column.header}
                     column={column}
                     sortable={sortable}
                     loading={loading}
@@ -36,10 +36,18 @@ export function HeadRow<R extends Row, K extends string = string>(props: Readonl
             ))}
 
             {collapsibleRowConfig && (
-                <SrOnlyHeadCell label={collapsibleRowConfig.columnLabel ?? dictionary('table.moreInfo')} />
+                <SrOnlyHeadCell
+                    header={collapsibleRowConfig.header ?? dictionary('table.moreInfo')}
+                    attributes={collapsibleRowConfig.headerCellAttributes}
+                />
             )}
 
-            {rowActionConfig && <SrOnlyHeadCell label={rowActionConfig.columnLabel ?? dictionary('table.view')} />}
+            {rowActionConfig && (
+                <SrOnlyHeadCell
+                    header={rowActionConfig.header ?? dictionary('table.view')}
+                    attributes={rowActionConfig.headerCellAttributes}
+                />
+            )}
         </tr>
     );
 }

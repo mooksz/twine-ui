@@ -14,14 +14,14 @@ type HeadCellProps<R extends Row, K extends string> = {
 
 export function HeadCell<R extends Row, K extends string = string>(props: Readonly<HeadCellProps<R, K>>) {
     const { column, sortable, loading } = props;
-    const { label, labelSrOnly, sortableKey, minWidth, headerCellAttributes } = column;
+    const { header, headerSrOnly, sortableKey, minWidth, headerCellAttributes } = column;
     const { className, ...attributes } = headerCellAttributes ?? {};
 
     const activeDirection =
         sortableKey && sortable?.activeSortKey === sortableKey ? sortable.activeSortDirection : null;
     const nextDirection = activeDirection === 'ascending' ? 'descending' : 'ascending';
 
-    const labelText = <span className={clsx(css.label, labelSrOnly && 'sr-only')}>{label}</span>;
+    const headerText = <span className={clsx(css['header-text'], headerSrOnly && 'sr-only')}>{header}</span>;
 
     return (
         <th
@@ -40,13 +40,13 @@ export function HeadCell<R extends Row, K extends string = string>(props: Readon
                     focusableWhenDisabled
                     onClick={() => sortable.onSort({ sortKey: sortableKey, direction: nextDirection })}
                 >
-                    {labelText}
+                    {headerText}
                     {!activeDirection && <ArrowUpDown className={css['sort-icon']} />}
                     {activeDirection === 'ascending' && <ArrowUp className={clsx(css['sort-icon'], css.active)} />}
                     {activeDirection === 'descending' && <ArrowDown className={clsx(css['sort-icon'], css.active)} />}
                 </Button>
             ) : (
-                labelText
+                headerText
             )}
         </th>
     );

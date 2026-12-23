@@ -12,7 +12,7 @@ type SelectAllCellProps<R extends Row> = {
 
 export function SelectAllCell<R extends Row>(props: Readonly<SelectAllCellProps<R>>) {
     const { rows, selectableConfig } = props;
-    const { className, ...cellAttributes } = selectableConfig.checkAllCellAttributes ?? {};
+    const { className, ...cellAttributes } = selectableConfig.headerCellAttributes ?? {};
 
     return (
         <th

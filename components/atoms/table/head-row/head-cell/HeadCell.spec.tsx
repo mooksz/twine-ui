@@ -8,12 +8,12 @@ import css from './HeadCell.module.scss';
 type Person = { id: number; name: string };
 
 describe('HeadCell', () => {
-    it('heads its column with the label', () => {
+    it('heads its column with the header', () => {
         render(
             <table>
                 <thead>
                     <tr>
-                        <HeadCell<Person> column={{ label: 'Name', renderer: ({ row }) => row.name }} />
+                        <HeadCell<Person> column={{ header: 'Name', renderer: ({ row }) => row.name }} />
                     </tr>
                 </thead>
             </table>,
@@ -24,13 +24,13 @@ describe('HeadCell', () => {
         expect(header).toHaveAttribute('scope', 'col');
     });
 
-    it('hides the label visually, keeping it for screen readers', () => {
+    it('hides the header visually, keeping it for screen readers', () => {
         render(
             <table>
                 <thead>
                     <tr>
                         <HeadCell<Person>
-                            column={{ label: 'Name', labelSrOnly: true, renderer: ({ row }) => row.name }}
+                            column={{ header: 'Name', headerSrOnly: true, renderer: ({ row }) => row.name }}
                         />
                     </tr>
                 </thead>
@@ -38,9 +38,9 @@ describe('HeadCell', () => {
         );
 
         const header = screen.getByRole('columnheader', { name: 'Name' });
-        const label = within(header).getByText('Name');
+        const headerText = within(header).getByText('Name');
 
-        expect(label).toHaveClass('sr-only');
+        expect(headerText).toHaveClass('sr-only');
     });
 
     it("passes the column's headerCellAttributes on to the header", () => {
@@ -50,7 +50,7 @@ describe('HeadCell', () => {
                     <tr>
                         <HeadCell<Person>
                             column={{
-                                label: 'Name',
+                                header: 'Name',
                                 headerCellAttributes: { id: 'name-header', className: 'name' },
                                 renderer: ({ row }) => row.name,
                             }}
@@ -75,7 +75,7 @@ describe('HeadCell', () => {
                 <thead>
                     <tr>
                         <HeadCell<Person>
-                            column={{ label: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }}
+                            column={{ header: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }}
                             sortable={{ activeSortKey: 'age', activeSortDirection: 'ascending', onSort }}
                         />
                     </tr>
@@ -99,7 +99,7 @@ describe('HeadCell', () => {
                 <thead>
                     <tr>
                         <HeadCell<Person>
-                            column={{ label: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }}
+                            column={{ header: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }}
                             sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort }}
                         />
                     </tr>
@@ -123,7 +123,7 @@ describe('HeadCell', () => {
                 <thead>
                     <tr>
                         <HeadCell<Person>
-                            column={{ label: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }}
+                            column={{ header: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }}
                             sortable={{ activeSortKey: 'name', activeSortDirection: 'descending', onSort }}
                         />
                     </tr>
@@ -144,7 +144,7 @@ describe('HeadCell', () => {
                 <thead>
                     <tr>
                         <HeadCell<Person>
-                            column={{ label: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }}
+                            column={{ header: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }}
                             sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort: vi.fn() }}
                         />
                     </tr>
@@ -165,7 +165,7 @@ describe('HeadCell', () => {
                 <thead>
                     <tr>
                         <HeadCell<Person>
-                            column={{ label: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }}
+                            column={{ header: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }}
                             sortable={{ activeSortKey: 'name', activeSortDirection: 'descending', onSort: vi.fn() }}
                         />
                     </tr>
@@ -186,7 +186,7 @@ describe('HeadCell', () => {
                 <thead>
                     <tr>
                         <HeadCell<Person>
-                            column={{ label: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }}
+                            column={{ header: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }}
                             sortable={{ activeSortKey: 'age', activeSortDirection: 'ascending', onSort: vi.fn() }}
                         />
                     </tr>
@@ -208,7 +208,7 @@ describe('HeadCell', () => {
                 <thead>
                     <tr>
                         <HeadCell<Person>
-                            column={{ label: 'Name', renderer: ({ row }) => row.name }}
+                            column={{ header: 'Name', renderer: ({ row }) => row.name }}
                             sortable={{ activeSortKey: 'age', activeSortDirection: 'ascending', onSort: vi.fn() }}
                         />
                     </tr>
@@ -232,7 +232,7 @@ describe('HeadCell', () => {
                 <thead>
                     <tr>
                         <HeadCell<Person>
-                            column={{ label: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }}
+                            column={{ header: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }}
                             sortable={{ activeSortKey: null, activeSortDirection: null, onSort }}
                         />
                     </tr>
@@ -257,7 +257,7 @@ describe('HeadCell', () => {
                 <thead>
                     <tr>
                         <HeadCell<Person>
-                            column={{ label: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }}
+                            column={{ header: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }}
                             sortable={{ activeSortKey: 'name', activeSortDirection: null, onSort: vi.fn() }}
                         />
                     </tr>
@@ -273,7 +273,7 @@ describe('HeadCell', () => {
     });
 
     it('is only dimmed while loading, also without a sortableKey', () => {
-        const column: TableColumn<Person> = { label: 'Name', renderer: ({ row }) => row.name };
+        const column: TableColumn<Person> = { header: 'Name', renderer: ({ row }) => row.name };
 
         render(
             <table>

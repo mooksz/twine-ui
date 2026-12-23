@@ -1,6 +1,6 @@
 export type TableStackedConfig = {
     /**
-     * Below this breakpoint, a row's cells are stacked, each with its column's label before the value.
+     * Below this breakpoint, a row's cells are stacked, each with its column's header before the value.
      * The header is hidden then, so a "Sort by" Select and a "Select all" checkbox show above the rows.
      */
     stackBelow: 'phablet' | 'tablet' | 'laptop' | 'desktop';

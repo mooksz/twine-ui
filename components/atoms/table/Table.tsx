@@ -75,7 +75,7 @@ export type TableProps<R extends Row, K extends string = string> = {
      * The column that names each row for screen readers, e.g. the order number. Its cells render as
      * a `<th>`: on the cell "€84.50", a screen reader can then say "#1042, €84.50".
      *
-     * Takes the column's `alternativeKey` if it has one, otherwise its `label`. The `label` of a
+     * Takes the column's `alternativeKey` if it has one, otherwise its `header`. The `header` of a
      * column with an `alternativeKey` doesn't match.
      *
      * By default, all cells together name the row, except those of columns with `omitFromRowName`.
@@ -114,10 +114,10 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
     const { className: headClassName, ...headElementAttributes } = headAttributes ?? {};
     const { className: footClassName, ...footElementAttributes } = footer?.footerAttributes ?? {};
 
-    const hasRowNameColumn = columns.some(column => (column.alternativeKey ?? column.label) === rowName);
+    const hasRowNameColumn = columns.some(column => (column.alternativeKey ?? column.header) === rowName);
 
     if (!isProd() && rowName && !hasRowNameColumn) {
-        console.error(`Table "${caption}": no column has the rowName "${rowName}" as its alternativeKey or label.`);
+        console.error(`Table "${caption}": no column has the rowName "${rowName}" as its alternativeKey or header.`);
     }
 
     const selectableConfig = selectable && {

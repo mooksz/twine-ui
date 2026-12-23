@@ -47,13 +47,13 @@
         opacity: 1;
     }
 
-    // Takes the button out of the tab order while the header is hidden. The label still names the column.
+    // Takes the button out of the tab order while the header is hidden. The header text still names the column.
     @include stacked-table.stacked {
         .sort-button {
             visibility: hidden;
         }
 
-        .label {
+        .header-text {
             visibility: visible;
         }
     }
