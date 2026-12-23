@@ -131,6 +131,7 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
                         rowIndex={rowIndex}
                         rowNameIds={rowNameIds}
                         rowActionConfig={rowActionConfig}
+                        isOnOwnLine={stacked?.rowActionOnOwnLine}
                     />
                 )}
             </tr>

@@ -16,5 +16,12 @@
             display: block;
             padding-left: 0;
         }
+
+        .on-own-line {
+            @include table-cell.stacked-body-cell;
+            grid-row: auto;
+            padding-left: var(--spacing-lg);
+            border-top: var(--border-width) solid var(--clr-border);
+        }
     }
 }

@@ -14,10 +14,12 @@ type RowActionCellProps<R extends Row> = {
     /** The ids of the elements that name the row. */
     rowNameIds: string;
     rowActionConfig: TableRowActionConfig<R>;
+    /** In a stacked row, below the data instead of beside it. */
+    isOnOwnLine?: boolean;
 };
 
 export function RowActionCell<R extends Row>(props: Readonly<RowActionCellProps<R>>) {
-    const { row, rowIndex, rowNameIds, rowActionConfig } = props;
+    const { row, rowIndex, rowNameIds, rowActionConfig, isOnOwnLine } = props;
     const { label = dictionary('table.view'), cellAttributes } = rowActionConfig;
 
     const { className, ...attributes } = resolveStateProps({ props: cellAttributes, state: { row, rowIndex } }) ?? {};
@@ -25,7 +27,11 @@ export function RowActionCell<R extends Row>(props: Readonly<RowActionCellProps<
     return (
         <td
             role="cell"
-            className={clsx(css.cell, resolveStateClassName({ className, state: { row, rowIndex } }))}
+            className={clsx(
+                css.cell,
+                isOnOwnLine && css['on-own-line'],
+                resolveStateClassName({ className, state: { row, rowIndex } }),
+            )}
             {...attributes}
         >
             {rowActionConfig.type === 'button' ? (

@@ -936,6 +936,26 @@ export const StackedClickableRows: Story = {
     ),
 };
 
+export const StackedWithRowActionOnOwnLine: Story = {
+    globals: {
+        viewport: { value: 'phablet', isRotated: false },
+    },
+    render: () => (
+        <>
+            <StoryExplanation>
+                rowActionOnOwnLine puts a row&apos;s link on its own line below the data. The checkbox and the button
+                that opens the row stay beside the data, and the whole row is still clickable. This story is set to the
+                Phablet viewport (576px). The docs page isn&apos;t, so open the story itself to see the stacked rows.
+            </StoryExplanation>
+            <CollapsibleOrders
+                isSelectable
+                stacked={{ stackBelow: 'tablet', rowActionOnOwnLine: true }}
+                rowAction={{ linkAttributes: ({ row }) => ({ href: `/orders/${row.id}` as Route }) }}
+            />
+        </>
+    ),
+};
+
 export const StackedClickableRowsWithButton: Story = {
     globals: {
         viewport: { value: 'phablet', isRotated: false },

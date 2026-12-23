@@ -14,4 +14,6 @@ export type TableStackedConfig = {
     checkboxOnOwnLine?: boolean;
     /** Puts a row's collapsible row button on its own line below the data. By default, it's beside the data. */
     collapsibleButtonOnOwnLine?: boolean;
+    /** Puts a row's link or button (`rowAction`) on its own line below the data. By default, it's beside the data. */
+    rowActionOnOwnLine?: boolean;
 };

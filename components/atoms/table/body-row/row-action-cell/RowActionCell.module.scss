@@ -6,5 +6,9 @@
         .cell {
             grid-column: 4;
         }
+
+        .on-own-line {
+            grid-column: 1 / -1;
+        }
     }
 }

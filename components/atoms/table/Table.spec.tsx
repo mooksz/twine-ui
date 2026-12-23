@@ -6,6 +6,7 @@ import { dictionary } from '@/dictionary/dictionary';
 import { Table } from './Table';
 import css from './Table.module.scss';
 import collapsibleButtonCellCss from './body-row/collapsible-button-cell/CollapsibleButtonCell.module.scss';
+import rowActionCellCss from './body-row/row-action-cell/RowActionCell.module.scss';
 import selectCellCss from './body-row/select-cell/SelectCell.module.scss';
 import type { TableColumn } from './types/table-column';
 import type { TableSortConfig } from './types/table-sort-config';
@@ -33,6 +34,7 @@ function StackedPeople(props: Readonly<StackedPeopleProps>) {
             rows={PEOPLE}
             selectable={{ referenceField: 'id', selectedItems: [], onSelect: vi.fn() }}
             collapsibleRow={{ renderer: 'Extra content' }}
+            rowAction={{ type: 'button', buttonAttributes: { onClick: vi.fn() } }}
             columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
         />
     );
@@ -628,6 +630,26 @@ describe('Table', () => {
 
         expect(checkboxCell).toHaveClass(selectCellCss['on-own-line']);
         expect(buttonCell).toHaveClass(collapsibleButtonCellCss['on-own-line']);
+    });
+
+    it('has the row action beside the stacked data by default', () => {
+        render(<StackedPeople stacked={{ stackBelow: 'tablet' }} />);
+
+        const actionCell = screen.getByRole('cell', { name: 'View Jane Doe' });
+
+        expect(actionCell).not.toHaveClass(rowActionCellCss['on-own-line']);
+    });
+
+    it('only puts the stacked row action on its own line with rowActionOnOwnLine', () => {
+        render(<StackedPeople stacked={{ stackBelow: 'tablet', rowActionOnOwnLine: true }} />);
+
+        const checkboxCell = screen.getByRole('cell', { name: 'Select Jane Doe' });
+        const buttonCell = screen.getByRole('cell', { name: 'More info about Jane Doe' });
+        const actionCell = screen.getByRole('cell', { name: 'View Jane Doe' });
+
+        expect(checkboxCell).not.toHaveClass(selectCellCss['on-own-line']);
+        expect(buttonCell).not.toHaveClass(collapsibleButtonCellCss['on-own-line']);
+        expect(actionCell).toHaveClass(rowActionCellCss['on-own-line']);
     });
 
     it('makes the cells beside the data as many lines tall as there are columns', () => {
