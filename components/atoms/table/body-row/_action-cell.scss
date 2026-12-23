@@ -18,9 +18,9 @@
         }
 
         .on-own-line {
-            @include table-cell.stacked-body-cell;
+            @include table-cell.cell;
             grid-row: auto;
-            padding-left: var(--spacing-lg);
+            text-align: right;
             border-top: var(--border-width) solid var(--clr-border);
         }
     }
