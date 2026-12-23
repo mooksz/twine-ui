@@ -23,6 +23,7 @@ describe('RowActionLink', () => {
         const link = screen.getByRole('link', { name: 'Open Jane Doe' });
 
         expect(link).toHaveAttribute('href', '/');
+        expect(link).toHaveAttribute('data-row-action');
     });
 
     it('keeps its name and its own class next to the id and className in attributes', () => {

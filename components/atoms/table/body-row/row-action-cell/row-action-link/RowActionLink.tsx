@@ -24,6 +24,7 @@ export function RowActionLink(props: Readonly<RowActionLinkProps>) {
             iconOnly
             icon={<ArrowRight />}
             className={clsx(css.action, className)}
+            data-row-action
             aria-label={label}
             // Its own id stands for its aria-label, so the name is the label plus the row's name.
             aria-labelledby={`${id} ${rowNameIds}`}

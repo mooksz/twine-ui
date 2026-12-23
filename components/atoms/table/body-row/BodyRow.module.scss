@@ -14,6 +14,12 @@
     .clickable {
         position: relative;
         clip-path: inset(0);
+        transition: background-color var(--duration-fast);
+    }
+
+    // Not for a row whose link or button is disabled or loading: that one isn't clickable.
+    .clickable:hover:has([data-row-action]:not([data-disabled])) {
+        background-color: var(--clr-primary-soft);
     }
 
     @include stacked-table.stacked {

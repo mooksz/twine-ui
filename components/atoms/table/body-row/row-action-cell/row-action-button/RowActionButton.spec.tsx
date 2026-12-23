@@ -15,7 +15,7 @@ describe('RowActionButton', () => {
 
         const button = screen.getByRole('button', { name: 'Open Jane Doe' });
 
-        expect(button).toBeInTheDocument();
+        expect(button).toHaveAttribute('data-row-action');
     });
 
     it('keeps its name and its own class next to the id and className in attributes', () => {

@@ -27,6 +27,7 @@ export function RowActionButton(props: Readonly<RowActionButtonProps>) {
             iconOnly
             icon={<ArrowRight />}
             className={state => clsx(css.action, resolveStateClassName({ className, state }))}
+            data-row-action
             aria-label={label}
             // Its own id stands for its aria-label, so the name is the label plus the row's name.
             aria-labelledby={`${id} ${rowNameIds}`}

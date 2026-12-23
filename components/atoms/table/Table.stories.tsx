@@ -672,6 +672,22 @@ export const ClickableRowsWithDisabledAndLoadingRows: Story = {
     ),
 };
 
+export const ClickableRowsHover: Story = {
+    parameters: {
+        pseudo: { hover: 'tbody tr' },
+    },
+    args: ClickableRowsWithDisabledAndLoadingRows.args,
+    render: args => (
+        <>
+            <StoryExplanation>
+                Every row is shown as if the mouse is on it. Only the first row gets the hover effect: the button of
+                #1043 is disabled and the one of #1044 is loading, so those rows aren&apos;t clickable.
+            </StoryExplanation>
+            <Table {...args} />
+        </>
+    ),
+};
+
 export const ClickableRowsWithCheckboxAndCollapsible: Story = {
     render: () => (
         <>
