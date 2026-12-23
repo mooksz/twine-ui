@@ -5,8 +5,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { dictionary } from '@/dictionary/dictionary';
 import { Table } from './Table';
 import css from './Table.module.scss';
+import collapsibleButtonCellCss from './body-row/collapsible-button-cell/CollapsibleButtonCell.module.scss';
+import selectCellCss from './body-row/select-cell/SelectCell.module.scss';
 import type { TableColumn } from './types/table-column';
 import type { TableSortConfig } from './types/table-sort-config';
+import type { TableStackedConfig } from './types/table-stacked-config';
 
 type Person = { id: number; name: string; age: number };
 
@@ -16,6 +19,24 @@ const PEOPLE: Person[] = [
 ];
 
 const NOBODY: Person[] = [];
+
+type StackedPeopleProps = { stacked: TableStackedConfig };
+
+function StackedPeople(props: Readonly<StackedPeopleProps>) {
+    const { stacked } = props;
+
+    return (
+        <Table
+            caption="People"
+            stacked={stacked}
+            rowKey="id"
+            rows={PEOPLE}
+            selectable={{ referenceField: 'id', selectedItems: [], onSelect: vi.fn() }}
+            collapsibleRow={{ renderer: 'Extra content' }}
+            columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
+        />
+    );
+}
 
 describe('Table', () => {
     beforeEach(() => {
@@ -563,6 +584,70 @@ describe('Table', () => {
         const wrapper = screen.getByRole('table').parentElement;
 
         expect(wrapper).toHaveAttribute('data-stack-below', stackBelow);
+    });
+
+    it('has the checkbox and the collapsible row button beside the stacked data by default', () => {
+        render(<StackedPeople stacked={{ stackBelow: 'tablet' }} />);
+
+        const checkboxCell = screen.getByRole('cell', { name: 'Select Jane Doe' });
+        const buttonCell = screen.getByRole('cell', { name: 'More info about Jane Doe' });
+
+        expect(checkboxCell).not.toHaveClass(selectCellCss['on-own-line']);
+        expect(buttonCell).not.toHaveClass(collapsibleButtonCellCss['on-own-line']);
+    });
+
+    it('only puts the stacked checkbox on its own line with checkboxOnOwnLine', () => {
+        render(<StackedPeople stacked={{ stackBelow: 'tablet', checkboxOnOwnLine: true }} />);
+
+        const checkboxCell = screen.getByRole('cell', { name: 'Select Jane Doe' });
+        const buttonCell = screen.getByRole('cell', { name: 'More info about Jane Doe' });
+
+        expect(checkboxCell).toHaveClass(selectCellCss['on-own-line']);
+        expect(buttonCell).not.toHaveClass(collapsibleButtonCellCss['on-own-line']);
+    });
+
+    it('only puts the stacked collapsible row button on its own line with collapsibleButtonOnOwnLine', () => {
+        render(<StackedPeople stacked={{ stackBelow: 'tablet', collapsibleButtonOnOwnLine: true }} />);
+
+        const checkboxCell = screen.getByRole('cell', { name: 'Select Jane Doe' });
+        const buttonCell = screen.getByRole('cell', { name: 'More info about Jane Doe' });
+
+        expect(checkboxCell).not.toHaveClass(selectCellCss['on-own-line']);
+        expect(buttonCell).toHaveClass(collapsibleButtonCellCss['on-own-line']);
+    });
+
+    it('puts both on their own line with checkboxOnOwnLine and collapsibleButtonOnOwnLine', () => {
+        render(
+            <StackedPeople
+                stacked={{ stackBelow: 'tablet', checkboxOnOwnLine: true, collapsibleButtonOnOwnLine: true }}
+            />,
+        );
+
+        const checkboxCell = screen.getByRole('cell', { name: 'Select Jane Doe' });
+        const buttonCell = screen.getByRole('cell', { name: 'More info about Jane Doe' });
+
+        expect(checkboxCell).toHaveClass(selectCellCss['on-own-line']);
+        expect(buttonCell).toHaveClass(collapsibleButtonCellCss['on-own-line']);
+    });
+
+    it('makes the cells beside the data as many lines tall as there are columns', () => {
+        render(
+            <Table
+                caption="People"
+                stacked={{ stackBelow: 'tablet' }}
+                rowKey="id"
+                rows={PEOPLE}
+                selectable={{ referenceField: 'id', selectedItems: [], onSelect: vi.fn() }}
+                columns={[
+                    { header: 'Name', renderer: ({ row }) => row.name },
+                    { header: 'Age', renderer: ({ row }) => row.age },
+                ]}
+            />,
+        );
+
+        const wrapper = screen.getByRole('table').parentElement;
+
+        expect(wrapper).toHaveStyle('--stacked-lines: 2');
     });
 
     it("keeps its own class next to headAttributes' className", () => {

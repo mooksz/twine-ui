@@ -23,8 +23,12 @@
     }
 
     @include stacked-table.stacked {
+        // The checkbox, the data, the collapsible row button and the link or button of a clickable row.
+        // `dense` lets each cell start at the first line that's free in its column.
         .row {
-            display: block;
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr) auto auto;
+            grid-auto-flow: dense;
             height: auto;
             border-top-width: var(--border-width-thick);
         }

@@ -10,4 +10,8 @@ export type TableStackedConfig = {
     hideSelectAll?: boolean;
     /** Leaves out everything above the rows. */
     hideControls?: boolean;
+    /** Puts a row's checkbox on its own line above the data. By default, it's beside the data. */
+    checkboxOnOwnLine?: boolean;
+    /** Puts a row's collapsible row button on its own line below the data. By default, it's beside the data. */
+    collapsibleButtonOnOwnLine?: boolean;
 };

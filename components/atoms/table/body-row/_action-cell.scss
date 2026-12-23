@@ -11,9 +11,10 @@
 
     @include stacked-table.stacked {
         .cell {
-            @include table-cell.stacked-body-cell;
+            grid-row: span var(--stacked-lines);
+            align-self: center;
             display: block;
-            border-top: var(--border-width) solid var(--clr-border);
+            padding-left: 0;
         }
     }
 }

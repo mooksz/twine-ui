@@ -1,1 +1,18 @@
 @use '../action-cell';
+@use '../../stacked' as stacked-table;
+@use '../../cell' as table-cell;
+
+@layer atoms {
+    @include stacked-table.stacked {
+        .cell {
+            grid-column: 3;
+        }
+
+        .on-own-line {
+            @include table-cell.stacked-body-cell;
+            grid-row: auto;
+            grid-column: 1 / -1;
+            border-top: var(--border-width) solid var(--clr-border);
+        }
+    }
+}

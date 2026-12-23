@@ -16,7 +16,15 @@
     @include stacked-table.stacked {
         .cell {
             @include table-cell.stacked-body-cell;
+            grid-row: span var(--stacked-lines);
+            grid-column: 1;
+            align-self: start;
             display: block;
+        }
+
+        .on-own-line {
+            grid-row: auto;
+            grid-column: 1 / -1;
             padding-bottom: 0;
         }
     }

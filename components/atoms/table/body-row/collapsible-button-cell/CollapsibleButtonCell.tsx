@@ -15,10 +15,12 @@ type CollapsibleButtonCellProps<R extends Row> = {
     rowNameIds: string;
     collapsibleRowId: string;
     collapsibleRowConfig: TableCollapsibleRowConfig<R>;
+    /** In a stacked row, below the data instead of beside it. */
+    isOnOwnLine?: boolean;
 };
 
 export function CollapsibleButtonCell<R extends Row>(props: Readonly<CollapsibleButtonCellProps<R>>) {
-    const { row, rowIndex, rowKey, rowNameIds, collapsibleRowId, collapsibleRowConfig } = props;
+    const { row, rowIndex, rowKey, rowNameIds, collapsibleRowId, collapsibleRowConfig, isOnOwnLine } = props;
     const {
         label = dictionary('table.moreInfoAbout'),
         buttonAttributes,
@@ -38,7 +40,11 @@ export function CollapsibleButtonCell<R extends Row>(props: Readonly<Collapsible
     return (
         <td
             role="cell"
-            className={clsx(css.cell, resolveStateClassName({ className, state: { row, rowIndex } }))}
+            className={clsx(
+                css.cell,
+                isOnOwnLine && css['on-own-line'],
+                resolveStateClassName({ className, state: { row, rowIndex } }),
+            )}
             {...cellAttributes}
         >
             <CollapsibleButton

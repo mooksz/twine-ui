@@ -1,1 +1,10 @@
 @use '../action-cell';
+@use '../../stacked' as stacked-table;
+
+@layer atoms {
+    @include stacked-table.stacked {
+        .cell {
+            grid-column: 4;
+        }
+    }
+}
