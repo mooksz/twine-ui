@@ -14,10 +14,10 @@ const PEOPLE: Person[] = [
 ];
 
 const COLUMNS: TableColumn<Person, 'name'>[] = [
-    { label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name },
+    { label: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name },
 ];
 
-const UNSORTABLE_COLUMNS: TableColumn<Person>[] = [{ label: 'Name', cellRenderer: ({ row }) => row.name }];
+const UNSORTABLE_COLUMNS: TableColumn<Person>[] = [{ label: 'Name', renderer: ({ row }) => row.name }];
 
 describe('StackedControls', () => {
     it('only has the "Sort by" Select with only sortable', () => {

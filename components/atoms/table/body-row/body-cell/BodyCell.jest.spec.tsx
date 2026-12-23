@@ -20,7 +20,7 @@ describe('BodyCell', () => {
                             rowIndex={1}
                             column={{
                                 label: 'Name',
-                                cellRenderer: ({ row, rowIndex }) => `${rowIndex}. ${row.name}`,
+                                renderer: ({ row, rowIndex }) => `${rowIndex}. ${row.name}`,
                             }}
                         />
                     </tr>
@@ -44,7 +44,7 @@ describe('BodyCell', () => {
                             column={{
                                 label: 'Name',
                                 cellAttributes: { headers: 'name-header' },
-                                cellRenderer: ({ row }) => row.name,
+                                renderer: ({ row }) => row.name,
                             }}
                         />
                     </tr>
@@ -68,7 +68,7 @@ describe('BodyCell', () => {
                             column={{
                                 label: 'Name',
                                 cellAttributes: ({ row, rowIndex }) => ({ id: `name-${row.id}-${rowIndex}` }),
-                                cellRenderer: ({ row }) => row.name,
+                                renderer: ({ row }) => row.name,
                             }}
                         />
                     </tr>
@@ -92,7 +92,7 @@ describe('BodyCell', () => {
                             column={{
                                 label: 'Name',
                                 cellAttributes: { className: 'name' },
-                                cellRenderer: ({ row }) => row.name,
+                                renderer: ({ row }) => row.name,
                             }}
                         />
                     </tr>
@@ -116,7 +116,7 @@ describe('BodyCell', () => {
                             column={{
                                 label: 'Age',
                                 cellAttributes: { className: ({ row }) => (row.age > 30 ? 'senior' : undefined) },
-                                cellRenderer: ({ row }) => row.age,
+                                renderer: ({ row }) => row.age,
                             }}
                         />
                     </tr>
@@ -140,7 +140,7 @@ describe('BodyCell', () => {
                             column={{
                                 label: 'Age',
                                 cellAttributes: ({ row }) => ({ className: row.age > 30 ? 'senior' : 'junior' }),
-                                cellRenderer: ({ row }) => row.age,
+                                renderer: ({ row }) => row.age,
                             }}
                         />
                     </tr>
@@ -162,7 +162,7 @@ describe('BodyCell', () => {
                             row={JANE}
                             rowIndex={0}
                             isRowHeader
-                            column={{ label: 'Name', cellRenderer: ({ row }) => row.name }}
+                            column={{ label: 'Name', renderer: ({ row }) => row.name }}
                         />
                     </tr>
                 </tbody>
@@ -179,11 +179,7 @@ describe('BodyCell', () => {
             <table>
                 <tbody>
                     <tr>
-                        <BodyCell
-                            row={JANE}
-                            rowIndex={0}
-                            column={{ label: 'Name', cellRenderer: ({ row }) => row.name }}
-                        />
+                        <BodyCell row={JANE} rowIndex={0} column={{ label: 'Name', renderer: ({ row }) => row.name }} />
                     </tr>
                 </tbody>
             </table>,
@@ -202,7 +198,7 @@ describe('BodyCell', () => {
                         <BodyCell
                             row={JANE}
                             rowIndex={0}
-                            column={{ label: 'Name', labelSrOnly: true, cellRenderer: ({ row }) => row.name }}
+                            column={{ label: 'Name', labelSrOnly: true, renderer: ({ row }) => row.name }}
                         />
                     </tr>
                 </tbody>
@@ -212,5 +208,25 @@ describe('BodyCell', () => {
         const cell = screen.getByRole('cell');
 
         expect(cell).not.toHaveAttribute('data-label');
+    });
+
+    it('renders content that does not depend on the row', () => {
+        render(
+            <table>
+                <tbody>
+                    <tr>
+                        <BodyCell<Person>
+                            row={JANE}
+                            rowIndex={0}
+                            column={{ label: 'Actions', renderer: <button type="button">Edit</button> }}
+                        />
+                    </tr>
+                </tbody>
+            </table>,
+        );
+
+        const button = screen.getByRole('button', { name: 'Edit' });
+
+        expect(button).toBeInTheDocument();
     });
 });

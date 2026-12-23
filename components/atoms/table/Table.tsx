@@ -7,6 +7,7 @@ import { ErrorMessage } from '../error-message/ErrorMessage';
 import { Style } from '../style/Style';
 import { BodyRow } from './body-row/BodyRow';
 import { ColGroup } from './col-group/ColGroup';
+import { FootRow } from './foot-row/FootRow';
 import { HeadRow } from './head-row/HeadRow';
 import { CollapsibleRowsProvider } from './collapsible-rows-provider/CollapsibleRowsProvider';
 import { LoadingIndicator } from './loading-indicator/LoadingIndicator';
@@ -15,6 +16,7 @@ import { StackedControls } from './stacked-controls/StackedControls';
 import css from './Table.module.scss';
 import type { TableCollapsibleRowConfig } from './types/table-collapsible-row-config';
 import type { TableColumn } from './types/table-column';
+import type { TableFooterConfig } from './types/table-footer-config';
 import type { TableRowActionConfig } from './types/table-row-action-config';
 import type { TableSelectableConfig } from './types/table-selectable-config';
 import type { TableSortConfig } from './types/table-sort-config';
@@ -59,6 +61,12 @@ export type TableProps<R extends Row, K extends string = string> = {
      * and `z-index: 1`, or it can't be clicked.
      */
     rowAction?: TableRowActionConfig<R>;
+    /**
+     * Ends the table with rows of your own, e.g. for totals. It doesn't stack: it stays a normal footer.
+     * It only shows with the rows: not while loading, with an error or without rows.
+     * A footer row without cells is left out, and so is a footer without rows.
+     */
+    footer?: TableFooterConfig;
     columns: TableColumn<R, K>[];
     rows: R[];
     /** The row field that identifies each row, e.g. `id`. Its value must be unique. */
@@ -89,6 +97,7 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
         selectable,
         collapsibleRow: collapsibleRowConfig,
         rowAction: rowActionConfig,
+        footer,
         columns,
         rows,
         rowKey,
@@ -103,6 +112,7 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
     const { className: wrapperClassName, ...wrapperElementAttributes } = wrapperAttributes ?? {};
     const { className: tableClassName, ...tableElementAttributes } = tableAttributes ?? {};
     const { className: headClassName, ...headElementAttributes } = headAttributes ?? {};
+    const { className: footClassName, ...footElementAttributes } = footer?.footerAttributes ?? {};
 
     const hasRowNameColumn = columns.some(column => (column.alternativeKey ?? column.label) === rowName);
 
@@ -118,6 +128,8 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
     const showError = error && !loading;
     const showEmpty = !rows.length && !error && !loading;
     const showRows = !!rows.length && !error && !loading;
+    const footerRows = footer?.rows.filter(footerRow => footerRow.cells.length) ?? [];
+    const showFooter = !!footerRows.length && showRows;
     const columnCount =
         columns.length + (selectableConfig ? 1 : 0) + (collapsibleRowConfig ? 1 : 0) + (rowActionConfig ? 1 : 0);
 
@@ -157,7 +169,10 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
                 className={clsx(css.table, tableClassName)}
                 {...tableElementAttributes}
             >
-                <caption className={clsx(!showCaption && 'sr-only')}>{caption}</caption>
+                {/* `sr-only` on the caption itself would add an empty row below the header. */}
+                <caption>
+                    <span className={clsx(!showCaption && 'sr-only')}>{caption}</span>
+                </caption>
 
                 <ColGroup
                     columns={columns}
@@ -204,6 +219,14 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
                             ))}
                     </CollapsibleRowsProvider>
                 </tbody>
+
+                {showFooter && (
+                    <tfoot role="rowgroup" className={clsx(css.foot, footClassName)} {...footElementAttributes}>
+                        {footerRows.map((footerRow, footerRowIndex) => (
+                            <FootRow key={footerRowIndex} footerRow={footerRow} columnCount={columnCount} />
+                        ))}
+                    </tfoot>
+                )}
             </table>
         </div>
     );

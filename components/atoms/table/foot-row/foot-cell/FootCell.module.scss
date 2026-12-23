@@ -1,0 +1,7 @@
+@use '../../cell' as table-cell;
+
+@layer atoms {
+    .cell {
+        @include table-cell.cell;
+    }
+}

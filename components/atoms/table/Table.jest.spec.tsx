@@ -34,8 +34,8 @@ describe('Table', () => {
                 rowKey="id"
                 rows={PEOPLE}
                 columns={[
-                    { label: 'Name', cellRenderer: ({ row }) => row.name },
-                    { label: 'Age', cellRenderer: ({ row }) => row.age },
+                    { label: 'Name', renderer: ({ row }) => row.name },
+                    { label: 'Age', renderer: ({ row }) => row.age },
                 ]}
             />,
         );
@@ -58,8 +58,8 @@ describe('Table', () => {
                 rowKey="id"
                 rows={PEOPLE}
                 columns={[
-                    { label: 'Name', width: '30%', minWidth: '200px', cellRenderer: ({ row }) => row.name },
-                    { label: 'Age', width: 'calc(70% - 16px)', cellRenderer: ({ row }) => row.age },
+                    { label: 'Name', width: '30%', minWidth: '200px', renderer: ({ row }) => row.name },
+                    { label: 'Age', width: 'calc(70% - 16px)', renderer: ({ row }) => row.age },
                 ]}
             />,
         );
@@ -81,8 +81,8 @@ describe('Table', () => {
                 rowKey="id"
                 rows={PEOPLE}
                 columns={[
-                    { label: 'Name', width: 'calc(\n30% - 16px\n)', cellRenderer: ({ row }) => row.name },
-                    { label: 'Age', width: '60%', cellRenderer: ({ row }) => row.age },
+                    { label: 'Name', width: 'calc(\n30% - 16px\n)', renderer: ({ row }) => row.name },
+                    { label: 'Age', width: '60%', renderer: ({ row }) => row.age },
                 ]}
             />,
         );
@@ -100,13 +100,13 @@ describe('Table', () => {
                     caption="People"
                     rowKey="id"
                     rows={PEOPLE}
-                    columns={[{ label: 'Name', width: '30%', cellRenderer: ({ row }) => row.name }]}
+                    columns={[{ label: 'Name', width: '30%', renderer: ({ row }) => row.name }]}
                 />
                 <Table
                     caption="Members"
                     rowKey="id"
                     rows={PEOPLE}
-                    columns={[{ label: 'Name', width: '60%', cellRenderer: ({ row }) => row.name }]}
+                    columns={[{ label: 'Name', width: '60%', renderer: ({ row }) => row.name }]}
                 />
             </>,
         );
@@ -123,7 +123,7 @@ describe('Table', () => {
                 caption="People"
                 rowKey="id"
                 rows={PEOPLE}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -140,7 +140,7 @@ describe('Table', () => {
                 showCaption
                 rowKey="id"
                 rows={PEOPLE}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -157,8 +157,8 @@ describe('Table', () => {
                 rowKey="id"
                 rows={NOBODY}
                 columns={[
-                    { label: 'Name', cellRenderer: ({ row }) => row.name },
-                    { label: 'Age', cellRenderer: ({ row }) => row.age },
+                    { label: 'Name', renderer: ({ row }) => row.name },
+                    { label: 'Age', renderer: ({ row }) => row.age },
                 ]}
             />,
         );
@@ -175,7 +175,7 @@ describe('Table', () => {
                 rowKey="id"
                 rows={NOBODY}
                 noDataRender={<button type="button">Add a person</button>}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -193,7 +193,7 @@ describe('Table', () => {
                 tableAttributes={{ id: 'people' }}
                 rowKey="id"
                 rows={PEOPLE}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -210,7 +210,7 @@ describe('Table', () => {
                 bodyAttributes={{ id: 'people-body' }}
                 rowKey="id"
                 rows={PEOPLE}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -228,7 +228,7 @@ describe('Table', () => {
                 tableAttributes={{ className: 'extra' }}
                 rowKey="id"
                 rows={PEOPLE}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -244,7 +244,7 @@ describe('Table', () => {
                 wrapperAttributes={{ id: 'people-wrapper' }}
                 rowKey="id"
                 rows={PEOPLE}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -260,7 +260,7 @@ describe('Table', () => {
                 wrapperAttributes={{ className: 'extra' }}
                 rowKey="id"
                 rows={PEOPLE}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -277,8 +277,8 @@ describe('Table', () => {
                 rowName="Name"
                 rows={PEOPLE}
                 columns={[
-                    { label: 'Name', cellRenderer: ({ row }) => row.name },
-                    { label: 'Age', cellRenderer: ({ row }) => row.age },
+                    { label: 'Name', renderer: ({ row }) => row.name },
+                    { label: 'Age', renderer: ({ row }) => row.age },
                 ]}
             />,
         );
@@ -298,8 +298,8 @@ describe('Table', () => {
                 rowName="full-name"
                 rows={PEOPLE}
                 columns={[
-                    { label: 'Name', alternativeKey: 'full-name', cellRenderer: ({ row }) => row.name },
-                    { label: 'Age', cellRenderer: ({ row }) => row.age },
+                    { label: 'Name', alternativeKey: 'full-name', renderer: ({ row }) => row.name },
+                    { label: 'Age', renderer: ({ row }) => row.age },
                 ]}
             />,
         );
@@ -316,12 +316,12 @@ describe('Table', () => {
                 rowKey="id"
                 rows={PEOPLE}
                 columns={[
-                    { label: 'Name', cellRenderer: ({ row }) => row.name },
-                    { label: 'Age', cellRenderer: ({ row }) => row.age },
+                    { label: 'Name', renderer: ({ row }) => row.name },
+                    { label: 'Age', renderer: ({ row }) => row.age },
                     {
                         label: 'Actions',
                         omitFromRowName: true,
-                        cellRenderer: () => <button type="button">Edit</button>,
+                        renderer: () => <button type="button">Edit</button>,
                     },
                 ]}
             />,
@@ -343,7 +343,7 @@ describe('Table', () => {
                 rowKey="id"
                 rowName="Nmae"
                 rows={PEOPLE}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -361,7 +361,7 @@ describe('Table', () => {
                 rowKey="id"
                 rowName="Name"
                 rows={PEOPLE}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -379,8 +379,8 @@ describe('Table', () => {
                 rows={PEOPLE}
                 sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort }}
                 columns={[
-                    { label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name },
-                    { label: 'Age', sortableKey: 'age', cellRenderer: ({ row }) => row.age },
+                    { label: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name },
+                    { label: 'Age', sortableKey: 'age', renderer: ({ row }) => row.age },
                 ]}
             />,
         );
@@ -402,7 +402,7 @@ describe('Table', () => {
                 caption="People"
                 rowKey="id"
                 rows={PEOPLE}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -423,8 +423,8 @@ describe('Table', () => {
                 rows={PEOPLE}
                 selectable={{ referenceField: 'id', selectedItems: [], onSelect }}
                 columns={[
-                    { label: 'Name', cellRenderer: ({ row }) => row.name },
-                    { label: 'Age', cellRenderer: ({ row }) => row.age },
+                    { label: 'Name', renderer: ({ row }) => row.name },
+                    { label: 'Age', renderer: ({ row }) => row.age },
                 ]}
             />,
         );
@@ -444,12 +444,12 @@ describe('Table', () => {
                 rows={PEOPLE}
                 selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn() }}
                 columns={[
-                    { label: 'Name', cellRenderer: ({ row }) => row.name },
-                    { label: 'Age', cellRenderer: ({ row }) => row.age },
+                    { label: 'Name', renderer: ({ row }) => row.name },
+                    { label: 'Age', renderer: ({ row }) => row.age },
                     {
                         label: 'Actions',
                         omitFromRowName: true,
-                        cellRenderer: () => <button type="button">Edit</button>,
+                        renderer: () => <button type="button">Edit</button>,
                     },
                 ]}
             />,
@@ -471,7 +471,7 @@ describe('Table', () => {
                 rowKey="id"
                 rows={PEOPLE}
                 selectable={{ referenceField: 'id', selectedItems: [1], onSelect: jest.fn(), onSelectAll }}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -491,7 +491,7 @@ describe('Table', () => {
                 rowKey="id"
                 rows={NOBODY}
                 selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn() }}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -512,8 +512,8 @@ describe('Table', () => {
                     rows={PEOPLE}
                     selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn() }}
                     columns={[
-                        { label: 'Name', cellRenderer: ({ row }) => row.name },
-                        { label: 'Age', cellRenderer: ({ row }) => row.age },
+                        { label: 'Name', renderer: ({ row }) => row.name },
+                        { label: 'Age', renderer: ({ row }) => row.age },
                     ]}
                 />,
             );
@@ -540,7 +540,7 @@ describe('Table', () => {
                 caption="People"
                 rowKey="id"
                 rows={PEOPLE}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -556,7 +556,7 @@ describe('Table', () => {
                 stacked={{ stackBelow }}
                 rowKey="id"
                 rows={PEOPLE}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -572,7 +572,7 @@ describe('Table', () => {
                 headAttributes={{ className: 'extra-head' }}
                 rowKey="id"
                 rows={PEOPLE}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -593,8 +593,8 @@ describe('Table', () => {
                 rows={PEOPLE}
                 sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort }}
                 columns={[
-                    { label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name },
-                    { label: 'Age', sortableKey: 'age', cellRenderer: ({ row }) => row.age },
+                    { label: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name },
+                    { label: 'Age', sortableKey: 'age', renderer: ({ row }) => row.age },
                 ]}
             />,
         );
@@ -623,7 +623,7 @@ describe('Table', () => {
                 rowKey="id"
                 rows={PEOPLE}
                 selectable={{ referenceField: 'id', selectedItems: [1], onSelect: jest.fn(), onSelectAll }}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -647,7 +647,7 @@ describe('Table', () => {
                 rows={PEOPLE}
                 sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort: jest.fn() }}
                 selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn(), onSelectAll: jest.fn() }}
-                columns={[{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -667,7 +667,7 @@ describe('Table', () => {
                 rows={PEOPLE}
                 sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort: jest.fn() }}
                 selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn(), onSelectAll: jest.fn() }}
-                columns={[{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -689,7 +689,7 @@ describe('Table', () => {
                 rows={PEOPLE}
                 sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort: jest.fn() }}
                 selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn(), onSelectAll: jest.fn() }}
-                columns={[{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -711,7 +711,7 @@ describe('Table', () => {
                 rows={PEOPLE}
                 sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort: jest.fn() }}
                 selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn(), onSelectAll: jest.fn() }}
-                columns={[{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -734,8 +734,8 @@ describe('Table', () => {
                 rows={PEOPLE}
                 selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn() }}
                 columns={[
-                    { label: 'Name', cellRenderer: ({ row }) => row.name },
-                    { label: 'Age', cellRenderer: ({ row }) => row.age },
+                    { label: 'Name', renderer: ({ row }) => row.name },
+                    { label: 'Age', renderer: ({ row }) => row.age },
                 ]}
             />,
         );
@@ -756,7 +756,7 @@ describe('Table', () => {
                 loading={false}
                 rowKey="id"
                 rows={PEOPLE}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -775,7 +775,7 @@ describe('Table', () => {
                 loadingRender="Fetching people"
                 rowKey="id"
                 rows={PEOPLE}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -794,7 +794,7 @@ describe('Table', () => {
                 noDataRender="Nobody here yet"
                 rowKey="id"
                 rows={NOBODY}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -809,7 +809,7 @@ describe('Table', () => {
         const user = userEvent.setup();
         const onSort = jest.fn();
         const columns: TableColumn<Person, 'name'>[] = [
-            { label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name },
+            { label: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name },
         ];
         const sortable: TableSortConfig<'name'> = { activeSortKey: null, activeSortDirection: null, onSort };
 
@@ -849,7 +849,7 @@ describe('Table', () => {
                 rows={PEOPLE}
                 sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort: jest.fn() }}
                 selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn(), onSelectAll: jest.fn() }}
-                columns={[{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -874,8 +874,8 @@ describe('Table', () => {
                 rowKey="id"
                 rows={PEOPLE}
                 columns={[
-                    { label: 'Name', cellRenderer: ({ row }) => row.name },
-                    { label: 'Age', cellRenderer: ({ row }) => row.age },
+                    { label: 'Name', renderer: ({ row }) => row.name },
+                    { label: 'Age', renderer: ({ row }) => row.age },
                 ]}
             />,
         );
@@ -897,7 +897,7 @@ describe('Table', () => {
                 errorRender={<button type="button">Try again</button>}
                 rowKey="id"
                 rows={PEOPLE}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -916,7 +916,7 @@ describe('Table', () => {
                 noDataRender="Nobody here yet"
                 rowKey="id"
                 rows={NOBODY}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -935,7 +935,7 @@ describe('Table', () => {
                 error
                 rowKey="id"
                 rows={PEOPLE}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -958,7 +958,7 @@ describe('Table', () => {
                 rows={PEOPLE}
                 sortable={{ activeSortKey: null, activeSortDirection: null, onSort }}
                 selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn(), onSelectAll: jest.fn() }}
-                columns={[{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -982,8 +982,8 @@ describe('Table', () => {
                 rows={PEOPLE}
                 collapsibleRow={{ renderer: ({ row }) => `${row.name} likes tea.` }}
                 columns={[
-                    { label: 'Name', cellRenderer: ({ row }) => row.name },
-                    { label: 'Age', cellRenderer: ({ row }) => row.age },
+                    { label: 'Name', renderer: ({ row }) => row.name },
+                    { label: 'Age', renderer: ({ row }) => row.age },
                 ]}
             />,
         );
@@ -1020,7 +1020,7 @@ describe('Table', () => {
                 rowName="Name"
                 rows={PEOPLE}
                 collapsibleRow={{ renderer: ({ row }) => `${row.name} likes tea.` }}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -1044,7 +1044,7 @@ describe('Table', () => {
                 rowName="Name"
                 rows={PEOPLE}
                 collapsibleRow={{ renderer: ({ row }) => `${row.name} likes tea.`, multiple: true }}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -1077,7 +1077,7 @@ describe('Table', () => {
                     rows={rows}
                     loading={loading}
                     collapsibleRow={{ renderer: ({ row }) => `${row.name} likes tea.` }}
-                    columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                    columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
                 />
             );
         }
@@ -1105,7 +1105,7 @@ describe('Table', () => {
                 rowName="Name"
                 rows={PEOPLE}
                 collapsibleRow={{ renderer: ({ row }) => `${row.name} likes tea.` }}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -1122,7 +1122,7 @@ describe('Table', () => {
                 rowKey="id"
                 rows={NOBODY}
                 collapsibleRow={{ renderer: ({ row }) => row.name }}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -1142,7 +1142,7 @@ describe('Table', () => {
                     renderer: ({ row }) => `${row.name} likes tea.`,
                     rowAttributes: ({ row }) => ({ id: `content-${row.id}` }),
                 }}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -1160,7 +1160,7 @@ describe('Table', () => {
                 rowKey="id"
                 rows={PEOPLE}
                 collapsibleRow={{ renderer: ({ row }) => row.name, columnLabel: 'Contact details' }}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -1180,7 +1180,7 @@ describe('Table', () => {
                 rowName="Name"
                 rows={PEOPLE}
                 collapsibleRow={{ renderer: ({ row }) => row.name, onToggle }}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -1211,7 +1211,7 @@ describe('Table', () => {
                         className: ({ row }) => `person-${row.id}`,
                     }),
                 }}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -1232,8 +1232,8 @@ describe('Table', () => {
                 rows={PEOPLE}
                 rowAction={{ linkAttributes: ({ row }) => ({ href: `/people/${row.id}` as Route }) }}
                 columns={[
-                    { label: 'Name', cellRenderer: ({ row }) => row.name },
-                    { label: 'Age', cellRenderer: ({ row }) => row.age },
+                    { label: 'Name', renderer: ({ row }) => row.name },
+                    { label: 'Age', renderer: ({ row }) => row.age },
                 ]}
             />,
         );
@@ -1261,7 +1261,7 @@ describe('Table', () => {
                 rowKey="id"
                 rows={PEOPLE}
                 rowAction={{ linkAttributes: { href: '/' }, columnLabel: 'Profile' }}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -1280,7 +1280,7 @@ describe('Table', () => {
                 rowKey="id"
                 rows={NOBODY}
                 rowAction={{ linkAttributes: { href: '/' } }}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -1302,7 +1302,7 @@ describe('Table', () => {
                 selectable={{ referenceField: 'id', selectedItems: [], onSelect }}
                 collapsibleRow={{ renderer: ({ row }) => `${row.name} is ${row.age}` }}
                 rowAction={{ linkAttributes: { href: '/' } }}
-                columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
@@ -1315,5 +1315,90 @@ describe('Table', () => {
 
         await user.click(janeButton);
         expect(janeContent).toBeVisible();
+    });
+
+    it('ends with a footer, and tells its cells how many columns the table has', () => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn() }}
+                footer={{
+                    footerAttributes: { id: 'totals', className: 'extra' },
+                    rows: [
+                        {
+                            rowAttributes: { id: 'average' },
+                            cells: [
+                                {
+                                    renderer: 'Average',
+                                    cellAttributes: ({ columnCount }) => ({ colSpan: columnCount - 1 }),
+                                },
+                                { renderer: ({ columnCount }) => `30.5 (${columnCount})` },
+                            ],
+                        },
+                    ],
+                }}
+                columns={[
+                    { label: 'Name', renderer: ({ row }) => row.name },
+                    { label: 'Age', renderer: ({ row }) => row.age },
+                ]}
+            />,
+        );
+
+        const groups = screen.getAllByRole('rowgroup');
+        const footer = groups[2];
+        const row = within(footer).getByRole('row', { name: 'Average 30.5 (3)' });
+        const averageCell = within(row).getByRole('cell', { name: 'Average' });
+        const ageCell = within(row).getByRole('cell', { name: '30.5 (3)' });
+
+        expect(footer.tagName).toBe('TFOOT');
+        expect(footer).toHaveAttribute('id', 'totals');
+        expect(footer).toHaveClass(css.foot, 'extra');
+        expect(row).toHaveAttribute('id', 'average');
+        expect(averageCell).toHaveAttribute('colspan', '2');
+        expect(ageCell).toBeInTheDocument();
+    });
+
+    it.each([
+        ['while loading', { loading: true }],
+        ['with an error', { error: true }],
+        ['without rows', { rows: NOBODY }],
+        ['without footer rows', { footer: { rows: [] } }],
+        ['with only footer rows without cells', { footer: { rows: [{ cells: [] }] } }],
+    ])('leaves the footer out %s', (_, state) => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                footer={{ rows: [{ cells: [{ renderer: 'Average' }] }] }}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
+                {...state}
+            />,
+        );
+
+        const groups = screen.getAllByRole('rowgroup');
+        const footer = groups.find(group => group.tagName === 'TFOOT');
+
+        expect(footer).toBeUndefined();
+    });
+
+    it('leaves out a footer row without cells', () => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                footer={{ rows: [{ cells: [] }, { cells: [{ renderer: 'Average' }] }] }}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const groups = screen.getAllByRole('rowgroup');
+        const footerRows = within(groups[2]).getAllByRole('row');
+
+        expect(footerRows).toHaveLength(1);
+        expect(footerRows[0]).toHaveTextContent('Average');
     });
 });

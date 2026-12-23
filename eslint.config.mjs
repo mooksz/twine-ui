@@ -157,7 +157,7 @@ const eslintConfig = defineConfig([
     {
         files: ['components/atoms/table/**/*.tsx'],
         rules: {
-            'jsx-a11y/no-redundant-roles': ['error', { thead: ['rowgroup'], tbody: ['rowgroup'] }],
+            'jsx-a11y/no-redundant-roles': ['error', { thead: ['rowgroup'], tbody: ['rowgroup'], tfoot: ['rowgroup'] }],
             'jsx-a11y/no-interactive-element-to-noninteractive-role': ['error', { td: ['cell'] }],
         },
     },

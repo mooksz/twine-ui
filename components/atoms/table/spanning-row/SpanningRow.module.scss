@@ -4,6 +4,5 @@
     .cell {
         @include table-cell.cell;
         color: var(--clr-muted-foreground);
-        text-align: left;
     }
 }

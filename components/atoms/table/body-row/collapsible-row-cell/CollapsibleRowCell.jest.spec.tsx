@@ -102,4 +102,12 @@ describe('CollapsibleRowCell', () => {
         expect(cells).toHaveLength(2);
         expect(teaCell).toHaveAttribute('colspan', '3');
     });
+
+    it('renders content that does not depend on the row', () => {
+        render(<JaneCollapsibleRowCell collapsibleRowConfig={{ renderer: 'Likes tea.' }} />);
+
+        const cell = screen.getByRole('cell', { name: 'Likes tea.' });
+
+        expect(cell).toBeInTheDocument();
+    });
 });

@@ -24,8 +24,8 @@ describe('BodyRow', () => {
                         rowKey="1"
                         columnCount={1}
                         columns={[
-                            { label: 'Name', cellRenderer: ({ row }) => row.name },
-                            { label: 'Age', cellRenderer: ({ row }) => row.age },
+                            { label: 'Name', renderer: ({ row }) => row.name },
+                            { label: 'Age', renderer: ({ row }) => row.age },
                         ]}
                     />
                 </tbody>
@@ -47,7 +47,7 @@ describe('BodyRow', () => {
                         rowKey="1"
                         columnCount={1}
                         rowAttributes={{ 'aria-describedby': 'people-help' }}
-                        columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                        columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
                     />
                 </tbody>
             </table>,
@@ -68,7 +68,7 @@ describe('BodyRow', () => {
                         rowKey="1"
                         columnCount={1}
                         rowAttributes={({ row, rowIndex }) => ({ id: `person-${row.id}-${rowIndex}` })}
-                        columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                        columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
                     />
                 </tbody>
             </table>,
@@ -89,7 +89,7 @@ describe('BodyRow', () => {
                         rowKey="1"
                         columnCount={1}
                         rowAttributes={{ className: 'highlighted' }}
-                        columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                        columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
                     />
                 </tbody>
             </table>,
@@ -110,7 +110,7 @@ describe('BodyRow', () => {
                         rowKey="1"
                         columnCount={1}
                         rowAttributes={{ className: ({ row }) => (row.age > 30 ? 'senior' : undefined) }}
-                        columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                        columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
                     />
                 </tbody>
             </table>,
@@ -131,7 +131,7 @@ describe('BodyRow', () => {
                         rowKey="1"
                         columnCount={1}
                         rowAttributes={({ row }) => ({ className: row.age > 30 ? 'senior' : 'junior' })}
-                        columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                        columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
                     />
                 </tbody>
             </table>,
@@ -153,8 +153,8 @@ describe('BodyRow', () => {
                         columnCount={1}
                         rowName="Name"
                         columns={[
-                            { label: 'Name', cellRenderer: ({ row }) => row.name },
-                            { label: 'Age', cellRenderer: ({ row }) => row.age },
+                            { label: 'Name', renderer: ({ row }) => row.name },
+                            { label: 'Age', renderer: ({ row }) => row.age },
                         ]}
                     />
                 </tbody>
@@ -180,12 +180,12 @@ describe('BodyRow', () => {
                         rowKey="1"
                         columnCount={1}
                         columns={[
-                            { label: 'Name', cellRenderer: ({ row }) => row.name },
-                            { label: 'Age', cellRenderer: ({ row }) => row.age },
+                            { label: 'Name', renderer: ({ row }) => row.name },
+                            { label: 'Age', renderer: ({ row }) => row.age },
                             {
                                 label: 'Actions',
                                 omitFromRowName: true,
-                                cellRenderer: () => <button type="button">Edit</button>,
+                                renderer: () => <button type="button">Edit</button>,
                             },
                         ]}
                     />
@@ -212,9 +212,9 @@ describe('BodyRow', () => {
                             {
                                 label: 'Name',
                                 cellAttributes: ({ row }) => ({ id: `name-${row.id}` }),
-                                cellRenderer: ({ row }) => row.name,
+                                renderer: ({ row }) => row.name,
                             },
-                            { label: 'Age', cellRenderer: ({ row }) => row.age },
+                            { label: 'Age', renderer: ({ row }) => row.age },
                         ]}
                     />
                 </tbody>
@@ -242,9 +242,9 @@ describe('BodyRow', () => {
                             {
                                 label: 'Name',
                                 cellAttributes: { id: undefined },
-                                cellRenderer: ({ row }) => row.name,
+                                renderer: ({ row }) => row.name,
                             },
-                            { label: 'Age', cellRenderer: ({ row }) => row.age },
+                            { label: 'Age', renderer: ({ row }) => row.age },
                         ]}
                     />
                 </tbody>
@@ -267,7 +267,7 @@ describe('BodyRow', () => {
                         columnCount={1}
                         rowName="Name"
                         rowAttributes={({ row }) => ({ 'aria-label': `Team lead ${row.name}` })}
-                        columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                        columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
                     />
                 </tbody>
             </table>,
@@ -290,8 +290,8 @@ describe('BodyRow', () => {
                         rowName="Name"
                         rowAttributes={{ 'aria-labelledby': undefined }}
                         columns={[
-                            { label: 'Name', cellRenderer: ({ row }) => row.name },
-                            { label: 'Age', cellRenderer: ({ row }) => row.age },
+                            { label: 'Name', renderer: ({ row }) => row.name },
+                            { label: 'Age', renderer: ({ row }) => row.age },
                         ]}
                     />
                 </tbody>
@@ -319,11 +319,11 @@ describe('BodyRow', () => {
                         rowAttributes={rowAttributes}
                         selectableConfig={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn() }}
                         columns={[
-                            { label: 'Name', cellRenderer: ({ row }) => row.name },
+                            { label: 'Name', renderer: ({ row }) => row.name },
                             {
                                 label: 'Age',
                                 cellAttributes: { id: 'jane-age' },
-                                cellRenderer: ({ row }) => row.age,
+                                renderer: ({ row }) => row.age,
                             },
                         ]}
                     />
@@ -355,7 +355,7 @@ describe('BodyRow', () => {
                         rowKey="1"
                         columnCount={2}
                         rowActionConfig={rowActionConfig}
-                        columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                        columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
                     />
                 </tbody>
             </table>,

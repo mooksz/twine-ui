@@ -1,4 +1,5 @@
 import { clsx } from 'clsx';
+import { isFunc } from '@/utils/is-func';
 import { resolveStateClassName } from '@/utils/resolve-state-class-name';
 import { resolveStateProps } from '@/utils/resolve-state-props';
 import type { Row } from '../../types/row';
@@ -16,7 +17,7 @@ export function CollapsibleRowCell<R extends Row>(props: Readonly<CollapsibleRow
     const { row, rowIndex, columnCount, collapsibleRowConfig } = props;
     const { renderer, cellAttributes, unwrap } = collapsibleRowConfig;
 
-    const content = renderer({ row, rowIndex, columnCount });
+    const content = isFunc(renderer) ? renderer({ row, rowIndex, columnCount }) : renderer;
 
     if (unwrap) return content;
 
