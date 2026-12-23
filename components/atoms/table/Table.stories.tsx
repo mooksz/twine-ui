@@ -404,9 +404,12 @@ export const RowName: Story = {
     render: args => (
         <>
             <StoryExplanation>
-                The Order column names every row. Screen reader users move through a table cell by cell, with their
-                screen reader&apos;s own keys. Going down the Total column, they can then hear which order each amount
-                belongs to: &quot;#1043, €129.00&quot; instead of only &quot;€129.00&quot;.
+                rowName is set to &quot;Order&quot;, so the Order column names every row: the first one is
+                &quot;#1042&quot;. Without rowName, all cells together do, see the Column Omitted From Row Name story.
+                The table also puts this name in its checkboxes, buttons and links, like &quot;Select #1042&quot;.
+                Screen reader users move through a table cell by cell, with their screen reader&apos;s own keys. Going
+                down the Total column, they can then hear which order each amount belongs to: &quot;#1043, €129.00&quot;
+                instead of only &quot;€129.00&quot;.
             </StoryExplanation>
             <Table {...args} />
         </>
@@ -512,8 +515,9 @@ export const Selectable: Story = {
             <StoryExplanation>
                 Tick a row to select it, or the checkbox in the header to select every row shown. The header&apos;s
                 checkbox shows a dash while only some rows are ticked. The table only reports the change through
-                onSelect and onSelectAll; this story keeps the selection. A screen reader hears each checkbox as
-                &quot;Select&quot; plus the row&apos;s name, e.g. &quot;Select #1042&quot;.
+                onSelect and onSelectAll; this story keeps the selection. The table names each checkbox for screen
+                readers: &quot;Select&quot; plus the row&apos;s name. Here rowName is &quot;Order&quot;, so the first
+                one is &quot;Select #1042&quot;. See the Row Name story for how to choose the row&apos;s name.
             </StoryExplanation>
             <SelectableOrders initialSelectedItems={[1]} />
         </>
@@ -575,11 +579,11 @@ export const Collapsible: Story = {
         <>
             <StoryExplanation>
                 Click the arrow at the end of a row to open more content below it. One row is open at a time, so opening
-                a row closes the other one. A screen reader reads the button as &quot;More info about&quot; plus the
-                row&apos;s name. Here rowName is &quot;Order&quot;, so the first row&apos;s button is &quot;More info
-                about #1042&quot;. The column is read as &quot;More info&quot;. With a label: &quot;Delivery details
-                of&quot; and a columnLabel: &quot;Delivery details&quot;, it will read &quot;Delivery details of
-                #1042&quot; and &quot;Delivery details&quot;.
+                a row closes the other one. The table names each button for screen readers: &quot;More info about&quot;
+                plus the row&apos;s name. Here rowName is &quot;Order&quot;, so the first one is &quot;More info about
+                #1042&quot;. See the Row Name story for how to choose the row&apos;s name. The column is read as
+                &quot;More info&quot;. With a label: &quot;Delivery details of&quot; and a columnLabel: &quot;Delivery
+                details&quot;, it will read &quot;Delivery details of #1042&quot; and &quot;Delivery details&quot;.
             </StoryExplanation>
             <CollapsibleOrders />
         </>
@@ -631,9 +635,10 @@ export const ClickableRows: Story = {
         <>
             <StoryExplanation>
                 Click anywhere on a row to follow the link at its end. The keyboard and a screen reader find one link
-                per row, read as &quot;View&quot; plus the row&apos;s name, so the first one is &quot;View #1042&quot;.
-                The column is read as &quot;View&quot;. Both texts can be replaced, with label and columnLabel. The
-                links lead to pages that don&apos;t exist in Storybook.
+                per row. The table names it for screen readers: &quot;View&quot; plus the row&apos;s name. Here rowName
+                is &quot;Order&quot;, so the first one is &quot;View #1042&quot;. See the Row Name story for how to
+                choose the row&apos;s name. The column is read as &quot;View&quot;. Both texts can be replaced, with
+                label and columnLabel. The links lead to pages that don&apos;t exist in Storybook.
             </StoryExplanation>
             <Table {...args} />
         </>
@@ -645,8 +650,9 @@ export const ClickableRowsWithButton: Story = {
         <>
             <StoryExplanation>
                 With type: &quot;button&quot;, a row does something on the page instead of leading to another one. Click
-                anywhere on a row to open a dialog about it. A screen reader reads the button like the link: &quot;View
-                #1042&quot;.
+                anywhere on a row to open a dialog about it. The table names each button for screen readers:
+                &quot;View&quot; plus the row&apos;s name. Here rowName is &quot;Order&quot;, so the first one is
+                &quot;View #1042&quot;. See the Row Name story for how to choose the row&apos;s name.
             </StoryExplanation>
             <OrdersWithDialog />
         </>
