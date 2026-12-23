@@ -1,4 +1,5 @@
 import type { ComponentProps } from 'react';
+import type { DataAttributes } from '@/types/data-attributes';
 import type { SortDirection } from '@/types/sort-direction';
 import type { Button } from '../../button/Button';
 import type { Select } from '../../select/Select';
@@ -22,15 +23,15 @@ type TableSortButtonOwnAttributes =
 
 /** `never`, because TypeScript doesn't report a prop that's only left out when a callback returns it. */
 type TableSortButtonAttributes = Omit<ComponentProps<typeof Button>, TableSortButtonOwnAttributes> &
-    Partial<Record<TableSortButtonOwnAttributes, never>> & {
-        [dataAttribute: `data-${string}`]: string | number | boolean | undefined;
-    };
+    Partial<Record<TableSortButtonOwnAttributes, never>> &
+    DataAttributes;
 
 /** Without what makes sorting work: the table sets that itself. */
 type TableSortSelectAttributes = Omit<
     ComponentProps<typeof Select<Option, string>>,
     'clearable' | 'defaultValue' | 'items' | 'multiple' | 'onValueChange' | 'options' | 'readOnly' | 'value'
->;
+> &
+    DataAttributes;
 
 export type TableSortConfig<R extends Row, K extends string = string> = {
     /** `null` when the table isn't sorted by a column yet. */

@@ -14,6 +14,7 @@ import { useStopOwnPress } from '@/hooks/use-stop-own-press/use-stop-own-press';
 import { listFormatter } from '@/utils/list-formatter';
 import { resolveStateClassName } from '@/utils/resolve-state-class-name';
 import { splitAriaProps } from '@/utils/split-aria-props';
+import { splitDataProps } from '@/utils/split-data-props';
 import { GroupedOptions } from './grouped-options/GroupedOptions';
 import { Options } from './options/Options';
 import type { GroupOptions, Option } from './types/options';
@@ -79,7 +80,8 @@ export function Select<TOption extends Option, Value, Multiple extends boolean |
         onBlur,
         ...rest
     } = props;
-    const { ariaProps, otherProps } = splitAriaProps(rest);
+    const { ariaProps, otherProps: propsWithoutAria } = splitAriaProps(rest);
+    const { dataProps, otherProps } = splitDataProps(propsWithoutAria);
     // multiple is a runtime boolean, so TypeScript can't link it to the Multiple type: hence the cast.
     const emptyValue = (multiple ? [] : null) as SelectValue<Value, Multiple>;
     // The Select keeps its own value too, so the X can empty an uncontrolled Select (Base UI has no clear action).
@@ -204,6 +206,7 @@ export function Select<TOption extends Option, Value, Multiple extends boolean |
                         )
                     }
                     {...ariaProps}
+                    {...dataProps}
                 >
                     {icon && (
                         <span className={css.icon} aria-hidden="true">
