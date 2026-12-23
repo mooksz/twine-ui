@@ -19,16 +19,14 @@ describe('resolveStateProps', () => {
     });
 
     it('calls a callback with the state and returns its result', () => {
-        const { id } = resolveStateProps({ props: pickPressedProps, state: PRESSED });
-
-        expect(id).toBe('pressed');
+        expect(resolveStateProps({ props: pickPressedProps, state: PRESSED })).toEqual({ id: 'pressed' });
     });
 
-    it('returns an empty object without props', () => {
-        expect(resolveStateProps({ props: undefined, state: PRESSED })).toEqual({});
+    it('returns undefined without props', () => {
+        expect(resolveStateProps({ props: undefined, state: PRESSED })).toBeUndefined();
     });
 
-    it('returns an empty object when the callback returns nothing', () => {
-        expect(resolveStateProps({ props: pickPressedProps, state: NOT_PRESSED })).toEqual({});
+    it('returns undefined when the callback does', () => {
+        expect(resolveStateProps({ props: pickPressedProps, state: NOT_PRESSED })).toBeUndefined();
     });
 });

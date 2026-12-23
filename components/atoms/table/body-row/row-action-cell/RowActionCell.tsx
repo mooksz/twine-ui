@@ -20,7 +20,7 @@ export function RowActionCell<R extends Row>(props: Readonly<RowActionCellProps<
     const { row, rowIndex, rowNameIds, rowActionConfig } = props;
     const { label = dictionary('table.view'), cellAttributes } = rowActionConfig;
 
-    const { className, ...attributes } = resolveStateProps({ props: cellAttributes, state: { row, rowIndex } });
+    const { className, ...attributes } = resolveStateProps({ props: cellAttributes, state: { row, rowIndex } }) ?? {};
 
     return (
         <td

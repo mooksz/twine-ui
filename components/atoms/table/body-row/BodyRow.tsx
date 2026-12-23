@@ -49,20 +49,18 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
         'aria-labelledby': ariaLabelledBy,
         className,
         ...attributes
-    } = resolveStateProps({ props: rowAttributes, state: { row, rowIndex } });
+    } = resolveStateProps({ props: rowAttributes, state: { row, rowIndex } }) ?? {};
 
     const {
         id: collapsibleRowId = `${rowId}-collapsible-row`,
         className: collapsibleRowClassName,
         ...collapsibleRowAttributes
-    } = resolveStateProps({ props: collapsibleRowConfig?.rowAttributes, state: { row, rowIndex } });
+    } = resolveStateProps({ props: collapsibleRowConfig?.rowAttributes, state: { row, rowIndex } }) ?? {};
 
     const cells = columns.map((column, columnIndex) => {
         const { cellAttributes } = column;
-        const { id = `${rowId}-${columnIndex}` } = resolveStateProps({
-            props: cellAttributes,
-            state: { row, rowIndex },
-        });
+        const { id = `${rowId}-${columnIndex}` } =
+            resolveStateProps({ props: cellAttributes, state: { row, rowIndex } }) ?? {};
 
         return { id, key: column.alternativeKey ?? column.label, column };
     });

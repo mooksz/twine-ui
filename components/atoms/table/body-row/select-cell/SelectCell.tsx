@@ -29,11 +29,9 @@ export function SelectCell<R extends Row>(props: Readonly<SelectCellProps<R>>) {
     } = selectableConfig;
     const labelId = useId();
 
-    const { className, ...attributes } = resolveStateProps({ props: cellAttributes, state: { row, rowIndex } });
-    const { className: checkboxClassName, ...checkboxAttributes } = resolveStateProps({
-        props: rowCheckboxAttributes,
-        state: { row, rowIndex },
-    });
+    const { className, ...attributes } = resolveStateProps({ props: cellAttributes, state: { row, rowIndex } }) ?? {};
+    const { className: checkboxClassName, ...checkboxAttributes } =
+        resolveStateProps({ props: rowCheckboxAttributes, state: { row, rowIndex } }) ?? {};
 
     const rowKey = row[referenceField];
 

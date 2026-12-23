@@ -20,7 +20,7 @@ export function BodyCell<R extends Row>(props: Readonly<BodyCellProps<R>>) {
         id: cellId,
         className,
         ...attributes
-    } = resolveStateProps({ props: cellAttributes, state: { row, rowIndex } });
+    } = resolveStateProps({ props: cellAttributes, state: { row, rowIndex } }) ?? {};
 
     const Cell = isRowHeader ? 'th' : 'td';
 

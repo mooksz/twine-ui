@@ -26,10 +26,8 @@ export function CollapsibleButtonCell<R extends Row>(props: Readonly<Collapsible
         onToggle,
     } = collapsibleRowConfig;
 
-    const { className, ...cellAttributes } = resolveStateProps({
-        props: buttonCellAttributes,
-        state: { row, rowIndex },
-    });
+    const { className, ...cellAttributes } =
+        resolveStateProps({ props: buttonCellAttributes, state: { row, rowIndex } }) ?? {};
     const collapsibleButtonAttributes = resolveStateProps({ props: buttonAttributes, state: { row, rowIndex } });
 
     // Adds the row here, so a Server Component Table doesn't send every row's data to the browser with its button.

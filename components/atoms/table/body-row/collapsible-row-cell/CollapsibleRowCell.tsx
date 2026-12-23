@@ -20,7 +20,7 @@ export function CollapsibleRowCell<R extends Row>(props: Readonly<CollapsibleRow
 
     if (unwrap) return content;
 
-    const { className, ...attributes } = resolveStateProps({ props: cellAttributes, state: { row, rowIndex } });
+    const { className, ...attributes } = resolveStateProps({ props: cellAttributes, state: { row, rowIndex } }) ?? {};
 
     return (
         <td
