@@ -819,10 +819,10 @@ export const StackedSelectable: Story = {
     render: () => (
         <>
             <StoryExplanation>
-                Each row starts with its checkbox, on a line of its own and without a label. The header is hidden, so
-                &quot;Select all&quot; is above the rows. This story is set to the Phablet viewport (576px). The docs
-                page isn&apos;t, so open the story itself to see the stacked rows. Order #1043 is in disabledItems, so
-                it can&apos;t be selected.
+                Each row starts with its checkbox, on a line of its own and without a header before it. The header row
+                is hidden, so &quot;Select all&quot; is above the rows. This story is set to the Phablet viewport
+                (576px). The docs page isn&apos;t, so open the story itself to see the stacked rows. Order #1043 is in
+                disabledItems, so it can&apos;t be selected.
             </StoryExplanation>
             <SelectableOrders initialSelectedItems={[1]} disabledItems={[2]} stacked={{ stackBelow: 'tablet' }} />
         </>

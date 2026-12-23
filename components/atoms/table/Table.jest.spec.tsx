@@ -1110,9 +1110,9 @@ describe('Table', () => {
         );
 
         const buttonHeader = screen.getByRole('columnheader', { name: 'More info' });
-        const buttonHeaderLabel = within(buttonHeader).getByText('More info');
+        const buttonHeaderText = within(buttonHeader).getByText('More info');
 
-        expect(buttonHeaderLabel).toHaveClass('sr-only');
+        expect(buttonHeaderText).toHaveClass('sr-only');
     });
 
     it('spans the empty message over the column of the buttons too', () => {
@@ -1266,11 +1266,11 @@ describe('Table', () => {
         );
 
         const headers = screen.getAllByRole('columnheader');
-        const linkHeaderLabel = screen.getByText('Profile');
+        const linkHeaderText = screen.getByText('Profile');
 
         expect(headers).toHaveLength(2);
-        expect(headers[1]).toContainElement(linkHeaderLabel);
-        expect(linkHeaderLabel).toHaveClass('sr-only');
+        expect(headers[1]).toContainElement(linkHeaderText);
+        expect(linkHeaderText).toHaveClass('sr-only');
     });
 
     it('spans the empty message over the column of the links too', () => {
