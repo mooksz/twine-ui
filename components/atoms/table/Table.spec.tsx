@@ -1316,4 +1316,67 @@ describe('Table', () => {
         await user.click(janeButton);
         expect(janeContent).toBeVisible();
     });
+
+    it('ends with a footer, and tells its cells how many columns the table has', () => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                selectable={{ referenceField: 'id', selectedItems: [], onSelect: vi.fn() }}
+                footer={{
+                    footerAttributes: { id: 'totals' },
+                    rows: [
+                        {
+                            rowAttributes: { id: 'average' },
+                            cells: [
+                                {
+                                    renderer: 'Average',
+                                    cellAttributes: ({ columnCount }) => ({ colSpan: columnCount - 1 }),
+                                },
+                                { renderer: ({ columnCount }) => `30.5 (${columnCount})` },
+                            ],
+                        },
+                    ],
+                }}
+                columns={[
+                    { label: 'Name', renderer: ({ row }) => row.name },
+                    { label: 'Age', renderer: ({ row }) => row.age },
+                ]}
+            />,
+        );
+
+        const groups = screen.getAllByRole('rowgroup');
+        const footer = groups[2];
+        const row = within(footer).getByRole('row', { name: 'Average 30.5 (3)' });
+        const averageCell = within(row).getByRole('cell', { name: 'Average' });
+        const ageCell = within(row).getByRole('cell', { name: '30.5 (3)' });
+
+        expect(footer.tagName).toBe('TFOOT');
+        expect(footer).toHaveAttribute('id', 'totals');
+        expect(row).toHaveAttribute('id', 'average');
+        expect(averageCell).toHaveAttribute('colspan', '2');
+        expect(ageCell).toHaveAttribute('data-label', 'Age');
+    });
+
+    it.each([
+        ['while loading', { loading: true }],
+        ['with an error', { error: true }],
+        ['without rows', { rows: NOBODY }],
+    ])('leaves the footer out %s', (_, state) => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                footer={{ rows: [{ cells: [{ renderer: 'Average' }] }] }}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
+                {...state}
+            />,
+        );
+
+        const averageCell = screen.queryByText('Average');
+
+        expect(averageCell).not.toBeInTheDocument();
+    });
 });

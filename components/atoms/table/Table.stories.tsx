@@ -308,6 +308,7 @@ const meta = {
         errorRender: { control: false },
         collapsibleRow: { control: false },
         rowAction: { control: false },
+        footer: { control: false },
     },
 } satisfies Meta<typeof Table<Order>>;
 
@@ -694,6 +695,46 @@ export const ClickableRowsWithCheckboxAndCollapsible: Story = {
     ),
 };
 
+export const Footer: Story = {
+    args: {
+        footer: {
+            rows: [
+                {
+                    cells: [
+                        {
+                            renderer: 'All orders',
+                            cellAttributes: ({ columnCount }) => ({ colSpan: columnCount - 1 }),
+                        },
+                        { renderer: '€256.45' },
+                    ],
+                },
+            ],
+        },
+    },
+    render: args => (
+        <>
+            <StoryExplanation>
+                The first cell of the footer spans every column but the last, so the amount is under Total. The table
+                passes its columnCount to cellAttributes for that. It includes the columns the table adds itself, like
+                the one with checkboxes. The amount comes from the page: the table doesn&apos;t add anything up.
+            </StoryExplanation>
+            <Table {...args} />
+        </>
+    ),
+};
+
+export const FooterWithSeveralRows: Story = {
+    args: {
+        footer: {
+            rows: [
+                { cells: [{ renderer: 'Excluding VAT', cellAttributes: { colSpan: 4 } }, { renderer: '€211.94' }] },
+                { cells: [{ renderer: '21% VAT', cellAttributes: { colSpan: 4 } }, { renderer: '€44.51' }] },
+                { cells: [{ renderer: 'All orders', cellAttributes: { colSpan: 4 } }, { renderer: '€256.45' }] },
+            ],
+        },
+    },
+};
+
 export const WiderThanItsContainer: Story = {
     globals: {
         viewport: { value: 'phablet', isRotated: false },
@@ -851,6 +892,27 @@ export const StackedClickableRowsWithButton: Story = {
                 (576px). The docs page isn&apos;t, so open the story itself to see the stacked rows.
             </StoryExplanation>
             <OrdersWithDialog stacked={{ stackBelow: 'tablet' }} />
+        </>
+    ),
+};
+
+export const StackedFooter: Story = {
+    globals: {
+        viewport: { value: 'phablet', isRotated: false },
+    },
+    args: {
+        ...Footer.args,
+        stacked: { stackBelow: 'tablet' },
+    },
+    render: args => (
+        <>
+            <StoryExplanation>
+                The footer is the last card. The amount is under the Total column, so it gets that column&apos;s label,
+                like in the rows. &quot;All orders&quot; spans several columns, so it has no label. This story is set to
+                the Phablet viewport (576px). The docs page isn&apos;t, so open the story itself to see the stacked
+                rows.
+            </StoryExplanation>
+            <Table {...args} />
         </>
     ),
 };

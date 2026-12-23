@@ -7,6 +7,7 @@ import { ErrorMessage } from '../error-message/ErrorMessage';
 import { Style } from '../style/Style';
 import { BodyRow } from './body-row/BodyRow';
 import { ColGroup } from './col-group/ColGroup';
+import { FootRow } from './foot-row/FootRow';
 import { HeadRow } from './head-row/HeadRow';
 import { CollapsibleRowsProvider } from './collapsible-rows-provider/CollapsibleRowsProvider';
 import { LoadingIndicator } from './loading-indicator/LoadingIndicator';
@@ -15,6 +16,7 @@ import { StackedControls } from './stacked-controls/StackedControls';
 import css from './Table.module.scss';
 import type { TableCollapsibleRowConfig } from './types/table-collapsible-row-config';
 import type { TableColumn } from './types/table-column';
+import type { TableFooterConfig } from './types/table-footer-config';
 import type { TableRowActionConfig } from './types/table-row-action-config';
 import type { TableSelectableConfig } from './types/table-selectable-config';
 import type { TableSortConfig } from './types/table-sort-config';
@@ -59,6 +61,11 @@ export type TableProps<R extends Row, K extends string = string> = {
      * and `z-index: 1`, or it can't be clicked.
      */
     rowAction?: TableRowActionConfig<R>;
+    /**
+     * Ends the table with rows of your own, e.g. for totals. While stacked, each one is a card after the rows.
+     * It only shows with the rows: not while loading, with an error or without rows.
+     */
+    footer?: TableFooterConfig;
     columns: TableColumn<R, K>[];
     rows: R[];
     /** The row field that identifies each row, e.g. `id`. Its value must be unique. */
@@ -89,6 +96,7 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
         selectable,
         collapsibleRow: collapsibleRowConfig,
         rowAction: rowActionConfig,
+        footer,
         columns,
         rows,
         rowKey,
@@ -204,6 +212,20 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
                             ))}
                     </CollapsibleRowsProvider>
                 </tbody>
+
+                {footer && showRows && (
+                    <tfoot role="rowgroup" {...footer.footerAttributes}>
+                        {footer.rows.map((footerRow, footerRowIndex) => (
+                            <FootRow
+                                key={footerRowIndex}
+                                footerRow={footerRow}
+                                columns={columns}
+                                columnCount={columnCount}
+                                isSelectable={!!selectableConfig}
+                            />
+                        ))}
+                    </tfoot>
+                )}
             </table>
         </div>
     );

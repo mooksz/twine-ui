@@ -11,10 +11,7 @@
     @include stacked-table.stacked {
         .cell {
             @include table-cell.stacked-body-cell;
-            display: grid;
-            grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-            gap: var(--spacing-md);
-            overflow-wrap: anywhere;
+            @include table-cell.stacked-labelled-cell;
         }
 
         .cell + .cell {
@@ -25,14 +22,8 @@
             grid-column: 2;
         }
 
-        // Shows the column's label before the value. The text after the slash is what a screen reader
-        // gets: nothing, because it already reads the column header.
-        // Browsers that don't know the slash skip that line and use the one above it. They still show
-        // the label, but may read it out too.
         .cell[data-label]::before {
-            content: attr(data-label);
-            content: attr(data-label) / '';
-            font-weight: var(--font-weight-bold);
+            @include table-cell.stacked-label;
         }
     }
 }
