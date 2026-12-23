@@ -2,6 +2,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { dictionary } from '@/dictionary/dictionary';
+import selectCss from '../../../select/Select.module.scss';
 import type { TableColumn } from '../../types/table-column';
 import { SortSelect } from './SortSelect';
 
@@ -83,5 +84,25 @@ describe('SortSelect', () => {
         const select = screen.getByRole('combobox');
 
         expect(select).toHaveTextContent(dictionary('select.placeholder'));
+    });
+
+    it('passes sortSelectAttributes on to the Select, which keeps its name', () => {
+        render(
+            <SortSelect
+                columns={COLUMNS}
+                sortable={{
+                    activeSortKey: null,
+                    activeSortDirection: null,
+                    onSort: jest.fn(),
+                    sortSelectAttributes: { id: 'sort', 'aria-describedby': 'sort-help', className: 'sort' },
+                }}
+            />,
+        );
+
+        const select = screen.getByRole('combobox', { name: dictionary('table.sortBy') });
+
+        expect(select).toHaveAttribute('id', 'sort');
+        expect(select).toHaveAttribute('aria-describedby', 'sort-help');
+        expect(select).toHaveClass(selectCss.select, 'sort');
     });
 });

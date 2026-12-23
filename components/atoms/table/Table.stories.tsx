@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs';
+import { ArrowUpDown } from 'lucide-react';
 import type { Route } from 'next';
 import { useState } from 'react';
 import { ExampleGroup } from '@/.storybook/components/example-group/ExampleGroup';
@@ -28,10 +29,20 @@ type SortableOrdersProps = {
     isSlow?: boolean;
     initialIsLoading?: boolean;
     stacked?: TableProps<Order>['stacked'];
+    sortButtonAttributes?: NonNullable<TableProps<Order, OrderSortKey>['sortable']>['sortButtonAttributes'];
+    sortSelectAttributes?: NonNullable<TableProps<Order, OrderSortKey>['sortable']>['sortSelectAttributes'];
 };
 
 function SortableOrders(props: Readonly<SortableOrdersProps>) {
-    const { initialSortKey, isSelectable, isSlow, initialIsLoading = false, stacked } = props;
+    const {
+        initialSortKey,
+        isSelectable,
+        isSlow,
+        initialIsLoading = false,
+        stacked,
+        sortButtonAttributes,
+        sortSelectAttributes,
+    } = props;
     const [sortKey, setSortKey] = useState(initialSortKey);
     const [direction, setDirection] = useState<SortDirection | null>(initialSortKey && 'ascending');
     const [selectedItems, setSelectedItems] = useState([1]);
@@ -63,7 +74,13 @@ function SortableOrders(props: Readonly<SortableOrdersProps>) {
             rowKey="id"
             rowName="Order"
             rows={sortedOrders}
-            sortable={{ activeSortKey: sortKey, activeSortDirection: direction, onSort: onSortOrders }}
+            sortable={{
+                activeSortKey: sortKey,
+                activeSortDirection: direction,
+                onSort: onSortOrders,
+                sortButtonAttributes,
+                sortSelectAttributes,
+            }}
             selectable={
                 isSelectable
                     ? {
@@ -478,6 +495,25 @@ export const SortableWithLoading: Story = {
                 before the request would start.
             </StoryExplanation>
             <SortableOrders initialSortKey="number" isSlow />
+        </>
+    ),
+};
+
+export const SortableWithAttributes: Story = {
+    render: () => (
+        <>
+            <StoryExplanation>
+                sortButtonAttributes gives each sort button a title with its column&apos;s header: hold the mouse over a
+                header to see it. sortSelectAttributes gives the &quot;Sort by&quot; Select an icon. Open the story
+                itself and pick a size in the toolbar&apos;s viewport menu: Tablet, Laptop and Desktop show the sort
+                buttons, Phone and Phablet show the Select above the stacked rows.
+            </StoryExplanation>
+            <SortableOrders
+                initialSortKey="number"
+                stacked={{ stackBelow: 'tablet' }}
+                sortButtonAttributes={({ column }) => ({ title: `Sort the orders by ${column.header}` })}
+                sortSelectAttributes={{ icon: <ArrowUpDown /> }}
+            />
         </>
     ),
 };
