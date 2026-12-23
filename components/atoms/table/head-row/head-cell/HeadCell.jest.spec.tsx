@@ -13,7 +13,7 @@ describe('HeadCell', () => {
             <table>
                 <thead>
                     <tr>
-                        <HeadCell<Person> column={{ label: 'Name', cellRenderer: ({ row }) => row.name }} />
+                        <HeadCell<Person> column={{ label: 'Name', renderer: ({ row }) => row.name }} />
                     </tr>
                 </thead>
             </table>,
@@ -30,7 +30,7 @@ describe('HeadCell', () => {
                 <thead>
                     <tr>
                         <HeadCell<Person>
-                            column={{ label: 'Name', labelSrOnly: true, cellRenderer: ({ row }) => row.name }}
+                            column={{ label: 'Name', labelSrOnly: true, renderer: ({ row }) => row.name }}
                         />
                     </tr>
                 </thead>
@@ -52,7 +52,7 @@ describe('HeadCell', () => {
                             column={{
                                 label: 'Name',
                                 headerCellAttributes: { id: 'name-header', className: 'name' },
-                                cellRenderer: ({ row }) => row.name,
+                                renderer: ({ row }) => row.name,
                             }}
                         />
                     </tr>
@@ -75,7 +75,7 @@ describe('HeadCell', () => {
                 <thead>
                     <tr>
                         <HeadCell<Person>
-                            column={{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }}
+                            column={{ label: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }}
                             sortable={{ activeSortKey: 'age', activeSortDirection: 'ascending', onSort }}
                         />
                     </tr>
@@ -99,7 +99,7 @@ describe('HeadCell', () => {
                 <thead>
                     <tr>
                         <HeadCell<Person>
-                            column={{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }}
+                            column={{ label: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }}
                             sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort }}
                         />
                     </tr>
@@ -123,7 +123,7 @@ describe('HeadCell', () => {
                 <thead>
                     <tr>
                         <HeadCell<Person>
-                            column={{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }}
+                            column={{ label: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }}
                             sortable={{ activeSortKey: 'name', activeSortDirection: 'descending', onSort }}
                         />
                     </tr>
@@ -144,7 +144,7 @@ describe('HeadCell', () => {
                 <thead>
                     <tr>
                         <HeadCell<Person>
-                            column={{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }}
+                            column={{ label: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }}
                             sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort: jest.fn() }}
                         />
                     </tr>
@@ -165,7 +165,7 @@ describe('HeadCell', () => {
                 <thead>
                     <tr>
                         <HeadCell<Person>
-                            column={{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }}
+                            column={{ label: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }}
                             sortable={{ activeSortKey: 'name', activeSortDirection: 'descending', onSort: jest.fn() }}
                         />
                     </tr>
@@ -186,7 +186,7 @@ describe('HeadCell', () => {
                 <thead>
                     <tr>
                         <HeadCell<Person>
-                            column={{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }}
+                            column={{ label: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }}
                             sortable={{ activeSortKey: 'age', activeSortDirection: 'ascending', onSort: jest.fn() }}
                         />
                     </tr>
@@ -208,7 +208,7 @@ describe('HeadCell', () => {
                 <thead>
                     <tr>
                         <HeadCell<Person>
-                            column={{ label: 'Name', cellRenderer: ({ row }) => row.name }}
+                            column={{ label: 'Name', renderer: ({ row }) => row.name }}
                             sortable={{ activeSortKey: 'age', activeSortDirection: 'ascending', onSort: jest.fn() }}
                         />
                     </tr>
@@ -232,7 +232,7 @@ describe('HeadCell', () => {
                 <thead>
                     <tr>
                         <HeadCell<Person>
-                            column={{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }}
+                            column={{ label: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }}
                             sortable={{ activeSortKey: null, activeSortDirection: null, onSort }}
                         />
                     </tr>
@@ -257,7 +257,7 @@ describe('HeadCell', () => {
                 <thead>
                     <tr>
                         <HeadCell<Person>
-                            column={{ label: 'Name', sortableKey: 'name', cellRenderer: ({ row }) => row.name }}
+                            column={{ label: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }}
                             sortable={{ activeSortKey: 'name', activeSortDirection: null, onSort: jest.fn() }}
                         />
                     </tr>
@@ -273,7 +273,7 @@ describe('HeadCell', () => {
     });
 
     it('is only dimmed while loading, also without a sortableKey', () => {
-        const column: TableColumn<Person> = { label: 'Name', cellRenderer: ({ row }) => row.name };
+        const column: TableColumn<Person> = { label: 'Name', renderer: ({ row }) => row.name };
 
         render(
             <table>

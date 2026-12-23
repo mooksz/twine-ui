@@ -75,11 +75,11 @@ function SortableOrders(props: Readonly<SortableOrdersProps>) {
                     : undefined
             }
             columns={[
-                { label: 'Order', sortableKey: 'number', cellRenderer: ({ row }) => row.number },
-                { label: 'Customer', sortableKey: 'customer', cellRenderer: ({ row }) => row.customer },
-                { label: 'Date', sortableKey: 'date', cellRenderer: ({ row }) => row.date },
-                { label: 'Status', cellRenderer: ({ row }) => row.status },
-                { label: 'Total', sortableKey: 'total', cellRenderer: ({ row }) => row.total },
+                { label: 'Order', sortableKey: 'number', renderer: ({ row }) => row.number },
+                { label: 'Customer', sortableKey: 'customer', renderer: ({ row }) => row.customer },
+                { label: 'Date', sortableKey: 'date', renderer: ({ row }) => row.date },
+                { label: 'Status', renderer: ({ row }) => row.status },
+                { label: 'Total', sortableKey: 'total', renderer: ({ row }) => row.total },
             ]}
         />
     );
@@ -113,11 +113,11 @@ function SelectableOrders(props: Readonly<SelectableOrdersProps>) {
                 disabled,
             }}
             columns={[
-                { label: 'Order', cellRenderer: ({ row }) => row.number },
-                { label: 'Customer', cellRenderer: ({ row }) => row.customer },
-                { label: 'Date', cellRenderer: ({ row }) => row.date },
-                { label: 'Status', cellRenderer: ({ row }) => row.status },
-                { label: 'Total', cellRenderer: ({ row }) => row.total },
+                { label: 'Order', renderer: ({ row }) => row.number },
+                { label: 'Customer', renderer: ({ row }) => row.customer },
+                { label: 'Date', renderer: ({ row }) => row.date },
+                { label: 'Status', renderer: ({ row }) => row.status },
+                { label: 'Total', renderer: ({ row }) => row.total },
             ]}
         />
     );
@@ -176,10 +176,10 @@ function CollapsibleOrders(props: Readonly<CollapsibleOrdersProps>) {
                 ),
             }}
             columns={[
-                { label: 'Order', sortableKey: 'number', cellRenderer: ({ row }) => row.number },
-                { label: 'Customer', sortableKey: 'customer', cellRenderer: ({ row }) => row.customer },
-                { label: 'Status', cellRenderer: ({ row }) => row.status },
-                { label: 'Total', cellRenderer: ({ row }) => row.total },
+                { label: 'Order', sortableKey: 'number', renderer: ({ row }) => row.number },
+                { label: 'Customer', sortableKey: 'customer', renderer: ({ row }) => row.customer },
+                { label: 'Status', renderer: ({ row }) => row.status },
+                { label: 'Total', renderer: ({ row }) => row.total },
             ]}
         />
     );
@@ -212,9 +212,9 @@ function OrdersWithDialog(props: Readonly<OrdersWithDialogProps>) {
                     buttonAttributes: ({ row }) => ({ 'aria-haspopup': 'dialog', onClick: () => openDialog(row) }),
                 }}
                 columns={[
-                    { label: 'Order', cellRenderer: ({ row }) => row.number },
-                    { label: 'Customer', cellRenderer: ({ row }) => row.customer },
-                    { label: 'Total', cellRenderer: ({ row }) => row.total },
+                    { label: 'Order', renderer: ({ row }) => row.number },
+                    { label: 'Customer', renderer: ({ row }) => row.customer },
+                    { label: 'Total', renderer: ({ row }) => row.total },
                 ]}
             />
             <Dialog open={isOpen} onOpenChange={setIsOpen} title={`Order ${openOrder.number}`}>
@@ -277,9 +277,9 @@ function FailedOrders() {
             rowName="Order"
             rows={ORDERS}
             columns={[
-                { label: 'Order', cellRenderer: ({ row }) => row.number },
-                { label: 'Customer', cellRenderer: ({ row }) => row.customer },
-                { label: 'Total', cellRenderer: ({ row }) => row.total },
+                { label: 'Order', renderer: ({ row }) => row.number },
+                { label: 'Customer', renderer: ({ row }) => row.customer },
+                { label: 'Total', renderer: ({ row }) => row.total },
             ]}
         />
     );
@@ -293,11 +293,11 @@ const meta = {
         rowKey: 'id',
         rows: ORDERS,
         columns: [
-            { label: 'Order', cellRenderer: ({ row }) => row.number },
-            { label: 'Customer', cellRenderer: ({ row }) => row.customer },
-            { label: 'Date', cellRenderer: ({ row }) => row.date },
-            { label: 'Status', cellRenderer: ({ row }) => row.status },
-            { label: 'Total', cellRenderer: ({ row }) => row.total },
+            { label: 'Order', renderer: ({ row }) => row.number },
+            { label: 'Customer', renderer: ({ row }) => row.customer },
+            { label: 'Date', renderer: ({ row }) => row.date },
+            { label: 'Status', renderer: ({ row }) => row.status },
+            { label: 'Total', renderer: ({ row }) => row.total },
         ],
     },
     argTypes: {
@@ -419,13 +419,13 @@ export const RowName: Story = {
 export const ColumnOmittedFromRowName: Story = {
     args: {
         columns: [
-            { label: 'Order', cellRenderer: ({ row }) => row.number },
-            { label: 'Customer', cellRenderer: ({ row }) => row.customer },
-            { label: 'Total', cellRenderer: ({ row }) => row.total },
+            { label: 'Order', renderer: ({ row }) => row.number },
+            { label: 'Customer', renderer: ({ row }) => row.customer },
+            { label: 'Total', renderer: ({ row }) => row.total },
             {
                 label: 'Actions',
                 omitFromRowName: true,
-                cellRenderer: () => <Button variant="secondary">Edit</Button>,
+                renderer: <Button variant="secondary">Edit</Button>,
             },
         ],
     },
@@ -700,11 +700,11 @@ export const WiderThanItsContainer: Story = {
     },
     args: {
         columns: [
-            { label: 'Order', minWidth: '8rem', cellRenderer: ({ row }) => row.number },
-            { label: 'Customer', minWidth: '12rem', cellRenderer: ({ row }) => row.customer },
-            { label: 'Date', minWidth: '10rem', cellRenderer: ({ row }) => row.date },
-            { label: 'Status', minWidth: '10rem', cellRenderer: ({ row }) => row.status },
-            { label: 'Total', minWidth: '8rem', cellRenderer: ({ row }) => row.total },
+            { label: 'Order', minWidth: '8rem', renderer: ({ row }) => row.number },
+            { label: 'Customer', minWidth: '12rem', renderer: ({ row }) => row.customer },
+            { label: 'Date', minWidth: '10rem', renderer: ({ row }) => row.date },
+            { label: 'Status', minWidth: '10rem', renderer: ({ row }) => row.status },
+            { label: 'Total', minWidth: '8rem', renderer: ({ row }) => row.total },
         ],
     },
     render: args => (
@@ -727,16 +727,16 @@ export const Stacked: Story = {
         stacked: { stackBelow: 'tablet' },
         rowName: 'Order',
         columns: [
-            { label: 'Order', cellRenderer: ({ row }) => row.number },
-            { label: 'Customer', cellRenderer: ({ row }) => row.customer },
-            { label: 'Date', cellRenderer: ({ row }) => row.date },
-            { label: 'Status', cellRenderer: ({ row }) => row.status },
-            { label: 'Total', cellRenderer: ({ row }) => row.total },
+            { label: 'Order', renderer: ({ row }) => row.number },
+            { label: 'Customer', renderer: ({ row }) => row.customer },
+            { label: 'Date', renderer: ({ row }) => row.date },
+            { label: 'Status', renderer: ({ row }) => row.status },
+            { label: 'Total', renderer: ({ row }) => row.total },
             {
                 label: 'Actions',
                 labelSrOnly: true,
                 omitFromRowName: true,
-                cellRenderer: () => <Button variant="secondary">Edit</Button>,
+                renderer: <Button variant="secondary">Edit</Button>,
             },
         ],
     },

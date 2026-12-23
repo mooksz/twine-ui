@@ -12,8 +12,8 @@ describe('HeadRow', () => {
                     <HeadRow<Person>
                         rows={[]}
                         columns={[
-                            { label: 'Name', cellRenderer: ({ row }) => row.name },
-                            { label: 'Age', cellRenderer: ({ row }) => row.age },
+                            { label: 'Name', renderer: ({ row }) => row.name },
+                            { label: 'Age', renderer: ({ row }) => row.age },
                         ]}
                     />
                 </thead>
@@ -31,7 +31,7 @@ describe('HeadRow', () => {
                 <thead>
                     <HeadRow<Person>
                         rows={[]}
-                        columns={[{ label: 'Name', cellRenderer: ({ row }) => row.name }]}
+                        columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
                         collapsibleRowConfig={{ renderer: ({ row }) => row.age }}
                         rowActionConfig={{ linkAttributes: { href: '/' } }}
                     />

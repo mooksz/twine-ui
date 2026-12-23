@@ -42,7 +42,7 @@ type TableContentCellConfig<R extends Row> = TableWrappedContent<R> | TableUnwra
 
 export type TableCollapsibleRowConfig<R extends Row> = TableContentCellConfig<R> & {
     /** The content of the row that opens. `columnCount` includes the columns the table adds itself. */
-    renderer: (state: TableRowState<R> & { columnCount: number }) => ReactNode;
+    renderer: ReactNode | ((state: TableRowState<R> & { columnCount: number }) => ReactNode);
     /** Lets several rows be open at once. By default, opening a row closes the other one. */
     multiple?: boolean;
     /**
