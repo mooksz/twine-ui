@@ -907,9 +907,9 @@ export const StackedWithFooter: Story = {
     render: args => (
         <>
             <StoryExplanation>
-                The rows stack, but the footer doesn&apos;t: it stays a normal footer below them. Give it, its rows or
-                its cells a className to change that. This story is set to the Phablet viewport (576px). The docs page
-                isn&apos;t, so open the story itself to see the stacked rows.
+                The rows stack, but the footer doesn&apos;t. Give the row or cells a className to change it. This story
+                is set to the Phablet viewport (576px). The docs page isn&apos;t, so open the story itself to see the
+                stacked rows.
             </StoryExplanation>
             <Table {...args} />
         </>
