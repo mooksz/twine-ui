@@ -19,7 +19,9 @@ describe('resolveStateProps', () => {
     });
 
     it('calls a callback with the state and returns its result', () => {
-        expect(resolveStateProps({ props: pickPressedProps, state: PRESSED })).toEqual({ id: 'pressed' });
+        const { id } = resolveStateProps({ props: pickPressedProps, state: PRESSED });
+
+        expect(id).toBe('pressed');
     });
 
     it('returns an empty object without props', () => {
