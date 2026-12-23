@@ -64,7 +64,7 @@ export type TableProps<R extends Row, K extends string = string> = {
     /**
      * Ends the table with rows of your own, e.g. for totals. It doesn't stack: it stays a normal footer.
      * It only shows with the rows: not while loading, with an error or without rows.
-     * Without footer rows, it's left out too.
+     * A footer row without cells is left out, and so is a footer without rows.
      */
     footer?: TableFooterConfig;
     columns: TableColumn<R, K>[];
@@ -128,7 +128,8 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
     const showError = error && !loading;
     const showEmpty = !rows.length && !error && !loading;
     const showRows = !!rows.length && !error && !loading;
-    const showFooter = !!footer?.rows.length && showRows;
+    const footerRows = footer?.rows.filter(footerRow => footerRow.cells.length) ?? [];
+    const showFooter = !!footerRows.length && showRows;
     const columnCount =
         columns.length + (selectableConfig ? 1 : 0) + (collapsibleRowConfig ? 1 : 0) + (rowActionConfig ? 1 : 0);
 
@@ -218,7 +219,7 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
 
                 {showFooter && (
                     <tfoot role="rowgroup" className={clsx(css.foot, footClassName)} {...footElementAttributes}>
-                        {footer.rows.map((footerRow, footerRowIndex) => (
+                        {footerRows.map((footerRow, footerRowIndex) => (
                             <FootRow key={footerRowIndex} footerRow={footerRow} columnCount={columnCount} />
                         ))}
                     </tfoot>

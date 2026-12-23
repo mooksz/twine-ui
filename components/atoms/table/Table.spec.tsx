@@ -1365,6 +1365,7 @@ describe('Table', () => {
         ['with an error', { error: true }],
         ['without rows', { rows: NOBODY }],
         ['without footer rows', { footer: { rows: [] } }],
+        ['with only footer rows without cells', { footer: { rows: [{ cells: [] }] } }],
     ])('leaves the footer out %s', (_, state) => {
         render(
             <Table
@@ -1381,5 +1382,23 @@ describe('Table', () => {
         const footer = groups.find(group => group.tagName === 'TFOOT');
 
         expect(footer).toBeUndefined();
+    });
+
+    it('leaves out a footer row without cells', () => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                footer={{ rows: [{ cells: [] }, { cells: [{ renderer: 'Average' }] }] }}
+                columns={[{ label: 'Name', renderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const groups = screen.getAllByRole('rowgroup');
+        const footerRows = within(groups[2]).getAllByRole('row');
+
+        expect(footerRows).toHaveLength(1);
+        expect(footerRows[0]).toHaveTextContent('Average');
     });
 });
