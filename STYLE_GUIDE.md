@@ -442,7 +442,7 @@ A later layer wins over an earlier one whatever the specificity, so a `className
 | `pages`     | `app/**/page.module.scss`                                                  |
 | `utilities` | `styles/utilities.css`                                                     |
 
-A stylesheet wraps all its CSS in its layer; `@use` stays above it. A partial with only mixins needs no layer: its CSS lands in the layer of the `@include`.
+A stylesheet wraps all its CSS in its layer; `@use` stays above it. A partial with only mixins and Sass variables needs no layer: its CSS lands in the layer of the `@include`.
 
 ```scss
 @use '../../../styles/breakpoints' as bp;
