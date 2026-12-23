@@ -17,7 +17,7 @@
         transition: background-color var(--duration-fast);
     }
 
-    // Not for a row whose link or button is disabled or loading: that one isn't clickable.
+    // Only while its link or button isn't disabled: a loading button is, unless it has `disabled: false`.
     .clickable:hover:has([data-row-action]:not([data-disabled])) {
         background-color: var(--clr-primary-soft);
     }
