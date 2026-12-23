@@ -429,7 +429,7 @@ describe('Table', () => {
                     activeSortKey: 'name',
                     activeSortDirection: 'ascending',
                     onSort: vi.fn(),
-                    sortButtonAttributes: { 'data-track': 'sort' },
+                    sortButtonAttributes: { 'aria-describedby': 'sort-help' },
                     sortSelectAttributes: { id: 'sort-select' },
                 }}
                 columns={[
@@ -443,8 +443,8 @@ describe('Table', () => {
         const ageSortButton = screen.getByRole('button', { name: 'Age' });
         const sortSelect = screen.getByRole('combobox');
 
-        expect(nameSortButton).toHaveAttribute('data-track', 'sort');
-        expect(ageSortButton).toHaveAttribute('data-track', 'sort');
+        expect(nameSortButton).toHaveAttribute('aria-describedby', 'sort-help');
+        expect(ageSortButton).toHaveAttribute('aria-describedby', 'sort-help');
         expect(sortSelect).toHaveAttribute('id', 'sort-select');
     });
 

@@ -308,7 +308,7 @@ describe('HeadCell', () => {
                                 activeSortKey: null,
                                 activeSortDirection: null,
                                 onSort: jest.fn(),
-                                sortButtonAttributes: ({ column }) => ({ 'data-track': `sort-${column.sortableKey}` }),
+                                sortButtonAttributes: ({ column }) => ({ id: `sort-${column.sortableKey}` }),
                             }}
                         />
                     </tr>
@@ -318,7 +318,7 @@ describe('HeadCell', () => {
 
         const sortButton = screen.getByRole('button');
 
-        expect(sortButton).toHaveAttribute('data-track', 'sort-name');
+        expect(sortButton).toHaveAttribute('id', 'sort-name');
     });
 
     it('does not ask for sort button attributes for a column without a sortableKey', () => {

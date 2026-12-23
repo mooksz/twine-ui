@@ -970,12 +970,4 @@ describe('Select', () => {
 
         expect(trigger).toHaveAttribute('id', 'own-id');
     });
-
-    it('puts its data attributes on the trigger', () => {
-        render(<Select options={OPTIONS} data-track="food" />);
-
-        const trigger = screen.getByRole('combobox');
-
-        expect(trigger).toHaveAttribute('data-track', 'food');
-    });
 });

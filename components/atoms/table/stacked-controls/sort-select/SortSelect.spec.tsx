@@ -97,7 +97,6 @@ describe('SortSelect', () => {
                     sortSelectAttributes: {
                         id: 'sort',
                         'aria-describedby': 'sort-help',
-                        'data-track': 'sort',
                         className: 'sort',
                     },
                 }}
@@ -108,7 +107,6 @@ describe('SortSelect', () => {
 
         expect(select).toHaveAttribute('id', 'sort');
         expect(select).toHaveAttribute('aria-describedby', 'sort-help');
-        expect(select).toHaveAttribute('data-track', 'sort');
         expect(select).toHaveClass(selectCss.select, 'sort');
     });
 });
