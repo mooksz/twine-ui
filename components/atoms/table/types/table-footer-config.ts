@@ -5,7 +5,10 @@ type TableFooterState = { columnCount: number };
 
 export type TableFooterCell = {
     renderer: ReactNode | ((state: TableFooterState) => ReactNode);
-    /** Give a cell a `colSpan` to put the next one under a later column. */
+    /**
+     * Give a cell a `colSpan` to put the next one under a later column. Don't use `rowSpan`: the stacked labels
+     * don't count it.
+     */
     cellAttributes?: ComponentProps<'td'> | ((state: TableFooterState) => ComponentProps<'td'>);
 };
 

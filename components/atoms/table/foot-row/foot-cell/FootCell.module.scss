@@ -11,6 +11,7 @@
     @include stacked-table.stacked {
         .cell {
             display: block;
+            overflow-wrap: anywhere;
         }
 
         .cell + .cell {
