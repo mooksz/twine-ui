@@ -1364,6 +1364,7 @@ describe('Table', () => {
         ['while loading', { loading: true }],
         ['with an error', { error: true }],
         ['without rows', { rows: NOBODY }],
+        ['without footer rows', { footer: { rows: [] } }],
     ])('leaves the footer out %s', (_, state) => {
         render(
             <Table
@@ -1376,8 +1377,9 @@ describe('Table', () => {
             />,
         );
 
-        const averageCell = screen.queryByText('Average');
+        const groups = screen.getAllByRole('rowgroup');
+        const footer = groups.find(group => group.tagName === 'TFOOT');
 
-        expect(averageCell).not.toBeInTheDocument();
+        expect(footer).toBeUndefined();
     });
 });
