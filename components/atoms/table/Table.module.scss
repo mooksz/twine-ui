@@ -15,11 +15,11 @@
     }
 
     .head {
-        border-bottom: var(--border-width-thick) solid var(--clr-border);
+        border-bottom: var(--border-width-medium) solid var(--clr-border);
     }
 
     .foot {
-        border-top: var(--border-width-thick) solid var(--clr-border);
+        border-top: var(--border-width-medium) solid var(--clr-border);
     }
 
     @include stacked-table.stacked {
