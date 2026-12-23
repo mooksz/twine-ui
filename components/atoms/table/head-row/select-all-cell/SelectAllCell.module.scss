@@ -4,8 +4,6 @@
     .cell {
         @include table-cell.cell;
         padding-right: 0;
-        border-bottom: var(--border-width) solid var(--clr-border);
-        text-align: left;
         vertical-align: top;
     }
 }

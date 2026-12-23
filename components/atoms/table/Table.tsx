@@ -169,7 +169,10 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
                 className={clsx(css.table, tableClassName)}
                 {...tableElementAttributes}
             >
-                <caption className={clsx(!showCaption && 'sr-only')}>{caption}</caption>
+                {/* `sr-only` on the caption itself would add an empty row below the header. */}
+                <caption>
+                    <span className={clsx(!showCaption && 'sr-only')}>{caption}</span>
+                </caption>
 
                 <ColGroup
                     columns={columns}

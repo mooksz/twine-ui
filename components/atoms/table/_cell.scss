@@ -1,6 +1,7 @@
 // The base of every cell in the Table: its padding and alignment.
 @mixin cell {
     padding: var(--spacing-lg);
+    text-align: left;
     vertical-align: middle;
 }
 

@@ -5,7 +5,6 @@
     .cell {
         @include table-cell.body-cell;
         font-weight: var(--font-weight-regular);
-        text-align: left;
     }
 
     @include stacked-table.stacked {

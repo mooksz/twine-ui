@@ -4,7 +4,6 @@
 @layer atoms {
     .cell {
         @include table-cell.cell;
-        text-align: left;
     }
 
     @include stacked-table.stacked {

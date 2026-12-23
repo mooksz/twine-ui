@@ -3,6 +3,5 @@
 @layer atoms {
     .cell {
         @include table-cell.cell;
-        border-bottom: var(--border-width) solid var(--clr-border);
     }
 }
