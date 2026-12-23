@@ -1325,7 +1325,7 @@ describe('Table', () => {
                 rows={PEOPLE}
                 selectable={{ referenceField: 'id', selectedItems: [], onSelect: vi.fn() }}
                 footer={{
-                    footerAttributes: { id: 'totals' },
+                    footerAttributes: { id: 'totals', className: 'extra' },
                     rows: [
                         {
                             rowAttributes: { id: 'average' },
@@ -1354,9 +1354,10 @@ describe('Table', () => {
 
         expect(footer.tagName).toBe('TFOOT');
         expect(footer).toHaveAttribute('id', 'totals');
+        expect(footer).toHaveClass(css.foot, 'extra');
         expect(row).toHaveAttribute('id', 'average');
         expect(averageCell).toHaveAttribute('colspan', '2');
-        expect(ageCell).toHaveAttribute('data-label', 'Age');
+        expect(ageCell).toBeInTheDocument();
     });
 
     it.each([

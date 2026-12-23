@@ -62,7 +62,7 @@ export type TableProps<R extends Row, K extends string = string> = {
      */
     rowAction?: TableRowActionConfig<R>;
     /**
-     * Ends the table with rows of your own, e.g. for totals. While stacked, each one is a card after the rows.
+     * Ends the table with rows of your own, e.g. for totals. It doesn't stack: it stays a normal footer.
      * It only shows with the rows: not while loading, with an error or without rows.
      */
     footer?: TableFooterConfig;
@@ -111,6 +111,7 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
     const { className: wrapperClassName, ...wrapperElementAttributes } = wrapperAttributes ?? {};
     const { className: tableClassName, ...tableElementAttributes } = tableAttributes ?? {};
     const { className: headClassName, ...headElementAttributes } = headAttributes ?? {};
+    const { className: footClassName, ...footElementAttributes } = footer?.footerAttributes ?? {};
 
     const hasRowNameColumn = columns.some(column => (column.alternativeKey ?? column.label) === rowName);
 
@@ -214,15 +215,9 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
                 </tbody>
 
                 {footer && showRows && (
-                    <tfoot role="rowgroup" {...footer.footerAttributes}>
+                    <tfoot role="rowgroup" className={clsx(css.foot, footClassName)} {...footElementAttributes}>
                         {footer.rows.map((footerRow, footerRowIndex) => (
-                            <FootRow
-                                key={footerRowIndex}
-                                footerRow={footerRow}
-                                columns={columns}
-                                columnCount={columnCount}
-                                isSelectable={!!selectableConfig}
-                            />
+                            <FootRow key={footerRowIndex} footerRow={footerRow} columnCount={columnCount} />
                         ))}
                     </tfoot>
                 )}

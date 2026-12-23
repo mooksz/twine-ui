@@ -16,21 +16,3 @@
     padding-top: var(--spacing-lg);
     padding-bottom: var(--spacing-lg);
 }
-
-// Puts a stacked cell's label and value next to each other.
-@mixin stacked-labelled-cell {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    gap: var(--spacing-md);
-    overflow-wrap: anywhere;
-}
-
-// Shows the column's label before the value. The text after the slash is what a screen reader
-// gets: nothing, because it already reads the column header.
-// Browsers that don't know the slash skip that line and use the one above it. They still show
-// the label, but may read it out too.
-@mixin stacked-label {
-    content: attr(data-label);
-    content: attr(data-label) / '';
-    font-weight: var(--font-weight-bold);
-}

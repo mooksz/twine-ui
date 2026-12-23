@@ -1,31 +1,22 @@
 import { clsx } from 'clsx';
-import type { ComponentProps } from 'react';
 import { isFunc } from '@/utils/is-func';
-import type { Row } from '../../types/row';
-import type { TableColumn } from '../../types/table-column';
+import { resolveStateProps } from '@/utils/resolve-state-props';
 import type { TableFooterCell } from '../../types/table-footer-config';
 import css from './FootCell.module.scss';
 
-type FootCellProps<R extends Row> = {
-    renderer: TableFooterCell['renderer'];
-    /** The column the cell is under. Its label shows before the value when stacked, like in the rows. */
-    column?: TableColumn<R>;
+type FootCellProps = {
+    footerCell: TableFooterCell;
     columnCount: number;
-    attributes: ComponentProps<'td'>;
 };
 
-export function FootCell<R extends Row>(props: Readonly<FootCellProps<R>>) {
-    const { renderer, column, columnCount, attributes } = props;
-    const { className, ...cellAttributes } = attributes;
+export function FootCell(props: Readonly<FootCellProps>) {
+    const { footerCell, columnCount } = props;
+    const { renderer, cellAttributes } = footerCell;
+    const { className, ...attributes } = resolveStateProps({ props: cellAttributes, state: { columnCount } }) ?? {};
 
     return (
-        <td
-            role="cell"
-            data-label={column?.labelSrOnly ? undefined : column?.label}
-            className={clsx(css.cell, className)}
-            {...cellAttributes}
-        >
-            <div>{isFunc(renderer) ? renderer({ columnCount }) : renderer}</div>
+        <td role="cell" className={clsx(css.cell, className)} {...attributes}>
+            {isFunc(renderer) ? renderer({ columnCount }) : renderer}
         </td>
     );
 }

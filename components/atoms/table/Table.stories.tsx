@@ -896,7 +896,7 @@ export const StackedClickableRowsWithButton: Story = {
     ),
 };
 
-export const StackedFooter: Story = {
+export const StackedWithFooter: Story = {
     globals: {
         viewport: { value: 'phablet', isRotated: false },
     },
@@ -907,10 +907,9 @@ export const StackedFooter: Story = {
     render: args => (
         <>
             <StoryExplanation>
-                The footer is the last card. The amount is under the Total column, so it gets that column&apos;s label,
-                like in the rows. &quot;All orders&quot; spans several columns, so it has no label. This story is set to
-                the Phablet viewport (576px). The docs page isn&apos;t, so open the story itself to see the stacked
-                rows.
+                The rows stack, but the footer doesn&apos;t: it stays a normal footer below them. Give it, its rows or
+                its cells a className to change that. This story is set to the Phablet viewport (576px). The docs page
+                isn&apos;t, so open the story itself to see the stacked rows.
             </StoryExplanation>
             <Table {...args} />
         </>

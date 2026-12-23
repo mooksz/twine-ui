@@ -1,28 +1,8 @@
-@use '../../stacked' as stacked-table;
 @use '../../cell' as table-cell;
 
 @layer atoms {
     .cell {
         @include table-cell.cell;
         text-align: left;
-    }
-
-    @include stacked-table.stacked {
-        .cell {
-            display: block;
-            overflow-wrap: anywhere;
-        }
-
-        .cell + .cell {
-            border-top: var(--border-width) solid var(--clr-border);
-        }
-
-        .cell[data-label] {
-            @include table-cell.stacked-labelled-cell;
-        }
-
-        .cell[data-label]::before {
-            @include table-cell.stacked-label;
-        }
     }
 }

@@ -23,5 +23,11 @@
             clip-path: inset(50%);
             white-space: nowrap;
         }
+
+        // A table of its own, so its columns don't take width from the stacked rows.
+        .foot {
+            display: table;
+            width: 100%;
+        }
     }
 }

@@ -10,9 +10,8 @@ describe('FootCell', () => {
                 <tfoot>
                     <tr>
                         <FootCell
-                            renderer={({ columnCount }) => `${columnCount} columns`}
                             columnCount={4}
-                            attributes={{}}
+                            footerCell={{ renderer: ({ columnCount }) => `${columnCount} columns` }}
                         />
                     </tr>
                 </tfoot>
@@ -24,15 +23,17 @@ describe('FootCell', () => {
         expect(cell).toBeInTheDocument();
     });
 
-    it("keeps its own class next to the attributes' className", () => {
+    it("keeps its own class next to the cellAttributes' className", () => {
         render(
             <table>
                 <tfoot>
                     <tr>
                         <FootCell
-                            renderer="Average"
                             columnCount={4}
-                            attributes={{ id: 'average', className: 'extra' }}
+                            footerCell={{
+                                renderer: 'Average',
+                                cellAttributes: { id: 'average', className: 'extra' },
+                            }}
                         />
                     </tr>
                 </tfoot>
