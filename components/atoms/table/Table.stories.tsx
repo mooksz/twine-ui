@@ -670,24 +670,9 @@ export const ClickableRowsWithDisabledAndLoadingRows: Story = {
     render: args => (
         <>
             <StoryExplanation>
-                Only the first row is clickable. The button of #1043 is disabled and the one of #1044 is loading, so a
-                click elsewhere on those rows does nothing either. A link can be disabled the same way.
-            </StoryExplanation>
-            <Table {...args} />
-        </>
-    ),
-};
-
-export const ClickableRowsHover: Story = {
-    parameters: {
-        pseudo: { hover: 'tbody tr' },
-    },
-    args: ClickableRowsWithDisabledAndLoadingRows.args,
-    render: args => (
-        <>
-            <StoryExplanation>
-                Every row is shown as if the mouse is on it. Only the first row gets the hover effect: the button of
-                #1043 is disabled and the one of #1044 is loading, so those rows aren&apos;t clickable.
+                Only the first row is clickable, so only that one lights up when you hover it. The button of #1043 is
+                disabled and the one of #1044 is loading, so a click elsewhere on those rows does nothing either. A link
+                can be disabled the same way.
             </StoryExplanation>
             <Table {...args} />
         </>
