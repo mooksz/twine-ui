@@ -1,7 +1,7 @@
 import { clsx } from 'clsx';
 import { dictionary } from '@/dictionary/dictionary';
-import { isFunc } from '@/utils/is-func';
 import { resolveStateClassName } from '@/utils/resolve-state-class-name';
+import { resolveStateProps } from '@/utils/resolve-state-props';
 import type { Row } from '../../types/row';
 import type { TableCollapsibleRowConfig } from '../../types/table-collapsible-row-config';
 import { CollapsibleButton } from './collapsible-button/CollapsibleButton';
@@ -26,11 +26,11 @@ export function CollapsibleButtonCell<R extends Row>(props: Readonly<Collapsible
         onToggle,
     } = collapsibleRowConfig;
 
-    const { className, ...cellAttributes } =
-        (isFunc(buttonCellAttributes) ? buttonCellAttributes({ row, rowIndex }) : buttonCellAttributes) ?? {};
-    const collapsibleButtonAttributes = isFunc(buttonAttributes)
-        ? buttonAttributes({ row, rowIndex })
-        : buttonAttributes;
+    const { className, ...cellAttributes } = resolveStateProps({
+        props: buttonCellAttributes,
+        state: { row, rowIndex },
+    });
+    const collapsibleButtonAttributes = resolveStateProps({ props: buttonAttributes, state: { row, rowIndex } });
 
     // Adds the row here, so a Server Component Table doesn't send every row's data to the browser with its button.
     function onToggleCollapsibleButton(open: boolean) {

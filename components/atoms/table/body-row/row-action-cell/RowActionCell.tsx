@@ -1,7 +1,7 @@
 import { clsx } from 'clsx';
 import { dictionary } from '@/dictionary/dictionary';
-import { isFunc } from '@/utils/is-func';
 import { resolveStateClassName } from '@/utils/resolve-state-class-name';
+import { resolveStateProps } from '@/utils/resolve-state-props';
 import type { Row } from '../../types/row';
 import type { TableRowActionConfig } from '../../types/table-row-action-config';
 import { RowActionButton } from './row-action-button/RowActionButton';
@@ -20,8 +20,7 @@ export function RowActionCell<R extends Row>(props: Readonly<RowActionCellProps<
     const { row, rowIndex, rowNameIds, rowActionConfig } = props;
     const { label = dictionary('table.view'), cellAttributes } = rowActionConfig;
 
-    const { className, ...attributes } =
-        (isFunc(cellAttributes) ? cellAttributes({ row, rowIndex }) : cellAttributes) ?? {};
+    const { className, ...attributes } = resolveStateProps({ props: cellAttributes, state: { row, rowIndex } });
 
     return (
         <td
@@ -33,21 +32,16 @@ export function RowActionCell<R extends Row>(props: Readonly<RowActionCellProps<
                 <RowActionButton
                     label={label}
                     rowNameIds={rowNameIds}
-                    attributes={
-                        isFunc(rowActionConfig.buttonAttributes)
-                            ? rowActionConfig.buttonAttributes({ row, rowIndex })
-                            : rowActionConfig.buttonAttributes
-                    }
+                    attributes={resolveStateProps({
+                        props: rowActionConfig.buttonAttributes,
+                        state: { row, rowIndex },
+                    })}
                 />
             ) : (
                 <RowActionLink
                     label={label}
                     rowNameIds={rowNameIds}
-                    attributes={
-                        isFunc(rowActionConfig.linkAttributes)
-                            ? rowActionConfig.linkAttributes({ row, rowIndex })
-                            : rowActionConfig.linkAttributes
-                    }
+                    attributes={resolveStateProps({ props: rowActionConfig.linkAttributes, state: { row, rowIndex } })}
                 />
             )}
         </td>
