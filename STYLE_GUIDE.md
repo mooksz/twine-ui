@@ -163,7 +163,7 @@ expect(emailInput).toHaveAttribute('data-disabled');
 - **The first story is `Default`**: it takes its props from `args` and is tagged `'!dev'`. The other stories are fixed examples. A setting's own stories file has no `Default`.
 - An arg that holds a React element (`children`, a `control`) gets `argTypes: { children: { control: false } }`.
 - **Show every state, side by side** (default, hover, focus, disabled; for controls also filled and invalid). Don't copy a state's CSS into a story: force it with **`storybook-addon-pseudo-states`**.
-- **Story-only code lives in `.storybook/`**, except a component's `story-examples/`, laid out like the root: `components/`, `decorators/`, `consts/` and `types/`, with CSS Modules like any component. It never imports from the component library (`components/`).
+- **Story-only code lives in `.storybook/`**, laid out like the root: `components/`, `decorators/`, `consts/` and `types/`, with CSS Modules like any component. It never imports from the component library (`components/`); examples that do go in the component's `story-examples/`.
 - Lay a story out with the components and decorators in `.storybook/`, not with one-off markup or inline styles.
 - **Explain a story to its reader on the story itself**, above it, not in a comment. A story that changes with the viewport says how to test it there: it names the toolbar's viewport menu by the sizes it lists (Phone … Desktop) and says what each size should show.
 
