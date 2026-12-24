@@ -4,6 +4,7 @@ import { dictionary } from '@/dictionary/dictionary';
 import { Checkbox } from '../../checkbox/Checkbox';
 import type { Row } from '../types/row';
 import type { TableSelectableConfig } from '../types/table-selectable-config';
+import { getSelectableRowKeys } from '../utils/get-selectable-row-keys';
 import css from './SelectAllCheckbox.module.scss';
 
 type SelectAllCheckboxProps<R extends Row> = {
@@ -16,22 +17,14 @@ type SelectAllCheckboxProps<R extends Row> = {
 
 export function SelectAllCheckbox<R extends Row>(props: Readonly<SelectAllCheckboxProps<R>>) {
     const { rows, selectableConfig, label = dictionary('table.selectAll'), isInHeader } = props;
-    const {
-        referenceField,
-        selectedItems,
-        disabledItems = [],
-        onSelectAll,
-        disabled,
-        checkAllCheckboxAttributes,
-    } = selectableConfig;
+    const { selectedItems, onSelectAll, disabled, checkAllCheckboxAttributes } = selectableConfig;
     const { disabled: isCheckboxDisabled, className, ...checkboxAttributes } = checkAllCheckboxAttributes ?? {};
 
-    const rowKeys = rows.map(row => row[referenceField]);
-    const selectableRowKeys = rowKeys.filter(rowKey => !disabledItems.includes(rowKey));
+    const selectableRowKeys = getSelectableRowKeys({ rows, selectableConfig });
 
     if (!onSelectAll || !selectableRowKeys.length) return null;
 
-    const isSelected = (rowKey: (typeof rowKeys)[number]) => selectedItems.includes(rowKey);
+    const isSelected = (rowKey: (typeof selectableRowKeys)[number]) => selectedItems.includes(rowKey);
     const areSomeSelected = selectableRowKeys.some(isSelected);
     const areAllSelected = selectableRowKeys.every(isSelected);
 

@@ -14,6 +14,7 @@ import { LoadingIndicator } from './loading-indicator/LoadingIndicator';
 import { SpanningRow } from './spanning-row/SpanningRow';
 import { StackedControls } from './stacked-controls/StackedControls';
 import { getColumnKey } from './utils/get-column-key';
+import { getSelectableRowKeys } from './utils/get-selectable-row-keys';
 import css from './Table.module.scss';
 import type { TableCollapsibleRowConfig } from './types/table-collapsible-row-config';
 import type { TableColumn } from './types/table-column';
@@ -141,9 +142,7 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
     const columnCount =
         columns.length + (selectableConfig ? 1 : 0) + (collapsibleRowConfig ? 1 : 0) + (rowActionConfig ? 1 : 0);
 
-    const selectableRowKeys = selectable
-        ? rows.map(row => row[selectable.referenceField]).filter(key => !selectable.disabledItems?.includes(key))
-        : [];
+    const selectableRowKeys = selectable ? getSelectableRowKeys({ rows, selectableConfig: selectable }) : [];
     const selectAllLabel =
         selectable &&
         resolveStateProps({
@@ -152,7 +151,7 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
                 columnCount,
                 rowCount: rows.length,
                 selectableRowCount: selectableRowKeys.length,
-                selectedRowCount: selectableRowKeys.filter(key => selectable.selectedItems.includes(key)).length,
+                selectedRowCount: selectableRowKeys.filter(rowKey => selectable.selectedItems.includes(rowKey)).length,
                 selectedCount: selectable.selectedItems.length,
             },
         });
