@@ -9,6 +9,7 @@ import { Button } from '../button/Button';
 import { Dialog } from '../dialog/Dialog';
 import { Text } from '../text/Text';
 import { Table, type TableProps } from './Table';
+import type { TableColumn } from './types/table-column';
 
 type Order = { id: number; number: string; customer: string; date: string; status: string; total: string };
 
@@ -21,6 +22,14 @@ const ORDERS: Order[] = [
 const NO_ORDERS: Order[] = [];
 
 type OrderSortKey = 'number' | 'customer' | 'date' | 'total';
+
+const SORTABLE_COLUMNS: TableColumn<Order, OrderSortKey>[] = [
+    { header: 'Order', sortableKey: 'number', renderer: ({ row }) => row.number },
+    { header: 'Customer', sortableKey: 'customer', renderer: ({ row }) => row.customer },
+    { header: 'Date', sortableKey: 'date', renderer: ({ row }) => row.date },
+    { header: 'Status', renderer: ({ row }) => row.status },
+    { header: 'Total', sortableKey: 'total', renderer: ({ row }) => row.total },
+];
 
 type SortOrdersOptions = { sortKey: OrderSortKey | null; direction: SortDirection | null };
 
@@ -82,13 +91,7 @@ function SortableOrders(props: Readonly<SortableOrdersProps>) {
                       }
                     : undefined
             }
-            columns={[
-                { header: 'Order', sortableKey: 'number', renderer: ({ row }) => row.number },
-                { header: 'Customer', sortableKey: 'customer', renderer: ({ row }) => row.customer },
-                { header: 'Date', sortableKey: 'date', renderer: ({ row }) => row.date },
-                { header: 'Status', renderer: ({ row }) => row.status },
-                { header: 'Total', sortableKey: 'total', renderer: ({ row }) => row.total },
-            ]}
+            columns={SORTABLE_COLUMNS}
         />
     );
 }
@@ -120,13 +123,7 @@ function OrdersSortedByUrl() {
                     urlState: true,
                     onSort: () => setSearch(window.location.search),
                 }}
-                columns={[
-                    { header: 'Order', sortableKey: 'number', renderer: ({ row }) => row.number },
-                    { header: 'Customer', sortableKey: 'customer', renderer: ({ row }) => row.customer },
-                    { header: 'Date', sortableKey: 'date', renderer: ({ row }) => row.date },
-                    { header: 'Status', renderer: ({ row }) => row.status },
-                    { header: 'Total', sortableKey: 'total', renderer: ({ row }) => row.total },
-                ]}
+                columns={SORTABLE_COLUMNS}
             />
             <Text>
                 In the URL: sortBy={sortBy ?? 'none'}, sortDirection={searchParams.get('sortDirection') ?? 'none'}
@@ -135,9 +132,70 @@ function OrdersSortedByUrl() {
     );
 }
 
-/** The page the URL state story stands for: in a story, no page reads the search params. */
-const URL_STATE_CODE = `
-// app/orders/page.tsx: sorts on the server
+function OrdersSortedByServer() {
+    const [sortKey, setSortKey] = useState<OrderSortKey | null>(null);
+    const [direction, setDirection] = useState<SortDirection | null>(null);
+
+    // Storybook has no server, so the story waits a second and then sorts the rows itself.
+    function onSortOrders(change: { sortKey: OrderSortKey; direction: SortDirection }) {
+        setTimeout(() => {
+            setSortKey(change.sortKey);
+            setDirection(change.direction);
+        }, 1000);
+    }
+
+    return (
+        <Table
+            caption="Orders"
+            rowKey="id"
+            rowName="Order"
+            rows={sortOrders({ sortKey, direction })}
+            sortable={{
+                activeSortKey: sortKey,
+                activeSortDirection: direction,
+                urlState: { refreshPage: true },
+                onSort: onSortOrders,
+            }}
+            columns={SORTABLE_COLUMNS}
+        />
+    );
+}
+
+/** The code the URL state stories show: a real page, which a story can't have. */
+const URL_STATE_IN_BROWSER_CODE = `
+'use client';
+
+const SORT_KEYS = ['number', 'customer'] as const;
+
+// Render it inside <Suspense>: a static page needs that for useSearchParams.
+export function Orders(props: Readonly<OrdersProps>) {
+    const { orders } = props;
+    const searchParams = useSearchParams();
+    // Anyone can edit the URL, so only accept a column that can be sorted.
+    const sortKey = SORT_KEYS.find(key => key === searchParams.get('sortBy')) ?? null;
+    const direction = searchParams.get('sortDirection') === 'descending' ? 'descending' : 'ascending';
+
+    return (
+        <Table
+            caption="Orders"
+            rowKey="id"
+            rows={sortOrders({ orders, sortKey, direction })}
+            sortable={{
+                activeSortKey: sortKey,
+                activeSortDirection: sortKey && direction,
+                urlState: true,
+            }}
+            columns={[
+                { header: 'Order', sortableKey: 'number', renderer: ({ row }) => row.number },
+                { header: 'Customer', sortableKey: 'customer', renderer: ({ row }) => row.customer },
+            ]}
+        />
+    );
+}
+`.trim();
+
+const URL_STATE_ON_SERVER_CODE = `
+// app/orders/page.tsx
 const SORT_KEYS = ['number', 'customer'] as const;
 
 export default async function OrdersPage(props: Readonly<PageProps<'/orders'>>) {
@@ -164,9 +222,6 @@ export default async function OrdersPage(props: Readonly<PageProps<'/orders'>>) 
         />
     );
 }
-
-// A Client Component that sorts in the browser reads the params with useSearchParams(),
-// and only needs urlState: true.
 `.trim();
 
 type SelectableOrdersProps = {
@@ -581,20 +636,38 @@ export const SortableWithLoading: Story = {
     ),
 };
 
-export const SortableWithUrlState: Story = {
+export const SortableWithUrlStateInBrowser: Story = {
     parameters: {
-        docs: { source: { code: URL_STATE_CODE, language: 'tsx' } },
+        docs: { source: { code: URL_STATE_IN_BROWSER_CODE, language: 'tsx' } },
     },
     render: () => (
         <>
             <StoryExplanation>
-                Click a header: with urlState, the table saves the sort in the URL, so a sorted view can be shared and
-                survives a reload. It replaces the history entry, so the Back button doesn&apos;t undo sorts: it returns
-                to the previous page. The table only writes the URL: the page reads the params and passes the active
-                sort back in. The code of this story shows a page that does so on the server, with refreshPage. Two
+                For a page that already has all its rows. Click a header: with urlState, the table saves the sort in the
+                URL, without a request to the server. The page reads the params with useSearchParams, sorts the rows and
+                passes the active sort back in. A sorted view can be shared and survives a reload. The table replaces
+                the history entry, so the Back button doesn&apos;t undo sorts: it returns to the previous page. Two
                 tables on one page each need their own sortByParam and sortDirectionParam.
             </StoryExplanation>
             <OrdersSortedByUrl />
+        </>
+    ),
+};
+
+export const SortableWithUrlStateOnServer: Story = {
+    parameters: {
+        docs: { source: { code: URL_STATE_ON_SERVER_CODE, language: 'tsx' } },
+    },
+    render: () => (
+        <>
+            <StoryExplanation>
+                For a page that gets its rows sorted from the server. With refreshPage, the table saves the sort in the
+                URL and renders the page again on the server, which reads the params and sends back the sorted rows.
+                Without refreshPage, the URL would change but the rows would keep their order until a reload. The URL
+                and the Back button work the same as in the Sortable With Url State In Browser story. Storybook has no
+                server, so here the URL stays the same and the rows follow after a second.
+            </StoryExplanation>
+            <OrdersSortedByServer />
         </>
     ),
 };
