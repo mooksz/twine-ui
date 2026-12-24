@@ -10,6 +10,7 @@ import { Dialog } from '../dialog/Dialog';
 import { Text } from '../text/Text';
 import { Table, type TableProps } from './Table';
 import type { TableColumn } from './types/table-column';
+import type { TableSelectableConfig } from './types/table-selectable-config';
 
 type Order = { id: number; number: string; customer: string; date: string; status: string; total: string };
 
@@ -47,6 +48,8 @@ function sortOrders(options: SortOrdersOptions) {
 
 type SortableOrdersProps = {
     initialSortKey: OrderSortKey | null;
+    sortSelectLabel?: string;
+    columns?: TableColumn<Order, OrderSortKey>[];
     isSelectable?: boolean;
     isSlow?: boolean;
     initialIsLoading?: boolean;
@@ -54,7 +57,15 @@ type SortableOrdersProps = {
 };
 
 function SortableOrders(props: Readonly<SortableOrdersProps>) {
-    const { initialSortKey, isSelectable, isSlow, initialIsLoading = false, stacked } = props;
+    const {
+        initialSortKey,
+        sortSelectLabel,
+        columns = SORTABLE_COLUMNS,
+        isSelectable,
+        isSlow,
+        initialIsLoading = false,
+        stacked,
+    } = props;
     const [sortKey, setSortKey] = useState(initialSortKey);
     const [direction, setDirection] = useState<SortDirection | null>(initialSortKey && 'ascending');
     const [selectedItems, setSelectedItems] = useState([1]);
@@ -80,7 +91,12 @@ function SortableOrders(props: Readonly<SortableOrdersProps>) {
             rowKey="id"
             rowName="Order"
             rows={sortedOrders}
-            sortable={{ activeSortKey: sortKey, activeSortDirection: direction, onSort: onSortOrders }}
+            sortable={{
+                activeSortKey: sortKey,
+                activeSortDirection: direction,
+                onSort: onSortOrders,
+                sortSelectLabel,
+            }}
             selectable={
                 isSelectable
                     ? {
@@ -91,7 +107,7 @@ function SortableOrders(props: Readonly<SortableOrdersProps>) {
                       }
                     : undefined
             }
-            columns={SORTABLE_COLUMNS}
+            columns={columns}
         />
     );
 }
@@ -229,11 +245,21 @@ type SelectableOrdersProps = {
     disabledItems?: number[];
     disabled?: boolean;
     hasSelectAll?: boolean;
+    selectAllLabel?: TableSelectableConfig<Order>['selectAllLabel'];
+    rowCheckboxLabel?: string;
     stacked?: TableProps<Order>['stacked'];
 };
 
 function SelectableOrders(props: Readonly<SelectableOrdersProps>) {
-    const { initialSelectedItems, disabledItems, disabled, hasSelectAll = true, stacked } = props;
+    const {
+        initialSelectedItems,
+        disabledItems,
+        disabled,
+        hasSelectAll = true,
+        selectAllLabel,
+        rowCheckboxLabel,
+        stacked,
+    } = props;
     const [selectedItems, setSelectedItems] = useState(initialSelectedItems);
 
     return (
@@ -250,6 +276,8 @@ function SelectableOrders(props: Readonly<SelectableOrdersProps>) {
                 onSelectAll: hasSelectAll ? change => setSelectedItems(change.selectedItems) : undefined,
                 disabledItems,
                 disabled,
+                selectAllLabel,
+                rowCheckboxLabel,
             }}
             columns={[
                 { header: 'Order', renderer: ({ row }) => row.number },
@@ -1026,6 +1054,61 @@ export const StackedSelectable: Story = {
                 can&apos;t be selected.
             </StoryExplanation>
             <SelectableOrders initialSelectedItems={[1]} disabledItems={[2]} stacked={{ stackBelow: 'tablet' }} />
+        </>
+    ),
+};
+
+export const StackedWithSortLabels: Story = {
+    parameters: { startViewport: 'phablet' },
+    render: () => (
+        <>
+            <StoryExplanation>
+                sortSelectLabel replaces &quot;Sort by&quot;, and the sortLabels of the Date column replace
+                &quot;ascending&quot; and &quot;descending&quot; in its options: &quot;Date (oldest first)&quot;. The
+                other columns keep the default texts. This story opens at the Phablet viewport (576px). The docs page
+                doesn&apos;t, so open the story itself to see the stacked rows, and pick Tablet (768px) or wider in the
+                toolbar&apos;s viewport menu to see the normal table, where the sort buttons don&apos;t use these texts.
+            </StoryExplanation>
+            <SortableOrders
+                initialSortKey="date"
+                sortSelectLabel="Order by"
+                columns={[
+                    { header: 'Order', sortableKey: 'number', renderer: ({ row }) => row.number },
+                    {
+                        header: 'Date',
+                        sortableKey: 'date',
+                        sortLabels: { ascending: 'oldest first', descending: 'newest first' },
+                        renderer: ({ row }) => row.date,
+                    },
+                    { header: 'Total', sortableKey: 'total', renderer: ({ row }) => row.total },
+                ]}
+                stacked={{ stackBelow: 'tablet' }}
+            />
+        </>
+    ),
+};
+
+export const StackedWithSelectAllLabel: Story = {
+    parameters: { startViewport: 'phablet' },
+    render: () => (
+        <>
+            <StoryExplanation>
+                selectAllLabel is a callback here: the table gives it the number of selected and selectable orders, so
+                the text changes when you tick one. Order #1043 is disabled, so it doesn&apos;t count. rowCheckboxLabel
+                replaces the hidden &quot;Select&quot; before a row&apos;s name: a screen reader reads &quot;Add to
+                export #1042&quot;. This story opens at the Phablet viewport (576px). The docs page doesn&apos;t, so
+                open the story itself to see the stacked rows, and pick Tablet (768px) or wider in the toolbar&apos;s
+                viewport menu to see the normal table, where the label is only there for screen readers.
+            </StoryExplanation>
+            <SelectableOrders
+                initialSelectedItems={[1]}
+                disabledItems={[2]}
+                selectAllLabel={({ selectedRowCount, selectableRowCount }) =>
+                    `Export all orders (${selectedRowCount} of ${selectableRowCount})`
+                }
+                rowCheckboxLabel="Add to export"
+                stacked={{ stackBelow: 'tablet' }}
+            />
         </>
     ),
 };

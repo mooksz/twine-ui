@@ -1,4 +1,5 @@
 import type { ComponentProps, ReactNode } from 'react';
+import type { SortDirection } from '@/types/sort-direction';
 import type { Row, TableRowState } from './row';
 
 export type TableCellAttributes<R extends Row> = Omit<ComponentProps<'td'>, 'className'> & {
@@ -15,6 +16,11 @@ export type TableColumn<R extends Row, K extends string = string> = {
      * `sortable.urlState` saves it in the URL.
      */
     sortableKey?: K;
+    /**
+     * Replaces "ascending" and "descending" in this column's options in the stacked "Sort by" Select,
+     * e.g. `{ descending: 'newest first' }` for "Date (newest first)".
+     */
+    sortLabels?: Partial<Record<SortDirection, string>>;
     width?: string;
     minWidth?: string;
     headerCellAttributes?: TableHeaderCellAttributes;

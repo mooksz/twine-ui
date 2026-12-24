@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { dictionary } from '@/dictionary/dictionary';
 import { Checkbox } from '../../checkbox/Checkbox';
@@ -8,12 +9,13 @@ import css from './SelectAllCheckbox.module.scss';
 type SelectAllCheckboxProps<R extends Row> = {
     rows: R[];
     selectableConfig: TableSelectableConfig<R>;
+    label?: ReactNode;
     /** Hides the label visually, and the whole checkbox while the header is hidden. */
     isInHeader?: boolean;
 };
 
 export function SelectAllCheckbox<R extends Row>(props: Readonly<SelectAllCheckboxProps<R>>) {
-    const { rows, selectableConfig, isInHeader } = props;
+    const { rows, selectableConfig, label = dictionary('table.selectAll'), isInHeader } = props;
     const {
         referenceField,
         selectedItems,
@@ -35,7 +37,7 @@ export function SelectAllCheckbox<R extends Row>(props: Readonly<SelectAllCheckb
 
     return (
         <Checkbox
-            label={<span className={clsx(isInHeader && 'sr-only')}>{dictionary('table.selectAll')}</span>}
+            label={<span className={clsx(isInHeader && 'sr-only')}>{label}</span>}
             className={clsx(isInHeader && css.checkbox, className)}
             checked={areAllSelected}
             indeterminate={areSomeSelected && !areAllSelected}

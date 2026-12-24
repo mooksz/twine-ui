@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { dictionary } from '@/dictionary/dictionary';
 import type { TableCollapsibleRowConfig } from '../types/table-collapsible-row-config';
 import type { TableColumn } from '../types/table-column';
@@ -15,17 +16,29 @@ type HeadRowProps<R extends Row, K extends string> = {
     rows: R[];
     sortable?: TableSortConfig<R, K>;
     selectableConfig?: TableSelectableConfig<R>;
+    selectAllLabel?: ReactNode;
     loading?: boolean;
     collapsibleRowConfig?: TableCollapsibleRowConfig<R>;
     rowActionConfig?: TableRowActionConfig<R>;
 };
 
 export function HeadRow<R extends Row, K extends string = string>(props: Readonly<HeadRowProps<R, K>>) {
-    const { columns, rows, sortable, selectableConfig, loading, collapsibleRowConfig, rowActionConfig } = props;
+    const {
+        columns,
+        rows,
+        sortable,
+        selectableConfig,
+        selectAllLabel,
+        loading,
+        collapsibleRowConfig,
+        rowActionConfig,
+    } = props;
 
     return (
         <tr role="row">
-            {selectableConfig && <SelectAllCell rows={rows} selectableConfig={selectableConfig} />}
+            {selectableConfig && (
+                <SelectAllCell rows={rows} selectableConfig={selectableConfig} label={selectAllLabel} />
+            )}
 
             {columns.map(column => (
                 <HeadCell key={getColumnKey(column)} column={column} sortable={sortable} loading={loading} />

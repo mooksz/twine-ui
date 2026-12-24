@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { SelectAllCheckbox } from '../select-all-checkbox/SelectAllCheckbox';
 import type { Row } from '../types/row';
 import type { TableColumn } from '../types/table-column';
@@ -13,12 +14,13 @@ type StackedControlsProps<R extends Row, K extends string> = {
     rows: R[];
     sortable?: TableSortConfig<R, K>;
     selectableConfig?: TableSelectableConfig<R>;
+    selectAllLabel?: ReactNode;
     loading?: boolean;
 };
 
 /** Sorting and "select all" above the stacked rows, because the header that has them is hidden there. */
 export function StackedControls<R extends Row, K extends string = string>(props: Readonly<StackedControlsProps<R, K>>) {
-    const { stacked, columns, rows, sortable, selectableConfig, loading } = props;
+    const { stacked, columns, rows, sortable, selectableConfig, selectAllLabel, loading } = props;
     const { hideSortSelect, hideSelectAll, hideControls } = stacked;
 
     const hasSortableColumns = columns.some(column => column.sortableKey);
@@ -35,12 +37,17 @@ export function StackedControls<R extends Row, K extends string = string>(props:
         <div className={css.controls}>
             {showSortSelect && (
                 <SortSelect
-                    columns={columns.map(({ header, sortableKey }) => ({ header, sortableKey }))}
+                    columns={columns.map(({ header, sortableKey, sortLabels }) => ({
+                        header,
+                        sortableKey,
+                        sortLabels,
+                    }))}
                     activeSortKey={sortable.activeSortKey}
                     activeSortDirection={sortable.activeSortDirection}
                     urlState={sortable.urlState}
                     onSort={sortable.onSort}
                     loading={loading}
+                    label={sortable.sortSelectLabel}
                     attributes={sortable.sortSelectAttributes}
                 />
             )}
@@ -49,6 +56,7 @@ export function StackedControls<R extends Row, K extends string = string>(props:
                 <SelectAllCheckbox
                     rows={rows}
                     selectableConfig={{ ...selectableConfig, checkAllCheckboxAttributes: checkboxAttributes }}
+                    label={selectAllLabel}
                 />
             )}
         </div>

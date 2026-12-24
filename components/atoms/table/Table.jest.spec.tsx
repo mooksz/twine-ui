@@ -2,6 +2,7 @@
 import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { Route } from 'next';
+import { useState } from 'react';
 import { dictionary } from '@/dictionary/dictionary';
 import { Table } from './Table';
 import css from './Table.module.scss';
@@ -49,6 +50,27 @@ function StackedPeople(props: Readonly<StackedPeopleProps>) {
             selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn() }}
             collapsibleRow={{ renderer: 'Extra content' }}
             rowAction={{ type: 'button', buttonAttributes: { onClick: jest.fn() } }}
+            columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
+        />
+    );
+}
+
+function PeopleWithSelectedCount() {
+    const [selectedItems, setSelectedItems] = useState<number[]>([]);
+
+    return (
+        <Table
+            caption="People"
+            rowKey="id"
+            rows={PEOPLE}
+            selectable={{
+                referenceField: 'id',
+                selectedItems,
+                onSelect: change => setSelectedItems(change.selectedItems),
+                onSelectAll: change => setSelectedItems(change.selectedItems),
+                selectAllLabel: ({ selectedRowCount, selectableRowCount }) =>
+                    `${selectedRowCount} of ${selectableRowCount} selected`,
+            }}
             columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
         />
     );
@@ -1046,6 +1068,36 @@ describe('Table', () => {
         expect(onSort).toHaveBeenCalledWith({ sortKey: 'age', direction: 'descending' });
     });
 
+    it('replaces the texts of the stacked "Sort by" Select with sortSelectLabel and sortLabels', () => {
+        render(
+            <Table
+                caption="People"
+                stacked={{ stackBelow: 'tablet' }}
+                rowKey="id"
+                rows={PEOPLE}
+                sortable={{
+                    activeSortKey: 'age',
+                    activeSortDirection: 'descending',
+                    onSort: jest.fn(),
+                    sortSelectLabel: 'Order by',
+                }}
+                columns={[
+                    { header: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name },
+                    {
+                        header: 'Age',
+                        sortableKey: 'age',
+                        sortLabels: { ascending: 'youngest first', descending: 'oldest first' },
+                        renderer: ({ row }) => row.age,
+                    },
+                ]}
+            />,
+        );
+
+        const sortSelect = screen.getByRole('combobox', { name: 'Order by' });
+
+        expect(sortSelect).toHaveTextContent('Age (oldest first)');
+    });
+
     it('selects every row with the stacked "Select all" checkbox', async () => {
         const user = userEvent.setup();
         const onSelectAll = jest.fn();
@@ -1071,6 +1123,78 @@ describe('Table', () => {
         await user.click(stackedCheckbox);
 
         expect(onSelectAll).toHaveBeenCalledWith({ selectedItems: [1, 2], changedItems: [2], checked: true });
+    });
+
+    it.each([
+        { type: 'a string', selectAllLabel: 'Invite everyone' },
+        { type: 'an element', selectAllLabel: <strong>Invite everyone</strong> },
+        { type: 'a callback', selectAllLabel: () => 'Invite everyone' },
+    ])('names both "Select all" checkboxes by selectAllLabel as $type', ({ selectAllLabel }) => {
+        render(
+            <Table
+                caption="People"
+                stacked={{ stackBelow: 'tablet' }}
+                rowKey="id"
+                rows={PEOPLE}
+                selectable={{
+                    referenceField: 'id',
+                    selectedItems: [],
+                    onSelect: jest.fn(),
+                    onSelectAll: jest.fn(),
+                    selectAllLabel,
+                }}
+                columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const selectAllCheckboxes = screen.getAllByRole('checkbox', { name: 'Invite everyone' });
+
+        expect(selectAllCheckboxes).toHaveLength(2);
+    });
+
+    it('gives selectAllLabel the counts, with disabled rows and selected items from another page', () => {
+        const selectAllLabel = jest.fn(() => 'Invite everyone');
+
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={[...PEOPLE, { id: 3, name: 'Alex Johnson', age: 41 }]}
+                selectable={{
+                    referenceField: 'id',
+                    selectedItems: [1, 3, 99],
+                    disabledItems: [3],
+                    onSelect: jest.fn(),
+                    onSelectAll: jest.fn(),
+                    selectAllLabel,
+                }}
+                columns={[
+                    { header: 'Name', renderer: ({ row }) => row.name },
+                    { header: 'Age', renderer: ({ row }) => row.age },
+                ]}
+            />,
+        );
+
+        expect(selectAllLabel).toHaveBeenCalledWith({
+            columnCount: 3,
+            rowCount: 3,
+            selectableRowCount: 2,
+            selectedRowCount: 1,
+            selectedCount: 3,
+        });
+    });
+
+    it('updates the text of selectAllLabel when the selection changes', async () => {
+        const user = userEvent.setup();
+
+        render(<PeopleWithSelectedCount />);
+
+        const selectAllCheckbox = screen.getByRole('checkbox', { name: '0 of 2 selected' });
+        const janeCheckbox = screen.getByRole('checkbox', { name: `${dictionary('table.select')} Jane Doe` });
+
+        await user.click(janeCheckbox);
+
+        expect(selectAllCheckbox).toHaveAccessibleName('1 of 2 selected');
     });
 
     it('has no "Sort by" Select and one "Select all" checkbox without stacked', () => {

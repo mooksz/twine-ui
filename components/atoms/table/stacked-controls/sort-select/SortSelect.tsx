@@ -12,24 +12,34 @@ import type { TableSortChange, TableSortSelectAttributes, TableSortUrlState } fr
 const SORT_DIRECTIONS: SortDirection[] = ['ascending', 'descending'];
 
 type SortSelectProps<K extends string> = {
-    columns: Pick<TableColumn<Row, K>, 'header' | 'sortableKey'>[];
+    columns: Pick<TableColumn<Row, K>, 'header' | 'sortableKey' | 'sortLabels'>[];
     activeSortKey: K | null;
     activeSortDirection: SortDirection | null;
     urlState?: TableSortUrlState;
     onSort?: (change: TableSortChange<K>) => void;
     loading?: boolean;
+    label?: string;
     attributes?: TableSortSelectAttributes;
 };
 
 export function SortSelect<K extends string>(props: Readonly<SortSelectProps<K>>) {
-    const { columns, activeSortKey, activeSortDirection, urlState, onSort, loading, attributes } = props;
+    const {
+        columns,
+        activeSortKey,
+        activeSortDirection,
+        urlState,
+        onSort,
+        loading,
+        label = dictionary('table.sortBy'),
+        attributes,
+    } = props;
     const { sort } = useTableSort({ urlState, onSort });
 
-    const options = columns.flatMap(({ header, sortableKey }) => {
+    const options = columns.flatMap(({ header, sortableKey, sortLabels }) => {
         if (!sortableKey) return [];
 
         return SORT_DIRECTIONS.map(direction => ({
-            label: `${header} (${dictionary(`table.${direction}`)})`,
+            label: `${header} (${sortLabels?.[direction] ?? dictionary(`table.${direction}`)})`,
             value: `${sortableKey}-${direction}`,
             sortKey: sortableKey,
             direction,
@@ -49,7 +59,7 @@ export function SortSelect<K extends string>(props: Readonly<SortSelectProps<K>>
 
     return (
         <FormField
-            label={dictionary('table.sortBy')}
+            label={label}
             hideOptionalMarker
             control={
                 <Select

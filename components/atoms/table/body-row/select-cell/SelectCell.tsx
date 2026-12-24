@@ -26,6 +26,7 @@ export function SelectCell<R extends Row>(props: Readonly<SelectCellProps<R>>) {
         disabledItems = [],
         onSelect,
         disabled,
+        rowCheckboxLabel = dictionary('table.select'),
         rowCheckboxAttributes,
         cellAttributes,
     } = selectableConfig;
@@ -58,7 +59,7 @@ export function SelectCell<R extends Row>(props: Readonly<SelectCellProps<R>>) {
             <Checkbox
                 label={
                     <span id={labelId} className="sr-only">
-                        {dictionary('table.select')}
+                        {rowCheckboxLabel}
                     </span>
                 }
                 className={clsx(css.checkbox, checkboxClassName)}
