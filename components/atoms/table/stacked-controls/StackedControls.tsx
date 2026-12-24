@@ -35,7 +35,6 @@ export function StackedControls<R extends Row, K extends string = string>(props:
         <div className={css.controls}>
             {showSortSelect && (
                 <SortSelect
-                    // Only what it needs: a Server Component can't pass a column's functions to the browser.
                     columns={columns.map(({ header, sortableKey }) => ({ header, sortableKey }))}
                     activeSortKey={sortable.activeSortKey}
                     activeSortDirection={sortable.activeSortDirection}
