@@ -754,7 +754,8 @@ export const SelectableWithSelectedCountLabel: Story = {
         <>
             <StoryExplanation>
                 selectedCountLabel replaces the hidden &quot;2 selected&quot; a screen reader reads out when the
-                selection changes. It&apos;s a callback here, so it reads out &quot;2 orders selected&quot;.
+                selection changes. It&apos;s a callback here. Turn on a screen reader and tick a second order: it reads
+                out &quot;2 orders selected&quot;.
             </StoryExplanation>
             <SelectableOrders
                 initialSelectedItems={[1]}
@@ -768,8 +769,9 @@ export const SelectableWithoutSelectedCount: Story = {
     render: () => (
         <>
             <StoryExplanation>
-                With announceSelectedCount set to false, the table doesn&apos;t read out how many orders are selected.
-                Use it when the page announces the count itself, e.g. in a toolbar, or it&apos;s read out twice.
+                With announceSelectedCount set to false, a screen reader only reads out the checkbox when you tick an
+                order, not how many are selected. Use it when the page announces the count itself, e.g. in a toolbar, or
+                it&apos;s read out twice.
             </StoryExplanation>
             <SelectableOrders initialSelectedItems={[1]} announceSelectedCount={false} />
         </>

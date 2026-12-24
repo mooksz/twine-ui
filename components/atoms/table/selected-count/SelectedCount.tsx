@@ -7,7 +7,7 @@ type SelectedCountProps<R extends Row> = {
     selectableConfig: TableSelectableConfig<R>;
 };
 
-/** Also there at "0 selected": a screen reader can miss a status that's added together with its text. */
+/** Also rendered at "0 selected": a screen reader can miss a status that's added together with its text. */
 export function SelectedCount<R extends Row>(props: Readonly<SelectedCountProps<R>>) {
     const { selectableConfig } = props;
     const { selectedItems, announceSelectedCount = true, selectedCountLabel } = selectableConfig;
