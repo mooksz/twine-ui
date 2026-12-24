@@ -12,7 +12,7 @@ const meta = {
     title: 'Atoms/Input',
     component: Input,
     args: {
-        'aria-label': 'Email address',
+        'aria-label': 'Name',
         placeholder: 'First and last name',
     },
 } satisfies Meta<typeof Input>;

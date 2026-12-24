@@ -24,21 +24,9 @@ Every story has an **Accessibility** panel next to its controls. It runs [axe](h
 
 - **It finds** what can be told from the page itself: too little contrast, a control or image without a name, a wrong role and invalid ARIA.
 - **It can't tell** whether a name or an error message makes sense, whether the focus moves in a logical order, or what a screen reader says. Check those by hand, with the keyboard and a screen reader.
-- **It checks a story as it is.** What only shows after a click, like an open menu, is checked once it's open.
-- A story that breaks a rule on purpose turns that rule off in its own `parameters.a11y`, with a one-line reason.
+- **It checks a story as it is.** It runs once, when the story opens. For what only shows after a click, like an open menu, open it and run the check again with the button in the panel.
 
-```tsx
-export const LowContrast: Story = {
-    parameters: {
-        a11y: {
-            config: {
-                // Shows the colour that's too light on purpose.
-                rules: [{ id: 'color-contrast', enabled: false }],
-            },
-        },
-    },
-};
-```
+A story that breaks a rule on purpose turns it off, see [Writing stories](?path=/docs/docs-writing-stories--docs).
 
 ## What the page still owes
 
