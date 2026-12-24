@@ -31,7 +31,7 @@ type SelectBaseUIProps<Value, Multiple extends boolean | undefined = false> = Om
 > &
     Omit<
         WithoutStyle<BaseSelect.Trigger.Props>,
-        keyof BaseSelect.Root.Props<Value> | 'nativeButton' | 'ref' | 'render' | 'role' | 'type'
+        keyof BaseSelect.Root.Props<Value> | 'nativeButton' | 'ref' | 'render' | 'role' | 'tabIndex' | 'type'
     >;
 
 type SelectProps<TOption extends Option, Value, Multiple extends boolean | undefined = false> = SelectBaseUIProps<
