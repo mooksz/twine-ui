@@ -417,6 +417,22 @@ export const RowName: Story = {
     ),
 };
 
+export const RowNameOfSeveralColumns: Story = {
+    args: {
+        rowName: ['Order', 'Customer'],
+    },
+    render: args => (
+        <>
+            <StoryExplanation>
+                rowName is set to &quot;Order&quot; and &quot;Customer&quot;, so these columns name every row together:
+                the first one is &quot;#1042 Jane Doe&quot;. The name follows the order of the columns in the table, not
+                the order in rowName.
+            </StoryExplanation>
+            <Table {...args} />
+        </>
+    ),
+};
+
 export const ColumnOmittedFromRowName: Story = {
     args: {
         columns: [

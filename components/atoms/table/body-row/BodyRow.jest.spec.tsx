@@ -142,7 +142,7 @@ describe('BodyRow', () => {
         expect(row).toHaveClass(css.row, 'junior');
     });
 
-    it("is named by the rowName column's cell, which heads the row", () => {
+    it("is named by the rowNameKeys column's cell, which heads the row", () => {
         render(
             <table>
                 <tbody>
@@ -151,7 +151,7 @@ describe('BodyRow', () => {
                         rowIndex={0}
                         rowKey="1"
                         columnCount={1}
-                        rowName="Name"
+                        rowNameKeys={['Name']}
                         columns={[
                             { header: 'Name', renderer: ({ row }) => row.name },
                             { header: 'Age', renderer: ({ row }) => row.age },
@@ -170,7 +170,7 @@ describe('BodyRow', () => {
         expect(ageCell).toBeInTheDocument();
     });
 
-    it('is named by its cells without the omitFromRowName columns when there is no rowName', () => {
+    it('is named by its cells without the omitFromRowName columns when there are no rowNameKeys', () => {
         render(
             <table>
                 <tbody>
@@ -207,7 +207,7 @@ describe('BodyRow', () => {
                         rowIndex={0}
                         rowKey="1"
                         columnCount={1}
-                        rowName="Name"
+                        rowNameKeys={['Name']}
                         columns={[
                             {
                                 header: 'Name',
@@ -237,7 +237,7 @@ describe('BodyRow', () => {
                         rowIndex={0}
                         rowKey="1"
                         columnCount={1}
-                        rowName="Name"
+                        rowNameKeys={['Name']}
                         columns={[
                             {
                                 header: 'Name',
@@ -265,7 +265,7 @@ describe('BodyRow', () => {
                         rowIndex={0}
                         rowKey="1"
                         columnCount={1}
-                        rowName="Name"
+                        rowNameKeys={['Name']}
                         rowAttributes={({ row }) => ({ 'aria-label': `Team lead ${row.name}` })}
                         columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
                     />
@@ -287,7 +287,7 @@ describe('BodyRow', () => {
                         rowIndex={0}
                         rowKey="1"
                         columnCount={1}
-                        rowName="Name"
+                        rowNameKeys={['Name']}
                         rowAttributes={{ 'aria-labelledby': undefined }}
                         columns={[
                             { header: 'Name', renderer: ({ row }) => row.name },
@@ -315,7 +315,7 @@ describe('BodyRow', () => {
                         rowIndex={0}
                         rowKey="1"
                         columnCount={1}
-                        rowName="Name"
+                        rowNameKeys={['Name']}
                         rowAttributes={rowAttributes}
                         selectableConfig={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn() }}
                         columns={[

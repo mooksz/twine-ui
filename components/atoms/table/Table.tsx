@@ -73,13 +73,14 @@ export type TableProps<R extends Row, K extends string = string> = {
     /**
      * The column that names each row for screen readers, e.g. the order number. Its cells render as
      * a `<th>`: on the cell "€84.50", a screen reader can then say "#1042, €84.50".
+     * Several columns name the row together, in the order they have in the table.
      *
      * Takes the column's `alternativeKey` if it has one, otherwise its `header`. The `header` of a
      * column with an `alternativeKey` doesn't match.
      *
      * By default, all cells together name the row, except those of columns with `omitFromRowName`.
      */
-    rowName?: string;
+    rowName?: string | string[];
 };
 
 export function Table<R extends Row, K extends string = string>(props: Readonly<TableProps<R, K>>) {
@@ -113,10 +114,14 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
     const { className: headClassName, ...headElementAttributes } = headAttributes ?? {};
     const { className: footClassName, ...footElementAttributes } = footer?.footerAttributes ?? {};
 
-    const hasRowNameColumn = columns.some(column => (column.alternativeKey ?? column.header) === rowName);
+    const rowNameKeys = rowName ? [rowName].flat() : [];
+    const columnKeys = columns.map(column => column.alternativeKey ?? column.header);
+    const unknownRowNameKeys = rowNameKeys.filter(key => !columnKeys.includes(key));
 
-    if (!isProd() && rowName && !hasRowNameColumn) {
-        console.error(`Table "${caption}": no column has the rowName "${rowName}" as its alternativeKey or header.`);
+    if (!isProd()) {
+        unknownRowNameKeys.forEach(key =>
+            console.error(`Table "${caption}": no column has the rowName "${key}" as its alternativeKey or header.`),
+        );
     }
 
     const selectableConfig = selectable && {
@@ -214,7 +219,7 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
                                     rowIndex={rowIndex}
                                     rowKey={String(row[rowKey])}
                                     columns={columns}
-                                    rowName={rowName}
+                                    rowNameKeys={rowNameKeys}
                                     rowAttributes={rowAttributes}
                                     selectableConfig={selectableConfig}
                                     collapsibleRowConfig={collapsibleRowConfig}
