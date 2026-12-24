@@ -35,12 +35,17 @@ export function StackedControls<R extends Row, K extends string = string>(props:
         <div className={css.controls}>
             {showSortSelect && (
                 <SortSelect
-                    columns={columns.map(({ header, sortableKey }) => ({ header, sortableKey }))}
+                    columns={columns.map(({ header, sortableKey, sortLabels }) => ({
+                        header,
+                        sortableKey,
+                        sortLabels,
+                    }))}
                     activeSortKey={sortable.activeSortKey}
                     activeSortDirection={sortable.activeSortDirection}
                     urlState={sortable.urlState}
                     onSort={sortable.onSort}
                     loading={loading}
+                    label={sortable.sortSelectLabel}
                     attributes={sortable.sortSelectAttributes}
                 />
             )}

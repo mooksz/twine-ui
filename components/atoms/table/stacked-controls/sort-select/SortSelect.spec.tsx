@@ -91,4 +91,29 @@ describe('SortSelect', () => {
         expect(select).toHaveAttribute('aria-describedby', 'sort-help');
         expect(select).toHaveClass(selectCss.select, 'sort');
     });
+
+    it("replaces a direction in its column's options with sortLabels, and keeps the one left out", async () => {
+        const user = userEvent.setup();
+
+        render(
+            <SortSelect
+                columns={[
+                    { header: 'Name', sortableKey: 'name' },
+                    { header: 'Age', sortableKey: 'age', sortLabels: { descending: 'oldest first' } },
+                ]}
+                activeSortKey={null}
+                activeSortDirection={null}
+                onSort={vi.fn()}
+            />,
+        );
+
+        const select = screen.getByRole('combobox');
+
+        await user.click(select);
+
+        const options = await screen.findAllByRole('option');
+        const optionTexts = options.map(option => option.textContent);
+
+        expect(optionTexts).toEqual(['Name (ascending)', 'Name (descending)', 'Age (ascending)', 'Age (oldest first)']);
+    });
 });

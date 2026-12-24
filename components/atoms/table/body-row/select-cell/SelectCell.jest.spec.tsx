@@ -236,4 +236,31 @@ describe('SelectCell', () => {
 
         expect(onSelect).toHaveBeenCalledWith({ selectedItems: ['Jane Doe'], changedItem: 'Jane Doe', checked: true });
     });
+
+    it("replaces the checkbox's own text with rowCheckboxLabel, before the row's name", () => {
+        render(
+            <table>
+                <tbody>
+                    <tr>
+                        <SelectCell
+                            row={JANE}
+                            rowIndex={0}
+                            rowNameIds="jane-name"
+                            selectableConfig={{
+                                referenceField: 'id',
+                                selectedItems: [],
+                                onSelect: jest.fn(),
+                                rowCheckboxLabel: 'Invite',
+                            }}
+                        />
+                        <td id="jane-name">Jane Doe</td>
+                    </tr>
+                </tbody>
+            </table>,
+        );
+
+        const checkbox = screen.getByRole('checkbox', { name: 'Invite Jane Doe' });
+
+        expect(checkbox).toBeInTheDocument();
+    });
 });

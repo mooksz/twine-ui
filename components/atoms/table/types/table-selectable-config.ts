@@ -1,4 +1,4 @@
-import type { ComponentProps } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import type { OmitStrict } from '@/types/omit-strict';
 import type { StringOrNumberPropertyValues } from '@/types/property-values';
 import type { Checkbox } from '../../checkbox/Checkbox';
@@ -13,6 +13,11 @@ type TableCheckboxAttributes = OmitStrict<
 /** Without `disabled` and `readOnly`: "select all" only skips rows in `disabledItems`. */
 type TableRowCheckboxAttributes = OmitStrict<TableCheckboxAttributes, 'disabled' | 'readOnly'>;
 
+type TableSelectionState = {
+    /** All selected items, including disabled rows and rows on other pages. */
+    selectedCount: number;
+};
+
 type TableSelectableFieldConfig<R extends Row, F extends StringOrNumberPropertyValues<R>> = {
     /** The row field whose value identifies a row in `selectedItems` and `disabledItems`. */
     referenceField: F;
@@ -23,10 +28,17 @@ type TableSelectableFieldConfig<R extends Row, F extends StringOrNumberPropertyV
      * `changedItems` are the rows it just ticked or cleared, without disabled rows.
      */
     onSelectAll?: (change: { selectedItems: R[F][]; changedItems: R[F][]; checked: boolean }) => void;
+    /**
+     * The label of the "select all" checkbox, "Select all" by default: hidden in the header, visible above stacked rows.
+     * It's inside a `<label>`, so don't put a link or button in it.
+     */
+    selectAllLabel?: ReactNode | ((state: TableSelectionState) => ReactNode);
     /** The rows that can't be selected. "Select all" skips them. */
     disabledItems?: R[F][];
     /** Disables every checkbox without changing what it shows, e.g. while the page saves. */
     disabled?: boolean;
+    /** The hidden text of each row's checkbox, before the row's name: "Select" by default. */
+    rowCheckboxLabel?: string;
     rowCheckboxAttributes?: TableRowCheckboxAttributes | ((state: TableRowState<R>) => TableRowCheckboxAttributes);
     /** Also go to the "select all" checkbox above stacked rows, except `id`, `name` and the refs. */
     checkAllCheckboxAttributes?: TableCheckboxAttributes;

@@ -1,5 +1,6 @@
 import { clsx } from 'clsx';
 import { dictionary } from '@/dictionary/dictionary';
+import { resolveStateProps } from '@/utils/resolve-state-props';
 import { Checkbox } from '../../checkbox/Checkbox';
 import type { Row } from '../types/row';
 import type { TableSelectableConfig } from '../types/table-selectable-config';
@@ -19,6 +20,7 @@ export function SelectAllCheckbox<R extends Row>(props: Readonly<SelectAllCheckb
         selectedItems,
         disabledItems = [],
         onSelectAll,
+        selectAllLabel = dictionary('table.selectAll'),
         disabled,
         checkAllCheckboxAttributes,
     } = selectableConfig;
@@ -35,7 +37,11 @@ export function SelectAllCheckbox<R extends Row>(props: Readonly<SelectAllCheckb
 
     return (
         <Checkbox
-            label={<span className={clsx(isInHeader && 'sr-only')}>{dictionary('table.selectAll')}</span>}
+            label={
+                <span className={clsx(isInHeader && 'sr-only')}>
+                    {resolveStateProps({ props: selectAllLabel, state: { selectedCount: selectedItems.length } })}
+                </span>
+            }
             className={clsx(isInHeader && css.checkbox, className)}
             checked={areAllSelected}
             indeterminate={areSomeSelected && !areAllSelected}
