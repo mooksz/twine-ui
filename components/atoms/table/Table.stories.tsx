@@ -659,9 +659,10 @@ export const SortableWithUrlStateOnServer: Story = {
     render: () => (
         <>
             <StoryExplanation>
-                Click a header: with refreshPage, the table saves the sort in the URL and refreshes the page from the
-                server, which sends back the sorted rows. It replaces the history entry instead of adding one, and calls
-                onSort. Storybook has no server, so here the URL stays the same and the rows follow after a second.
+                Click a header: with urlState and refreshPage on, the table saves the sort in the URL and refreshes the
+                page from the server, which can then send the rows in the new order. It replaces the history entry
+                instead of adding one, and calls onSort. Storybook has no server, so in this story the URL doesn&apos;t
+                change and the rows are sorted after a second.
             </StoryExplanation>
             <OrdersSortedByServer />
         </>
