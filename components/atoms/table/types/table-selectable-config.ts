@@ -33,6 +33,13 @@ type TableSelectableFieldConfig<R extends Row, F extends StringOrNumberPropertyV
      * It's inside a `<label>`, so don't put a link or button in it.
      */
     selectAllLabel?: ReactNode | ((state: TableSelectionState) => ReactNode);
+    /**
+     * Has a screen reader read out how many items are selected when the selection changes, `true` by default.
+     * Turn it off when the page announces the count itself, or it's read out twice.
+     */
+    announceSelectedCount?: boolean;
+    /** The text of that announcement, "2 selected" by default. */
+    selectedCountLabel?: string | ((state: TableSelectionState) => string);
     /** The rows that can't be selected. "Select all" skips them. */
     disabledItems?: R[F][];
     /** Disables every checkbox without changing what it shows, e.g. while the page saves. */
