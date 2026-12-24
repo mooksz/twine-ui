@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/nextjs';
 import { StoryExplanation } from '@/.storybook/components/story-explanation/StoryExplanation';
-import { ORDERS_META, type Order } from './story-examples/orders';
+import type { Order } from './story-examples/orders';
+import { ORDERS_META } from './story-examples/orders-meta';
+import { TOTAL_FOOTER } from './story-examples/total-footer';
 import { Table } from './Table';
 
 const meta = {
@@ -15,19 +17,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Footer: Story = {
     args: {
-        footer: {
-            rows: [
-                {
-                    cells: [
-                        {
-                            renderer: 'All orders',
-                            cellAttributes: ({ columnCount }) => ({ colSpan: columnCount - 1 }),
-                        },
-                        { renderer: '€256.45' },
-                    ],
-                },
-            ],
-        },
+        footer: TOTAL_FOOTER,
     },
     render: args => (
         <>

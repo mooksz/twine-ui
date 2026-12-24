@@ -3,11 +3,12 @@ import type { Route } from 'next';
 import { StoryExplanation } from '@/.storybook/components/story-explanation/StoryExplanation';
 import { Button } from '../button/Button';
 import { CollapsibleOrders } from './story-examples/collapsible-orders/CollapsibleOrders';
-import { NO_ORDERS, ORDERS_META, type Order } from './story-examples/orders';
+import { NO_ORDERS, type Order } from './story-examples/orders';
+import { ORDERS_META } from './story-examples/orders-meta';
 import { OrdersWithDialog } from './story-examples/orders-with-dialog/OrdersWithDialog';
 import { SelectableOrders } from './story-examples/selectable-orders/SelectableOrders';
 import { SortableOrders } from './story-examples/sortable-orders/SortableOrders';
-import { Footer } from './TableFooter.stories';
+import { TOTAL_FOOTER } from './story-examples/total-footer';
 import { Table } from './Table';
 
 const meta = {
@@ -309,7 +310,7 @@ export const StackedClickableRowsWithButton: Story = {
 export const StackedWithFooter: Story = {
     parameters: { startViewport: 'phablet' },
     args: {
-        ...Footer.args,
+        footer: TOTAL_FOOTER,
         stacked: { stackBelow: 'tablet' },
     },
     render: args => (

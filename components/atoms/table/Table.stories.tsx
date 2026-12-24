@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/nextjs';
 import { StoryExplanation } from '@/.storybook/components/story-explanation/StoryExplanation';
 import { Button } from '../button/Button';
-import { ORDERS_META, type Order } from './story-examples/orders';
+import type { Order } from './story-examples/orders';
+import { ORDERS_META } from './story-examples/orders-meta';
 import { Table } from './Table';
 
 const meta = {

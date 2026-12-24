@@ -3,7 +3,8 @@ import { useState } from 'react';
 import { ExampleGroup } from '@/.storybook/components/example-group/ExampleGroup';
 import { StoryExplanation } from '@/.storybook/components/story-explanation/StoryExplanation';
 import { Button } from '../button/Button';
-import { ORDERS_META, type Order } from './story-examples/orders';
+import type { Order } from './story-examples/orders';
+import { ORDERS_META } from './story-examples/orders-meta';
 import { SelectableOrders } from './story-examples/selectable-orders/SelectableOrders';
 import { Table } from './Table';
 
@@ -47,8 +48,9 @@ export const Selectable: Story = {
                 checkbox shows a dash while only some rows are ticked. The table only reports the change through
                 onSelect and onSelectAll; this story keeps the selection. The table names each checkbox for screen
                 readers: &quot;Select&quot; plus the row&apos;s name. Here rowName is &quot;Order&quot;, so the first
-                one is &quot;Select #1042&quot;. See the Row Name story for how to choose the row&apos;s name. After
-                each change, a screen reader also reads out how many orders are selected: &quot;2 selected&quot;.
+                one is &quot;Select #1042&quot;. See the Row Name story under Table for how to choose the row&apos;s
+                name. After each change, a screen reader also reads out how many orders are selected: &quot;2
+                selected&quot;.
             </StoryExplanation>
             <SelectableOrders initialSelectedItems={[1]} />
         </>

@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from '@storybook/nextjs';
 import type { Route } from 'next';
 import { StoryExplanation } from '@/.storybook/components/story-explanation/StoryExplanation';
 import { CollapsibleOrders } from './story-examples/collapsible-orders/CollapsibleOrders';
-import { ORDERS_META, type Order } from './story-examples/orders';
+import type { Order } from './story-examples/orders';
+import { ORDERS_META } from './story-examples/orders-meta';
 import { OrdersWithDialog } from './story-examples/orders-with-dialog/OrdersWithDialog';
 import { Table } from './Table';
 
@@ -26,9 +27,9 @@ export const ClickableRows: Story = {
             <StoryExplanation>
                 Click anywhere on a row to follow the link at its end. The keyboard and a screen reader find one link
                 per row. The table names it for screen readers: &quot;View&quot; plus the row&apos;s name. Here rowName
-                is &quot;Order&quot;, so the first one is &quot;View #1042&quot;. See the Row Name story for how to
-                choose the row&apos;s name. The column is read as &quot;View&quot;. Both texts can be replaced, with
-                label and header. The links lead to pages that don&apos;t exist in Storybook.
+                is &quot;Order&quot;, so the first one is &quot;View #1042&quot;. See the Row Name story under Table for
+                how to choose the row&apos;s name. The column is read as &quot;View&quot;. Both texts can be replaced,
+                with label and header. The links lead to pages that don&apos;t exist in Storybook.
             </StoryExplanation>
             <Table {...args} />
         </>
@@ -42,7 +43,7 @@ export const ClickableRowsWithButton: Story = {
                 With type: &quot;button&quot;, a row does something on the page instead of leading to another one. Click
                 anywhere on a row to open a dialog about it. The table names each button for screen readers:
                 &quot;View&quot; plus the row&apos;s name. Here rowName is &quot;Order&quot;, so the first one is
-                &quot;View #1042&quot;. See the Row Name story for how to choose the row&apos;s name.
+                &quot;View #1042&quot;. See the Row Name story under Table for how to choose the row&apos;s name.
             </StoryExplanation>
             <OrdersWithDialog />
         </>

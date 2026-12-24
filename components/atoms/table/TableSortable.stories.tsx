@@ -5,7 +5,8 @@ import { ForcedStateWrapper } from '@/.storybook/components/forced-state-wrapper
 import { StoryExplanation } from '@/.storybook/components/story-explanation/StoryExplanation';
 import type { SortDirection } from '@/types/sort-direction';
 import { Text } from '../text/Text';
-import { ORDERS_META, type Order } from './story-examples/orders';
+import type { Order } from './story-examples/orders';
+import { ORDERS_META } from './story-examples/orders-meta';
 import { type OrderSortKey, SORTABLE_COLUMNS, sortOrders } from './story-examples/sort-orders';
 import { SortableOrders } from './story-examples/sortable-orders/SortableOrders';
 import { Table } from './Table';

@@ -15,13 +15,13 @@ How to write a component's stories, and the helpers for it. The rules are in the
 ## Where they go and what they're called
 
 - A story file sits next to its component: `MyAtom.stories.tsx` beside `MyAtom.tsx`.
-- Its title is `<Tier>/<Name>` (`Atoms/Button`). No groups or subfolders, with one exception:
+- Its title is `<Tier>/<Name>` (`Atoms/Button`). No groups or subfolders, except for settings.
 - A component with many settings, like the Table, gets a stories file per setting: `MyAtomSortable.stories.tsx`, titled `Atoms/MyAtom/Sortable`. `MyAtom.stories.tsx` keeps the basics, `Default` included. The example data and components the files share go in `my-atom/story-examples/`.
 - A docs page like this one is an MDX file in `docs/storybook/`, titled `Docs/<Name>`, or `Foundations/<Name>` for a page about design tokens. Add a new page to the order in `.storybook/preview.tsx`.
 
 ## What a component's stories show
 
-- **`Default`** comes first. It takes its props from `args`, so the controls drive it, and it's tagged `'!dev'`: it shows on the docs page only, not as its own sidebar entry.
+- **`Default`** comes first. It takes its props from `args`, so the controls drive it, and it's tagged `'!dev'`: it shows on the docs page only, not as its own sidebar entry. A setting's own stories file has no `Default`.
 - An arg that holds a React element (like `children`) gets `control: false`: Storybook can't offer an element to edit.
 - The other stories are fixed examples, one state or variant each.
 - **Every state, side by side**: default, hover, focus and disabled, and for a control also filled and invalid. Force hover and focus with `storybook-addon-pseudo-states`; never copy a state's CSS into a story.
@@ -31,7 +31,7 @@ How to write a component's stories, and the helpers for it. The rules are in the
 
 ## The `.storybook/` helpers
 
-Story-only code lives in `.storybook/`, laid out like the project root. It never imports from the component library, so it works for any project's components.
+Story-only code lives in `.storybook/`, laid out like the project root. It never imports from the component library, so it works for any project's components. Examples that render a component, shared by its stories files, go in its `story-examples/`.
 
 **Layout and captions** (`.storybook/components/`)
 

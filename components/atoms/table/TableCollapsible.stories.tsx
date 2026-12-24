@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/nextjs';
 import { StoryExplanation } from '@/.storybook/components/story-explanation/StoryExplanation';
 import { CollapsibleOrders } from './story-examples/collapsible-orders/CollapsibleOrders';
-import { ORDERS_META, type Order } from './story-examples/orders';
+import type { Order } from './story-examples/orders';
+import { ORDERS_META } from './story-examples/orders-meta';
 import { Table } from './Table';
 
 const meta = {
@@ -21,9 +22,10 @@ export const Collapsible: Story = {
                 Click the arrow at the end of a row to open more content below it. One row is open at a time, so opening
                 a row closes the other one. The table names each button for screen readers: &quot;More info about&quot;
                 plus the row&apos;s name. Here rowName is &quot;Order&quot;, so the first one is &quot;More info about
-                #1042&quot;. See the Row Name story for how to choose the row&apos;s name. The column is read as
-                &quot;More info&quot;. With a label: &quot;Delivery details of&quot; and a header: &quot;Delivery
-                details&quot;, it will read &quot;Delivery details of #1042&quot; and &quot;Delivery details&quot;.
+                #1042&quot;. See the Row Name story under Table for how to choose the row&apos;s name. The column is
+                read as &quot;More info&quot;. With a label: &quot;Delivery details of&quot; and a header:
+                &quot;Delivery details&quot;, it will read &quot;Delivery details of #1042&quot; and &quot;Delivery
+                details&quot;.
             </StoryExplanation>
             <CollapsibleOrders />
         </>
