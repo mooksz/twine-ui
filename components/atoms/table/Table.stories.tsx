@@ -589,10 +589,10 @@ export const SortableWithUrlState: Story = {
         <>
             <StoryExplanation>
                 Click a header: with urlState, the table saves the sort in the URL, so a sorted view can be shared and
-                survives a reload. It replaces the history entry, so the Back button doesn&apos;t undo sorts. The table
-                only writes the URL: the page reads the params and passes the active sort back in. The code of this
-                story shows a page that does so on the server, with refreshPage. Two tables on one page each need their
-                own sortByParam and sortDirectionParam.
+                survives a reload. It replaces the history entry, so the Back button doesn&apos;t undo sorts: it returns
+                to the previous page. The table only writes the URL: the page reads the params and passes the active
+                sort back in. The code of this story shows a page that does so on the server, with refreshPage. Two
+                tables on one page each need their own sortByParam and sortDirectionParam.
             </StoryExplanation>
             <OrdersSortedByUrl />
         </>
