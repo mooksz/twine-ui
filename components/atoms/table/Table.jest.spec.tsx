@@ -15,6 +15,10 @@ import type { TableSelectableConfig } from './types/table-selectable-config';
 import type { TableSortConfig } from './types/table-sort-config';
 import type { TableStackedConfig } from './types/table-stacked-config';
 
+const router = { replace: jest.fn() };
+
+jest.mock('next/navigation', () => ({ __esModule: true, useRouter: () => router }));
+
 type Person = { id: number; name: string; age: number };
 
 const PEOPLE: Person[] = [
@@ -51,6 +55,7 @@ describe('Table', () => {
     afterEach(() => {
         jest.restoreAllMocks();
         jest.restoreAllMocks();
+        router.replace.mockClear();
     });
 
     it('renders a header per column and a cell per column in each row', () => {
@@ -511,6 +516,134 @@ describe('Table', () => {
         expect(onSort).toHaveBeenCalledWith({ sortKey: 'age', direction: 'ascending' });
         expect(nameHeader).toHaveAttribute('aria-sort', 'ascending');
         expect(ageHeader).not.toHaveAttribute('aria-sort');
+    });
+
+    it('saves the sort in the URL with urlState, replacing the history entry and keeping the rest of the URL', async () => {
+        window.history.replaceState(null, '', '/people?page=2#list');
+
+        const user = userEvent.setup();
+        const historyLength = window.history.length;
+
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', urlState: true }}
+                columns={[
+                    { header: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name },
+                    { header: 'Age', sortableKey: 'age', renderer: ({ row }) => row.age },
+                ]}
+            />,
+        );
+
+        const nameSortButton = screen.getByRole('button', { name: 'Name' });
+
+        await user.click(nameSortButton);
+
+        expect(window.location.pathname).toBe('/people');
+        expect(window.location.search).toBe('?page=2&sortBy=name&sortDirection=descending');
+        expect(window.location.hash).toBe('#list');
+        expect(window.history.length).toBe(historyLength);
+        expect(router.replace).not.toHaveBeenCalled();
+    });
+
+    it('saves the sort in its own params with sortByParam and sortDirectionParam, next to those of another table', async () => {
+        window.history.replaceState(null, '', '/people?sortBy=city&sortDirection=ascending');
+
+        const user = userEvent.setup();
+
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                sortable={{
+                    activeSortKey: null,
+                    activeSortDirection: null,
+                    urlState: { sortByParam: 'peopleSortBy', sortDirectionParam: 'peopleSortDirection' },
+                }}
+                columns={[{ header: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const sortButton = screen.getByRole('button');
+
+        await user.click(sortButton);
+
+        expect(window.location.search).toBe(
+            '?sortBy=city&sortDirection=ascending&peopleSortBy=name&peopleSortDirection=ascending',
+        );
+    });
+
+    it('re-renders the page from the server with refreshPage, without scrolling to the top', async () => {
+        window.history.replaceState(null, '', '/people?page=2#list');
+
+        const user = userEvent.setup();
+
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                sortable={{ activeSortKey: null, activeSortDirection: null, urlState: { refreshPage: true } }}
+                columns={[{ header: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const sortButton = screen.getByRole('button');
+
+        await user.click(sortButton);
+
+        expect(router.replace).toHaveBeenCalledTimes(1);
+        expect(router.replace).toHaveBeenCalledWith('?page=2&sortBy=name&sortDirection=ascending#list', {
+            scroll: false,
+        });
+    });
+
+    it('saves the sort chosen in the stacked "Sort by" Select in the URL, and still calls onSort', async () => {
+        window.history.replaceState(null, '', '/people');
+
+        const user = userEvent.setup();
+        const onSort = jest.fn();
+
+        render(
+            <Table
+                caption="People"
+                stacked={{ stackBelow: 'tablet' }}
+                rowKey="id"
+                rows={PEOPLE}
+                sortable={{ activeSortKey: null, activeSortDirection: null, urlState: true, onSort }}
+                columns={[{ header: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const sortSelect = screen.getByRole('combobox');
+
+        await user.click(sortSelect);
+
+        const descendingOption = await screen.findByRole('option', { name: 'Name (descending)' });
+
+        await user.click(descendingOption);
+
+        expect(window.location.search).toBe('?sortBy=name&sortDirection=descending');
+        expect(onSort).toHaveBeenCalledTimes(1);
+        expect(onSort).toHaveBeenCalledWith({ sortKey: 'name', direction: 'descending' });
+    });
+
+    it('only types sortable without onSort when urlState is on', () => {
+        const sortable = { activeSortKey: null, activeSortDirection: null };
+        const configs: TableSortConfig<Person>[] = [
+            { ...sortable, urlState: true },
+            { ...sortable, urlState: { refreshPage: true } },
+            { ...sortable, urlState: Boolean(PEOPLE.length), onSort: jest.fn() },
+            // @ts-expect-error: without urlState, only onSort can sort the rows
+            { ...sortable },
+            // @ts-expect-error: with urlState off, only onSort can sort the rows
+            { ...sortable, urlState: false },
+        ];
+
+        expect(configs).toBeDefined();
     });
 
     it('passes sortButtonAttributes on to every sort button and sortSelectAttributes on to the "Sort by" Select', () => {

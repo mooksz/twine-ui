@@ -4,6 +4,9 @@ import userEvent from '@testing-library/user-event';
 import type { TableColumn } from '../../types/table-column';
 import { HeadCell } from './HeadCell';
 import css from './HeadCell.module.scss';
+import sortButtonCss from './sort-button/SortButton.module.scss';
+
+jest.mock('next/navigation', () => ({ __esModule: true, useRouter: () => ({ replace: jest.fn() }) }));
 
 type Person = { id: number; name: string };
 
@@ -156,7 +159,7 @@ describe('HeadCell', () => {
         const icon = header.querySelector('svg');
 
         expect(header).toHaveAttribute('aria-sort', 'ascending');
-        expect(icon).toHaveClass('lucide-arrow-up', css['sort-icon'], css.active);
+        expect(icon).toHaveClass('lucide-arrow-up', sortButtonCss['sort-icon'], sortButtonCss.active);
     });
 
     it('marks the active column as sorted descending, with an active icon', () => {
@@ -177,7 +180,7 @@ describe('HeadCell', () => {
         const icon = header.querySelector('svg');
 
         expect(header).toHaveAttribute('aria-sort', 'descending');
-        expect(icon).toHaveClass('lucide-arrow-down', css['sort-icon'], css.active);
+        expect(icon).toHaveClass('lucide-arrow-down', sortButtonCss['sort-icon'], sortButtonCss.active);
     });
 
     it('leaves a sortable column that is not the active one unmarked', () => {
@@ -198,8 +201,8 @@ describe('HeadCell', () => {
         const icon = header.querySelector('svg');
 
         expect(header).not.toHaveAttribute('aria-sort');
-        expect(icon).toHaveClass('lucide-arrow-up-down', css['sort-icon']);
-        expect(icon).not.toHaveClass(css.active);
+        expect(icon).toHaveClass('lucide-arrow-up-down', sortButtonCss['sort-icon']);
+        expect(icon).not.toHaveClass(sortButtonCss.active);
     });
 
     it('renders a plain header for a column without a sortableKey', () => {
@@ -247,7 +250,7 @@ describe('HeadCell', () => {
         await user.click(sortButton);
 
         expect(header).not.toHaveAttribute('aria-sort');
-        expect(icon).not.toHaveClass(css.active);
+        expect(icon).not.toHaveClass(sortButtonCss.active);
         expect(onSort).toHaveBeenCalledWith({ sortKey: 'name', direction: 'ascending' });
     });
 
@@ -269,7 +272,7 @@ describe('HeadCell', () => {
         const icon = header.querySelector('svg');
 
         expect(header).not.toHaveAttribute('aria-sort');
-        expect(icon).not.toHaveClass(css.active);
+        expect(icon).not.toHaveClass(sortButtonCss.active);
     });
 
     it("adds sortButtonAttributes to the sort button, next to the table's own class", () => {
@@ -294,7 +297,7 @@ describe('HeadCell', () => {
         const sortButton = screen.getByRole('button');
 
         expect(sortButton).toHaveAttribute('aria-describedby', 'sort-help');
-        expect(sortButton).toHaveClass(css['sort-button'], 'sort');
+        expect(sortButton).toHaveClass(sortButtonCss['sort-button'], 'sort');
     });
 
     it('builds the attributes of the sort button from its column', () => {

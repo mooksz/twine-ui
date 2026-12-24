@@ -5,6 +5,8 @@ import { dictionary } from '@/dictionary/dictionary';
 import type { TableColumn } from '../types/table-column';
 import { StackedControls } from './StackedControls';
 
+vi.mock('next/navigation', () => ({ useRouter: () => ({ replace: vi.fn() }) }));
+
 type Person = { id: number; name: string };
 
 const PEOPLE: Person[] = [

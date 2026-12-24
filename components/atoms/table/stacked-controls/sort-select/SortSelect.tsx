@@ -1,22 +1,27 @@
+'use client';
+
 import { dictionary } from '@/dictionary/dictionary';
 import type { SortDirection } from '@/types/sort-direction';
 import { FormField } from '../../../form-field/FormField';
 import { Select } from '../../../select/Select';
-import type { Row } from '../../types/row';
-import type { TableColumn } from '../../types/table-column';
-import type { TableSortConfig } from '../../types/table-sort-config';
+import { useTableSort } from '../../hooks/use-table-sort/use-table-sort';
+import type { TableSortChange, TableSortSelectAttributes, TableSortUrlState } from '../../types/table-sort-config';
 
 const SORT_DIRECTIONS: SortDirection[] = ['ascending', 'descending'];
 
-type SortSelectProps<R extends Row, K extends string> = {
-    columns: TableColumn<R, K>[];
-    sortable: TableSortConfig<R, K>;
+type SortSelectProps<K extends string> = {
+    columns: { header: string; sortableKey?: K }[];
+    activeSortKey: K | null;
+    activeSortDirection: SortDirection | null;
+    urlState?: TableSortUrlState;
+    onSort?: (change: TableSortChange<K>) => void;
     loading?: boolean;
+    attributes?: TableSortSelectAttributes;
 };
 
-export function SortSelect<R extends Row, K extends string = string>(props: Readonly<SortSelectProps<R, K>>) {
-    const { columns, sortable, loading } = props;
-    const { activeSortKey, activeSortDirection, onSort, sortSelectAttributes } = sortable;
+export function SortSelect<K extends string>(props: Readonly<SortSelectProps<K>>) {
+    const { columns, activeSortKey, activeSortDirection, urlState, onSort, loading, attributes } = props;
+    const { sort } = useTableSort({ urlState, onSort });
 
     const options = columns.flatMap(({ header, sortableKey }) => {
         if (!sortableKey) return [];
@@ -37,7 +42,7 @@ export function SortSelect<R extends Row, K extends string = string>(props: Read
         // Always found: the Select only reports its own options, and it can't be cleared.
         const { sortKey, direction } = options.find(option => option.value === value)!;
 
-        onSort({ sortKey, direction });
+        sort({ sortKey, direction });
     }
 
     return (
@@ -52,7 +57,7 @@ export function SortSelect<R extends Row, K extends string = string>(props: Read
                     // Not disabled: that would drop the keyboard focus after choosing an option.
                     readOnly={loading}
                     onValueChange={onValueChangeSortSelect}
-                    {...sortSelectAttributes}
+                    {...attributes}
                 />
             }
         />

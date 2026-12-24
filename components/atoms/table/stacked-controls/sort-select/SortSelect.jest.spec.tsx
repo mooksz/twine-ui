@@ -6,6 +6,8 @@ import selectCss from '../../../select/Select.module.scss';
 import type { TableColumn } from '../../types/table-column';
 import { SortSelect } from './SortSelect';
 
+jest.mock('next/navigation', () => ({ __esModule: true, useRouter: () => ({ replace: jest.fn() }) }));
+
 type Person = { id: number; name: string; age: number; city: string };
 
 const COLUMNS: TableColumn<Person, 'name' | 'age'>[] = [
@@ -21,7 +23,9 @@ describe('SortSelect', () => {
         render(
             <SortSelect
                 columns={COLUMNS}
-                sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort: jest.fn() }}
+                activeSortKey={'name'}
+                activeSortDirection={'ascending'}
+                onSort={jest.fn()}
             />,
         );
 
@@ -40,10 +44,7 @@ describe('SortSelect', () => {
         const onSort = jest.fn();
 
         render(
-            <SortSelect
-                columns={COLUMNS}
-                sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort }}
-            />,
+            <SortSelect columns={COLUMNS} activeSortKey={'name'} activeSortDirection={'ascending'} onSort={onSort} />,
         );
 
         const select = screen.getByRole('combobox');
@@ -62,7 +63,9 @@ describe('SortSelect', () => {
         render(
             <SortSelect
                 columns={COLUMNS}
-                sortable={{ activeSortKey: 'age', activeSortDirection: 'descending', onSort: jest.fn() }}
+                activeSortKey={'age'}
+                activeSortDirection={'descending'}
+                onSort={jest.fn()}
             />,
         );
 
@@ -74,32 +77,21 @@ describe('SortSelect', () => {
     });
 
     it('shows the placeholder while no sort is active', () => {
-        render(
-            <SortSelect
-                columns={COLUMNS}
-                sortable={{ activeSortKey: null, activeSortDirection: null, onSort: jest.fn() }}
-            />,
-        );
+        render(<SortSelect columns={COLUMNS} activeSortKey={null} activeSortDirection={null} onSort={jest.fn()} />);
 
         const select = screen.getByRole('combobox');
 
         expect(select).toHaveTextContent(dictionary('select.placeholder'));
     });
 
-    it('passes sortSelectAttributes on to the Select, which keeps its name', () => {
+    it('passes attributes on to the Select, which keeps its name', () => {
         render(
             <SortSelect
                 columns={COLUMNS}
-                sortable={{
-                    activeSortKey: null,
-                    activeSortDirection: null,
-                    onSort: jest.fn(),
-                    sortSelectAttributes: {
-                        id: 'sort',
-                        'aria-describedby': 'sort-help',
-                        className: 'sort',
-                    },
-                }}
+                activeSortKey={null}
+                activeSortDirection={null}
+                onSort={jest.fn()}
+                attributes={{ id: 'sort', 'aria-describedby': 'sort-help', className: 'sort' }}
             />,
         );
 
