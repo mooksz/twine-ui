@@ -15,7 +15,7 @@ const OUTPUT = '.storybook/consts/component-needs.ts';
 const DICTIONARY = 'dictionary/dictionary.ts';
 const MESSAGES = 'dictionary/messages.ts';
 
-const NOT_COPIED = /\.(spec|stories)\.tsx?$|\/story-examples\//;
+const NOT_COPIED = /\.(spec|test|stories)\.tsx?$|\/story-examples\//;
 const DOCS_TITLE = /title(?:: |=)['"]((?:Atoms|Molecules|Internals)\/[^'"/]+)/;
 
 /** The kinds of files a component can need, in the order the docs page lists them. */
@@ -38,10 +38,10 @@ function toNeed(file) {
     return { label: kind.label, path: kind.isDirectory ? `${kind.pattern.exec(file)[0]}/` : file };
 }
 
-function filesOf(need) {
-    if (!need.endsWith('/')) return [need];
+function filesOf(path) {
+    if (!path.endsWith('/')) return [path];
 
-    return globSync(`${need}**/*.{ts,tsx,scss}`).filter(file => !NOT_COPIED.test(file));
+    return globSync(`${path}**/*.{ts,tsx,scss}`).filter(file => !NOT_COPIED.test(file));
 }
 
 const { options: compilerOptions } = ts.parseJsonConfigFileContent(
@@ -154,18 +154,22 @@ function findNeeds(directory) {
     })).filter(({ paths }) => paths.length > 0);
 }
 
+function readDocsTitle(file) {
+    return DOCS_TITLE.exec(readFileSync(file, 'utf8'))?.[1];
+}
+
 /** Each docs page's component, `Atoms/Button`, and its directory. */
 function findDocumentedComponents() {
     const components = new Map();
     for (const file of globSync('components/**/*.stories.tsx')) {
-        const title = DOCS_TITLE.exec(readFileSync(file, 'utf8'))?.[1];
+        const title = readDocsTitle(file);
         if (!title) throw new Error(`${file}: no title under Atoms, Molecules or Internals`);
 
         components.set(title, dirname(file));
     }
 
     for (const file of globSync('docs/storybook/*.mdx')) {
-        const title = DOCS_TITLE.exec(readFileSync(file, 'utf8'))?.[1];
+        const title = readDocsTitle(file);
         if (!title) continue;
 
         const name = basename(file, '.mdx');
@@ -192,11 +196,12 @@ export const COMPONENT_NEEDS: Record<string, ComponentNeed[] | undefined> = ${JS
     return prettier.format(source, { ...(await prettier.resolveConfig(OUTPUT)), filepath: OUTPUT });
 }
 
+const isCheck = process.argv.includes('--check');
 const generated = await generate();
 
-if (!process.argv.includes('--check')) {
-    writeFileSync(OUTPUT, generated);
-} else if (!existsSync(OUTPUT) || readFileSync(OUTPUT, 'utf8') !== generated) {
+if (!isCheck) writeFileSync(OUTPUT, generated);
+
+if (readFileSync(OUTPUT, 'utf8') !== generated) {
     console.error(`${OUTPUT} is out of date. Run \`pnpm needs:sync\` to regenerate it.`);
     process.exit(1);
 }
