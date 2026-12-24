@@ -423,7 +423,7 @@ describe('Table', () => {
         );
 
         expect(consoleError).toHaveBeenCalledWith(
-            'Table "People": no column has the rowName "Nmae" as its alternativeKey or header.',
+            'Table "People": rowName "Nmae" doesn\'t match the alternativeKey or header of any column.',
         );
     });
 
@@ -445,10 +445,10 @@ describe('Table', () => {
 
         expect(consoleError).toHaveBeenCalledTimes(2);
         expect(consoleError).toHaveBeenCalledWith(
-            'Table "People": no column has the rowName "Nmae" as its alternativeKey or header.',
+            'Table "People": rowName "Nmae" doesn\'t match the alternativeKey or header of any column.',
         );
         expect(consoleError).toHaveBeenCalledWith(
-            'Table "People": no column has the rowName "Ctiy" as its alternativeKey or header.',
+            'Table "People": rowName "Ctiy" doesn\'t match the alternativeKey or header of any column.',
         );
     });
 

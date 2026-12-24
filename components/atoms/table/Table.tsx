@@ -121,7 +121,9 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
 
     if (!isProd()) {
         unknownRowNameKeys.forEach(key =>
-            console.error(`Table "${caption}": no column has the rowName "${key}" as its alternativeKey or header.`),
+            console.error(
+                `Table "${caption}": rowName "${key}" doesn't match the alternativeKey or header of any column.`,
+            ),
         );
     }
 
