@@ -6,6 +6,11 @@
         @include table-cell.cell;
     }
 
+    // The closed row is still rendered, so without padding it takes no height.
+    .hidden-until-found:has(> [hidden]) {
+        padding: 0;
+    }
+
     @include stacked-table.stacked {
         .cell {
             display: block;

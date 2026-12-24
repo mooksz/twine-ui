@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { Route } from 'next';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -27,6 +27,13 @@ const PEOPLE: Person[] = [
 ];
 
 const NOBODY: Person[] = [];
+
+/** The browser fires `beforematch` on the hidden element in which its page search finds text. */
+function findInPage(element: HTMLElement) {
+    act(() => {
+        element.dispatchEvent(new Event('beforematch', { bubbles: true }));
+    });
+}
 
 type StackedPeopleProps = { stacked: TableStackedConfig };
 
@@ -1623,6 +1630,106 @@ describe('Table', () => {
         await user.click(johnButton);
         expect(onToggle).toHaveBeenLastCalledWith({ row: PEOPLE[1], rowIndex: 1, open: false });
         expect(onToggle).toHaveBeenCalledTimes(3);
+    });
+
+    it('opens the closed row where the page search finds text, and closes the previous one', () => {
+        const onToggle = vi.fn();
+
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rowName="Name"
+                rows={PEOPLE}
+                collapsibleRow={{ renderer: ({ row }) => `${row.name} likes tea.`, hiddenUntilFound: true, onToggle }}
+                columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const janeButton = screen.getByRole('button', { name: 'More info about Jane Doe' });
+        const johnButton = screen.getByRole('button', { name: 'More info about John Smith' });
+        const janeContent = screen.getByText('Jane Doe likes tea.');
+        const johnContent = screen.getByText('John Smith likes tea.');
+
+        expect(janeContent).toHaveAttribute('hidden', 'until-found');
+        expect(johnContent).toHaveAttribute('hidden', 'until-found');
+
+        findInPage(janeContent);
+
+        expect(janeButton).toHaveAttribute('aria-expanded', 'true');
+        expect(janeContent).toBeVisible();
+        expect(onToggle).toHaveBeenLastCalledWith({ row: PEOPLE[0], rowIndex: 0, open: true });
+
+        findInPage(johnContent);
+
+        expect(janeButton).toHaveAttribute('aria-expanded', 'false');
+        expect(janeContent).toHaveAttribute('hidden', 'until-found');
+        expect(johnButton).toHaveAttribute('aria-expanded', 'true');
+        expect(johnContent).toBeVisible();
+        expect(onToggle).toHaveBeenLastCalledWith({ row: PEOPLE[1], rowIndex: 1, open: true });
+        expect(onToggle).toHaveBeenCalledTimes(2);
+    });
+
+    it('keeps a row open when the page search finds text in a hidden part of its content', () => {
+        const onToggle = vi.fn();
+
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rowName="Name"
+                rows={[PEOPLE[0]]}
+                collapsibleRow={{ renderer: () => <p>Likes tea.</p>, hiddenUntilFound: true, onToggle }}
+                columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const button = screen.getByRole('button', { name: 'More info about Jane Doe' });
+        const hiddenPart = screen.getByText('Likes tea.');
+
+        findInPage(hiddenPart);
+        findInPage(hiddenPart);
+
+        expect(button).toHaveAttribute('aria-expanded', 'true');
+        expect(onToggle).toHaveBeenCalledTimes(1);
+    });
+
+    it('leaves a closed row out for screen readers with hiddenUntilFound', async () => {
+        const user = userEvent.setup();
+
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={[PEOPLE[0]]}
+                collapsibleRow={{ renderer: 'Likes tea.', hiddenUntilFound: true }}
+                columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const closedRow = screen.queryByRole('row', { name: 'Likes tea.' });
+        const rows = screen.getAllByRole('row');
+        const button = screen.getByRole('button');
+
+        expect(closedRow).not.toBeInTheDocument();
+        expect(rows).toHaveLength(2);
+
+        await user.click(button);
+
+        const openRow = screen.getByRole('row', { name: 'Likes tea.' });
+
+        expect(openRow).toBeVisible();
+    });
+
+    it('only types hiddenUntilFound without unwrap', () => {
+        const configs: TableCollapsibleRowConfig<Person>[] = [
+            { renderer: 'Likes tea.', hiddenUntilFound: true },
+            { renderer: 'Likes tea.', hiddenUntilFound: true, unwrap: false },
+            // @ts-expect-error: unwrapped content has no element of the table's to hide until it's found
+            { renderer: <td>Likes tea.</td>, hiddenUntilFound: true, unwrap: true },
+        ];
+
+        expect(configs).toBeDefined();
     });
 
     it('builds the attributes of the row that opens from the row', () => {

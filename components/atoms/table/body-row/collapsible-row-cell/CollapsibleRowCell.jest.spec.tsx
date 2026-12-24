@@ -1,5 +1,6 @@
 // Generated from CollapsibleRowCell.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
+import { CollapsibleRowsProvider } from '../../collapsible-rows-provider/CollapsibleRowsProvider';
 import type { TableCollapsibleRowConfig } from '../../types/table-collapsible-row-config';
 import { CollapsibleRowCell } from './CollapsibleRowCell';
 import css from './CollapsibleRowCell.module.scss';
@@ -22,6 +23,7 @@ function JaneCollapsibleRowCell(props: Readonly<JaneCollapsibleRowCellProps>) {
                     <CollapsibleRowCell
                         row={JANE}
                         rowIndex={3}
+                        rowKey="1"
                         columnCount={4}
                         collapsibleRowConfig={collapsibleRowConfig}
                     />
@@ -44,6 +46,20 @@ describe('CollapsibleRowCell', () => {
         const content = screen.getByText('Jane Doe, 3, 4');
 
         expect(content).toBeInTheDocument();
+    });
+
+    it('only has the class that removes the padding of a closed row with hiddenUntilFound', () => {
+        const { rerender } = render(<JaneCollapsibleRowCell collapsibleRowConfig={{ renderer: 'Likes tea.' }} />, {
+            wrapper: CollapsibleRowsProvider,
+        });
+
+        const cell = screen.getByRole('cell');
+
+        expect(cell).not.toHaveClass(css['hidden-until-found']);
+
+        rerender(<JaneCollapsibleRowCell collapsibleRowConfig={{ renderer: 'Likes tea.', hiddenUntilFound: true }} />);
+
+        expect(cell).toHaveClass(css['hidden-until-found']);
     });
 
     it('passes cellAttributes on to the cell', () => {

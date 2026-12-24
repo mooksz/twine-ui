@@ -22,10 +22,18 @@ export type TableCollapsibleButtonAttributes = OmitStrict<
     | 'variant'
 >;
 
-type TableCollapsibleRowAttributes<R extends Row> = OmitStrict<TableRowAttributes<R>, 'children' | 'hidden'>;
+type TableCollapsibleRowAttributes<R extends Row> = OmitStrict<
+    TableRowAttributes<R>,
+    'aria-hidden' | 'children' | 'hidden'
+>;
 
 type TableWrappedContent<R extends Row> = {
     unwrap?: false;
+    /**
+     * Lets the browser's page search (Ctrl+F or Cmd+F) find text in closed rows, and opens the row with the match.
+     * Padding from your own `cellAttributes` also shows while the row is closed: give it to the content instead.
+     */
+    hiddenUntilFound?: boolean;
     /** For the cell around the content. The cell of the button has `buttonCellAttributes`. */
     cellAttributes?: TableCellAttributes<R> | ((state: TableRowState<R>) => TableCellAttributes<R>);
 };
@@ -36,6 +44,7 @@ type TableUnwrappedContent = {
      * Give them `role="cell"` in a `stacked` table, so a screen reader still reads them as cells.
      */
     unwrap: true;
+    hiddenUntilFound?: never;
     cellAttributes?: never;
 };
 
@@ -47,8 +56,8 @@ export type TableCollapsibleRowConfig<R extends Row> = TableContentCellConfig<R>
     /** Lets several rows be open at once. By default, opening a row closes the other one. */
     multiple?: boolean;
     /**
-     * Called when a visitor opens or closes a row, e.g. to fetch its content. Only for the clicked row:
-     * the one that closes because another opens isn't reported.
+     * Called when a visitor opens or closes a row, e.g. to fetch its content. With `hiddenUntilFound`, also when
+     * the page search opens one. The row that closes because another opens isn't reported.
      */
     onToggle?: (change: TableRowState<R> & { open: boolean }) => void;
     /** The hidden text of the button, before the row's name: "More info about" by default. */
