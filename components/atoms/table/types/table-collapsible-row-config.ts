@@ -22,7 +22,10 @@ export type TableCollapsibleButtonAttributes = OmitStrict<
     | 'variant'
 >;
 
-type TableCollapsibleRowAttributes<R extends Row> = OmitStrict<TableRowAttributes<R>, 'children' | 'hidden'>;
+type TableCollapsibleRowAttributes<R extends Row> = OmitStrict<
+    TableRowAttributes<R>,
+    'aria-hidden' | 'children' | 'hidden'
+>;
 
 type TableWrappedContent<R extends Row> = {
     unwrap?: false;

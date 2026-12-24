@@ -19,7 +19,7 @@ export function UntilFoundContent(props: Readonly<UntilFoundContentProps>) {
 
     const isOpen = openRowKeys.includes(rowKey);
 
-    const openFoundRow = useEffectEvent(() => {
+    const onBeforeMatchContent = useEffectEvent(() => {
         // The event bubbles, so it also comes from an `until-found` element inside the content of an open row.
         if (isOpen) return;
 
@@ -39,9 +39,9 @@ export function UntilFoundContent(props: Readonly<UntilFoundContentProps>) {
     useEffect(() => {
         const content = contentRef.current;
 
-        content?.addEventListener('beforematch', openFoundRow);
+        content?.addEventListener('beforematch', onBeforeMatchContent);
 
-        return () => content?.removeEventListener('beforematch', openFoundRow);
+        return () => content?.removeEventListener('beforematch', onBeforeMatchContent);
     }, []);
 
     return (
