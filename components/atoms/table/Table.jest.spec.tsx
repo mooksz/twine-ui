@@ -1610,14 +1610,15 @@ describe('Table', () => {
         const table = screen.getByRole('table', { name: 'People' });
         const retryButton = screen.getByRole('button', { name: 'Try again' });
 
-        act(() => retryButton.focus());
+        await user.tab();
         await user.keyboard('{Enter}');
 
         expect(retryButton).not.toBeInTheDocument();
         expect(table).toHaveFocus();
     });
 
-    it('moves the focus to the table when a focused control in loadingRender is replaced', () => {
+    it('moves the focus to the table when a focused control in loadingRender is replaced', async () => {
+        const user = userEvent.setup();
         const columns: TableColumn<Person>[] = [{ header: 'Name', renderer: ({ row }) => row.name }];
         const { rerender } = render(
             <Table
@@ -1633,13 +1634,17 @@ describe('Table', () => {
         const table = screen.getByRole('table', { name: 'People' });
         const cancelButton = screen.getByRole('button', { name: 'Cancel' });
 
-        act(() => cancelButton.focus());
+        await user.tab();
+
+        expect(cancelButton).toHaveFocus();
+
         rerender(<Table caption="People" rowKey="id" rows={PEOPLE} columns={columns} />);
 
         expect(table).toHaveFocus();
     });
 
-    it('moves the focus to the table when a focused control in noDataRender is replaced', () => {
+    it('moves the focus to the table when a focused control in noDataRender is replaced', async () => {
+        const user = userEvent.setup();
         const columns: TableColumn<Person>[] = [{ header: 'Name', renderer: ({ row }) => row.name }];
         const { rerender } = render(
             <Table
@@ -1654,13 +1659,17 @@ describe('Table', () => {
         const table = screen.getByRole('table', { name: 'People' });
         const clearButton = screen.getByRole('button', { name: 'Clear filters' });
 
-        act(() => clearButton.focus());
+        await user.tab();
+
+        expect(clearButton).toHaveFocus();
+
         rerender(<Table caption="People" rowKey="id" rows={PEOPLE} columns={columns} />);
 
         expect(table).toHaveFocus();
     });
 
-    it('leaves the focus on a sort button when the error is replaced', () => {
+    it('leaves the focus on a sort button when the error is replaced', async () => {
+        const user = userEvent.setup();
         const columns: TableColumn<Person, 'name'>[] = [
             { header: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name },
         ];
@@ -1675,7 +1684,7 @@ describe('Table', () => {
 
         const sortButton = screen.getByRole('button', { name: /Name/ });
 
-        act(() => sortButton.focus());
+        await user.tab();
         rerender(<Table caption="People" rowKey="id" rows={PEOPLE} sortable={sortable} columns={columns} />);
 
         expect(sortButton).toHaveFocus();

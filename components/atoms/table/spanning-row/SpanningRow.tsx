@@ -8,7 +8,7 @@ type SpanningRowProps = {
     children: ReactNode;
 };
 
-/** Moves the focus to the table when it's removed with the focus inside it, e.g. on a "Try again" button. */
+/** Moves the focus to the table when this row is removed with the focus inside it, e.g. on a "Try again" button. */
 export function SpanningRow(props: Readonly<SpanningRowProps>) {
     const { columnCount, children } = props;
     const rowRef = useRef<HTMLTableRowElement>(null);
