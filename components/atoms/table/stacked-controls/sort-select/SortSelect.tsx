@@ -5,12 +5,14 @@ import type { SortDirection } from '@/types/sort-direction';
 import { FormField } from '../../../form-field/FormField';
 import { Select } from '../../../select/Select';
 import { useTableSort } from '../../hooks/use-table-sort/use-table-sort';
+import type { Row } from '../../types/row';
+import type { TableColumn } from '../../types/table-column';
 import type { TableSortChange, TableSortSelectAttributes, TableSortUrlState } from '../../types/table-sort-config';
 
 const SORT_DIRECTIONS: SortDirection[] = ['ascending', 'descending'];
 
 type SortSelectProps<K extends string> = {
-    columns: { header: string; sortableKey?: K }[];
+    columns: Pick<TableColumn<Row, K>, 'header' | 'sortableKey'>[];
     activeSortKey: K | null;
     activeSortDirection: SortDirection | null;
     urlState?: TableSortUrlState;
