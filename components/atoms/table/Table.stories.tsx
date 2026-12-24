@@ -643,14 +643,8 @@ export const SortableWithUrlStateInBrowser: Story = {
     render: () => (
         <>
             <StoryExplanation>
-                For a page that sorts its rows in the browser, or fetches them from there. Click a header: with
-                urlState, the table saves the sort in the URL, without rendering the page on the server again. The page
-                reads the params with useSearchParams, sorts or fetches the rows, and passes the active sort back in. It
-                can also keep the sort in its own state and update that in onSort, which is still called. The state then
-                has to start with the sort from the URL, or a reload or shared link loses it. A sorted view can be
-                shared and survives a reload. The table replaces the history entry, so the Back button doesn&apos;t undo
-                sorts: it returns to the previous page. Two tables on one page each need their own sortByParam and
-                sortDirectionParam.
+                Click a header: with urlState, the table saves the sort in the URL, without refreshing the page from the
+                server. It replaces the history entry instead of adding one, and still calls onSort.
             </StoryExplanation>
             <OrdersSortedByUrl />
         </>
