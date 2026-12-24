@@ -186,6 +186,9 @@ describe('OptionCard', () => {
                 <Field.Root disabled>
                     <OptionCard image={{ src: IMAGE }} label={LABEL} />
                 </Field.Root>
+                <Field.Root invalid>
+                    <OptionCard image={{ src: IMAGE }} label={LABEL} />
+                </Field.Root>
             </>,
         );
 

@@ -2415,6 +2415,7 @@ describe('Table', () => {
 
     it.each([
         { state: 'with rows', props: {} },
+        { state: 'without rows', props: { rows: [] as Person[] } },
         { state: 'loading', props: { loading: true } },
         { state: 'with an error', props: { error: true } },
         { state: 'stacked', props: { stacked: { stackBelow: 'tablet' } } },
@@ -2436,6 +2437,20 @@ describe('Table', () => {
 
         const results = await runAxe();
 
+        expect(results).toHaveNoViolations();
+    });
+
+    it('has no accessibility violations with an opened row', async () => {
+        const user = userEvent.setup();
+        render(<StackedPeople stacked={{ stackBelow: 'tablet' }} />);
+
+        const [firstRowButton] = screen.getAllByRole('button', { expanded: false });
+
+        await user.click(firstRowButton);
+
+        const results = await runAxe();
+
+        expect(firstRowButton).toHaveAttribute('aria-expanded', 'true');
         expect(results).toHaveNoViolations();
     });
 });

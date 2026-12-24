@@ -124,7 +124,7 @@ my-project/
 - Write component tests with **React Testing Library**. Where Vitest and Jest differ, see [If you chose Vitest](#if-you-chose-vitest) and [If you chose Jest](#if-you-chose-jest).
 - **Interact through `userEvent`, never `fireEvent`.** Create the user with `const user = userEvent.setup()` at the start of the test and `await` every interaction.
 - **Coverage stays at 100%** (statements, branches, functions, lines). Cover a gap with a spec at the public interface, remove code that can't be reached, or, for a file that isn't meant to be tested (config, story-only data), add it to the runner's coverage excludes.
-- **A component's spec checks its main states with axe** (default, disabled, invalid, open): render them, then `const results = await runAxe()` and `expect(results).toHaveNoViolations()`.
+- **An Atom's or Molecule's spec checks its main states with axe** (default, disabled, invalid, open): render them, then `const results = await runAxe()` and `expect(results).toHaveNoViolations()`.
 - Tests are colocated with the file they cover (`MyComponent.spec.tsx` next to `MyComponent.tsx`), per the casing rules above.
 - **Query into a variable, never inline.** Store every queried element in a `const` named after what it is, and pass that const to `expect`, `toBe` and `user.*`. Don't put a `screen.getBy…`/`findBy…` inside an assertion or interaction, not even once:
 

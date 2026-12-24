@@ -2277,11 +2277,14 @@ describe('DatePicker', () => {
         expect(results).toHaveNoViolations();
     });
 
-    it('has no accessibility violations while open', async () => {
-        render(<DatePicker aria-label={LABEL} defaultOpen />);
+    it.each(['single', 'multiple', 'range'] as const)(
+        'has no accessibility violations while open in %s mode',
+        async mode => {
+            render(<DatePicker aria-label={LABEL} mode={mode} defaultOpen />);
 
-        const results = await runAxe();
+            const results = await runAxe();
 
-        expect(results).toHaveNoViolations();
-    });
+            expect(results).toHaveNoViolations();
+        },
+    );
 });

@@ -79,7 +79,7 @@ describe('Tabs', () => {
     });
 
     it('has no accessibility violations', async () => {
-        render(<Tabs tabs={TABS} />);
+        render(<Tabs tabs={TABS.map(tab => ({ ...tab, disabled: tab.value === 'specifications' }))} />);
 
         const results = await runAxe();
 
