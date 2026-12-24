@@ -27,6 +27,7 @@ export function useDatePickerMultiple(props: Readonly<DatePickerMultipleProps>):
         placeholder,
         disabled,
         readOnly,
+        unavailableDateMessage,
         onErrorChange,
         defaultOpen,
         clearable = true,
@@ -73,6 +74,7 @@ export function useDatePickerMultiple(props: Readonly<DatePickerMultipleProps>):
         clearable,
         disabled,
         readOnly,
+        unavailableDateMessage,
         onErrorChange,
     });
     const locale = useLocale();

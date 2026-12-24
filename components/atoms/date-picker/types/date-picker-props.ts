@@ -24,6 +24,8 @@ type DatePickerBaseProps = DatePickerTriggerProps &
         defaultOpen?: boolean;
         readOnly?: boolean;
         clearable?: boolean;
+        /** Replaces the error for a chosen date that's one of the disabled days, e.g. to say why it can't be chosen. */
+        unavailableDateMessage?: string;
         /**
          * Called with the message while a chosen date is one of the disabled days, and with undefined when it
          * isn't: on mount, once the date is changed and when the DatePicker unmounts.

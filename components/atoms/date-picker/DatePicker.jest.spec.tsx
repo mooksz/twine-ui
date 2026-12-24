@@ -771,6 +771,112 @@ describe('DatePicker', () => {
             expect(onErrorChange).toHaveBeenLastCalledWith(UNAVAILABLE_DATE);
         });
 
+        it('shows its unavailableDateMessage in its FormField', () => {
+            render(
+                <FormField
+                    label={LABEL}
+                    control={
+                        <DatePicker
+                            defaultValue={JUNE_15_2030}
+                            disabledDays={JUNE_15_2030}
+                            unavailableDateMessage="This day is fully booked."
+                        />
+                    }
+                />,
+            );
+
+            const trigger = screen.getByRole('button', { name: /Date/ });
+
+            expect(trigger).toHaveAccessibleDescription('This day is fully booked.');
+        });
+
+        it('reports its unavailableDateMessage with onErrorChange', () => {
+            const onErrorChange = jest.fn();
+            render(
+                <DatePicker
+                    aria-label={LABEL}
+                    defaultValue={JUNE_15_2030}
+                    disabledDays={JUNE_15_2030}
+                    unavailableDateMessage="This day is fully booked."
+                    onErrorChange={onErrorChange}
+                />,
+            );
+
+            expect(onErrorChange).toHaveBeenLastCalledWith('This day is fully booked.');
+        });
+
+        it('shows its unavailableDateMessage in its FormField in multiple mode', () => {
+            render(
+                <FormField
+                    label={LABEL}
+                    control={
+                        <DatePicker
+                            mode="multiple"
+                            defaultValue={[JUNE_10_2030, JUNE_15_2030]}
+                            disabledDays={JUNE_15_2030}
+                            unavailableDateMessage="This day is fully booked."
+                        />
+                    }
+                />,
+            );
+
+            const trigger = screen.getByRole('button', { name: /Date/ });
+
+            expect(trigger).toHaveAccessibleDescription('This day is fully booked.');
+        });
+
+        it('reports its unavailableDateMessage with onErrorChange in multiple mode', () => {
+            const onErrorChange = jest.fn();
+            render(
+                <DatePicker
+                    mode="multiple"
+                    aria-label={LABEL}
+                    defaultValue={[JUNE_10_2030, JUNE_15_2030]}
+                    disabledDays={JUNE_15_2030}
+                    unavailableDateMessage="This day is fully booked."
+                    onErrorChange={onErrorChange}
+                />,
+            );
+
+            expect(onErrorChange).toHaveBeenLastCalledWith('This day is fully booked.');
+        });
+
+        it('shows its unavailableDateMessage in its FormField in range mode', () => {
+            render(
+                <FormField
+                    label={LABEL}
+                    control={
+                        <DatePicker
+                            mode="range"
+                            defaultValue={{ from: JUNE_10_2030, to: JUNE_15_2030 }}
+                            disabledDays={JUNE_15_2030}
+                            unavailableDateMessage="This day is fully booked."
+                        />
+                    }
+                />,
+            );
+
+            const trigger = screen.getByRole('button', { name: /Date/ });
+
+            expect(trigger).toHaveAccessibleDescription('This day is fully booked.');
+        });
+
+        it('reports its unavailableDateMessage with onErrorChange in range mode', () => {
+            const onErrorChange = jest.fn();
+            render(
+                <DatePicker
+                    mode="range"
+                    aria-label={LABEL}
+                    defaultValue={{ from: JUNE_10_2030, to: JUNE_15_2030 }}
+                    disabledDays={JUNE_15_2030}
+                    unavailableDateMessage="This day is fully booked."
+                    onErrorChange={onErrorChange}
+                />,
+            );
+
+            expect(onErrorChange).toHaveBeenLastCalledWith('This day is fully booked.');
+        });
+
         it('reports no error with onErrorChange once the date is cleared', async () => {
             const user = userEvent.setup();
             const onErrorChange = jest.fn();
