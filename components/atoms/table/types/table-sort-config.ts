@@ -32,7 +32,7 @@ export type TableSortSelectAttributes = Omit<
 export type TableSortChange<K extends string = string> = { sortKey: K; direction: SortDirection };
 
 type TableSortUrlStateOptions = {
-    /** Also re-renders the page from the server, for a page that sorts there. */
+    /** Also re-renders the page from the server, for a page that sorts there. Off by default: then only the URL changes. */
     refreshPage?: boolean;
     /** The search param for the sorted column, `sortBy` by default. Give each table on a page its own params. */
     sortByParam?: string;
