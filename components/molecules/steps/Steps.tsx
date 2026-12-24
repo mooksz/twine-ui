@@ -2,6 +2,7 @@ import type { ComponentProps } from 'react';
 import { Heading, type HeadingProps } from '@/components/atoms/heading/Heading';
 import { StepChip } from '@/components/atoms/step-chip/StepChip';
 import { Text } from '@/components/atoms/text/Text';
+import type { WithoutStyle } from '@/types/without-style';
 import css from './Steps.module.scss';
 import { clsx } from 'clsx';
 
@@ -10,7 +11,7 @@ type Step = {
     text: string;
 };
 
-export type StepsProps = Omit<ComponentProps<'ol'>, 'children'> & {
+export type StepsProps = Omit<WithoutStyle<ComponentProps<'ol'>>, 'children'> & {
     steps: Step[];
     headingLevel?: HeadingProps['level'];
 };

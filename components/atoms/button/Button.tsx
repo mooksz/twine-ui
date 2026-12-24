@@ -3,6 +3,7 @@
 import { Button as BaseUIButton } from '@base-ui/react/button';
 import type { BaseButtonProps } from '@/types/button';
 import { resolveStateClassName } from '@/utils/resolve-state-class-name';
+import type { WithoutStyle } from '@/types/without-style';
 import css from './Button.module.scss';
 import { clsx } from 'clsx';
 import { Spinner } from '../spinner/Spinner';
@@ -18,7 +19,7 @@ type RenderProps =
     | { render?: undefined; nativeButton?: never }
     | { render: NonNullable<BaseUIButton.Props['render']>; nativeButton: boolean };
 
-type ButtonBaseUIProps = Omit<BaseUIButton.Props, 'render' | 'nativeButton'>;
+type ButtonBaseUIProps = Omit<WithoutStyle<BaseUIButton.Props>, 'render' | 'nativeButton'>;
 
 type ButtonProps = ButtonBaseUIProps & RenderProps & BaseButtonProps & { loading?: boolean };
 

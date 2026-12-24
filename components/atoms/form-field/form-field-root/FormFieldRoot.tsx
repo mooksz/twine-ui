@@ -2,9 +2,10 @@
 
 import { Field } from '@base-ui/react/field';
 import { useState } from 'react';
+import type { WithoutStyle } from '@/types/without-style';
 import { type ControlError, ControlErrorContext } from './control-error-context';
 
-type FormFieldRootProps = Field.Root.Props;
+type FormFieldRootProps = WithoutStyle<Field.Root.Props>;
 
 /** Keeps the errors its controls find themselves, so FormField can stay a Server Component. */
 export function FormFieldRoot(props: Readonly<FormFieldRootProps>) {

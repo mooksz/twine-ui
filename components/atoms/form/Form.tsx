@@ -1,7 +1,8 @@
 import { Form as BaseForm } from '@base-ui/react/form';
 import type { ReactNode } from 'react';
+import type { WithoutStyle } from '@/types/without-style';
 
-type FormProps = BaseForm.Props & {
+type FormProps = WithoutStyle<BaseForm.Props> & {
     className?: string;
     children: ReactNode;
 };

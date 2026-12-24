@@ -1,8 +1,9 @@
 import type { ComponentProps, ReactNode } from 'react';
 import css from './Blockquote.module.scss';
 import { clsx } from 'clsx';
+import type { WithoutStyle } from '@/types/without-style';
 
-export type BlockquoteProps = ComponentProps<'figure'> & {
+export type BlockquoteProps = WithoutStyle<ComponentProps<'figure'>> & {
     cite?: string;
     attribution?: ReactNode;
     noMarginBottom?: boolean;

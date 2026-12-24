@@ -9,11 +9,12 @@ import { Link } from '@/components/atoms/link/Link';
 import { Surface } from '@/components/atoms/surface/Surface';
 import { Text } from '@/components/atoms/text/Text';
 import type { ButtonVariant } from '@/types/button';
+import type { WithoutStyle } from '@/types/without-style';
 import css from './Card.module.scss';
 
 const ONE_TO_FOUR_ACROSS_SIZES = '(min-width: 1200px) 25vw, (min-width: 992px) 33vw, (min-width: 768px) 50vw, 100vw';
 
-type CardImageProps = Omit<ImageProps, 'fill' | 'width' | 'height'> & {
+type CardImageProps = Omit<WithoutStyle<ImageProps>, 'fill' | 'width' | 'height'> & {
     shape?: 'square' | 'landscape' | 'portrait';
 };
 
@@ -33,7 +34,7 @@ type NoActionCardProps = {
 
 type CardActionProps = ActionCardProps | NoActionCardProps;
 
-export type CardProps = Omit<useRender.ComponentProps<'article'>, 'title'> & {
+export type CardProps = Omit<WithoutStyle<useRender.ComponentProps<'article'>>, 'title'> & {
     title: string;
     headingLevel: HeadingProps['level'];
     image?: CardImageProps;

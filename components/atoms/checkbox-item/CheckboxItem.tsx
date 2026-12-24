@@ -3,9 +3,10 @@ import { Field } from '@base-ui/react/field';
 import css from './CheckboxItem.module.scss';
 import type { ReactNode } from 'react';
 import { clsx } from 'clsx';
+import type { WithoutStyle } from '@/types/without-style';
 import { CheckboxMarker } from '../checkbox-marker/CheckboxMarker';
 
-type CheckboxItemBaseUIProps = Omit<BaseCheckbox.Root.Props, 'className' | 'render'>;
+type CheckboxItemBaseUIProps = Omit<WithoutStyle<BaseCheckbox.Root.Props>, 'className' | 'render'>;
 
 type CheckboxItemProps = CheckboxItemBaseUIProps & {
     label: ReactNode;

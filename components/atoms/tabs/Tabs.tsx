@@ -2,6 +2,7 @@ import { Tabs as BaseTabs } from '@base-ui/react/tabs';
 import css from './Tabs.module.scss';
 import type { ReactNode } from 'react';
 import { clsx } from 'clsx';
+import type { WithoutStyle } from '@/types/without-style';
 
 type TabsTab = {
     value: string;
@@ -10,7 +11,7 @@ type TabsTab = {
     disabled?: boolean;
 };
 
-type TabsBaseUIProps = Omit<BaseTabs.Root.Props, 'children' | 'orientation'>;
+type TabsBaseUIProps = Omit<WithoutStyle<BaseTabs.Root.Props>, 'children' | 'orientation'>;
 
 type TabsProps = {
     tabs: TabsTab[];
