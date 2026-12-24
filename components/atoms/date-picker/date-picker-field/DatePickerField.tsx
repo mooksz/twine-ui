@@ -289,7 +289,11 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
                 <Popover.Positioner side="bottom" align="start" sideOffset={6} className={css.positioner}>
                     {/* initialFocus={false}: the popup doesn't move focus itself; DayPicker's autoFocus puts it on
                         the chosen day or today. */}
-                    <Popover.Popup className={css.popup} initialFocus={false}>
+                    <Popover.Popup
+                        aria-label={dictionary('datePicker.calendar')}
+                        className={css.popup}
+                        initialFocus={false}
+                    >
                         <DayPicker
                             {...dayPickerProps}
                             {...calendarProps}

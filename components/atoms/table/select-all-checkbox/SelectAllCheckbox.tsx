@@ -10,7 +10,10 @@ import css from './SelectAllCheckbox.module.scss';
 type SelectAllCheckboxProps<R extends Row> = {
     rows: R[];
     selectableConfig: TableSelectableConfig<R>;
-    /** In the header, the label is visually hidden, and so is the whole checkbox while the header is hidden. */
+    /**
+     * In the header, the label is visually hidden, and so is the whole checkbox while the header is hidden. Without a
+     * checkbox, the header shows a visually hidden "Select" instead of nothing.
+     */
     location: 'header' | 'controls' | 'bottom';
 };
 
@@ -48,7 +51,9 @@ export function SelectAllCheckbox<R extends Row>(props: Readonly<SelectAllCheckb
     const rowKeys = rows.map(row => row[referenceField]);
     const selectableRowKeys = rowKeys.filter(rowKey => !disabledItems.includes(rowKey));
 
-    if (!isShownAtPosition || !onSelectAll || !selectableRowKeys.length) return null;
+    if (!isShownAtPosition || !onSelectAll || !selectableRowKeys.length) {
+        return isInHeader ? <span className="sr-only">{dictionary('table.select')}</span> : null;
+    }
 
     const isSelected = (rowKey: (typeof rowKeys)[number]) => selectedItems.includes(rowKey);
     const areSomeSelected = selectableRowKeys.some(isSelected);

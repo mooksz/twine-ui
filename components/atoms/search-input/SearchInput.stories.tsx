@@ -10,6 +10,7 @@ const meta = {
     title: 'Atoms/SearchInput',
     component: SearchInput,
     args: {
+        'aria-label': 'Search products',
         placeholder: 'Search products',
     },
 } satisfies Meta<typeof SearchInput>;
@@ -28,23 +29,23 @@ export const States: Story = {
     render: () => (
         <ExampleGroup>
             <LabeledExample label="default (placeholder)" formControl>
-                <SearchInput placeholder="Search products" />
+                <SearchInput aria-label="Search products" placeholder="Search products" />
             </LabeledExample>
             <LabeledExample label="focus" formControl>
-                <SearchInput placeholder="Search products" data-state="focus" />
+                <SearchInput aria-label="Search products" placeholder="Search products" data-state="focus" />
             </LabeledExample>
             <LabeledExample label="filled" formControl>
-                <SearchInput defaultValue="running shoes" />
+                <SearchInput aria-label="Search products" defaultValue="running shoes" />
             </LabeledExample>
             <LabeledExample label="disabled" formControl>
-                <SearchInput defaultValue="running shoes" disabled />
+                <SearchInput aria-label="Search products" defaultValue="running shoes" disabled />
             </LabeledExample>
             <LabeledExample label="read-only" formControl>
-                <SearchInput defaultValue="running shoes" readOnly />
+                <SearchInput aria-label="Search products" defaultValue="running shoes" readOnly />
             </LabeledExample>
             <LabeledExample label="invalid" formControl>
                 <InvalidField>
-                    <SearchInput defaultValue="running shoes" />
+                    <SearchInput aria-label="Search products" defaultValue="running shoes" />
                 </InvalidField>
             </LabeledExample>
         </ExampleGroup>

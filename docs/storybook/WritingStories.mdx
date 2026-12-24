@@ -27,6 +27,21 @@ How to write a component's stories, and the helpers for it. The rules are in the
 - **Every state, side by side**: default, hover, focus and disabled, and for a control also filled and invalid. Force hover and focus with `storybook-addon-pseudo-states`; never copy a state's CSS into a story.
 - **Explain the story on the story.** A `StoryExplanation` above it says what it shows and how to try it, and shows on the docs page too. A story that changes with the viewport names the viewport menu's sizes (Phone … Desktop) and says what each should show.
 - No inline styles: lay a story out with the helpers below.
+- **No accessibility violations** in the Accessibility panel. A control without a FormField gets an `aria-label`. A story that breaks a rule on purpose turns that rule off itself, with a one-line reason:
+
+```tsx
+export const LowContrast: Story = {
+    parameters: {
+        a11y: {
+            config: {
+                // Shows the colour that's too light on purpose.
+                rules: [{ id: 'color-contrast', enabled: false }],
+            },
+        },
+    },
+};
+```
+
 - A story with a `Form` lays out its fields with `FormFieldRow` and a `FormFieldColumn` per field, a Checkbox, CheckboxGroup or RadioGroup included, so each field is as wide as in a real form. Anything else goes in a `Row` and `Column`.
 
 ## The `.storybook/` helpers
