@@ -23,13 +23,15 @@ export function useTableSort<K extends string>(options: UseTableSortOptions<K>) 
         url.searchParams.set(sortByParam, change.sortKey);
         url.searchParams.set(sortDirectionParam, change.direction);
 
+        // Without the pathname: that has Next.js's basePath in it, which the router would add again.
+        const href = `${url.search}${url.hash}`;
+
         if (refreshPage) {
-            // Without the pathname: that has Next.js's basePath in it, which the router would add again.
-            router.replace(`${url.search}${url.hash}` as Route, { scroll: false });
+            router.replace(href as Route, { scroll: false });
             return;
         }
 
-        window.history.replaceState(null, '', url);
+        window.history.replaceState(null, '', href);
     }
 
     function sort(change: TableSortChange<K>) {
