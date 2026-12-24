@@ -643,8 +643,9 @@ export const SortableWithUrlStateInBrowser: Story = {
     render: () => (
         <>
             <StoryExplanation>
-                Click a header: with urlState, the table saves the sort in the URL, without refreshing the page from the
-                server. It replaces the history entry instead of adding one, and calls onSort.
+                Click a header: with urlState and without refreshPage (the default), the table saves the sort in the
+                URL, without refreshing the page from the server. It replaces the history entry instead of adding one,
+                and calls onSort.
             </StoryExplanation>
             <OrdersSortedByUrl />
         </>
