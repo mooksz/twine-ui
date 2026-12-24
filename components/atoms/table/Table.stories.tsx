@@ -22,6 +22,20 @@ const NO_ORDERS: Order[] = [];
 
 type OrderSortKey = 'number' | 'customer' | 'date' | 'total';
 
+type SortOrdersOptions = { sortKey: OrderSortKey | null; direction: SortDirection | null };
+
+function sortOrders(options: SortOrdersOptions) {
+    const { sortKey, direction } = options;
+
+    return ORDERS.toSorted((orderA, orderB) => {
+        if (!sortKey) return 0;
+
+        const order = orderA[sortKey].localeCompare(orderB[sortKey], 'en', { numeric: true });
+
+        return direction === 'descending' ? -order : order;
+    });
+}
+
 type SortableOrdersProps = {
     initialSortKey: OrderSortKey | null;
     isSelectable?: boolean;
@@ -37,13 +51,7 @@ function SortableOrders(props: Readonly<SortableOrdersProps>) {
     const [selectedItems, setSelectedItems] = useState([1]);
     const [isLoading, setIsLoading] = useState(initialIsLoading);
 
-    const sortedOrders = ORDERS.toSorted((orderA, orderB) => {
-        if (!sortKey) return 0;
-
-        const order = orderA[sortKey].localeCompare(orderB[sortKey], 'en', { numeric: true });
-
-        return direction === 'descending' ? -order : order;
-    });
+    const sortedOrders = sortOrders({ sortKey, direction });
 
     function onSortOrders(change: { sortKey: OrderSortKey; direction: SortDirection }) {
         setSortKey(change.sortKey);
@@ -97,13 +105,7 @@ function OrdersSortedByUrl() {
     const sortKey = isOrderSortKey(sortBy) ? sortBy : null;
     const direction = searchParams.get('sortDirection') === 'descending' ? 'descending' : 'ascending';
 
-    const sortedOrders = ORDERS.toSorted((orderA, orderB) => {
-        if (!sortKey) return 0;
-
-        const order = orderA[sortKey].localeCompare(orderB[sortKey], 'en', { numeric: true });
-
-        return direction === 'descending' ? -order : order;
-    });
+    const sortedOrders = sortOrders({ sortKey, direction });
 
     return (
         <>
@@ -218,11 +220,7 @@ function CollapsibleOrders(props: Readonly<CollapsibleOrdersProps>) {
     const [direction, setDirection] = useState<SortDirection>('ascending');
     const [selectedItems, setSelectedItems] = useState<number[]>([]);
 
-    const sortedOrders = ORDERS.toSorted((orderA, orderB) => {
-        const order = orderA[sortKey].localeCompare(orderB[sortKey], 'en', { numeric: true });
-
-        return direction === 'descending' ? -order : order;
-    });
+    const sortedOrders = sortOrders({ sortKey, direction });
 
     return (
         <Table
