@@ -1,6 +1,7 @@
 // Generated from SelectAllCheckbox.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { createRef } from 'react';
 import { dictionary } from '@/dictionary/dictionary';
 import type { TableSelectableConfig } from '../types/table-selectable-config';
 import { SelectAllCheckbox } from './SelectAllCheckbox';
@@ -21,6 +22,7 @@ describe('SelectAllCheckbox', () => {
 
         render(
             <SelectAllCheckbox
+                location="header"
                 rows={PEOPLE}
                 selectableConfig={{
                     referenceField: 'id',
@@ -44,6 +46,7 @@ describe('SelectAllCheckbox', () => {
     it('renders nothing without onSelectAll', () => {
         const { container } = render(
             <SelectAllCheckbox
+                location="header"
                 rows={PEOPLE}
                 selectableConfig={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn() }}
             />,
@@ -55,6 +58,7 @@ describe('SelectAllCheckbox', () => {
     it('renders nothing when every row shown is disabled', () => {
         const { container } = render(
             <SelectAllCheckbox
+                location="header"
                 rows={PEOPLE}
                 selectableConfig={{
                     referenceField: 'id',
@@ -69,6 +73,72 @@ describe('SelectAllCheckbox', () => {
         expect(container).toBeEmptyDOMElement();
     });
 
+    it.each([
+        { location: 'header', selectAllPosition: 'top', id: 'select-all' },
+        { location: 'controls', selectAllPosition: 'top', id: null },
+        { location: 'bottom', selectAllPosition: 'bottom', id: 'select-all' },
+        { location: 'header', selectAllPosition: 'both', id: 'select-all' },
+        { location: 'controls', selectAllPosition: 'both', id: null },
+        { location: 'bottom', selectAllPosition: 'both', id: null },
+    ] as const)(
+        'has the id $id in $location with $selectAllPosition and checkAllCheckboxAttributes as an object',
+        ({ location, selectAllPosition, id }) => {
+            const inputRef = createRef<HTMLInputElement>();
+            const { container } = render(
+                <SelectAllCheckbox
+                    location={location}
+                    rows={PEOPLE}
+                    selectableConfig={{
+                        referenceField: 'id',
+                        selectedItems: [],
+                        onSelect: jest.fn(),
+                        onSelectAll: jest.fn(),
+                        selectAllPosition,
+                        checkAllCheckboxAttributes: {
+                            id: 'select-all',
+                            name: 'everyone',
+                            inputRef,
+                            'aria-describedby': 'people-help',
+                        },
+                    }}
+                />,
+            );
+
+            const checkbox = screen.getByRole('checkbox');
+            const input = container.querySelector('input');
+            const elementWithId = container.querySelector('#select-all');
+
+            expect(checkbox).toHaveAttribute('aria-describedby', 'people-help');
+            expect(elementWithId?.id ?? null).toBe(id);
+            expect(input?.name).toBe(id ? 'everyone' : '');
+            expect(inputRef.current).toBe(id ? input : null);
+        },
+    );
+
+    it.each([
+        { location: 'header', id: 'select-all-top' },
+        { location: 'bottom', id: 'select-all-bottom' },
+    ] as const)('has the id $id in $location from a checkAllCheckboxAttributes callback', ({ location, id }) => {
+        const { container } = render(
+            <SelectAllCheckbox
+                location={location}
+                rows={PEOPLE}
+                selectableConfig={{
+                    referenceField: 'id',
+                    selectedItems: [],
+                    onSelect: jest.fn(),
+                    onSelectAll: jest.fn(),
+                    selectAllPosition: 'both',
+                    checkAllCheckboxAttributes: ({ position }) => ({ id: `select-all-${position}` }),
+                }}
+            />,
+        );
+
+        const elementWithId = container.querySelector(`#${id}`);
+
+        expect(elementWithId).toBeInTheDocument();
+    });
+
     it('only hides its label in the header', () => {
         const selectableConfig: TableSelectableConfig<Person> = {
             referenceField: 'id',
@@ -76,13 +146,15 @@ describe('SelectAllCheckbox', () => {
             onSelect: jest.fn(),
             onSelectAll: jest.fn(),
         };
-        const { rerender } = render(<SelectAllCheckbox rows={PEOPLE} selectableConfig={selectableConfig} />);
+        const { rerender } = render(
+            <SelectAllCheckbox location="controls" rows={PEOPLE} selectableConfig={selectableConfig} />,
+        );
 
         const label = screen.getByText(dictionary('table.selectAll'));
 
         expect(label).not.toHaveClass('sr-only');
 
-        rerender(<SelectAllCheckbox isInHeader rows={PEOPLE} selectableConfig={selectableConfig} />);
+        rerender(<SelectAllCheckbox location="header" rows={PEOPLE} selectableConfig={selectableConfig} />);
 
         const headerCheckboxLabel = screen.getByRole('checkbox').closest('label');
 

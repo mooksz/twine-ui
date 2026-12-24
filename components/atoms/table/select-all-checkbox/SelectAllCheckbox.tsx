@@ -1,5 +1,6 @@
 import { clsx } from 'clsx';
 import { dictionary } from '@/dictionary/dictionary';
+import { isFunc } from '@/utils/is-func';
 import { resolveStateProps } from '@/utils/resolve-state-props';
 import { Checkbox } from '../../checkbox/Checkbox';
 import type { Row } from '../types/row';
@@ -9,27 +10,45 @@ import css from './SelectAllCheckbox.module.scss';
 type SelectAllCheckboxProps<R extends Row> = {
     rows: R[];
     selectableConfig: TableSelectableConfig<R>;
-    /** Hides the label visually, and the whole checkbox while the header is hidden. */
-    isInHeader?: boolean;
+    /** In the header, the label is visually hidden, and so is the whole checkbox while the header is hidden. */
+    location: 'header' | 'controls' | 'bottom';
 };
 
 export function SelectAllCheckbox<R extends Row>(props: Readonly<SelectAllCheckboxProps<R>>) {
-    const { rows, selectableConfig, isInHeader } = props;
+    const { rows, selectableConfig, location } = props;
     const {
         referenceField,
         selectedItems,
         disabledItems = [],
         onSelectAll,
+        selectAllPosition = 'top',
         selectAllLabel = dictionary('table.selectAll'),
         disabled,
-        checkAllCheckboxAttributes,
+        checkAllCheckboxAttributes = {},
     } = selectableConfig;
-    const { disabled: isCheckboxDisabled, className, ...checkboxAttributes } = checkAllCheckboxAttributes ?? {};
+    const isInHeader = location === 'header';
+    const position = location === 'bottom' ? 'bottom' : 'top';
+    const isShownAtPosition = selectAllPosition === 'both' || selectAllPosition === position;
+    const {
+        id,
+        name,
+        ref,
+        inputRef,
+        actionsRef,
+        disabled: isCheckboxDisabled,
+        className,
+        ...checkboxAttributes
+    } = resolveStateProps({ props: checkAllCheckboxAttributes, state: { position } });
+
+    // These can't be on two checkboxes.
+    const uniqueAttributes = { id, name, ref, inputRef, actionsRef };
+    const hasUniqueAttributes =
+        isInHeader || (location === 'bottom' && (selectAllPosition === 'bottom' || isFunc(checkAllCheckboxAttributes)));
 
     const rowKeys = rows.map(row => row[referenceField]);
     const selectableRowKeys = rowKeys.filter(rowKey => !disabledItems.includes(rowKey));
 
-    if (!onSelectAll || !selectableRowKeys.length) return null;
+    if (!isShownAtPosition || !onSelectAll || !selectableRowKeys.length) return null;
 
     const isSelected = (rowKey: (typeof rowKeys)[number]) => selectedItems.includes(rowKey);
     const areSomeSelected = selectableRowKeys.some(isSelected);
@@ -39,7 +58,10 @@ export function SelectAllCheckbox<R extends Row>(props: Readonly<SelectAllCheckb
         <Checkbox
             label={
                 <span className={clsx(isInHeader && 'sr-only')}>
-                    {resolveStateProps({ props: selectAllLabel, state: { selectedCount: selectedItems.length } })}
+                    {resolveStateProps({
+                        props: selectAllLabel,
+                        state: { selectedCount: selectedItems.length, position },
+                    })}
                 </span>
             }
             className={clsx(isInHeader && css.checkbox, className)}
@@ -54,6 +76,7 @@ export function SelectAllCheckbox<R extends Row>(props: Readonly<SelectAllCheckb
 
                 onSelectAll({ selectedItems: newSelectedItems, changedItems: changedKeys, checked });
             }}
+            {...(hasUniqueAttributes && uniqueAttributes)}
             {...checkboxAttributes}
         />
     );

@@ -55,6 +55,37 @@ function StackedPeople(props: Readonly<StackedPeopleProps>) {
     );
 }
 
+type PeopleWithSelectAllPositionProps = Pick<TableSelectableConfig<Person>, 'selectAllPosition'> & {
+    stacked?: TableStackedConfig;
+    loading?: boolean;
+    error?: boolean;
+};
+
+function PeopleWithSelectAllPosition(props: Readonly<PeopleWithSelectAllPositionProps>) {
+    const { selectAllPosition, stacked, loading, error } = props;
+    const [selectedItems, setSelectedItems] = useState<number[]>([]);
+
+    return (
+        <Table
+            caption="People"
+            stacked={stacked}
+            loading={loading}
+            error={error}
+            rowKey="id"
+            rows={PEOPLE}
+            selectable={{
+                referenceField: 'id',
+                selectedItems,
+                onSelect: change => setSelectedItems(change.selectedItems),
+                onSelectAll: change => setSelectedItems(change.selectedItems),
+                selectAllPosition,
+                selectAllLabel: ({ position }) => `Select all at the ${position}`,
+            }}
+            columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
+        />
+    );
+}
+
 type RetryPeopleProps = { stacked?: TableStackedConfig };
 
 function RetryPeople(props: Readonly<RetryPeopleProps>) {
@@ -1177,6 +1208,92 @@ describe('Table', () => {
         const selectAllCheckboxes = screen.getAllByRole('checkbox', { name: 'Invite everyone' });
 
         expect(selectAllCheckboxes).toHaveLength(2);
+    });
+
+    it.each([
+        { selectAllPosition: undefined, atTop: true, atBottom: false },
+        { selectAllPosition: 'top', atTop: true, atBottom: false },
+        { selectAllPosition: 'bottom', atTop: false, atBottom: true },
+        { selectAllPosition: 'both', atTop: true, atBottom: true },
+    ] as const)(
+        'has a "Select all" checkbox at the top: $atTop, at the bottom: $atBottom, with selectAllPosition $selectAllPosition',
+        ({ selectAllPosition, atTop, atBottom }) => {
+            render(<PeopleWithSelectAllPosition selectAllPosition={selectAllPosition} />);
+
+            const topCheckboxes = screen.queryAllByRole('checkbox', { name: 'Select all at the top' });
+            const bottomCheckboxes = screen.queryAllByRole('checkbox', { name: 'Select all at the bottom' });
+
+            expect(topCheckboxes).toHaveLength(atTop ? 1 : 0);
+            expect(bottomCheckboxes).toHaveLength(atBottom ? 1 : 0);
+        },
+    );
+
+    it.each([
+        { selectAllPosition: 'top', topCount: 2, bottomCount: 0 },
+        { selectAllPosition: 'bottom', topCount: 0, bottomCount: 1 },
+        { selectAllPosition: 'both', topCount: 2, bottomCount: 1 },
+    ] as const)(
+        'has $topCount "Select all" checkboxes at the top and $bottomCount at the bottom of a stacked table with $selectAllPosition',
+        ({ selectAllPosition, topCount, bottomCount }) => {
+            render(
+                <PeopleWithSelectAllPosition
+                    selectAllPosition={selectAllPosition}
+                    stacked={{ stackBelow: 'tablet' }}
+                />,
+            );
+
+            const topCheckboxes = screen.queryAllByRole('checkbox', { name: 'Select all at the top' });
+            const bottomCheckboxes = screen.queryAllByRole('checkbox', { name: 'Select all at the bottom' });
+
+            expect(topCheckboxes).toHaveLength(topCount);
+            expect(bottomCheckboxes).toHaveLength(bottomCount);
+        },
+    );
+
+    it.each([{ hideSelectAll: true }, { hideControls: true }])(
+        'keeps the "Select all" checkbox at the bottom with %o',
+        hidden => {
+            render(
+                <PeopleWithSelectAllPosition
+                    selectAllPosition="bottom"
+                    stacked={{ stackBelow: 'tablet', ...hidden }}
+                />,
+            );
+
+            const bottomCheckbox = screen.getByRole('checkbox', { name: 'Select all at the bottom' });
+
+            expect(bottomCheckbox).toBeInTheDocument();
+        },
+    );
+
+    it('puts the "Select all" checkbox at the bottom outside the box the table scrolls in', () => {
+        render(<PeopleWithSelectAllPosition selectAllPosition="bottom" />);
+
+        const scrollBox = screen.getByRole('table', { name: 'People' }).parentElement;
+        const bottomCheckbox = screen.getByRole('checkbox', { name: 'Select all at the bottom' });
+
+        expect(scrollBox).not.toContainElement(bottomCheckbox);
+    });
+
+    it('updates the "Select all" checkbox at the top when the one at the bottom is used', async () => {
+        const user = userEvent.setup();
+        render(<PeopleWithSelectAllPosition selectAllPosition="both" />);
+
+        const topCheckbox = screen.getByRole('checkbox', { name: 'Select all at the top' });
+        const bottomCheckbox = screen.getByRole('checkbox', { name: 'Select all at the bottom' });
+
+        await user.click(bottomCheckbox);
+
+        expect(topCheckbox).toBeChecked();
+        expect(bottomCheckbox).toBeChecked();
+    });
+
+    it.each([{ loading: true }, { error: true }])('disables the "Select all" checkbox at the bottom with %o', state => {
+        render(<PeopleWithSelectAllPosition selectAllPosition="bottom" {...state} />);
+
+        const bottomCheckbox = screen.getByRole('checkbox', { name: 'Select all at the bottom' });
+
+        expect(bottomCheckbox).toHaveAttribute('data-disabled');
     });
 
     it('counts disabled rows and selected items from another page in the selectedCount of selectAllLabel', () => {

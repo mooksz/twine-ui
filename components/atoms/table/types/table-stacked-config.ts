@@ -6,9 +6,9 @@ export type TableStackedConfig = {
     stackBelow: 'phablet' | 'tablet' | 'laptop' | 'desktop';
     /** Leaves out the "Sort by" Select. The rows can't be sorted while stacked then. */
     hideSortSelect?: boolean;
-    /** Leaves out the "Select all" checkbox above the rows. The header keeps its own. */
+    /** Leaves out the "Select all" checkbox above the rows. The header and the bottom keep theirs. */
     hideSelectAll?: boolean;
-    /** Leaves out everything above the rows. */
+    /** Leaves out everything above the rows. A "Select all" checkbox at the bottom stays. */
     hideControls?: boolean;
     /** Puts a row's checkbox on its own line above the data. By default, it's beside the data. */
     checkboxOnOwnLine?: boolean;

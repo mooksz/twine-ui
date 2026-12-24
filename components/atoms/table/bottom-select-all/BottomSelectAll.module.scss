@@ -1,0 +1,7 @@
+@use '../cell' as table-cell;
+
+@layer atoms {
+    .bottom-select-all:not(:empty) {
+        @include table-cell.cell;
+    }
+}
