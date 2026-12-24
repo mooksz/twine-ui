@@ -29,19 +29,19 @@ export function registerStartViewport(api: API) {
         // In sessionStorage, so it's still there after a reload.
         const previousViewport = sessionStorage.getItem(PREVIOUS_VIEWPORT_KEY);
 
-        if (parameters.startViewport) {
-            if (!previousViewport) {
-                // The first story's URL can hold a viewport, but that's one set in this story, not before it.
-                const viewport = isFirstEntry ? NO_VIEWPORT : api.getUserGlobals().viewport;
-                sessionStorage.setItem(PREVIOUS_VIEWPORT_KEY, JSON.stringify(viewport));
-            }
-
-            api.updateGlobals({ viewport: { value: parameters.startViewport, isRotated: false } });
+        if (!parameters.startViewport) {
+            sessionStorage.removeItem(PREVIOUS_VIEWPORT_KEY);
+            if (previousViewport && !isFirstEntry) api.updateGlobals({ viewport: JSON.parse(previousViewport) });
             return;
         }
 
-        sessionStorage.removeItem(PREVIOUS_VIEWPORT_KEY);
-        if (previousViewport && !isFirstEntry) api.updateGlobals({ viewport: JSON.parse(previousViewport) });
+        if (!previousViewport) {
+            // The first story's URL can hold a viewport, but that's one set in this story, not before it.
+            const viewport = isFirstEntry ? NO_VIEWPORT : api.getUserGlobals().viewport;
+            sessionStorage.setItem(PREVIOUS_VIEWPORT_KEY, JSON.stringify(viewport));
+        }
+
+        api.updateGlobals({ viewport: { value: parameters.startViewport, isRotated: false } });
     }
 
     api.on(STORY_PREPARED, onOpenEntry);
