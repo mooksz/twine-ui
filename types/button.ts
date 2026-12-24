@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 /**
- * `unstyled` keeps the behaviour and the focus ring of a Button or Link without the rest of its look, for a
+ * `unstyled` keeps the behaviour, cursor and focus ring of a Button or Link without the rest of its look, for a
  * place that styles it itself.
  */
 export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'link' | 'inline-link' | 'destructive' | 'unstyled';

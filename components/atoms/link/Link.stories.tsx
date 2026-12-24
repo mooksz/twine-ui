@@ -194,9 +194,10 @@ export const Unstyled: Story = {
         <>
             <StoryExplanation>
                 This variant has the link&apos;s behaviour, but none of its look: no padding, colors, underline or font.
-                Only the focus ring is still there, so a keyboard user always sees where they are. The place that uses
-                it adds its look. If you don&apos;t want the ring, remove it there yourself. An external link still
-                opens in a new tab and shows its icon.
+                Only the focus ring and the cursor are still there: a keyboard user always sees where they are, and a
+                disabled link shows that it can&apos;t be clicked. The place that uses it adds its look. If you
+                don&apos;t want the ring, remove it there yourself. An external link still opens in a new tab and shows
+                its icon.
             </StoryExplanation>
             <ExampleGroup>
                 <Link href="/" variant="unstyled">
@@ -204,6 +205,9 @@ export const Unstyled: Story = {
                 </Link>
                 <Link href="/" variant="unstyled" data-state="focus">
                     Home (focus)
+                </Link>
+                <Link href="/" variant="unstyled" disabled>
+                    Home (disabled)
                 </Link>
                 <Link href="https://example.com" variant="unstyled">
                     External

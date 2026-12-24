@@ -23,6 +23,10 @@
         cursor: pointer;
     }
 
+    :where(.unstyled[data-disabled]) {
+        cursor: not-allowed;
+    }
+
     :where(.unstyled:focus-visible) {
         outline: var(--focus-ring-width) solid var(--clr-ring);
         outline-offset: var(--focus-ring-offset-text);

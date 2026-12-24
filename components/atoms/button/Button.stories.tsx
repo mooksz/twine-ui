@@ -149,9 +149,10 @@ export const Unstyled: Story = {
         <>
             <StoryExplanation>
                 This variant has the button&apos;s behaviour, like disabled and loading, but none of its look: no
-                padding, colors, border or font. Only the focus ring is still there, so a keyboard user always sees
-                where they are. The place that uses it adds its look, like the sort buttons in the Table&apos;s header.
-                If you don&apos;t want the ring, remove it there yourself.
+                padding, colors, border or font. Only the focus ring and the cursor are still there: a keyboard user
+                always sees where they are, and a disabled or loading button shows that it can&apos;t be clicked. The
+                place that uses it adds its look, like the sort buttons in the Table&apos;s header. If you don&apos;t
+                want the ring, remove it there yourself.
             </StoryExplanation>
             <ExampleGroup>
                 <Button variant="unstyled">Sort</Button>
