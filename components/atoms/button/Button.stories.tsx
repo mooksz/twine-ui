@@ -144,6 +144,7 @@ export const InlineLink: Story = {
 };
 
 export const Unstyled: Story = {
+    parameters: PSEUDO_STATE_PARAMETERS,
     render: () => (
         <>
             <StoryExplanation>
@@ -154,6 +155,9 @@ export const Unstyled: Story = {
             </StoryExplanation>
             <ExampleGroup>
                 <Button variant="unstyled">Sort</Button>
+                <Button variant="unstyled" data-state="focus">
+                    Sort (focus)
+                </Button>
                 <Button variant="unstyled" disabled>
                     Sort (disabled)
                 </Button>

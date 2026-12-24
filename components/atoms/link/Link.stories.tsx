@@ -189,6 +189,7 @@ export const External: Story = {
 };
 
 export const Unstyled: Story = {
+    parameters: PSEUDO_STATE_PARAMETERS,
     render: () => (
         <>
             <StoryExplanation>
@@ -200,6 +201,9 @@ export const Unstyled: Story = {
             <ExampleGroup>
                 <Link href="/" variant="unstyled">
                     Home
+                </Link>
+                <Link href="/" variant="unstyled" data-state="focus">
+                    Home (focus)
                 </Link>
                 <Link href="https://example.com" variant="unstyled">
                     External
