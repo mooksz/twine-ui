@@ -6,6 +6,7 @@ import { toAttributeSelector } from '@/utils/to-attribute-selector';
 import { ErrorMessage } from '../error-message/ErrorMessage';
 import { Style } from '../style/Style';
 import { BodyRow } from './body-row/BodyRow';
+import { BottomSelectAll } from './bottom-select-all/BottomSelectAll';
 import { FootRow } from './foot-row/FootRow';
 import { HeadRow } from './head-row/HeadRow';
 import { CollapsibleRowsProvider } from './collapsible-rows-provider/CollapsibleRowsProvider';
@@ -133,6 +134,8 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
         ...selectable,
         disabled: loading || error || selectable.disabled,
     };
+    const hasBottomSelectAll =
+        selectableConfig?.selectAllPosition === 'bottom' || selectableConfig?.selectAllPosition === 'both';
     const showLoading = loading;
     const showError = error && !loading;
     const showEmpty = !rows.length && !error && !loading;
@@ -145,7 +148,7 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
     // How many lines a stacked row's data takes: one per column.
     const stackedLineCount = stacked && columns.length;
 
-    return (
+    const table = (
         <div
             data-stack-below={stacked?.stackBelow}
             data-stacked-line-count={stackedLineCount}
@@ -247,6 +250,17 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
                     </tfoot>
                 )}
             </table>
+        </div>
+    );
+
+    if (!selectableConfig || !hasBottomSelectAll) return table;
+
+    // Outside the box the table scrolls in, so the checkbox doesn't scroll sideways with the columns.
+    return (
+        <div>
+            {table}
+
+            <BottomSelectAll rows={rows} selectableConfig={selectableConfig} />
         </div>
     );
 }

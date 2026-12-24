@@ -18,21 +18,33 @@ type TableSelectionState = {
     selectedCount: number;
 };
 
+type TableSelectAllPosition = 'top' | 'bottom';
+
+type TableSelectAllState = {
+    /** `'top'` is both the checkbox in the header and the one above stacked rows. */
+    position: TableSelectAllPosition;
+};
+
 type TableSelectableFieldConfig<R extends Row, F extends StringOrNumberPropertyValues<R>> = {
     /** The row field whose value identifies a row in `selectedItems` and `disabledItems`. */
     referenceField: F;
     selectedItems: R[F][];
     onSelect: (change: { selectedItems: R[F][]; changedItem: R[F]; checked: boolean }) => void;
     /**
-     * Shows the "select all" checkbox in the header and above stacked rows, unless none of the rows shown can be selected.
+     * Shows the "select all" checkbox where `selectAllPosition` puts it, unless none of the rows shown can be selected.
      * `changedItems` are the rows it just ticked or cleared, without disabled rows.
      */
     onSelectAll?: (change: { selectedItems: R[F][]; changedItems: R[F][]; checked: boolean }) => void;
     /**
-     * The label of the "select all" checkbox, "Select all" by default: hidden in the header, visible above stacked rows.
+     * Where the "select all" checkbox shows, `'top'` by default: in the header, or above the rows while they're stacked.
+     * `'bottom'` is below the table, also while its rows are stacked.
+     */
+    selectAllPosition?: TableSelectAllPosition | 'both';
+    /**
+     * The label of the "select all" checkbox, "Select all" by default: hidden in the header, visible everywhere else.
      * It's inside a `<label>`, so don't put a link or button in it.
      */
-    selectAllLabel?: ReactNode | ((state: TableSelectionState) => ReactNode);
+    selectAllLabel?: ReactNode | ((state: TableSelectionState & TableSelectAllState) => ReactNode);
     /**
      * Has a screen reader read out how many items are selected when the selection changes, `true` by default.
      * Turn it off when the page announces the count itself, or it's read out twice.
@@ -47,8 +59,11 @@ type TableSelectableFieldConfig<R extends Row, F extends StringOrNumberPropertyV
     /** The hidden text of each row's checkbox, before the row's name: "Select" by default. */
     rowCheckboxLabel?: string;
     rowCheckboxAttributes?: TableRowCheckboxAttributes | ((state: TableRowState<R>) => TableRowCheckboxAttributes);
-    /** Also go to the "select all" checkbox above stacked rows, except `id`, `name` and the refs. */
-    checkAllCheckboxAttributes?: TableCheckboxAttributes;
+    /**
+     * Go to every "select all" checkbox, except `id`, `name` and the refs: only one gets those, the header's or, with
+     * `selectAllPosition: 'bottom'`, the one at the bottom. With a callback, the top and the bottom each get their own.
+     */
+    checkAllCheckboxAttributes?: TableCheckboxAttributes | ((state: TableSelectAllState) => TableCheckboxAttributes);
     headerCellAttributes?: TableHeaderCellAttributes;
     cellAttributes?: TableCellAttributes<R> | ((state: TableRowState<R>) => TableCellAttributes<R>);
 };
