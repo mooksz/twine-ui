@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { runAxe } from '@/utils/run-axe';
 import { Heading } from './Heading';
 import css from './Heading.module.scss';
 
@@ -58,5 +59,13 @@ describe('Heading', () => {
 
         expect(heading).toHaveAttribute('id', 'page-title');
         expect(heading).toHaveClass(css.heading, 'extra');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<Heading level={2}>{TITLE}</Heading>);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

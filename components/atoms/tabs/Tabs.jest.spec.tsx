@@ -1,6 +1,7 @@
 // Generated from Tabs.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { runAxe } from '@/utils/run-axe';
 import { Tabs } from './Tabs';
 
 const TABS = [
@@ -75,5 +76,13 @@ describe('Tabs', () => {
 
         expect(specificationsTab).toHaveAttribute('aria-disabled', 'true');
         expect(specificationsTab).toHaveAttribute('aria-selected', 'false');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<Tabs tabs={TABS} />);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

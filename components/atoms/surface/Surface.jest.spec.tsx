@@ -2,6 +2,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef, type ComponentProps } from 'react';
+import { runAxe } from '@/utils/run-axe';
 import { Surface } from './Surface';
 import css from './Surface.module.scss';
 
@@ -274,5 +275,13 @@ describe('Surface', () => {
 
         expect(cleanup).toHaveBeenCalledTimes(1);
         expect(ownRef).not.toHaveBeenCalledWith(null);
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<Surface>{CONTENT}</Surface>);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

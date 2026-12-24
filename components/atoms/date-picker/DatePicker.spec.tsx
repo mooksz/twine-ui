@@ -1,6 +1,8 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+import { Field } from '@base-ui/react/field';
+import { runAxe } from '@/utils/run-axe';
 import { dictionary } from '@/dictionary/dictionary';
 import { DatePicker } from './DatePicker';
 import { Form } from '../form/Form';
@@ -2257,5 +2259,29 @@ describe('DatePicker', () => {
         const trigger = screen.getByRole('button');
 
         expect(trigger).toHaveAttribute('aria-invalid', 'true');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(
+            <>
+                <DatePicker aria-label={LABEL} />
+                <DatePicker aria-label={LABEL} disabled />
+                <Field.Root invalid>
+                    <DatePicker aria-label={LABEL} />
+                </Field.Root>
+            </>,
+        );
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
+    });
+
+    it('has no accessibility violations while open', async () => {
+        render(<DatePicker aria-label={LABEL} defaultOpen />);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

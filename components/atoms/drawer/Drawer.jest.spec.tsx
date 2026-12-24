@@ -1,6 +1,7 @@
 // Generated from Drawer.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { runAxe } from '@/utils/run-axe';
 import { dictionary } from '@/dictionary/dictionary';
 import { Drawer } from './Drawer';
 import css from './Drawer.module.scss';
@@ -176,5 +177,13 @@ describe('Drawer', () => {
 
         expect(drawer).toHaveAttribute('id', 'own-id');
         expect(drawer).toHaveAttribute('data-track', 'order');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<Drawer defaultOpen title={TITLE} description={DESCRIPTION} />);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

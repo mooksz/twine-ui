@@ -3,6 +3,8 @@ import { NumberField } from '@base-ui/react/number-field';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ComponentProps } from 'react';
+import { Field } from '@base-ui/react/field';
+import { runAxe } from '@/utils/run-axe';
 import { dictionary } from '@/dictionary/dictionary';
 import { NumberInput } from './NumberInput';
 
@@ -270,5 +272,21 @@ describe('NumberInput', () => {
 
         expect(onFocus).toHaveBeenCalledTimes(1);
         expect(onBlur).toHaveBeenCalledTimes(1);
+    });
+
+    it('has no accessibility violations', async () => {
+        render(
+            <>
+                <NumberInput aria-label={LABEL} />
+                <NumberInput aria-label={LABEL} disabled />
+                <Field.Root invalid>
+                    <NumberInput aria-label={LABEL} />
+                </Field.Root>
+            </>,
+        );
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

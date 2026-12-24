@@ -3,6 +3,7 @@ import { Send } from 'lucide-react';
 import type { Route } from 'next';
 import { createRef } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { runAxe } from '@/utils/run-axe';
 import badgeCss from '@/components/atoms/badge/Badge.module.scss';
 import headingCss from '@/components/atoms/heading/Heading.module.scss';
 import linkCss from '@/components/atoms/link/Link.module.scss';
@@ -251,5 +252,23 @@ describe('Card', () => {
 
             expect(link).not.toBeInTheDocument();
         });
+    });
+
+    it('has no accessibility violations', async () => {
+        render(
+            <Card
+                title={TITLE}
+                headingLevel={3}
+                description={DESCRIPTION}
+                image={{ src: IMAGE_SRC, alt: IMAGE_ALT }}
+                badge={BADGE}
+            >
+                {CHILDREN}
+            </Card>,
+        );
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

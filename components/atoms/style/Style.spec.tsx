@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import { runAxe } from '@/utils/run-axe';
 import { CSPProvider } from '@/providers/csp-provider/CSPProvider';
 import { Style } from './Style';
 
@@ -96,5 +97,18 @@ describe('Style', () => {
         const { container } = render(<Style styles={[{ selector: '.box', style: { width: undefined } }]} />);
 
         expect(container).toBeEmptyDOMElement();
+    });
+
+    it('has no accessibility violations', async () => {
+        render(
+            <>
+                <Style styles={[{ selector: '.box', style: { width: '50%' } }]} />
+                <p className="box">Box</p>
+            </>,
+        );
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

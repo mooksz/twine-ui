@@ -1,6 +1,7 @@
 // Generated from Form.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { runAxe } from '@/utils/run-axe';
 import { Form } from './Form';
 import { Button } from '../button/Button';
 import { FormField } from '../form-field/FormField';
@@ -102,5 +103,18 @@ describe('Form', () => {
         await user.click(submitButton);
 
         expect(handleFormSubmit).not.toHaveBeenCalled();
+    });
+
+    it('has no accessibility violations', async () => {
+        render(
+            <Form aria-label={FORM_NAME} errors={{ email: EMAIL_ERROR }}>
+                <FormField label={EMAIL_LABEL} control={<Input name="email" required />} />
+                <Button type="submit">{SUBMIT}</Button>
+            </Form>,
+        );
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

@@ -1,5 +1,6 @@
 // Generated from Skeleton.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render } from '@testing-library/react';
+import { runAxe } from '@/utils/run-axe';
 import { Skeleton } from './Skeleton';
 import css from './Skeleton.module.scss';
 
@@ -68,5 +69,13 @@ describe('Skeleton', () => {
 
         expect(first).toHaveStyle({ width: '50%' });
         expect(second).toHaveStyle({ width: '25%' });
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<Skeleton />);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

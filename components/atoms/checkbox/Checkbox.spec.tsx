@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { FormEvent } from 'react';
 import { describe, expect, it, vi } from 'vitest';
+import { runAxe } from '@/utils/run-axe';
 import { Checkbox } from './Checkbox';
 import css from './Checkbox.module.scss';
 import { Button } from '../button/Button';
@@ -177,5 +178,19 @@ describe('Checkbox', () => {
         const label = checkbox.closest('label');
 
         expect(label).toHaveClass('custom-checkbox');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(
+            <>
+                <Checkbox label={LABEL} />
+                <Checkbox label={LABEL} disabled />
+                <Checkbox label={LABEL} error={ERROR} />
+            </>,
+        );
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

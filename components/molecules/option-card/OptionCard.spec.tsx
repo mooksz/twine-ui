@@ -2,6 +2,7 @@ import { Field } from '@base-ui/react/field';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
+import { runAxe } from '@/utils/run-axe';
 import badgeCss from '@/components/atoms/badge/Badge.module.scss';
 import surfaceCss from '@/components/atoms/surface/Surface.module.scss';
 import { OptionCard } from './OptionCard';
@@ -174,5 +175,22 @@ describe('OptionCard', () => {
         const card = checkbox.closest(`.${css['option-card']}`);
 
         expect(card).toHaveClass('custom-card');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(
+            <>
+                <Field.Root>
+                    <OptionCard image={{ src: IMAGE }} label={LABEL} price={PRICE} />
+                </Field.Root>
+                <Field.Root disabled>
+                    <OptionCard image={{ src: IMAGE }} label={LABEL} />
+                </Field.Root>
+            </>,
+        );
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

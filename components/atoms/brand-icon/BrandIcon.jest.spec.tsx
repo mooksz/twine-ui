@@ -1,5 +1,6 @@
 // Generated from BrandIcon.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render } from '@testing-library/react';
+import { runAxe } from '@/utils/run-axe';
 import { BrandIcon } from './BrandIcon';
 import css from './BrandIcon.module.scss';
 
@@ -19,5 +20,13 @@ describe('BrandIcon', () => {
         const icon = container.querySelector('svg');
 
         expect(icon).toHaveClass('custom');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<BrandIcon brand="instagram" />);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

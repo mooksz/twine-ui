@@ -2,6 +2,8 @@ import { Input as BaseInput } from '@base-ui/react/input';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+import { Field } from '@base-ui/react/field';
+import { runAxe } from '@/utils/run-axe';
 import { Input } from './Input';
 import css from './Input.module.scss';
 
@@ -196,5 +198,21 @@ describe('Input', () => {
 
         expect(onFocus).toHaveBeenCalledTimes(1);
         expect(onBlur).toHaveBeenCalledTimes(1);
+    });
+
+    it('has no accessibility violations', async () => {
+        render(
+            <>
+                <Input aria-label={LABEL} />
+                <Input aria-label={LABEL} disabled />
+                <Field.Root invalid>
+                    <Input aria-label={LABEL} />
+                </Field.Root>
+            </>,
+        );
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

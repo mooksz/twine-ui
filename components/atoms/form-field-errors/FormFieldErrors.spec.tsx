@@ -2,6 +2,7 @@ import { Field } from '@base-ui/react/field';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
+import { runAxe } from '@/utils/run-axe';
 import { Form } from '../form/Form';
 import { FormFieldErrors } from './FormFieldErrors';
 import css from './FormFieldErrors.module.scss';
@@ -190,5 +191,13 @@ describe('FormFieldErrors', () => {
 
         expect(errors).toHaveAttribute('id', 'own-id');
         expect(errors).toHaveAttribute('data-track', 'order');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<EmailField errors={{ email: FORM_ERROR }} error={FIELD_ERROR} />);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

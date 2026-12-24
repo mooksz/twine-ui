@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import type { Route } from 'next';
 import { useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { runAxe } from '@/utils/run-axe';
 import { dictionary } from '@/dictionary/dictionary';
 import { Table } from './Table';
 import css from './Table.module.scss';
@@ -2410,5 +2411,31 @@ describe('Table', () => {
 
         expect(footerRows).toHaveLength(1);
         expect(footerRows[0]).toHaveTextContent('Average');
+    });
+
+    it.each([
+        { state: 'with rows', props: {} },
+        { state: 'loading', props: { loading: true } },
+        { state: 'with an error', props: { error: true } },
+        { state: 'stacked', props: { stacked: { stackBelow: 'tablet' } } },
+    ] as const)('has no accessibility violations $state', async ({ props }) => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rowName="Name"
+                rows={PEOPLE}
+                sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort: vi.fn() }}
+                selectable={{ referenceField: 'id', selectedItems: [1], onSelect: vi.fn(), onSelectAll: vi.fn() }}
+                collapsibleRow={{ renderer: 'Extra content' }}
+                rowAction={{ type: 'button', buttonAttributes: { onClick: vi.fn() } }}
+                columns={[{ header: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }]}
+                {...props}
+            />,
+        );
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

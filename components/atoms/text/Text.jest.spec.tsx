@@ -1,6 +1,7 @@
 // Generated from Text.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { createRef, type ComponentProps } from 'react';
 import { render, screen } from '@testing-library/react';
+import { runAxe } from '@/utils/run-axe';
 import { Text } from './Text';
 import css from './Text.module.scss';
 
@@ -162,5 +163,13 @@ describe('Text', () => {
         rerender(<Text />);
 
         expect(container).toBeEmptyDOMElement();
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<Text>{CONTENT}</Text>);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

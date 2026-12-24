@@ -3,6 +3,7 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { Route } from 'next';
 import { useRef } from 'react';
+import { runAxe } from '@/utils/run-axe';
 import { dictionary } from '@/dictionary/dictionary';
 import type { NavigationItem } from '@/types/navigation';
 import { LayoutContext } from '@/providers/layout-provider/layout-context';
@@ -440,6 +441,14 @@ describe('MobileNavigation', () => {
 
         expect(root).toHaveAttribute('id', 'own-id');
         expect(root).toHaveAttribute('data-track', 'order');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<MobileNavigation label="Main" items={ITEMS} defaultOpen />, { wrapper: LayoutProvider });
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 
     it('tells LayoutProvider it opened', async () => {

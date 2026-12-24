@@ -1,6 +1,7 @@
 // Generated from FormFieldColumn.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
 import type { ComponentProps } from 'react';
+import { runAxe } from '@/utils/run-axe';
 import { FormFieldColumn } from './FormFieldColumn';
 import css from './FormFieldColumn.module.scss';
 
@@ -55,5 +56,13 @@ describe('FormFieldColumn', () => {
         expect(formFieldColumn).toHaveAttribute('id', 'contact');
         expect(formFieldColumn).toHaveAttribute('aria-label', 'Contact');
         expect(formFieldColumn).toHaveClass(css['form-field-column'], 'extra');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<FormFieldColumn>Content</FormFieldColumn>);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

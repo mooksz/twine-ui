@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { runAxe } from '@/utils/run-axe';
 import { ErrorMessage } from './ErrorMessage';
 import css from './ErrorMessage.module.scss';
 
@@ -41,5 +42,13 @@ describe('ErrorMessage', () => {
 
         expect(error).toHaveAttribute('id', 'email-error');
         expect(error).toHaveClass(css['error-message'], 'extra');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<ErrorMessage>{MESSAGE}</ErrorMessage>);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

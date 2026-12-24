@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { createRef } from 'react';
 import { describe, expect, it } from 'vitest';
+import { runAxe } from '@/utils/run-axe';
 import { List } from './List';
 import css from './List.module.scss';
 import { ListItem } from './list-item/ListItem';
@@ -226,5 +227,18 @@ describe('List', () => {
         const list = screen.getByRole('list', { name: 'Steps' });
 
         expect(ref.current).toBe(list);
+    });
+
+    it('has no accessibility violations', async () => {
+        render(
+            <List aria-label="Features">
+                <ListItem>First item</ListItem>
+                <ListItem>Second item</ListItem>
+            </List>,
+        );
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

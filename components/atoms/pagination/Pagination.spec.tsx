@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { runAxe } from '@/utils/run-axe';
 import { dictionary } from '@/dictionary/dictionary';
 import { Pagination } from './Pagination';
 import css from './pagination-content/PaginationContent.module.scss';
@@ -164,5 +165,13 @@ describe('Pagination', () => {
         const paginationNavigation = screen.getByRole('navigation');
 
         expect(paginationNavigation).toHaveClass(css.pagination, 'custom-pagination');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<Pagination pageSize={10} totalItems={50} />);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

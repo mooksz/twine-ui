@@ -2,6 +2,7 @@ import { ToggleGroup } from '@base-ui/react/toggle-group';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+import { runAxe } from '@/utils/run-axe';
 import { Pill } from './Pill';
 import css from './Pill.module.scss';
 
@@ -146,5 +147,19 @@ describe('Pill', () => {
         await user.click(pill);
 
         expect(pill).toHaveClass(css.pill, 'pressed-pill');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(
+            <>
+                <Pill>{LABEL}</Pill>
+                <Pill defaultPressed>{LABEL}</Pill>
+                <Pill disabled>{LABEL}</Pill>
+            </>,
+        );
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

@@ -1,6 +1,7 @@
 // Generated from IconChip.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
 import { Truck } from 'lucide-react';
+import { runAxe } from '@/utils/run-axe';
 import { IconChip } from './IconChip';
 import css from './IconChip.module.scss';
 
@@ -34,5 +35,17 @@ describe('IconChip', () => {
 
         expect(iconChip).toHaveAttribute('id', 'delivery');
         expect(iconChip).toHaveClass(css['icon-chip'], 'extra');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(
+            <section aria-label={FEATURE}>
+                <IconChip icon={Truck} />
+            </section>,
+        );
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

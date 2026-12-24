@@ -1,6 +1,7 @@
 // Generated from Section.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
 import { createRef } from 'react';
+import { runAxe } from '@/utils/run-axe';
 import { Section } from './Section';
 import css from './Section.module.scss';
 
@@ -64,5 +65,13 @@ describe('Section', () => {
         const section = screen.getByText(CONTENT);
 
         expect(ref.current).toBe(section);
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<Section>{CONTENT}</Section>);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });
