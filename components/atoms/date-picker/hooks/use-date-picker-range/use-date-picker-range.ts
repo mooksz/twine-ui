@@ -82,8 +82,7 @@ export function useDatePickerRange(props: Readonly<DatePickerRangeProps>): DateP
 
         if (!range.to) return longDateFormatter(locale).format(range.from);
 
-        // Node puts thin spaces (U+2009) around the dash and Chrome normal ones, which breaks hydration.
-        return longDateFormatter(locale).formatRange(range.from, range.to).replaceAll('\u2009', ' ');
+        return longDateFormatter(locale).formatRange(range.from, range.to);
     }
 
     // A minimum of 1 day is no minimum.
