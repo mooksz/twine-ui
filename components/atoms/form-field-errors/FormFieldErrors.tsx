@@ -4,12 +4,13 @@ import { Field } from '@base-ui/react/field';
 import { useFieldRootContext } from '@base-ui/react/internals/field-root-context';
 import { useFormContext } from '@base-ui/react/internals/form-context';
 import { clsx } from 'clsx';
+import type { ComponentProps } from 'react';
+import type { WithoutStyle } from '@/types/without-style';
 import css from './FormFieldErrors.module.scss';
 import { ErrorMessage } from '../error-message/ErrorMessage';
 
-type FormFieldErrorsProps = {
+type FormFieldErrorsProps = Omit<WithoutStyle<ComponentProps<'div'>>, 'children'> & {
     error?: string | string[];
-    className?: string;
 };
 
 /**
@@ -22,7 +23,7 @@ type FormFieldErrorsProps = {
  * message would be read in the order they arrived, not the order shown.
  */
 export function FormFieldErrors(props: Readonly<FormFieldErrorsProps>) {
-    const { error, className } = props;
+    const { error, className, ...rest } = props;
     const { errors } = useFormContext();
     const { name } = useFieldRootContext();
     const formError = name && Object.hasOwn(errors, name) ? errors[name] : [];
@@ -33,7 +34,7 @@ export function FormFieldErrors(props: Readonly<FormFieldErrorsProps>) {
     if (messages.length === 0) return null;
 
     return (
-        <Field.Error match className={clsx(css['form-field-errors'], className)}>
+        <Field.Error match className={clsx(css['form-field-errors'], className)} {...rest}>
             {messages.map(message => (
                 <ErrorMessage key={message}>{message}</ErrorMessage>
             ))}

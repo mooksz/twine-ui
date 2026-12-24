@@ -177,4 +177,18 @@ describe('FormFieldErrors', () => {
 
         expect(errors).toHaveClass(css['form-field-errors'], 'extra');
     });
+
+    it('passes its id and data attributes on to the element around the messages', () => {
+        render(
+            <Field.Root invalid>
+                <FormFieldErrors error={FIELD_ERROR} id="own-id" data-track="order" />
+            </Field.Root>,
+        );
+
+        const fieldErrorMessage = screen.getByText(FIELD_ERROR);
+        const errors = fieldErrorMessage.parentElement;
+
+        expect(errors).toHaveAttribute('id', 'own-id');
+        expect(errors).toHaveAttribute('data-track', 'order');
+    });
 });

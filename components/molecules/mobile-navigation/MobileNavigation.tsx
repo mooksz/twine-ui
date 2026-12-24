@@ -3,7 +3,7 @@
 import { Collapsible } from '@base-ui/react/collapsible';
 import { Menu, X } from 'lucide-react';
 import { usePathname } from 'next/navigation';
-import type { RefObject } from 'react';
+import type { ComponentProps, RefObject } from 'react';
 import { Button } from '@/components/atoms/button/Button';
 import { Link } from '@/components/atoms/link/Link';
 import { Separator } from '@/components/atoms/separator/Separator';
@@ -11,11 +11,12 @@ import { dictionary } from '@/dictionary/dictionary';
 import { useContextOrDie } from '@/hooks/use-context-or-die/use-context-or-die';
 import { LayoutContext } from '@/providers/layout-provider/layout-context';
 import type { NavigationItem } from '@/types/navigation';
+import type { WithoutStyle } from '@/types/without-style';
 import { isCurrentPage } from '@/utils/is-current-page';
 import css from './MobileNavigation.module.scss';
 import { useMobileNavigation } from './use-mobile-navigation/use-mobile-navigation';
 
-type MobileNavigationProps = {
+type MobileNavigationProps = Omit<WithoutStyle<ComponentProps<'div'>>, 'children'> & {
     /** Names the `<nav>`. The button that opens it has `triggerLabel`. */
     label: string;
     /** The name of the button that opens the navigation: "Menu" by default. */
@@ -26,7 +27,6 @@ type MobileNavigationProps = {
     open?: boolean;
     defaultOpen?: boolean;
     onOpenChange?: (open: boolean) => void;
-    className?: string;
 };
 
 export function MobileNavigation(props: Readonly<MobileNavigationProps>) {
@@ -34,14 +34,18 @@ export function MobileNavigation(props: Readonly<MobileNavigationProps>) {
         label,
         triggerLabel = dictionary('mobileNavigation.menu'),
         items,
-        className,
+        containerRef,
+        open: controlledOpen,
+        defaultOpen,
         onOpenChange,
-        ...options
+        ...rest
     } = props;
     const pathname = usePathname();
     const { setMobileNavigationOpen } = useContextOrDie(LayoutContext);
     const { open, setOpen, triggerRef, navigationRef } = useMobileNavigation({
-        ...options,
+        containerRef,
+        open: controlledOpen,
+        defaultOpen,
         onOpenChange: nextOpen => {
             setMobileNavigationOpen(nextOpen);
             onOpenChange?.(nextOpen);
@@ -51,7 +55,7 @@ export function MobileNavigation(props: Readonly<MobileNavigationProps>) {
     const links = items.flatMap(item => ('items' in item ? item.items : [item]));
 
     return (
-        <Collapsible.Root open={open} onOpenChange={setOpen} className={className}>
+        <Collapsible.Root open={open} onOpenChange={setOpen} {...rest}>
             <Collapsible.Trigger
                 ref={triggerRef}
                 className={css.trigger}

@@ -292,4 +292,12 @@ describe('TimeInput', () => {
         expect(trigger).toHaveAttribute('id', 'own-id');
         expect(trigger).toBeDisabled();
     });
+
+    it('passes its data attributes on to the trigger', () => {
+        render(<TimeInput data-track="order" />);
+
+        const trigger = screen.getByRole('combobox');
+
+        expect(trigger).toHaveAttribute('data-track', 'order');
+    });
 });
