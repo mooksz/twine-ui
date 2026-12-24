@@ -559,7 +559,8 @@ export const ErrorWithCustomContent: Story = {
         <>
             <StoryExplanation>
                 errorRender replaces the default message. Click Try again: the story turns loading on, which wins over
-                the error, and shows the orders after two seconds.
+                the error, and shows the orders after two seconds. The focus moves to the table, because the button is
+                gone. With the keyboard, you see a ring around the table.
             </StoryExplanation>
             <FailedOrders />
         </>

@@ -55,6 +55,30 @@ function StackedPeople(props: Readonly<StackedPeopleProps>) {
     );
 }
 
+type RetryPeopleProps = { stacked?: TableStackedConfig };
+
+function RetryPeople(props: Readonly<RetryPeopleProps>) {
+    const { stacked } = props;
+    const [loading, setLoading] = useState(false);
+
+    return (
+        <Table
+            caption="People"
+            stacked={stacked}
+            rowKey="id"
+            rows={PEOPLE}
+            loading={loading}
+            error
+            errorRender={
+                <button type="button" onClick={() => setLoading(true)}>
+                    Try again
+                </button>
+            }
+            columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
+        />
+    );
+}
+
 type PeopleWithSelectedCountProps = Pick<TableSelectableConfig<Person>, 'selectedCountLabel'>;
 
 function PeopleWithSelectedCount(props: Readonly<PeopleWithSelectedCountProps>) {
@@ -1574,6 +1598,107 @@ describe('Table', () => {
 
         expect(retryButton).toBeInTheDocument();
         expect(alert).not.toBeInTheDocument();
+    });
+
+    it.each([
+        { layout: 'normal', stacked: undefined },
+        { layout: 'stacked', stacked: { stackBelow: 'tablet' } as const },
+    ])('moves the focus to the $layout table when its focused "Try again" button is replaced', async ({ stacked }) => {
+        const user = userEvent.setup();
+        render(<RetryPeople stacked={stacked} />);
+
+        const table = screen.getByRole('table', { name: 'People' });
+        const retryButton = screen.getByRole('button', { name: 'Try again' });
+
+        await user.tab();
+        await user.keyboard('{Enter}');
+
+        expect(retryButton).not.toBeInTheDocument();
+        expect(table).toHaveFocus();
+    });
+
+    it('moves the focus to the table when a focused control in loadingRender is replaced', async () => {
+        const user = userEvent.setup();
+        const columns: TableColumn<Person>[] = [{ header: 'Name', renderer: ({ row }) => row.name }];
+        const { rerender } = render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                loading
+                loadingRender={<button type="button">Cancel</button>}
+                columns={columns}
+            />,
+        );
+
+        const table = screen.getByRole('table', { name: 'People' });
+        const cancelButton = screen.getByRole('button', { name: 'Cancel' });
+
+        await user.tab();
+
+        expect(cancelButton).toHaveFocus();
+
+        rerender(<Table caption="People" rowKey="id" rows={PEOPLE} columns={columns} />);
+
+        expect(table).toHaveFocus();
+    });
+
+    it('moves the focus to the table when a focused control in noDataRender is replaced', async () => {
+        const user = userEvent.setup();
+        const columns: TableColumn<Person>[] = [{ header: 'Name', renderer: ({ row }) => row.name }];
+        const { rerender } = render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={NOBODY}
+                noDataRender={<button type="button">Clear filters</button>}
+                columns={columns}
+            />,
+        );
+
+        const table = screen.getByRole('table', { name: 'People' });
+        const clearButton = screen.getByRole('button', { name: 'Clear filters' });
+
+        await user.tab();
+
+        expect(clearButton).toHaveFocus();
+
+        rerender(<Table caption="People" rowKey="id" rows={PEOPLE} columns={columns} />);
+
+        expect(table).toHaveFocus();
+    });
+
+    it('leaves the focus on a sort button when the error is replaced', async () => {
+        const user = userEvent.setup();
+        const columns: TableColumn<Person, 'name'>[] = [
+            { header: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name },
+        ];
+        const sortable: TableSortConfig<Person, 'name'> = {
+            activeSortKey: 'name',
+            activeSortDirection: 'ascending',
+            onSort: jest.fn(),
+        };
+        const { rerender } = render(
+            <Table caption="People" rowKey="id" rows={PEOPLE} error sortable={sortable} columns={columns} />,
+        );
+
+        const sortButton = screen.getByRole('button', { name: /Name/ });
+
+        await user.tab();
+        rerender(<Table caption="People" rowKey="id" rows={PEOPLE} sortable={sortable} columns={columns} />);
+
+        expect(sortButton).toHaveFocus();
+    });
+
+    it('is not a tab stop', async () => {
+        const user = userEvent.setup();
+        render(<RetryPeople />);
+
+        const retryButton = screen.getByRole('button', { name: 'Try again' });
+
+        await user.tab();
+
+        expect(retryButton).toHaveFocus();
     });
 
     it('shows the error, not noDataRender, with error and no rows', () => {
