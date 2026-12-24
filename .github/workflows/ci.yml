@@ -28,8 +28,20 @@ jobs:
                 # jest:check fails when a Jest copy of a spec is missing or out of
                 # date (scripts/generate-jest-specs.mjs). setup:testing:check fails
                 # when scripts/setup-testing.mjs no longer matches the files it edits.
+                # needs:check fails when a component's Needs list is out of date
+                # (scripts/generate-component-needs.mjs).
                 check:
-                    [typecheck, test:coverage, test:jest:coverage, jest:check, setup:testing:check, lint, knip, build]
+                    [
+                        typecheck,
+                        test:coverage,
+                        test:jest:coverage,
+                        jest:check,
+                        setup:testing:check,
+                        needs:check,
+                        lint,
+                        knip,
+                        build,
+                    ]
         # Actions are pinned to commit SHAs (tag in the trailing comment) so a
         # moved or compromised tag can't change what runs here.
         steps:

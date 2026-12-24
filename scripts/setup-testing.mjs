@@ -176,9 +176,23 @@ function planSideBySideConfig(plan) {
         `                # jest:check fails when a Jest copy of a spec is missing or out of
                 # date (scripts/generate-jest-specs.mjs). setup:testing:check fails
                 # when scripts/setup-testing.mjs no longer matches the files it edits.
+                # needs:check fails when a component's Needs list is out of date
+                # (scripts/generate-component-needs.mjs).
                 check:
-                    [typecheck, test:coverage, test:jest:coverage, jest:check, setup:testing:check, lint, knip, build]`,
-        '                check: [typecheck, test:coverage, lint, knip, build]',
+                    [
+                        typecheck,
+                        test:coverage,
+                        test:jest:coverage,
+                        jest:check,
+                        setup:testing:check,
+                        needs:check,
+                        lint,
+                        knip,
+                        build,
+                    ]`,
+        `                # needs:check fails when a component's Needs list is out of date
+                # (scripts/generate-component-needs.mjs).
+                check: [typecheck, test:coverage, needs:check, lint, knip, build]`,
     );
     plan.replace(
         'lint-staged.config.mjs',
