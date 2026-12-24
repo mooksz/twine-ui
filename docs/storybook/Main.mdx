@@ -1,4 +1,5 @@
 import { Meta } from '@storybook/addon-docs/blocks';
+import { ComponentNeeds } from '../../.storybook/components/component-needs/ComponentNeeds';
 
 <Meta title="Atoms/Main" />
 
@@ -22,3 +23,5 @@ The [SkipLink](?path=/docs/atoms-skiplink--docs) links to `#main`. A keyboard us
 ## Inert while the mobile navigation is open
 
 Main reads [LayoutProvider](?path=/docs/providers-layoutprovider--docs)'s state and is `inert` while the mobile navigation is open: it can't be clicked, focused or read by a screen reader, so Tab and a screen reader stay in the navigation. So Main needs a LayoutProvider around it; without one it throws.
+
+<ComponentNeeds title="Atoms/Main" />

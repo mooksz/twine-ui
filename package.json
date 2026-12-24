@@ -19,6 +19,8 @@
         "test:jest:coverage": "pnpm test:jest --coverage",
         "jest:sync": "node scripts/generate-jest-specs.mjs",
         "jest:check": "node scripts/generate-jest-specs.mjs --check",
+        "needs:sync": "node scripts/generate-component-needs.mjs",
+        "needs:check": "node scripts/generate-component-needs.mjs --check",
         "setup:testing": "node scripts/setup-testing.mjs",
         "setup:testing:check": "node scripts/setup-testing.mjs --check",
         "lint": "eslint . && stylelint \"**/*.scss\"",

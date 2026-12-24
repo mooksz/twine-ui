@@ -1,7 +1,8 @@
 import '@/styles/layers.css';
 import type { Preview } from '@storybook/nextjs';
-import { Controls, Primary, Stories, Subtitle, Title } from '@storybook/addon-docs/blocks';
+import { Controls, Primary, Stories, Subtitle, Title, useOf } from '@storybook/addon-docs/blocks';
 import { themes } from 'storybook/theming';
+import { ComponentNeeds } from './components/component-needs/ComponentNeeds';
 import { withSitePageStyles } from './decorators/with-site-page-styles';
 import { stripStoryHelpers } from './utils/strip-story-helpers';
 import '@/styles/reset.css';
@@ -9,6 +10,22 @@ import '@/styles/variables.css';
 import '@/styles/theme.css';
 import '@/styles/utilities.css';
 import './styles/docs.css';
+
+/** Every docs page made from stories. */
+function DocsPage() {
+    const { preparedMeta } = useOf('meta', ['meta']);
+
+    return (
+        <>
+            <Title />
+            <Subtitle />
+            <Primary />
+            <Controls />
+            <Stories includePrimary={false} />
+            <ComponentNeeds title={preparedMeta.title} />
+        </>
+    );
+}
 
 const preview: Preview = {
     tags: ['autodocs'],
@@ -51,15 +68,7 @@ const preview: Preview = {
         docs: {
             theme: themes.light,
             codePanel: true,
-            page: () => (
-                <>
-                    <Title />
-                    <Subtitle />
-                    <Primary />
-                    <Controls />
-                    <Stories includePrimary={false} />
-                </>
-            ),
+            page: DocsPage,
         },
     },
 };
