@@ -1,36 +1,47 @@
-import type { ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { dictionary } from '@/dictionary/dictionary';
+import { resolveStateProps } from '@/utils/resolve-state-props';
 import { Checkbox } from '../../checkbox/Checkbox';
 import type { Row } from '../types/row';
 import type { TableSelectableConfig } from '../types/table-selectable-config';
-import { getSelectableRowKeys } from '../utils/get-selectable-row-keys';
 import css from './SelectAllCheckbox.module.scss';
 
 type SelectAllCheckboxProps<R extends Row> = {
     rows: R[];
     selectableConfig: TableSelectableConfig<R>;
-    label?: ReactNode;
     /** Hides the label visually, and the whole checkbox while the header is hidden. */
     isInHeader?: boolean;
 };
 
 export function SelectAllCheckbox<R extends Row>(props: Readonly<SelectAllCheckboxProps<R>>) {
-    const { rows, selectableConfig, label = dictionary('table.selectAll'), isInHeader } = props;
-    const { selectedItems, onSelectAll, disabled, checkAllCheckboxAttributes } = selectableConfig;
+    const { rows, selectableConfig, isInHeader } = props;
+    const {
+        referenceField,
+        selectedItems,
+        disabledItems = [],
+        onSelectAll,
+        selectAllLabel = dictionary('table.selectAll'),
+        disabled,
+        checkAllCheckboxAttributes,
+    } = selectableConfig;
     const { disabled: isCheckboxDisabled, className, ...checkboxAttributes } = checkAllCheckboxAttributes ?? {};
 
-    const selectableRowKeys = getSelectableRowKeys({ rows, selectableConfig });
+    const rowKeys = rows.map(row => row[referenceField]);
+    const selectableRowKeys = rowKeys.filter(rowKey => !disabledItems.includes(rowKey));
 
     if (!onSelectAll || !selectableRowKeys.length) return null;
 
-    const isSelected = (rowKey: (typeof selectableRowKeys)[number]) => selectedItems.includes(rowKey);
+    const isSelected = (rowKey: (typeof rowKeys)[number]) => selectedItems.includes(rowKey);
     const areSomeSelected = selectableRowKeys.some(isSelected);
     const areAllSelected = selectableRowKeys.every(isSelected);
 
     return (
         <Checkbox
-            label={<span className={clsx(isInHeader && 'sr-only')}>{label}</span>}
+            label={
+                <span className={clsx(isInHeader && 'sr-only')}>
+                    {resolveStateProps({ props: selectAllLabel, state: { selectedCount: selectedItems.length } })}
+                </span>
+            }
             className={clsx(isInHeader && css.checkbox, className)}
             checked={areAllSelected}
             indeterminate={areSomeSelected && !areAllSelected}

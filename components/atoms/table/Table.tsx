@@ -2,7 +2,6 @@ import { clsx } from 'clsx';
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 import { dictionary } from '@/dictionary/dictionary';
 import { isProd } from '@/utils/is-prod';
-import { resolveStateProps } from '@/utils/resolve-state-props';
 import { toAttributeSelector } from '@/utils/to-attribute-selector';
 import { ErrorMessage } from '../error-message/ErrorMessage';
 import { Style } from '../style/Style';
@@ -14,7 +13,6 @@ import { LoadingIndicator } from './loading-indicator/LoadingIndicator';
 import { SpanningRow } from './spanning-row/SpanningRow';
 import { StackedControls } from './stacked-controls/StackedControls';
 import { getColumnKey } from './utils/get-column-key';
-import { getSelectableRowKeys } from './utils/get-selectable-row-keys';
 import css from './Table.module.scss';
 import type { TableCollapsibleRowConfig } from './types/table-collapsible-row-config';
 import type { TableColumn } from './types/table-column';
@@ -142,20 +140,6 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
     const columnCount =
         columns.length + (selectableConfig ? 1 : 0) + (collapsibleRowConfig ? 1 : 0) + (rowActionConfig ? 1 : 0);
 
-    const selectableRowKeys = selectable ? getSelectableRowKeys({ rows, selectableConfig: selectable }) : [];
-    const selectAllLabel =
-        selectable &&
-        resolveStateProps({
-            props: selectable.selectAllLabel,
-            state: {
-                columnCount,
-                rowCount: rows.length,
-                selectableRowCount: selectableRowKeys.length,
-                selectedRowCount: selectableRowKeys.filter(rowKey => selectable.selectedItems.includes(rowKey)).length,
-                selectedCount: selectable.selectedItems.length,
-            },
-        });
-
     // How many lines a stacked row's data takes: one per column.
     const stackedLineCount = stacked && columns.length;
 
@@ -196,7 +180,6 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
                     sortable={sortable}
                     loading={loading}
                     selectableConfig={selectableConfig}
-                    selectAllLabel={selectAllLabel}
                 />
             )}
 
@@ -217,7 +200,6 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
                         rows={rows}
                         sortable={sortable}
                         selectableConfig={selectableConfig}
-                        selectAllLabel={selectAllLabel}
                         loading={loading}
                         collapsibleRowConfig={collapsibleRowConfig}
                         rowActionConfig={rowActionConfig}

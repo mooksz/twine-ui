@@ -14,14 +14,6 @@ type TableCheckboxAttributes = OmitStrict<
 type TableRowCheckboxAttributes = OmitStrict<TableCheckboxAttributes, 'disabled' | 'readOnly'>;
 
 type TableSelectionState = {
-    /** Includes the columns the table adds itself, like the one with checkboxes. */
-    columnCount: number;
-    /** The table's `rows`, also while it shows its loading or error content instead of them. */
-    rowCount: number;
-    /** The rows that aren't disabled: the ones "select all" changes. */
-    selectableRowCount: number;
-    /** How many of the selectable rows are selected. */
-    selectedRowCount: number;
     /** All selected items, including disabled rows and rows on other pages. */
     selectedCount: number;
 };

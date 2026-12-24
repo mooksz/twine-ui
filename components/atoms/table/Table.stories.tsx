@@ -1093,19 +1093,17 @@ export const StackedWithSelectAllLabel: Story = {
     render: () => (
         <>
             <StoryExplanation>
-                selectAllLabel is a callback here: the table gives it the number of selected and selectable orders, so
-                the text changes when you tick one. Order #1043 is disabled, so it doesn&apos;t count. rowCheckboxLabel
-                replaces the hidden &quot;Select&quot; before a row&apos;s name: a screen reader reads &quot;Add to
-                export #1042&quot;. This story opens at the Phablet viewport (576px). The docs page doesn&apos;t, so
-                open the story itself to see the stacked rows, and pick Tablet (768px) or wider in the toolbar&apos;s
-                viewport menu to see the normal table, where the label is only there for screen readers.
+                selectAllLabel is a callback here: the table gives it the number of selected orders, so the text changes
+                when you tick one. rowCheckboxLabel replaces the hidden &quot;Select&quot; before a row&apos;s name: a
+                screen reader reads &quot;Add to export #1042&quot;. This story opens at the Phablet viewport (576px).
+                The docs page doesn&apos;t, so open the story itself to see the stacked rows, and pick Tablet (768px) or
+                wider in the toolbar&apos;s viewport menu to see the normal table, where the label is only there for
+                screen readers.
             </StoryExplanation>
             <SelectableOrders
                 initialSelectedItems={[1]}
                 disabledItems={[2]}
-                selectAllLabel={({ selectedRowCount, selectableRowCount }) =>
-                    `Export all orders (${selectedRowCount} of ${selectableRowCount})`
-                }
+                selectAllLabel={({ selectedCount }) => `Export all orders (${selectedCount} selected)`}
                 rowCheckboxLabel="Add to export"
                 stacked={{ stackBelow: 'tablet' }}
             />

@@ -68,8 +68,7 @@ function PeopleWithSelectedCount() {
                 selectedItems,
                 onSelect: change => setSelectedItems(change.selectedItems),
                 onSelectAll: change => setSelectedItems(change.selectedItems),
-                selectAllLabel: ({ selectedRowCount, selectableRowCount }) =>
-                    `${selectedRowCount} of ${selectableRowCount} selected`,
+                selectAllLabel: ({ selectedCount }) => `${selectedCount} selected`,
             }}
             columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
         />
@@ -1152,36 +1151,27 @@ describe('Table', () => {
         expect(selectAllCheckboxes).toHaveLength(2);
     });
 
-    it('gives selectAllLabel the counts, with disabled rows and selected items from another page', () => {
-        const selectAllLabel = vi.fn(() => 'Invite everyone');
-
+    it('counts disabled rows and selected items from another page in the selectedCount of selectAllLabel', () => {
         render(
             <Table
                 caption="People"
                 rowKey="id"
-                rows={[...PEOPLE, { id: 3, name: 'Alex Johnson', age: 41 }]}
+                rows={PEOPLE}
                 selectable={{
                     referenceField: 'id',
-                    selectedItems: [1, 3, 99],
-                    disabledItems: [3],
+                    selectedItems: [1, 2, 99],
+                    disabledItems: [2],
                     onSelect: vi.fn(),
                     onSelectAll: vi.fn(),
-                    selectAllLabel,
+                    selectAllLabel: ({ selectedCount }) => `${selectedCount} selected`,
                 }}
-                columns={[
-                    { header: 'Name', renderer: ({ row }) => row.name },
-                    { header: 'Age', renderer: ({ row }) => row.age },
-                ]}
+                columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
             />,
         );
 
-        expect(selectAllLabel).toHaveBeenCalledWith({
-            columnCount: 3,
-            rowCount: 3,
-            selectableRowCount: 2,
-            selectedRowCount: 1,
-            selectedCount: 3,
-        });
+        const selectAllCheckbox = screen.getByRole('checkbox', { name: '3 selected' });
+
+        expect(selectAllCheckbox).toBeInTheDocument();
     });
 
     it('updates the text of selectAllLabel when the selection changes', async () => {
@@ -1189,12 +1179,12 @@ describe('Table', () => {
 
         render(<PeopleWithSelectedCount />);
 
-        const selectAllCheckbox = screen.getByRole('checkbox', { name: '0 of 2 selected' });
+        const selectAllCheckbox = screen.getByRole('checkbox', { name: '0 selected' });
         const janeCheckbox = screen.getByRole('checkbox', { name: `${dictionary('table.select')} Jane Doe` });
 
         await user.click(janeCheckbox);
 
-        expect(selectAllCheckbox).toHaveAccessibleName('1 of 2 selected');
+        expect(selectAllCheckbox).toHaveAccessibleName('1 selected');
     });
 
     it('has no "Sort by" Select and one "Select all" checkbox without stacked', () => {
