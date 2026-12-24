@@ -334,6 +334,35 @@ describe('Table', () => {
         expect(janeRow).toBeInTheDocument();
     });
 
+    it('names each row and its checkbox by several rowName columns, in the order of the columns', () => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rowName={['City', 'full-name']}
+                rows={[{ id: 1, name: 'Jane Doe', age: 34, city: 'London' }]}
+                selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn() }}
+                columns={[
+                    { header: 'Name', alternativeKey: 'full-name', renderer: ({ row }) => row.name },
+                    { header: 'Age', renderer: ({ row }) => row.age },
+                    { header: 'City', renderer: ({ row }) => row.city },
+                ]}
+            />,
+        );
+
+        const row = screen.getByRole('row', { name: 'Jane Doe London' });
+        const checkbox = screen.getByRole('checkbox', { name: 'Select Jane Doe London' });
+        const nameHeader = screen.getByRole('rowheader', { name: 'Jane Doe' });
+        const cityHeader = screen.getByRole('rowheader', { name: 'London' });
+        const ageCell = screen.getByRole('cell', { name: '34' });
+
+        expect(row).toBeInTheDocument();
+        expect(checkbox).toBeInTheDocument();
+        expect(nameHeader).toBeInTheDocument();
+        expect(cityHeader).toBeInTheDocument();
+        expect(ageCell).toBeInTheDocument();
+    });
+
     it('names each row by its cells without the omitFromRowName columns when there is no rowName', () => {
         render(
             <Table
@@ -359,6 +388,27 @@ describe('Table', () => {
         expect(rowHeader).not.toBeInTheDocument();
     });
 
+    it('names each row by all its cells when rowName is an empty list', () => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rowName={[]}
+                rows={PEOPLE}
+                columns={[
+                    { header: 'Name', renderer: ({ row }) => row.name },
+                    { header: 'Age', renderer: ({ row }) => row.age },
+                ]}
+            />,
+        );
+
+        const janeRow = screen.getByRole('row', { name: 'Jane Doe 34' });
+        const rowHeader = screen.queryByRole('rowheader');
+
+        expect(janeRow).toBeInTheDocument();
+        expect(rowHeader).not.toBeInTheDocument();
+    });
+
     it('logs an error when no column matches rowName', () => {
         const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
 
@@ -373,8 +423,50 @@ describe('Table', () => {
         );
 
         expect(consoleError).toHaveBeenCalledWith(
-            'Table "People": no column has the rowName "Nmae" as its alternativeKey or header.',
+            'Table "People": rowName "Nmae" doesn\'t match the alternativeKey or header of any column.',
         );
+    });
+
+    it('logs an error for each rowName column that does not exist', () => {
+        const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
+
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rowName={['Nmae', 'Age', 'Ctiy']}
+                rows={PEOPLE}
+                columns={[
+                    { header: 'Name', renderer: ({ row }) => row.name },
+                    { header: 'Age', renderer: ({ row }) => row.age },
+                ]}
+            />,
+        );
+
+        expect(consoleError).toHaveBeenCalledTimes(2);
+        expect(consoleError).toHaveBeenCalledWith(
+            'Table "People": rowName "Nmae" doesn\'t match the alternativeKey or header of any column.',
+        );
+        expect(consoleError).toHaveBeenCalledWith(
+            'Table "People": rowName "Ctiy" doesn\'t match the alternativeKey or header of any column.',
+        );
+    });
+
+    it('logs no error in production when no column matches rowName', () => {
+        jest.replaceProperty(process, 'env', { ...process.env, NODE_ENV: 'production' });
+        const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
+
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rowName="Nmae"
+                rows={PEOPLE}
+                columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        expect(consoleError).not.toHaveBeenCalled();
     });
 
     it('logs no error when a column matches rowName', () => {

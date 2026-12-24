@@ -5,6 +5,7 @@ import type { TableRowActionConfig } from '../types/table-row-action-config';
 import type { TableSelectableConfig } from '../types/table-selectable-config';
 import type { TableSortConfig } from '../types/table-sort-config';
 import type { Row } from '../types/row';
+import { getColumnKey } from '../utils/get-column-key';
 import { HeadCell } from './head-cell/HeadCell';
 import { SelectAllCell } from './select-all-cell/SelectAllCell';
 import { SrOnlyHeadCell } from './sr-only-head-cell/SrOnlyHeadCell';
@@ -27,12 +28,7 @@ export function HeadRow<R extends Row, K extends string = string>(props: Readonl
             {selectableConfig && <SelectAllCell rows={rows} selectableConfig={selectableConfig} />}
 
             {columns.map(column => (
-                <HeadCell
-                    key={column.alternativeKey ?? column.header}
-                    column={column}
-                    sortable={sortable}
-                    loading={loading}
-                />
+                <HeadCell key={getColumnKey(column)} column={column} sortable={sortable} loading={loading} />
             ))}
 
             {collapsibleRowConfig && (

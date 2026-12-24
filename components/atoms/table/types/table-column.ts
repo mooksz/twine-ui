@@ -22,7 +22,7 @@ export type TableColumn<R extends Row, K extends string = string> = {
     alternativeKey?: string;
     /**
      * Leaves this column out of the row's name, e.g. a column with buttons.
-     * Has no effect when the table has a `rowName`.
+     * Has no effect when `rowName` names a column.
      */
     omitFromRowName?: boolean;
 };
