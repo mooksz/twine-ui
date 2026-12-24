@@ -56,7 +56,7 @@ Code, comments and documentation are in **English**. **User-facing** text (UI la
 - Group constants, types and utils into subdirectories once a directory gets crowded.
 - **Shared components** (root `components/`) are organized by component-library tier — `atoms/`, `molecules/` (see `CONTEXT.md`'s Design System vocabulary for what qualifies as each). **Feature-scoped components** (`features/*/components`) stay flat.
 - **Providers** (a component that holds shared state and the React context it fills) live in the root **`providers/`**, one directory per provider with its context next to it: `providers/my-provider/MyProvider.tsx` and `my-context.ts`. An Atom may read a provider's context.
-- **Build a component on [Base UI](https://base-ui.com)** if it has the primitive, otherwise on a headless library or native HTML. Wrap the parts into one component with one props type, never re-export them.
+- **Build an Atom on [Base UI](https://base-ui.com)** if it has the primitive, otherwise on a headless library or native HTML. Wrap the parts into one component with one props type, never re-export them. On native HTML, add the accessibility the HTML doesn't have by itself.
 - **Icons** come from **[Lucide](https://lucide.dev)**, colored through `color`, never a literal `fill` or `stroke` color. Only brand logos are inline SVGs.
 - **Copy goes in a `dictionary/`**, not in components: shared copy in the root `dictionary/`, a feature's in `features/*/dictionary/`. Values go in `{placeholders}`, and the UI's punctuation goes in the component: `'optional'`, not `'(optional)'`.
 - **Copy used once is written where it's used**, not in a const that's mapped into elements. Make a const when it's reused, or when its name says what's looped over, like a story's `LEVELS = [1, 2, 3, 4, 5, 6]`.
@@ -288,16 +288,18 @@ Global styles live in `styles/` at the root, loaded once from the root layout, i
 
 **Only existing tokens.** A component stylesheet only uses custom properties from `variables.css`/`theme.css`, from its own component (its stylesheet, its code or its parts), or set at runtime by a library. Missing a value? Add the token (primitive in `variables.css`, semantic in `theme.css`) rather than hard-coding it.
 
-**Breakpoints** are Sass mixins from `styles/_breakpoints.scss`, never a literal media query. Write the phone's styles without a mixin and add the larger layouts on top:
+**Breakpoints** are Sass mixins from `styles/_breakpoints.scss`, never a literal width in a media query. Write the phone's styles without a mixin and add the larger layouts on top:
 
 ```scss
-@use '../../styles/breakpoints' as bp;
+@use '../../../styles/breakpoints' as bp;
 
-.my-component {
-    padding: var(--spacing-sm);
+@layer atoms {
+    .my-atom {
+        padding: var(--spacing-sm);
 
-    @include bp.tablet {
-        padding: var(--spacing-md);
+        @include bp.tablet {
+            padding: var(--spacing-md);
+        }
     }
 }
 ```
@@ -471,7 +473,7 @@ declare global {
 
 ## 📦 Minimize Function Arguments
 
-Keep the number of function arguments to a minimum. When multiple parameters are needed, combine them into an **options object**. This makes functions easier to maintain and extend later.
+Keep the number of function arguments to a minimum. When multiple parameters are needed, combine them into an **options object**.
 
 ```ts
 // ❌ Avoid
@@ -528,7 +530,7 @@ function MyComponent() {
 }
 
 // ✅ Also acceptable for a standalone component where Modifier context is not yet known
-function Input() {
+function MyInput() {
     /**
      * on
      * [event] Change
@@ -624,7 +626,7 @@ const mySingleLineFunction = (arr: string[]) => arr.join(' ');
 
 ## 📉 Avoid Using nested `if` and `else` or `else if`
 
-Prefer **guard clauses** over nested `if` and `else` or `else if` statements. The idea is to exit a function or code block as soon as a condition is met, rather than nesting logic inside else statements.
+Prefer **guard clauses** over nested `if` and `else` or `else if` statements. Exit a function or code block as soon as a condition is met.
 
 ```ts
 // ❌ Avoid
