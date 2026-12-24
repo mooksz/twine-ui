@@ -25,6 +25,7 @@ export function useDatePickerRange(props: Readonly<DatePickerRangeProps>): DateP
         placeholder,
         disabled,
         readOnly,
+        unavailableDateMessage,
         onErrorChange,
         defaultOpen,
         clearable = true,
@@ -68,6 +69,7 @@ export function useDatePickerRange(props: Readonly<DatePickerRangeProps>): DateP
         clearable,
         disabled,
         readOnly,
+        unavailableDateMessage,
         onErrorChange,
     });
     const locale = useLocale();

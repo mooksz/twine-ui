@@ -16,6 +16,7 @@ const JUNE_12_2030 = new Date(2030, 5, 12);
 const JUNE_16_2030 = new Date(2030, 5, 16);
 const JULY_2_2030 = new Date(2030, 6, 2);
 const UNAVAILABLE_DATE = dictionary('datePicker.unavailableDate');
+const FULLY_BOOKED = 'This day is fully booked.';
 
 const CALENDAR_OPTION_MODES = [
     {
@@ -769,6 +770,112 @@ describe('DatePicker', () => {
             );
 
             expect(onErrorChange).toHaveBeenLastCalledWith(UNAVAILABLE_DATE);
+        });
+
+        it('shows its unavailableDateMessage in its FormField', () => {
+            render(
+                <FormField
+                    label={LABEL}
+                    control={
+                        <DatePicker
+                            defaultValue={JUNE_15_2030}
+                            disabledDays={JUNE_15_2030}
+                            unavailableDateMessage={FULLY_BOOKED}
+                        />
+                    }
+                />,
+            );
+
+            const trigger = screen.getByRole('button', { name: /Date/ });
+
+            expect(trigger).toHaveAccessibleDescription(FULLY_BOOKED);
+        });
+
+        it('reports its unavailableDateMessage with onErrorChange', () => {
+            const onErrorChange = vi.fn();
+            render(
+                <DatePicker
+                    aria-label={LABEL}
+                    defaultValue={JUNE_15_2030}
+                    disabledDays={JUNE_15_2030}
+                    unavailableDateMessage={FULLY_BOOKED}
+                    onErrorChange={onErrorChange}
+                />,
+            );
+
+            expect(onErrorChange).toHaveBeenLastCalledWith(FULLY_BOOKED);
+        });
+
+        it('shows its unavailableDateMessage in its FormField in multiple mode', () => {
+            render(
+                <FormField
+                    label={LABEL}
+                    control={
+                        <DatePicker
+                            mode="multiple"
+                            defaultValue={[JUNE_10_2030, JUNE_15_2030]}
+                            disabledDays={JUNE_15_2030}
+                            unavailableDateMessage={FULLY_BOOKED}
+                        />
+                    }
+                />,
+            );
+
+            const trigger = screen.getByRole('button', { name: /Date/ });
+
+            expect(trigger).toHaveAccessibleDescription(FULLY_BOOKED);
+        });
+
+        it('reports its unavailableDateMessage with onErrorChange in multiple mode', () => {
+            const onErrorChange = vi.fn();
+            render(
+                <DatePicker
+                    mode="multiple"
+                    aria-label={LABEL}
+                    defaultValue={[JUNE_10_2030, JUNE_15_2030]}
+                    disabledDays={JUNE_15_2030}
+                    unavailableDateMessage={FULLY_BOOKED}
+                    onErrorChange={onErrorChange}
+                />,
+            );
+
+            expect(onErrorChange).toHaveBeenLastCalledWith(FULLY_BOOKED);
+        });
+
+        it('shows its unavailableDateMessage in its FormField in range mode', () => {
+            render(
+                <FormField
+                    label={LABEL}
+                    control={
+                        <DatePicker
+                            mode="range"
+                            defaultValue={{ from: JUNE_10_2030, to: JUNE_15_2030 }}
+                            disabledDays={JUNE_15_2030}
+                            unavailableDateMessage={FULLY_BOOKED}
+                        />
+                    }
+                />,
+            );
+
+            const trigger = screen.getByRole('button', { name: /Date/ });
+
+            expect(trigger).toHaveAccessibleDescription(FULLY_BOOKED);
+        });
+
+        it('reports its unavailableDateMessage with onErrorChange in range mode', () => {
+            const onErrorChange = vi.fn();
+            render(
+                <DatePicker
+                    mode="range"
+                    aria-label={LABEL}
+                    defaultValue={{ from: JUNE_10_2030, to: JUNE_15_2030 }}
+                    disabledDays={JUNE_15_2030}
+                    unavailableDateMessage={FULLY_BOOKED}
+                    onErrorChange={onErrorChange}
+                />,
+            );
+
+            expect(onErrorChange).toHaveBeenLastCalledWith(FULLY_BOOKED);
         });
 
         it('reports no error with onErrorChange once the date is cleared', async () => {

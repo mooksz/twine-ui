@@ -21,6 +21,7 @@ type UseDatePickerOptions<Value> = {
     clearable: boolean;
     disabled?: boolean;
     readOnly?: boolean;
+    unavailableDateMessage?: string;
     onErrorChange?: OnErrorChange;
 };
 
@@ -43,6 +44,7 @@ export function useDatePicker<Value>(options: UseDatePickerOptions<Value>) {
         clearable,
         disabled,
         readOnly,
+        unavailableDateMessage = dictionary('datePicker.unavailableDate'),
         onErrorChange,
     } = options;
     const controlId = useId();
@@ -77,7 +79,7 @@ export function useDatePicker<Value>(options: UseDatePickerOptions<Value>) {
     const hasSelectedUnavailableDate = selectedValueToDates(selected).some(date =>
         dateMatchModifiers(date, unavailableDays),
     );
-    const error = hasSelectedUnavailableDate ? dictionary('datePicker.unavailableDate') : undefined;
+    const error = hasSelectedUnavailableDate ? unavailableDateMessage : undefined;
     const reportError = useEffectEvent((reportedError: string | undefined) => {
         setControlError?.({ id: controlId, error: reportedError });
         onErrorChange?.(reportedError);
