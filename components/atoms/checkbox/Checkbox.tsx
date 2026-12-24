@@ -2,10 +2,11 @@ import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox';
 import { Field } from '@base-ui/react/field';
 import css from './Checkbox.module.scss';
 import type { ReactNode } from 'react';
+import type { WithoutStyle } from '@/types/without-style';
 import { CheckboxItem } from '../checkbox-item/CheckboxItem';
 import { FormFieldErrors } from '../form-field-errors/FormFieldErrors';
 
-type CheckboxBaseUIProps = Omit<BaseCheckbox.Root.Props, 'className' | 'render'> &
+type CheckboxBaseUIProps = Omit<WithoutStyle<BaseCheckbox.Root.Props>, 'className' | 'render'> &
     Pick<
         Field.Root.Props,
         'validationMode' | 'validationDebounceTime' | 'invalid' | 'disabled' | 'dirty' | 'touched' | 'actionsRef'

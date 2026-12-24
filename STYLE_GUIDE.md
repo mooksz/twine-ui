@@ -233,7 +233,7 @@ type MyComponentProps = { title: string } & MyComponentElementProps;
 - **The Base UI props a component takes are one named type**, `{ComponentName}BaseUIProps`: every `Pick` and `Omit` from Base UI, intersected there, and the props type intersects the name. A `Pick` or `Omit` from anything else stays inline.
 
 ```ts
-type MyComponentBaseUIProps = Omit<BaseComponent.Root.Props, 'className' | 'render'> &
+type MyComponentBaseUIProps = Omit<WithoutStyle<BaseComponent.Root.Props>, 'className' | 'render'> &
     Pick<Field.Root.Props, 'invalid' | 'disabled'>;
 
 type MyComponentProps = MyComponentBaseUIProps & { label: ReactNode };
@@ -322,6 +322,7 @@ styles/
 
 - **CSS Modules** are mandatory, written in **Sass** (`.module.scss`). Global utilities live in `styles/utilities.css` (see Styling Foundation).
 - **No `style` attributes** on elements, except in specs and `.storybook/`. Write styles only known at runtime with the `Style` Atom.
+- **No `style` prop** on a component, or in a prop that holds an element's attributes: wrap the element's or Base UI's props type in `WithoutStyle` (`@/types/without-style`). Exception: a Client Component that uses `Style` for its own props may take `style` and pass it on through `Style`.
 - Class names use **kebab-case**.
 - Access styles via bracket notation when using dashes in the className: `css['email-button']`.
 - Combine class names with `clsx`, never with a template literal or `+`.
@@ -435,7 +436,7 @@ A stylesheet wraps all its CSS in its layer; `@use` stays above it. A partial wi
 }
 ```
 
-**Inline styles overrule every `className`**, and so do styles written with the `Style` Atom. Never use `!important` in a stylesheet to beat one.
+**A value set through a prop, like `width`, overrules every `className`**: it's written with the `Style` Atom. Never use `!important` in a stylesheet to beat one.
 
 Only those runtime styles and Storybook's own styles in `.storybook/` stay outside the layers.
 

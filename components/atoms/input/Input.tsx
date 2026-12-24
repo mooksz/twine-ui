@@ -5,8 +5,9 @@ import css from './Input.module.scss';
 import type { ReactElement } from 'react';
 import { clsx } from 'clsx';
 import { resolveStateClassName } from '@/utils/resolve-state-class-name';
+import type { WithoutStyle } from '@/types/without-style';
 
-type InputProps = BaseInput.Props & {
+type InputProps = WithoutStyle<BaseInput.Props> & {
     wrapperClassName?: string;
     icon?: ReactElement;
     alignIcon?: 'start' | 'end';

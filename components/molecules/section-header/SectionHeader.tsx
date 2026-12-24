@@ -7,6 +7,7 @@ import { Heading, type HeadingProps } from '@/components/atoms/heading/Heading';
 import { Link } from '@/components/atoms/link/Link';
 import { Text } from '@/components/atoms/text/Text';
 import type { ButtonVariant } from '@/types/button';
+import type { WithoutStyle } from '@/types/without-style';
 import css from './SectionHeader.module.scss';
 
 type ActionSectionHeaderProps = {
@@ -27,7 +28,7 @@ type NoActionSectionHeaderProps = {
 
 type SectionHeaderActionProps = ActionSectionHeaderProps | NoActionSectionHeaderProps;
 
-type SectionHeaderProps = Omit<ComponentProps<'div'>, 'title' | 'children'> & {
+type SectionHeaderProps = Omit<WithoutStyle<ComponentProps<'div'>>, 'title' | 'children'> & {
     title: ReactNode;
     headingLevel: HeadingProps['level'];
     headingId?: string;

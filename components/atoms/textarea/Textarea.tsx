@@ -7,9 +7,10 @@ import { Input as BaseInput } from '@base-ui/react/input';
 import { mergeProps } from '@base-ui/react/merge-props';
 import { FieldDescription } from '../field-description/FieldDescription';
 import { clsx } from 'clsx';
+import type { WithoutStyle } from '@/types/without-style';
 
 // Like Input, changes come through both the native onChange and Base UI's onValueChange.
-export type TextareaProps = ComponentProps<'textarea'> & {
+export type TextareaProps = WithoutStyle<ComponentProps<'textarea'>> & {
     onValueChange?: BaseInput.Props['onValueChange'];
     hideCharacterCount?: boolean;
     characterCountTrailingText?: string;

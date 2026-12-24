@@ -2,12 +2,13 @@ import type { ComponentProps, ReactNode } from 'react';
 import css from './Label.module.scss';
 import { clsx } from 'clsx';
 import { dictionary } from '@/dictionary/dictionary';
+import type { WithoutStyle } from '@/types/without-style';
 
-type FieldsetLabelProps = ComponentProps<'div'> & {
+type FieldsetLabelProps = WithoutStyle<ComponentProps<'div'>> & {
     asFieldsetLabel: true;
 };
 
-type FormLabelProps = ComponentProps<'label'> & {
+type FormLabelProps = WithoutStyle<ComponentProps<'label'>> & {
     asFieldsetLabel?: false;
 };
 

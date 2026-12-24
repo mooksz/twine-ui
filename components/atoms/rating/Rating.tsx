@@ -4,11 +4,12 @@ import type { ComponentProps } from 'react';
 import { dictionary } from '@/dictionary/dictionary';
 import { useLocale } from '@/hooks/use-locale/use-locale';
 import { numberFormatter } from '@/utils/number-formatter';
+import type { WithoutStyle } from '@/types/without-style';
 import css from './Rating.module.scss';
 
 const STARS = [1, 2, 3, 4, 5];
 
-export type RatingProps = ComponentProps<'span'> & {
+export type RatingProps = WithoutStyle<ComponentProps<'span'>> & {
     value: number;
 };
 

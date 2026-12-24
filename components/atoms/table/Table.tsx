@@ -22,6 +22,7 @@ import type { TableSelectableConfig } from './types/table-selectable-config';
 import type { TableSortConfig } from './types/table-sort-config';
 import type { TableStackedConfig } from './types/table-stacked-config';
 import type { StringOrNumberPropertyValues } from '@/types/property-values';
+import type { WithoutStyle } from '@/types/without-style';
 import type { Row, TableRowAttributes, TableRowState } from './types/row';
 
 export type TableProps<R extends Row, K extends string = string> = {
@@ -45,10 +46,10 @@ export type TableProps<R extends Row, K extends string = string> = {
     error?: boolean;
     /** Shown with `error`, an error message by default. Give your own `role="alert"` to have it read out. */
     errorRender?: ReactNode;
-    tableAttributes?: ComponentProps<'table'>;
-    wrapperAttributes?: ComponentProps<'div'>;
-    headAttributes?: ComponentProps<'thead'>;
-    bodyAttributes?: ComponentProps<'tbody'>;
+    tableAttributes?: WithoutStyle<ComponentProps<'table'>>;
+    wrapperAttributes?: WithoutStyle<ComponentProps<'div'>>;
+    headAttributes?: WithoutStyle<ComponentProps<'thead'>>;
+    bodyAttributes?: WithoutStyle<ComponentProps<'tbody'>>;
     rowAttributes?: TableRowAttributes<R> | ((state: TableRowState<R>) => TableRowAttributes<R>);
     sortable?: TableSortConfig<R, K>;
     /** Adds a first column of checkboxes to select rows with. The page keeps the selection. */

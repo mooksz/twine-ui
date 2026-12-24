@@ -5,6 +5,7 @@ import { clsx } from 'clsx';
 import { Style } from '../style/Style';
 import css from './Skeleton.module.scss';
 
+// eslint-disable-next-line no-restricted-syntax -- It passes its style on through Style.
 type SkeletonProps = Omit<ComponentProps<'span'>, 'children' | 'aria-hidden'> & {
     /** `text` takes one line of the Text it's in, `rectangle` stands in for an image or block, `circle` for an avatar. */
     shape?: 'text' | 'rectangle' | 'circle';

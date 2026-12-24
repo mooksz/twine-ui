@@ -3,14 +3,15 @@
 import type { ComponentProps, ReactNode } from 'react';
 import css from './List.module.scss';
 import { clsx } from 'clsx';
+import type { WithoutStyle } from '@/types/without-style';
 import { ListContext } from './list-context';
 
-type UnorderedListProps = ComponentProps<'ul'> & {
+type UnorderedListProps = WithoutStyle<ComponentProps<'ul'>> & {
     ordered?: false;
     marker?: 'bullet' | 'check';
 };
 
-type OrderedListProps = ComponentProps<'ol'> & {
+type OrderedListProps = WithoutStyle<ComponentProps<'ol'>> & {
     ordered: true;
     marker?: never;
 };

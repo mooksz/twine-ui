@@ -2,8 +2,9 @@ import type { ComponentProps, ReactNode } from 'react';
 import css from './ErrorMessage.module.scss';
 import { clsx } from 'clsx';
 import { CircleAlert } from 'lucide-react';
+import type { WithoutStyle } from '@/types/without-style';
 
-export type ErrorMessageProps = ComponentProps<'p'> & {
+export type ErrorMessageProps = WithoutStyle<ComponentProps<'p'>> & {
     children: ReactNode;
 };
 

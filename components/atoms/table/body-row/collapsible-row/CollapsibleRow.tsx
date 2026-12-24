@@ -3,10 +3,11 @@
 import { clsx } from 'clsx';
 import type { ComponentProps } from 'react';
 import { useContextOrDie } from '@/hooks/use-context-or-die/use-context-or-die';
+import type { WithoutStyle } from '@/types/without-style';
 import { CollapsibleRowsContext } from '../../collapsible-rows-provider/collapsible-rows-context';
 import css from './CollapsibleRow.module.scss';
 
-type CollapsibleRowProps = Omit<ComponentProps<'tr'>, 'aria-hidden' | 'hidden'> & {
+type CollapsibleRowProps = Omit<WithoutStyle<ComponentProps<'tr'>>, 'aria-hidden' | 'hidden'> & {
     rowKey: string;
     /** Keeps the closed row rendered, without height: its content hides itself. */
     hiddenUntilFound?: boolean;

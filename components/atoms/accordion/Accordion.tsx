@@ -4,6 +4,7 @@ import { Accordion as BaseAccordion } from '@base-ui/react/accordion';
 import css from './Accordion.module.scss';
 import type { ReactNode } from 'react';
 import { clsx } from 'clsx';
+import type { WithoutStyle } from '@/types/without-style';
 import { Chevron } from '../chevron/Chevron';
 
 type AccordionItem = {
@@ -12,7 +13,7 @@ type AccordionItem = {
     content: ReactNode;
 };
 
-type AccordionBaseUIProps = Omit<BaseAccordion.Root.Props<string>, 'children'>;
+type AccordionBaseUIProps = Omit<WithoutStyle<BaseAccordion.Root.Props<string>>, 'children'>;
 
 type AccordionProps = {
     items: AccordionItem[];

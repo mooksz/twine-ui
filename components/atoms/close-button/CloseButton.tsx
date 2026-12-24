@@ -3,8 +3,9 @@ import css from './CloseButton.module.scss';
 import { clsx } from 'clsx';
 import { X } from 'lucide-react';
 import { dictionary } from '@/dictionary/dictionary';
+import type { WithoutStyle } from '@/types/without-style';
 
-type CloseButtonProps = ComponentProps<'button'>;
+type CloseButtonProps = WithoutStyle<ComponentProps<'button'>>;
 
 export function CloseButton(props: Readonly<CloseButtonProps>) {
     const { 'aria-label': ariaLabel = dictionary('closeButton.label'), className, ...rest } = props;

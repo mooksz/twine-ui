@@ -52,6 +52,13 @@ const NO_STYLE_ATTRIBUTE = {
     message: 'Write runtime styles with the Style Atom, not a style attribute (STYLE_GUIDE.md → CSS Class Naming).',
 };
 
+// STYLE_GUIDE.md → CSS Class Naming: a component's props type leaves out the `style` of a native element. Base UI's props aren't checked.
+const NO_STYLE_PROP = {
+    selector:
+        "TSTypeAliasDeclaration TSTypeReference:matches([typeName.name='ComponentProps'], [typeName.right.name='ComponentProps'])[typeArguments.params.0.type='TSLiteralType']:not(TSTypeReference[typeName.name='WithoutStyle'] > TSTypeParameterInstantiation > TSTypeReference)",
+    message: 'Wrap the element props in WithoutStyle (STYLE_GUIDE.md → CSS Class Naming).',
+};
+
 // STYLE_GUIDE.md → Storybook: a component's Default story is tagged '!dev'.
 const DEFAULT_STORY_TAG = {
     selector:
@@ -161,7 +168,7 @@ const eslintConfig = defineConfig([
             'jsx-a11y/no-interactive-element-to-noninteractive-role': ['error', { td: ['cell'] }],
         },
     },
-    // Flat config replaces a rule's options per file: the stories and spec blocks re-add REST_PROPS_LAST, DESTRUCTURE_IN_BODY, NAMED_UNIONS, NO_AS_PROP, CLSX_CLASS_NAMES and READONLY_PROPS, and the stories block NO_STYLE_ATTRIBUTE too.
+    // Flat config replaces a rule's options per file: the stories and spec blocks re-add REST_PROPS_LAST, DESTRUCTURE_IN_BODY, NAMED_UNIONS, NO_AS_PROP, CLSX_CLASS_NAMES and READONLY_PROPS, and the stories block NO_STYLE_ATTRIBUTE and NO_STYLE_PROP too.
     {
         files: ['**/*.{js,mjs,ts,tsx}'],
         rules: {
@@ -174,6 +181,7 @@ const eslintConfig = defineConfig([
                 CLSX_CLASS_NAMES,
                 READONLY_PROPS,
                 NO_STYLE_ATTRIBUTE,
+                NO_STYLE_PROP,
             ],
         },
     },
@@ -189,6 +197,7 @@ const eslintConfig = defineConfig([
                 CLSX_CLASS_NAMES,
                 READONLY_PROPS,
                 NO_STYLE_ATTRIBUTE,
+                NO_STYLE_PROP,
                 DEFAULT_STORY_TAG,
             ],
         },

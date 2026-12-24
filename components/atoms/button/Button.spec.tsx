@@ -267,13 +267,9 @@ describe('Button', () => {
             expect(iconSlot?.querySelector('svg')).not.toBeNull();
         });
 
-        it('passes its disabled state to className and style functions', () => {
+        it('passes its disabled state to a className function', () => {
             render(
-                <Button
-                    loading
-                    className={state => (state.disabled ? 'is-disabled' : undefined)}
-                    style={state => (state.disabled ? { opacity: 0.5 } : undefined)}
-                >
+                <Button loading className={state => (state.disabled ? 'is-disabled' : undefined)}>
                     Sending…
                 </Button>,
             );
@@ -281,7 +277,6 @@ describe('Button', () => {
             const button = screen.getByRole('button', { name: 'Sending…' });
 
             expect(button).toHaveClass('is-disabled');
-            expect(button).toHaveStyle({ opacity: '0.5' });
         });
 
         it('leaves disabled to the consumer when they set it', async () => {

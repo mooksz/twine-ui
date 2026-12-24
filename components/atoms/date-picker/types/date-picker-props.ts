@@ -1,11 +1,12 @@
 import type { CountLabel } from '@/types/count-label';
+import type { WithoutStyle } from '@/types/without-style';
 import type { ComponentProps } from 'react';
 import type { DateRange, DayPickerProps, Matcher } from 'react-day-picker';
 
 export type OnErrorChange = (error: string | undefined) => void;
 
 export type DatePickerTriggerProps = Omit<
-    ComponentProps<'button'>,
+    WithoutStyle<ComponentProps<'button'>>,
     'type' | 'value' | 'defaultValue' | 'onChange' | 'children'
 >;
 
