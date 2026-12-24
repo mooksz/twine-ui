@@ -1,5 +1,6 @@
 // Generated from Badge.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
+import { runAxe } from '@/utils/run-axe';
 import { Badge } from './Badge';
 import css from './Badge.module.scss';
 
@@ -33,5 +34,13 @@ describe('Badge', () => {
 
         expect(badge).toHaveAttribute('id', 'status');
         expect(badge).toHaveClass(css.badge, 'extra');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<Badge>{LABEL}</Badge>);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

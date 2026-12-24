@@ -1,5 +1,6 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { runAxe } from '@/utils/run-axe';
 import { Spinner } from './Spinner';
 import css from './Spinner.module.scss';
 
@@ -36,5 +37,13 @@ describe('Spinner', () => {
 
         expect(spinner).toHaveAttribute('id', 'own-id');
         expect(spinner).toHaveAttribute('data-track', 'order');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<Spinner />);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

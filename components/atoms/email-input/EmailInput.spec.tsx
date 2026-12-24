@@ -1,5 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { Field } from '@base-ui/react/field';
+import { runAxe } from '@/utils/run-axe';
 import { EmailInput } from './EmailInput';
 import inputCss from '../input/Input.module.scss';
 
@@ -30,5 +32,21 @@ describe('EmailInput', () => {
         expect(input).toHaveAttribute('name', 'email');
         expect(input).toHaveAttribute('placeholder', 'name@example.com');
         expect(input).toBeDisabled();
+    });
+
+    it('has no accessibility violations', async () => {
+        render(
+            <>
+                <EmailInput aria-label={LABEL} />
+                <EmailInput aria-label={LABEL} disabled />
+                <Field.Root invalid>
+                    <EmailInput aria-label={LABEL} />
+                </Field.Root>
+            </>,
+        );
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

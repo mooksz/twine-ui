@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { runAxe } from '@/utils/run-axe';
 import { Rating } from './Rating';
 import css from './Rating.module.scss';
 
@@ -41,5 +42,13 @@ describe('Rating', () => {
 
         expect(rating).toHaveAttribute('id', 'score');
         expect(rating).toHaveClass(css.rating, 'extra');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<Rating value={4} />);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

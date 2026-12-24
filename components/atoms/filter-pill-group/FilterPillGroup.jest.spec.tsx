@@ -1,6 +1,7 @@
 // Generated from FilterPillGroup.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { runAxe } from '@/utils/run-axe';
 import { FilterPill } from '@/components/atoms/filter-pill/FilterPill';
 import { FilterPillGroup } from './FilterPillGroup';
 import css from './FilterPillGroup.module.scss';
@@ -77,5 +78,20 @@ describe('FilterPillGroup', () => {
         const group = screen.getByRole('group', { name: LABEL });
 
         expect(group).toHaveClass(css['filter-pill-group'], 'custom-filter-pill-group');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(
+            <FilterPillGroup label={LABEL} defaultValue={['indoor']}>
+                <FilterPill value="indoor">{FIRST}</FilterPill>
+                <FilterPill value="outdoor" disabled>
+                    {SECOND}
+                </FilterPill>
+            </FilterPillGroup>,
+        );
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

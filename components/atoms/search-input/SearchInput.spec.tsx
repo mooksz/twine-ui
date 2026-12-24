@@ -1,5 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { Field } from '@base-ui/react/field';
+import { runAxe } from '@/utils/run-axe';
 import { SearchInput } from './SearchInput';
 import inputCss from '../input/Input.module.scss';
 
@@ -30,5 +32,21 @@ describe('SearchInput', () => {
         expect(input).toHaveAttribute('name', 'query');
         expect(input).toHaveAttribute('placeholder', 'Search products');
         expect(input).toBeDisabled();
+    });
+
+    it('has no accessibility violations', async () => {
+        render(
+            <>
+                <SearchInput aria-label={LABEL} />
+                <SearchInput aria-label={LABEL} disabled />
+                <Field.Root invalid>
+                    <SearchInput aria-label={LABEL} />
+                </Field.Root>
+            </>,
+        );
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

@@ -1,6 +1,7 @@
 // Generated from Button.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { runAxe } from '@/utils/run-axe';
 import type { ComponentProps } from 'react';
 import type { ButtonVariant } from '@/types/button';
 import { Button } from './Button';
@@ -295,5 +296,19 @@ describe('Button', () => {
 
             expect(onClick).toHaveBeenCalledTimes(1);
         });
+    });
+
+    it('has no accessibility violations', async () => {
+        render(
+            <>
+                <Button>Send</Button>
+                <Button disabled>Send</Button>
+                <Button loading>Send</Button>
+            </>,
+        );
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

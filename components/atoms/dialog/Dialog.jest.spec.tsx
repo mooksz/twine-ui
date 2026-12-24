@@ -1,6 +1,7 @@
 // Generated from Dialog.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { runAxe } from '@/utils/run-axe';
 import { dictionary } from '@/dictionary/dictionary';
 import headingCss from '../heading/Heading.module.scss';
 import { Dialog } from './Dialog';
@@ -261,5 +262,13 @@ describe('Dialog', () => {
 
         expect(dialog).toHaveAttribute('id', 'own-id');
         expect(dialog).toHaveAttribute('data-track', 'order');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<Dialog defaultOpen title={TITLE} description="Your progress is saved." />);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

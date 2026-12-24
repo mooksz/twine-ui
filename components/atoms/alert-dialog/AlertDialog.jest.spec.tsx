@@ -2,6 +2,7 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ReactNode } from 'react';
+import { runAxe } from '@/utils/run-axe';
 import type { DialogSize } from '@/types/dialog';
 import { AlertDialog } from './AlertDialog';
 import css from './AlertDialog.module.scss';
@@ -405,5 +406,23 @@ describe('AlertDialog', () => {
 
         expect(alertDialog).toHaveAttribute('id', 'own-id');
         expect(alertDialog).toHaveAttribute('data-track', 'order');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(
+            <AlertDialog
+                defaultOpen
+                type="error"
+                title={TITLE}
+                description="You can't undo this."
+                cancelLabel={CANCEL}
+                confirmLabel={CONFIRM}
+                onConfirm={jest.fn()}
+            />,
+        );
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

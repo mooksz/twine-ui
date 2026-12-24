@@ -2,6 +2,8 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
+import { Field } from '@base-ui/react/field';
+import { runAxe } from '@/utils/run-axe';
 import type { BaseUIEvent } from '@base-ui/react/types';
 import { Textarea } from './Textarea';
 import css from './Textarea.module.scss';
@@ -413,5 +415,21 @@ describe('Textarea', () => {
 
         expect(onFocus).toHaveBeenCalledTimes(1);
         expect(onBlur).toHaveBeenCalledTimes(1);
+    });
+
+    it('has no accessibility violations', async () => {
+        render(
+            <>
+                <Textarea aria-label={LABEL} maxLength={10} />
+                <Textarea aria-label={LABEL} disabled />
+                <Field.Root invalid>
+                    <Textarea aria-label={LABEL} />
+                </Field.Root>
+            </>,
+        );
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

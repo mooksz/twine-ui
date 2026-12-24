@@ -1,6 +1,7 @@
 import { createRef, type ComponentProps } from 'react';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { runAxe } from '@/utils/run-axe';
 import { Text } from './Text';
 import css from './Text.module.scss';
 
@@ -162,5 +163,13 @@ describe('Text', () => {
         rerender(<Text />);
 
         expect(container).toBeEmptyDOMElement();
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<Text>{CONTENT}</Text>);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

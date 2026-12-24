@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
+import { runAxe } from '@/utils/run-axe';
 import { Accordion } from './Accordion';
 
 const ITEMS = [
@@ -131,5 +132,13 @@ describe('Accordion', () => {
         await user.click(shippingTrigger);
 
         expect(chevron).toHaveAttribute('data-orientation', 'up');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<Accordion items={ITEMS} defaultValue={[ITEMS[0].value]} />);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

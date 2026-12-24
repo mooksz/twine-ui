@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { Send } from 'lucide-react';
 import type { Route } from 'next';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { runAxe } from '@/utils/run-axe';
 import badgeCss from '@/components/atoms/badge/Badge.module.scss';
 import headingCss from '@/components/atoms/heading/Heading.module.scss';
 import linkCss from '@/components/atoms/link/Link.module.scss';
@@ -235,5 +236,13 @@ describe('SectionHeader', () => {
             expect(withoutLabel).toBeDefined();
             expect(withoutHref).toBeDefined();
         });
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<SectionHeader title={TITLE} headingLevel={2} intro={INTRO} />);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });
