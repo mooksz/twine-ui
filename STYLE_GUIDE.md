@@ -42,31 +42,28 @@ Code, comments and documentation are in **English**. **User-facing** text (UI la
 
 ## 🧭 Project Conventions
 
-- **Package manager**: `pnpm`. A `preinstall` check (`scripts/only-pnpm.mjs`) stops an install with npm or yarn.
 - We use these casing conventions:
     - **Directories**: _kebab-case_
     - **Next.js framework files (e.g., page.tsx, error.tsx, loading.tsx)**: _kebab-case_
     - **Component files and their CSS modules**: _PascalCase_, matching the component's exported name (e.g., `MyComponent.tsx`, `MyComponent.module.scss`)
     - **All other TS/JS files (hooks, utils, types, consts)**: _kebab-case_
     - **Test files**: Match the casing of their associated file (`MyComponent.spec.tsx`, `my-service-fn-1.spec.ts`)
-    - Enforced by ESLint (`check-file`) for directories and TS/JS files. A CSS module's name isn't checked: ESLint doesn't read `.scss` files.
 - Every **component** lives in its **own directory** with its **own CSS module and tests**.
-- **One component per file** (ESLint's `react/no-multi-comp`; specs and stories may keep the helper components they render with). A part only one component uses gets its own directory inside that component's, e.g. `my-atom/my-atom-part/`, and the types its parts share go in a `types/` file there.
-- We **do not** use barrel files. ESLint (`check-file/filename-blocklist`) rejects an `index` file.
+- **One component per file**, except the helper components in specs and stories. A part only one component uses gets its own directory inside that component's, e.g. `my-atom/my-atom-part/`, and the types its parts share go in a `types/` file there.
+- We **do not** use barrel files.
 - Shared consts, components, hooks etc live in the root dir following the same conventions as the feature scoped directories. See below.
-- **Shared types** (used by more than one component or feature) live in the root **`types/`** directory and are imported as `@/types/...`. Never give it an `@types/...` alias: that would collide with npm's `@types` packages.
+- **Shared types** (used by more than one component or feature) live in the root **`types/`** directory and are imported as `@/types/...`, never through an `@types/...` alias.
 - Group constants, types and utils into subdirectories once a directory gets crowded.
-- **Shared components** (root `components/`) are organized by component-library tier — `atoms/`, `molecules/` (see `CONTEXT.md`'s Design System vocabulary for what qualifies as each). **Feature-scoped components** (`features/*/components`) stay flat — a feature component isn't part of the shared library, so the tier split doesn't apply to it.
-- **Providers** (a component that holds shared state and the React context it fills) live in the root **`providers/`**, one directory per provider with its context next to it: `providers/my-provider/MyProvider.tsx` and `my-context.ts`. They're outside the component library's tiers, so an Atom may read a provider's context. Named in _PascalCase_, like components. A provider has no UI, so it gets a docs page instead of stories.
-- **Build an Atom on [Base UI](https://base-ui.com)** (headless, unstyled primitives) when it has a primitive for it, styled with our CSS Modules: the Atom gets its accessibility from Base UI. When Base UI has no primitive for it, use a headless library if one fits (`DatePicker`'s calendar is [React DayPicker](https://daypicker.dev)); otherwise build it on native HTML (`Table` is a `<table>`), and the Atom adds the accessibility the HTML doesn't have by itself.
-- Base UI's compound components (e.g. `Select.Root` / `Select.Trigger` / `Select.Value` / ...) are **wrapped and flattened** into a single Atom exporting one component with one `{ComponentName}Props` type (e.g. `<Select options={...} value={...} onValueChange={...} />`), rather than re-exporting the compound parts. Keeps every Atom a single importable component regardless of what it's built on underneath, and isolates a future swap of the underlying primitive library to the Atom's internals.
-- **Icons** come from **[Lucide](https://lucide.dev)** (`lucide-react`), imported per icon (`import { ExternalLink } from 'lucide-react'`). They draw in `currentColor`, so a component colors an icon through `color`, never a literal `fill` or `stroke` color, and they're `aria-hidden` unless given an `aria-label`. No hand-drawn SVGs or second icon set: if Lucide lacks a shape, adapt the nearest icon. The one exception is a **brand logo** (a social network, a messaging app), which Lucide doesn't carry: it's an inline SVG of the brand's outline on Lucide's 24px grid, drawn in `currentColor` and `aria-hidden` like a Lucide icon.
-- **Copy lives in a `dictionary/`**, not in components: the shared copy in the root `dictionary/`, a feature's in `features/*/dictionary/`. Each file is one namespace, a typed `as const` object of strings (`ERRORS` in `errors.ts`). Values go in `{placeholders}`, not functions: `'Use at least {minLength} characters.'`. A message is only the text to translate: what frames it in the UI (parentheses, a separator, a colon after a label) goes in the component, so `'optional'`, not `'(optional)'`. Every namespace is registered in `dictionary/messages.ts`, the only root file that imports from features. Read a message with the one `dictionary()` function, by its dot-notation key: `dictionary('errors.tooShort', { minLength: 10 })`. TypeScript rejects a key without a message and a missing or extra placeholder value. It works anywhere: Server and Client Components and specs.
-- **Copy used once is written where it's used**, not in a const that's mapped into elements: a story with five paragraphs has five `<Text>`s. A const of plain text used once gives no context and nothing to extend, so it's only an abstraction. A const earns its place when it's reused, or when its name says what's looped over and makes the list easy to extend, like a story's `LEVELS = [1, 2, 3, 4, 5, 6]`.
-- **Typed routes** (`typedRoutes` in `next.config.ts`): internal links (`<Link href>`, `router.push()`, `redirect()`) take a literal path that exists in `app/`, so `pnpm typecheck` catches a typo or a deleted page. Build a dynamic href with a template literal that matches a route (`` `/products/${slug}` ``), and type a href passed around as a prop or variable as `Route` from `next` rather than `string`. External URLs need no changes.
-- **Environment variables**: every non-secret value gets a line in `.env.example`; locally, copy it to `.env.local`. `NEXT_PUBLIC_*` values are read at build time. Secrets are never committed.
+- **Shared components** (root `components/`) are organized by component-library tier — `atoms/`, `molecules/` (see `CONTEXT.md`'s Design System vocabulary for what qualifies as each). **Feature-scoped components** (`features/*/components`) stay flat.
+- **Providers** (a component that holds shared state and the React context it fills) live in the root **`providers/`**, one directory per provider with its context next to it: `providers/my-provider/MyProvider.tsx` and `my-context.ts`. An Atom may read a provider's context.
+- **Build a component on [Base UI](https://base-ui.com)** if it has the primitive, otherwise on a headless library or native HTML. Wrap the parts into one component with one props type, never re-export them.
+- **Icons** come from **[Lucide](https://lucide.dev)**, colored through `color`, never a literal `fill` or `stroke` color. Only brand logos are inline SVGs.
+- **Copy goes in a `dictionary/`**, not in components: shared copy in the root `dictionary/`, a feature's in `features/*/dictionary/`. Values go in `{placeholders}`, and the UI's punctuation goes in the component: `'optional'`, not `'(optional)'`.
+- **Copy used once is written where it's used**, not in a const that's mapped into elements. Make a const when it's reused, or when its name says what's looped over, like a story's `LEVELS = [1, 2, 3, 4, 5, 6]`.
+- **Internal links**: build a dynamic href with a template literal that matches a route (`` `/products/${slug}` ``), and type an href passed around as a prop or variable as `Route` from `next`, not `string`.
+- **Environment variables**: add every non-secret one to `.env.example`. Never commit secrets.
 
-The project has a feature-based structure, aligned with the Next.js App Router:
+The project has a feature-based structure:
 
 ```bash
 my-project/
@@ -124,11 +121,11 @@ my-project/
 
 ## 🧪 Testing
 
-- **Vitest** or **Jest** is the test runner, whichever your project kept (see the README), with **React Testing Library** for component tests. Where the two differ, see [If you chose Vitest](#if-you-chose-vitest) and [If you chose Jest](#if-you-chose-jest).
-- **Interact through `userEvent`, never `fireEvent`.** `@testing-library/user-event` acts like a person: a click focuses, presses and releases; typing fires every key and input event. `fireEvent` dispatches one synthetic event, so it skips what a real interaction triggers and can pass where a user would fail. Create the user with `const user = userEvent.setup()` at the start of the test and `await` every interaction. ESLint rejects a `fireEvent` import in spec files.
-- **Coverage stays at 100%** (statements, branches, functions, lines): `pnpm test:coverage` fails below it. Cover a gap with a spec at the public interface, remove code that can't be reached, or, for a file that isn't meant to be tested (config, story-only data), add it to the runner's coverage excludes.
+- Write component tests with **React Testing Library**. Where Vitest and Jest differ, see [If you chose Vitest](#if-you-chose-vitest) and [If you chose Jest](#if-you-chose-jest).
+- **Interact through `userEvent`, never `fireEvent`.** Create the user with `const user = userEvent.setup()` at the start of the test and `await` every interaction.
+- **Coverage stays at 100%** (statements, branches, functions, lines). Cover a gap with a spec at the public interface, remove code that can't be reached, or, for a file that isn't meant to be tested (config, story-only data), add it to the runner's coverage excludes.
 - Tests are colocated with the file they cover (`MyComponent.spec.tsx` next to `MyComponent.tsx`), per the casing rules above.
-- **Query into a variable, never inline.** Store every queried element in a `const` named after what it is, and pass that const to `expect`, `toBe` and `user.*`. Don't put a `screen.getBy…`/`findBy…` inside an assertion or interaction, not even once (ESLint flags it in spec files):
+- **Query into a variable, never inline.** Store every queried element in a `const` named after what it is, and pass that const to `expect`, `toBe` and `user.*`. Don't put a `screen.getBy…`/`findBy…` inside an assertion or interaction, not even once:
 
 ```tsx
 // ❌ Avoid
@@ -144,51 +141,45 @@ expect(emailInput).toHaveAttribute('data-disabled');
 
 ### If you chose Vitest
 
-- Config and setup: `vitest.config.ts` and `vitest.setup.ts`. The setup cleans up the rendered components after each test and mocks `next/font`, which Vitest can't run.
 - A spec imports its test functions from `vitest` (`import { describe, expect, it, vi } from 'vitest'`).
 - A file that isn't meant to be tested goes in `coverage.exclude` in `vitest.config.ts`.
 
 ### If you chose Jest
 
-- Config and setup: `jest.config.ts` (built with `next/jest`, which compiles with Next's SWC, maps CSS Modules and mocks `next/font`), `jest.setup.ts` (jest-dom's matchers) and `jest.environment.ts`.
-- `jest.environment.ts` runs Jest on the project's own jsdom: `jest-environment-jsdom` still bundles jsdom 26, which has no `PointerEvent` (Base UI 1.7+ clicks a Checkbox's or Radio's input with one) and adds stray spaces to accessible names. Delete it and set `testEnvironment: 'jsdom'` once `jest-environment-jsdom` ships a jsdom with both fixed.
-- A spec uses Jest's globals (`describe`, `it`, `expect`, `jest`), typed by `@types/jest`, without importing them.
+- A spec uses Jest's globals (`describe`, `it`, `expect`, `jest`) without importing them.
 - A file that isn't meant to be tested goes in `collectCoverageFrom` in `jest.config.ts`, as a `!` pattern.
 
 ## 📖 Storybook
 
-- **Atoms and Molecules** get stories — they're the shared, reusable design-system pieces Storybook exists to document. Feature-scoped components are one-off, not in scope.
-    - **Exception: an Organism every page renders** (a site header or footer) gets stories too, titled `Organisms/<Name>`, so its layout at each viewport is checked like an Atom's.
-    - **Exception: an Atom or Molecule with nothing to see** (a `<main>` landmark) gets a docs page instead, titled `<Tier>/<Name>`: a story would show only its children.
+- **Atoms and Molecules** get stories. Feature-scoped components don't.
+    - **Exception: an Organism every page renders** (a site header or footer) gets stories too, titled `Organisms/<Name>`.
+    - **Exception: an Atom or Molecule with nothing to see** (a `<main>` landmark) gets a docs page instead, titled `<Tier>/<Name>`.
 - **Global styles** get a story too, titled `Foundations/<Name>`, next to their stylesheet in `styles/`.
-- Stories are colocated, same as every other file type for a component: `MyAtom.stories.tsx` next to `MyAtom.tsx`, `MyAtom.spec.tsx`, `MyAtom.module.scss`.
-- **A story's title is `<tier>/<Name>`** (`Atoms/Button`), so every component is one click away in the sidebar. No groups and no subfolders: a component made of parts sits alongside the rest (`Atoms/Row`, not `Atoms/Grid/Row`).
-- **Docs pages** (how the library fits together, the design tokens) are MDX files in `docs/storybook/`, titled `Docs/<Name>`, `Foundations/<Name>` for a page about design tokens, `Providers/<Name>` for a provider, or `<Tier>/<Name>` for a component with nothing to see. Each gets its place in `storySort` in `.storybook/preview.tsx`: Docs first, so Storybook opens on `Docs/Introduction`, then Foundations, then the tiers. They're project-agnostic: English, no project copy.
-- Framework integration: **`@storybook/nextjs`**, so stories correctly handle `next/image`, `next/link`, and App Router conventions.
-- **Every component gets a docs page** (`autodocs`, tagged in `.storybook/preview.tsx`): its props table and every story. The first story, **`Default`**, takes its props from `args`: it's the docs page's live example, the one the controls drive. Tag it `'!dev'` so it only shows on the docs page, not as its own sidebar entry (ESLint: `no-restricted-syntax`). An arg that holds a React element (`children`, a `control`) gets `argTypes: { children: { control: false } }`: Storybook can only offer it as a raw object to edit. The other stories are fixed examples.
+- Stories are colocated: `MyAtom.stories.tsx` next to `MyAtom.tsx`.
+- **A story's title is `<Tier>/<Name>`** (`Atoms/MyAtom`), without groups or subfolders. A part of a component sits alongside the rest: `Atoms/MyAtomPart`, not `Atoms/MyAtom/MyAtomPart`.
+- **Docs pages** are MDX files in `docs/storybook/`, titled `Docs/<Name>`, `Foundations/<Name>` for a page about design tokens, `Providers/<Name>` for a provider, or `<Tier>/<Name>` for a component with nothing to see. Give each its place in `storySort` in `.storybook/preview.tsx`.
+- Stories and docs pages are project-agnostic: English, no project copy.
+- **The first story is `Default`**: it takes its props from `args` and is tagged `'!dev'`. The other stories are fixed examples.
+- An arg that holds a React element (`children`, a `control`) gets `argTypes: { children: { control: false } }`.
 - **Show every state, side by side** (default, hover, focus, disabled; for controls also filled and invalid). Don't copy a state's CSS into a story: force it with **`storybook-addon-pseudo-states`**.
-- **Story-only code lives in `.storybook/`**, laid out like the root: `components/`, `decorators/`, `consts/` and `types/`, with CSS Modules like any component. It never imports from the component library (`components/`), so it works in any project. Stories don't use inline styles.
-    - Lay a story out with the components and decorators in `.storybook/`, each described in its doc comment, rather than one-off markup.
-    - A story that renders a `Form` lays its fields out with `FormFieldRow` and a `FormFieldColumn` per field (a `CheckboxGroup`, `RadioGroup` and `Checkbox` included; anything else in a `Row` and `Column`), so a field is as wide as in a real form at every breakpoint.
-- **Explain a story to its reader on the story itself**, with a `StoryExplanation` above it (it shows on the docs page too), not in a comment. Comments stay for notes to developers. A story that changes with the viewport says how to test it there: it names the toolbar's viewport menu by the sizes it lists (Phone … Desktop) and says what each size should show.
+- **Story-only code lives in `.storybook/`**, laid out like the root: `components/`, `decorators/`, `consts/` and `types/`, with CSS Modules like any component. It never imports from the component library (`components/`).
+- Lay a story out with the components and decorators in `.storybook/`, not with one-off markup or inline styles.
+- **Explain a story to its reader on the story itself**, above it, not in a comment. A story that changes with the viewport says how to test it there: it names the toolbar's viewport menu by the sizes it lists (Phone … Desktop) and says what each size should show.
 
 ## 🛠 Linting & Formatting
 
-- **ESLint** (based on `eslint-config-next`, extended with rules that enforce this guide where mechanically possible — e.g. `@typescript-eslint/consistent-type-definitions` for the `type`-over-`interface` rule) and **Prettier** for formatting.
-- **stylelint** (`stylelint-scss`) for Sass-specific rules, notably the per-tier `max-nesting-depth` budget (see CSS Selector Nesting Depth).
-- **Knip** (`knip.config.ts`) for unused files, exports, types and dependencies. Delete what it reports, don't ignore it: an ignore is only for something used outside the import graph, with a comment saying why. It checks the whole project, so it runs with `pnpm knip`, not in the pre-commit hook.
-- Enforced via a pre-commit hook (husky + lint-staged) — never rely on code review to catch something a linter could.
-- Rules that aren't mechanically checkable (e.g. descriptive naming) stay code-review-enforced.
+- Enforce a rule with a linter when that's possible, not in code review.
+- Delete what Knip reports. Only ignore something used outside the import graph, with a comment saying why.
 
 ## 📋 Forms
 
-- **A field only shows the app's own messages**: FormField's `error` (e.g. `errors.email?.message`), `<Form errors>` for its control's `name`, or a control's own error for a check only it can make (a DatePicker's chosen date on a disabled day). A failed native check shows no message, so keep `required`, `type="email"`, `minLength` etc. only where the schema checks the same thing (see [ADR 0001](docs/adr/0001-field-messages-are-controlled.md)).
-- **Fields are required by default, optional ones say so.** Give every field the schema requires `required`, a RadioGroup too: its `required` is a native check like a control's. A FormField or RadioGroup without it adds the optional marker to its label or legend: the dictionary's `label.optional` in parentheses. No asterisks. A CheckboxGroup has no `required` and never shows the marker: a group of checkboxes can't be required natively. `hideOptionalMarker` leaves the marker out of a field that isn't a form question, like a search input (see [ADR 0002](docs/adr/0002-fields-are-required-by-default.md)).
-- **General error messages** (a required field, an invalid e-mail address, a failed submit) are the dictionary's `errors` namespace (`dictionary/errors.ts`). Reuse one before writing a new message, so the same problem reads the same everywhere.
+- **Show the app's own error messages, never the browser's.** Use `required`, `type="email"`, `minLength` etc. only where the schema checks the same thing (see [ADR 0001](docs/adr/0001-field-messages-are-controlled.md)).
+- **Fields are required by default, optional ones say so.** Give every field the schema requires `required`. No asterisks (see [ADR 0002](docs/adr/0002-fields-are-required-by-default.md)).
+- **General error messages** (a required field, an invalid e-mail address, a failed submit) live in `dictionary/errors.ts`. Reuse one before writing a new message.
 
 ## 📦 Exporting
 
-- Use named exports for all functions, variables, and components. Enforced by ESLint (`no-restricted-exports`).
+- Use named exports for all functions, variables, and components.
 
 ```ts
 export function MyComponent();
@@ -197,7 +188,7 @@ export function myFunction();
 
 ### Exception
 
-A default export is allowed only where a framework or tool reads one, and ESLint skips exactly these files:
+A default export is allowed only where a framework or tool reads one:
 
 - Next.js's files in `app/` (`page.tsx`, `layout.tsx`, `error.tsx`, `robots.ts`, …)
 - stories (`*.stories.tsx`)
@@ -211,8 +202,6 @@ A default export is allowed only where a framework or tool reads one, and ESLint
 - Configuration (fixed values and settings) → UPPER_CASE, in `consts/`
 - Tools, including a preconfigured instance (an `Intl` formatter) → camelCase, in `utils/`
 
-ESLint (`@typescript-eslint/naming-convention`) rejects any other casing in TS files. Which of the allowed casings fits (a component or a function, configuration or a tool), and where a constant lives, is left to code review: the name alone doesn't tell.
-
 Example:
 
 ```ts
@@ -225,29 +214,29 @@ export const listFormatter = new Intl.ListFormat('en', { type: 'conjunction' });
 
 ## 🧩 Props & Component Typing
 
-- Props are defined using Readonly and destructured inside the function body. ESLint (`no-restricted-syntax`) rejects a component declared with `function` whose `…Props` parameter isn't `Readonly`.
-- **A function declaration destructures its parameters on its first line**, never in its parameter list: `function getArea(size: Size) { const { width, height } = size; … }`. This goes for every function declaration, not only components. Enforced by ESLint (`no-restricted-syntax`).
+- Props are defined using Readonly and destructured inside the function body.
+- **A function declaration destructures its parameters on its first line**, never in its parameter list: `function getArea(size: Size) { const { width, height } = size; … }`. This goes for every function declaration, not only components.
 - The props type should follow the convention `{ComponentName}Props` and be defined in the **same** file as the component logic.
-- **The remaining props are spread last**: `<p className={clsx(css.text, className)} {...rest} />`, never before the props the component sets. A prop the component must control is destructured out of `rest` or left out of the props type with `Omit`, never protected by the spread's position. Enforced by ESLint (`no-restricted-syntax`). A prop destructured only to keep it off the element needs no further use: `no-unused-vars` ignores the siblings of a rest property (`ignoreRestSiblings`).
-- **A union in an intersection is a named type**: name each alternative and their union, then intersect the names, never a union in parentheses. Name the union by what it chooses, prefixed with the component: `{ComponentName}ElementProps` for the element it renders, `{ComponentName}ActionProps` for an optional action. Enforced by ESLint (`no-restricted-syntax`).
-- **A component that can render another element takes a `render` element, never an `as` prop**: `<MyComponent render={<ul />}>`. Build it with Base UI's [`useRender`](https://base-ui.com/react/utils/use-render). The ban on `as` is enforced by ESLint (`no-restricted-syntax`).
+- **The remaining props are spread last**: `<p className={clsx(css.text, className)} {...rest} />`, never before the props the component sets. A prop the component must control is destructured out of `rest` or left out of the props type with `Omit`, never protected by the spread's position.
+- **A union in an intersection is a named type**: name each alternative and their union, then intersect the names, never a union in parentheses. Name the union by what it chooses, prefixed with the component: `{ComponentName}ElementProps` for the element it renders, `{ComponentName}ActionProps` for an optional action.
+- **A component that can render another element takes a `render` element, never an `as` prop**: `<MyComponent render={<ul />}>`. Build it with Base UI's [`useRender`](https://base-ui.com/react/utils/use-render).
 
 ```ts
-type IconCardProps = { icon: LucideIcon; step?: never };
-type StepCardProps = { step: number; icon?: never };
-type CardChipProps = IconCardProps | StepCardProps;
+type MyComponentLinkProps = { href: string; onClick?: never };
+type MyComponentButtonProps = { onClick: () => void; href?: never };
+type MyComponentElementProps = MyComponentLinkProps | MyComponentButtonProps;
 
-type CardProps = { title: string } & CardChipProps;
-// not: type CardProps = { title: string } & (IconCardProps | StepCardProps);
+type MyComponentProps = { title: string } & MyComponentElementProps;
+// not: type MyComponentProps = { title: string } & (MyComponentLinkProps | MyComponentButtonProps);
 ```
 
 - **The Base UI props a component takes are one named type**, `{ComponentName}BaseUIProps`: every `Pick` and `Omit` from Base UI, intersected there, and the props type intersects the name. A `Pick` or `Omit` from anything else stays inline.
 
 ```ts
-type CheckboxBaseUIProps = Omit<BaseCheckbox.Root.Props, 'className' | 'render'> &
+type MyComponentBaseUIProps = Omit<BaseComponent.Root.Props, 'className' | 'render'> &
     Pick<Field.Root.Props, 'invalid' | 'disabled'>;
 
-type CheckboxProps = CheckboxBaseUIProps & { label: ReactNode };
+type MyComponentProps = MyComponentBaseUIProps & { label: ReactNode };
 ```
 
 Example:
@@ -287,39 +276,29 @@ chore(deps): bump next to 15.1
 
 Global styles live in `styles/` at the root, loaded once from the root layout, in this order:
 
-1. **`layers.css`** — only the order of the cascade layers (see CSS Cascade Layers). It's the first import of the root layout and Storybook's preview, before any component, so the browser sees the order before any layered rule.
-2. **`reset.css`** — a modern CSS reset (not the `normalize.css` library): zeroes margins, `box-sizing: border-box` globally, sane `img`/media defaults. Its `body` rule also gives the page its look: the theme's background and text color, in the body type, which everything inherits.
-3. **`variables.css`** — primitive design tokens as real CSS custom properties (colors, spacing, radii, typography scale, z-index, etc.), e.g. `--clr-primary`.
-4. **`theme.css`** — maps primitive tokens to semantic/component-level tokens, e.g. `--button-clr-bg-primary: var(--clr-primary)`. For color, Atoms and Molecules consume these, never the raw color primitives from `variables.css`. Spacing, radii, borders, type, motion and z-index have no semantic layer, so components use those `variables.css` tokens directly.
+1. **`layers.css`** — only the order of the cascade layers (see CSS Cascade Layers). It's the first import, before any component.
+2. **`reset.css`** — the CSS reset, and the page's background, text color and body type.
+3. **`variables.css`** — primitive design tokens (colors, spacing, radii, typography scale, z-index, etc.), e.g. `--clr-primary`.
+4. **`theme.css`** — maps primitive tokens to semantic/component-level tokens, e.g. `--my-component-clr-bg: var(--clr-primary)`. For color, Atoms and Molecules use these, never the color primitives from `variables.css`. For everything else (spacing, radii, borders, type, motion, z-index) they use the `variables.css` tokens directly.
 5. **`utilities.css`** — global utility classes, used by their plain name (`className="sr-only"`). The one place a non-module class is fine.
 
-**Text is never smaller than 14px.** Every `font-size` comes from the type scale in `variables.css` (or is `inherit`), and the scale's smallest step, `--font-size-body-sm`, is 14px. Form fields use at least `--font-size-body` (16px): iOS zooms the page into a field with smaller text. A new size goes into the scale with the same naming pattern, never as a literal; stylelint (`declaration-property-value-allowed-list`) rejects any other `font-size`.
+**Text is at least 14px, and at least 16px in form fields.** Every `font-size` comes from the type scale in `variables.css` (or is `inherit`). A new size goes into the scale with the same naming pattern, never as a literal.
 
-**Fonts** are self-hosted with **`next/font/google`** in `styles/fonts.ts`, loading only the weights the type scale uses. Each font sets a CSS variable on `<html>` (the root layout, and Storybook's preview); `variables.css` builds the `--font-family-*` tokens on those variables, and components use the tokens. The test runner can't run `next/font`, so it's mocked in tests (see Testing).
+**Fonts** load in `styles/fonts.ts`, only in the weights the type scale uses. Components use the `--font-family-*` tokens.
 
-**Only existing tokens.** A component stylesheet may only use custom properties defined in `variables.css`/`theme.css`, defined in that stylesheet itself, set by its component or one of that component's parts (`MyAtom` and its `my-atom/my-atom-part/` read each other's), or set at runtime by Base UI (e.g. a Select popup's `--anchor-width`) or `next/font`. A typo or a token from another project would silently render as nothing. Missing a value? Add the token (primitive in `variables.css`, semantic in `theme.css`) rather than hard-coding it.
+**Only existing tokens.** A component stylesheet only uses custom properties from `variables.css`/`theme.css`, from its own component (its stylesheet, its code or its parts), or set at runtime by a library. Missing a value? Add the token (primitive in `variables.css`, semantic in `theme.css`) rather than hard-coding it.
 
-Breakpoints are the one exception to "tokens are CSS custom properties": custom properties can't be used inside `@media (min-width: ...)` conditions, so they live as **Sass** variables and mixins instead, in `_breakpoints.scss`. The phone is the unprefixed base style; on top of it come **`phablet`** (576px), **`tablet`** (768px), **`laptop`** (992px) and **`desktop`** (1200px), each a `min-width` mixin, and all four in the `$breakpoints` map for styles generated per breakpoint.
+**Breakpoints** are Sass mixins from `styles/_breakpoints.scss`, never a literal media query. Write the phone's styles without a mixin and add the larger layouts on top:
 
 ```scss
-// styles/_breakpoints.scss
-$breakpoint-tablet: 768px;
+@use '../../styles/breakpoints' as bp;
 
-@mixin tablet {
-    @media (min-width: $breakpoint-tablet) {
-        @content;
+.my-component {
+    padding: var(--spacing-sm);
+
+    @include bp.tablet {
+        padding: var(--spacing-md);
     }
-}
-```
-
-```ts
-// usage in a .module.scss
-@use "../../styles/breakpoints" as bp;
-
-.button {
-  @include bp.tablet {
-    padding: 12px 24px;
-  }
 }
 ```
 
@@ -340,10 +319,10 @@ styles/
 ## 🎨 CSS Class Naming & Utility Function
 
 - **CSS Modules** are mandatory, written in **Sass** (`.module.scss`). Global utilities live in `styles/utilities.css` (see Styling Foundation).
-- **No `style` attributes** on elements, except in specs and `.storybook/`: a strict Content Security Policy blocks them in server-rendered HTML. Write styles only known at runtime with the `Style` Atom. Enforced by ESLint (`no-restricted-syntax`).
-- Class names use **kebab-case**. Enforced by stylelint (`selector-class-pattern`).
+- **No `style` attributes** on elements, except in specs and `.storybook/`. Write styles only known at runtime with the `Style` Atom.
+- Class names use **kebab-case**.
 - Access styles via bracket notation when using dashes in the className: `css['email-button']`.
-- Use `clsx`-util function. ESLint (`no-restricted-syntax`) rejects a template literal or `+` in `className` or in a variable named `…className`.
+- Combine class names with `clsx`, never with a template literal or `+`.
 
 ```ts
 import css from './MyComponent.module.scss';
@@ -358,7 +337,7 @@ const className = clsx(css['email-button'], isActive && '.active');
 
 ## 🎯 Avoid CSS Element Selectors
 
-Never use element selectors for styling. Always prefer **class selectors**. Enforced by stylelint (`selector-max-type`, `selector-max-universal`, which allows `*` only right after `>`). The global `reset.css` is the one stylesheet that styles elements.
+Never use element selectors for styling. Always prefer **class selectors**. The global `reset.css` is the one stylesheet that styles elements.
 
 ```scss
 // ❌ Avoid
@@ -372,7 +351,7 @@ button {
 
 The universal selector (`*`) counts as an element selector too. If you render the element, give it a class.
 
-**Exception: content passed in as a prop.** An icon or any other `ReactNode` passed as a prop is the consumer's element, so the component can't easily give it a class. Style it from the slot that wraps it with `.slot > *`. Don't clone the element or inspect it to attach a class.
+**Exception: content passed in as a prop.** Style an icon or any other `ReactNode` passed as a prop from the slot that wraps it with `.slot > *`. Don't clone the element or inspect it to attach a class.
 
 ```scss
 // ✅ Allowed: `icon` is a ReactNode prop, rendered inside <span className={css.icon}>
@@ -384,7 +363,7 @@ The universal selector (`*`) counts as an element selector too. If you render th
 
 ## 🪆 CSS Selector Nesting Depth
 
-Specificity is budgeted by component-library tier (see `CONTEXT.md`'s Design System vocabulary) — the higher the tier, the more nesting is allowed, since it's composing more underneath it. These are **maximums**: always prefer less nesting than the budget allows.
+Specificity is budgeted by component-library tier (see `CONTEXT.md`'s Design System vocabulary). These are **maximums**: always prefer less nesting than the budget allows.
 
 | Tier     | Maps to                                    | Max nesting depth                         |
 | -------- | ------------------------------------------ | ----------------------------------------- |
@@ -394,7 +373,7 @@ Specificity is budgeted by component-library tier (see `CONTEXT.md`'s Design Sys
 | Template | `app/**/layout.tsx` (+ its `.module.scss`) | 3                                         |
 | Page     | `app/**/page.tsx` (+ its `.module.scss`)   | 4                                         |
 
-**User states don't count.** A nested selector made only of state pseudo-classes is free at every tier, because a state belongs with the rule it modifies: `&:hover`, `&:focus-visible`, `&:disabled`, `&:checked`, `&:invalid` and the like (the full list is `STATES` in `stylelint.config.mjs`), chained or inside `:not()`, where an attribute counts as a state too (`&:hover:not(:disabled, [data-popup-open])`). Everything else counts: modifiers (`&.small`), attributes (`&[data-invalid]`), pseudo-elements (`&::placeholder`), children, also when they hide behind a pseudo-class (`&:hover .icon`, `&:has(.icon)`, `&:not(.small)`, `&:is(…)`, `&:nth-child(…)`), and anything nested inside a state.
+**User states don't count.** A nested selector made only of state pseudo-classes is free at every tier: `&:hover`, `&:focus-visible`, `&:disabled`, `&:checked`, `&:invalid` and the like (the full list is `STATES` in `stylelint.config.mjs`), chained or inside `:not()`, where an attribute counts as a state too (`&:hover:not(:disabled, [data-popup-open])`). Everything else counts: modifiers (`&.small`), attributes (`&[data-invalid]`), pseudo-elements (`&::placeholder`), children, also when they hide behind a pseudo-class (`&:hover .icon`, `&:has(.icon)`, `&:not(.small)`, `&:is(…)`, `&:nth-child(…)`), and anything nested inside a state.
 
 ```scss
 // ✅ Atom: depth 0, the states are free
@@ -419,8 +398,6 @@ Specificity is budgeted by component-library tier (see `CONTEXT.md`'s Design Sys
 }
 ```
 
-Enforced via **stylelint** (`stylelint-scss`'s `max-nesting-depth` with an `ignorePseudoClasses` pattern of state pseudo-classes, configured per directory via overrides) — mechanical, so it's linted rather than left to code review, same principle as the rest of this guide's tooling.
-
 ## 🥞 CSS Cascade Layers
 
 Every stylesheet sits in one cascade layer, declared once in `styles/layers.css`:
@@ -428,8 +405,6 @@ Every stylesheet sits in one cascade layer, declared once in `styles/layers.css`
 ```css
 @layer reset, tokens, atoms, molecules, organisms, templates, pages, utilities;
 ```
-
-A later layer wins over an earlier one whatever the specificity, so a `className` a tier passes to the tier below always wins over that tier's stylesheet, hover and other states included. Specificity only decides within one layer.
 
 | Layer       | Stylesheets                                                                |
 | ----------- | -------------------------------------------------------------------------- |
@@ -442,7 +417,7 @@ A later layer wins over an earlier one whatever the specificity, so a `className
 | `pages`     | `app/**/page.module.scss`                                                  |
 | `utilities` | `styles/utilities.css`                                                     |
 
-A stylesheet wraps all its CSS in its layer; `@use` stays above it. A partial with only mixins and Sass variables needs no layer: its CSS lands in the layer of the `@include`.
+A stylesheet wraps all its CSS in its layer; `@use` stays above it. A partial with only mixins and Sass variables needs no layer.
 
 ```scss
 @use '../../../styles/breakpoints' as bp;
@@ -458,11 +433,9 @@ A stylesheet wraps all its CSS in its layer; `@use` stays above it. A partial wi
 }
 ```
 
-**Inline styles overrule every `className`**, in every component: a value given to one element directly, through its `style` or a prop like `width`, is the most specific choice there is. So never use `!important` in a stylesheet to beat one. Styles only known at runtime that a component writes as CSS rules with the `Style` Atom count as inline styles, so they stay outside the layers.
+**Inline styles overrule every `className`**, and so do styles written with the `Style` Atom. Never use `!important` in a stylesheet to beat one.
 
-Unlayered CSS beats every layer. That's left for those runtime styles and for Storybook's own styles in `.storybook/`, which sit on top of the stories. Anything else unlayered is a mistake.
-
-Enforced via **stylelint** for the five component tiers (`project/tier-layer`, set per directory next to the nesting budget in `stylelint.config.mjs`). The global stylesheets in `styles/` are plain CSS that stylelint doesn't check, so their layers are kept by hand.
+Only those runtime styles and Storybook's own styles in `.storybook/` stay outside the layers.
 
 ## 🔗 Use `type` Instead of `interface` in TypeScript
 
@@ -651,7 +624,7 @@ const mySingleLineFunction = (arr: string[]) => arr.join(' ');
 
 ## 📉 Avoid Using nested `if` and `else` or `else if`
 
-Prefer **guard clauses** over nested `if` and `else` or `else if` statements. The idea is to exit a function or code block as soon as a condition is met, rather than nesting logic inside else statements. ESLint rejects an `else` after a `return` (`no-else-return`) and an `if` alone inside an `else` (`no-lonely-if`); other nesting is left to code review.
+Prefer **guard clauses** over nested `if` and `else` or `else if` statements. The idea is to exit a function or code block as soon as a condition is met, rather than nesting logic inside else statements.
 
 ```ts
 // ❌ Avoid
@@ -687,7 +660,7 @@ function exampleFunction(value: string) {
 
 ## 🔐 Self-Closing Elements
 
-For elements that do not receive children, use the self-closing notation. Enforced by ESLint (`react/self-closing-comp`).
+For elements that do not receive children, use the self-closing notation.
 
 ```tsx
 // ❌ Avoid
@@ -703,21 +676,21 @@ function MyComponent() {
 
 ## ✅ Boolean Props
 
-Pass `true` to a boolean prop by its name alone, without `={true}`. ESLint's `react/jsx-boolean-value` enforces it and `eslint --fix` rewrites it.
+Pass `true` to a boolean prop by its name alone, without `={true}`.
 
 ```tsx
 // ❌ Avoid
-<Field.Error match={true} />
+<MyComponent isActive={true} />
 
 // ✅ Allowed
-<Field.Error match />
+<MyComponent isActive />
 ```
 
 ## 💬 Multi-line Comments
 
-A comment of more than one line is a block, not a run of `//` lines. ESLint enforces that part (`multiline-comment-style`) and `eslint --fix` rewrites it.
+A comment of more than one line is a block, not a run of `//` lines.
 
-- **Above a declaration** (a function, constant, type, class, or a property in a type or object), it's a `/** */` doc comment, so editors show it on hover.
+- **Above a declaration** (a function, constant, type, class, or a property in a type or object), it's a `/** */` doc comment.
 - **Anywhere else** (above a statement, between JSX props), it's a plain `/* */` block.
 - One-line comments stay `//`, and so do directives (`// eslint-disable-next-line`, `// @ts-expect-error`). In JSX children a comment is `{/* */}`.
 

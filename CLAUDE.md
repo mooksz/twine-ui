@@ -1,6 +1,6 @@
 ## Code conventions
 
-Before writing or reviewing any code, read `STYLE_GUIDE.md` at the repo root — it defines the project's stack, directory structure, naming/casing, styling foundation, testing, and linting conventions.
+Before writing or reviewing any code, read `STYLE_GUIDE.md` at the repo root — it defines the directory structure, naming/casing, typing, styling and testing conventions. The stack and setup are in `README.md`.
 
 ## Branches & pull requests
 
