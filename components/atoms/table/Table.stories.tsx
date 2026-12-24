@@ -265,12 +265,13 @@ function SelectableOrders(props: Readonly<SelectableOrdersProps>) {
 type CollapsibleOrdersProps = {
     rowAction?: TableProps<Order>['rowAction'];
     multiple?: boolean;
+    hiddenUntilFound?: boolean;
     isSelectable?: boolean;
     stacked?: TableProps<Order>['stacked'];
 };
 
 function CollapsibleOrders(props: Readonly<CollapsibleOrdersProps>) {
-    const { rowAction, multiple, isSelectable, stacked } = props;
+    const { rowAction, multiple, hiddenUntilFound, isSelectable, stacked } = props;
     const [sortKey, setSortKey] = useState<'number' | 'customer'>('number');
     const [direction, setDirection] = useState<SortDirection>('ascending');
     const [selectedItems, setSelectedItems] = useState<number[]>([]);
@@ -304,6 +305,7 @@ function CollapsibleOrders(props: Readonly<CollapsibleOrdersProps>) {
             rowAction={rowAction}
             collapsibleRow={{
                 multiple,
+                hiddenUntilFound,
                 renderer: ({ row }) => (
                     <Text noMarginBottom>
                         {row.customer} placed this order on {row.date}. We send an e-mail when its status changes.
@@ -785,6 +787,21 @@ export const CollapsibleWithMultiple: Story = {
                 With multiple, opening a row leaves the others as they are, so several can be open at once.
             </StoryExplanation>
             <CollapsibleOrders multiple />
+        </>
+    ),
+};
+
+export const CollapsibleWithHiddenUntilFound: Story = {
+    render: () => (
+        <>
+            <StoryExplanation>
+                With hiddenUntilFound, the browser&apos;s page search also finds text in closed rows. Press Ctrl+F or
+                Cmd+F, search for &quot;e-mail&quot; and press Enter to go to the next match: the row with the match
+                opens and the previous one closes. With multiple, the previous one stays open. It can&apos;t be combined
+                with unwrap. A browser that doesn&apos;t support it, like Safari before 26.2, doesn&apos;t search closed
+                rows.
+            </StoryExplanation>
+            <CollapsibleOrders hiddenUntilFound />
         </>
     ),
 };

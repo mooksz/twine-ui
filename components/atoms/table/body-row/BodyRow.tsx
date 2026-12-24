@@ -144,6 +144,7 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
                 <CollapsibleRow
                     id={collapsibleRowId}
                     rowKey={rowKey}
+                    hiddenUntilFound={collapsibleRowConfig.hiddenUntilFound}
                     className={resolveStateClassName({
                         className: collapsibleRowClassName,
                         state: { row, rowIndex },
@@ -153,6 +154,7 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
                     <CollapsibleRowCell
                         row={row}
                         rowIndex={rowIndex}
+                        rowKey={rowKey}
                         columnCount={columnCount}
                         collapsibleRowConfig={collapsibleRowConfig}
                     />

@@ -8,11 +8,24 @@ import css from './CollapsibleRow.module.scss';
 
 type CollapsibleRowProps = Omit<ComponentProps<'tr'>, 'hidden'> & {
     rowKey: string;
+    /** Keeps the closed row rendered, without height: its content hides itself. */
+    hiddenUntilFound?: boolean;
 };
 
 export function CollapsibleRow(props: Readonly<CollapsibleRowProps>) {
-    const { rowKey, className, ...rest } = props;
+    const { rowKey, hiddenUntilFound, className, ...rest } = props;
     const { openRowKeys } = useContextOrDie(CollapsibleRowsContext);
 
-    return <tr role="row" hidden={!openRowKeys.includes(rowKey)} className={clsx(css.row, className)} {...rest} />;
+    const isClosed = !openRowKeys.includes(rowKey);
+
+    return (
+        <tr
+            role="row"
+            hidden={isClosed && !hiddenUntilFound}
+            // Keeps a screen reader from reading the closed row as an empty one.
+            aria-hidden={(isClosed && hiddenUntilFound) || undefined}
+            className={clsx(css.row, className)}
+            {...rest}
+        />
+    );
 }
