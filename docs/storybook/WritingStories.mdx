@@ -57,6 +57,10 @@ A helper's element carries `data-story-helper`, so the HTML panel shows only the
 - `withField`: renders a story inside a field, for a control that takes its state from the field around it.
 - `withFormControlWrapper`: renders a story as wide as a form control.
 
+**Parameters** (`.storybook/utils/`)
+
+- `startViewport`: opens a story at one of the viewport menu's sizes, and you can still pick another: `parameters: { startViewport: 'phablet' }`. Storybook's own `globals.viewport` locks the menu.
+
 **Constants** (`.storybook/consts/`)
 
 - `PSEUDO_STATE_PARAMETERS`: the story parameters that force hover and focus on elements marked `data-state="hover"` or `data-state="focus"`.

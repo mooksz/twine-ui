@@ -753,9 +753,7 @@ export const FooterWithSeveralRows: Story = {
 };
 
 export const WiderThanItsContainer: Story = {
-    globals: {
-        viewport: { value: 'phablet', isRotated: false },
-    },
+    parameters: { startViewport: 'phablet' },
     args: {
         columns: [
             { header: 'Order', minWidth: '8rem', renderer: ({ row }) => row.number },
@@ -768,9 +766,10 @@ export const WiderThanItsContainer: Story = {
     render: args => (
         <>
             <StoryExplanation>
-                The columns are 768px wide together, and this story is set to the Phablet viewport (576px): the table
+                The columns are 768px wide together, and this story opens at the Phablet viewport (576px): the table
                 scrolls sideways in its own box, and the page around it doesn&apos;t. The docs page has no set viewport,
-                so open the story itself to see it.
+                so open the story itself to see it. Pick Laptop (992px) or Desktop (1200px) in the toolbar&apos;s
+                viewport menu to see the table fit.
             </StoryExplanation>
             <Table {...args} />
         </>
@@ -778,9 +777,7 @@ export const WiderThanItsContainer: Story = {
 };
 
 export const Stacked: Story = {
-    globals: {
-        viewport: { value: 'phablet', isRotated: false },
-    },
+    parameters: { startViewport: 'phablet' },
     args: {
         stacked: { stackBelow: 'tablet' },
         rowName: 'Order',
@@ -803,9 +800,10 @@ export const Stacked: Story = {
             <StoryExplanation>
                 With stackBelow set to tablet, a row&apos;s cells are below each other on a screen under 768px, each
                 with its column&apos;s header before the value and a thicker line where the next row starts. This story
-                is set to the Phablet viewport (576px). The docs page isn&apos;t, so open the story itself to see the
-                stacked rows. From 768px up it&apos;s a normal table. The Edit button has no header before it, because
-                its column sets headerSrOnly. A screen reader still reads a table in both layouts.
+                opens at the Phablet viewport (576px). The docs page doesn&apos;t, so open the story itself to see the
+                stacked rows, and pick Tablet (768px) or wider in the toolbar&apos;s viewport menu to see the normal
+                table. The Edit button has no header before it, because its column sets headerSrOnly. A screen reader
+                still reads a table in both layouts.
             </StoryExplanation>
             <Table {...args} />
         </>
@@ -813,15 +811,14 @@ export const Stacked: Story = {
 };
 
 export const StackedSortable: Story = {
-    globals: {
-        viewport: { value: 'phablet', isRotated: false },
-    },
+    parameters: { startViewport: 'phablet' },
     render: () => (
         <>
             <StoryExplanation>
                 With only sortable, just the &quot;Sort by&quot; Select is above the rows. It has an option per
-                direction for each column with a sortableKey, so Status isn&apos;t in it. This story is set to the
-                Phablet viewport (576px). The docs page isn&apos;t, so open the story itself to see the stacked rows.
+                direction for each column with a sortableKey, so Status isn&apos;t in it. This story opens at the
+                Phablet viewport (576px). The docs page doesn&apos;t, so open the story itself to see the stacked rows,
+                and pick Tablet (768px) or wider in the toolbar&apos;s viewport menu to see the normal table.
             </StoryExplanation>
             <SortableOrders initialSortKey="number" stacked={{ stackBelow: 'tablet' }} />
         </>
@@ -829,17 +826,16 @@ export const StackedSortable: Story = {
 };
 
 export const StackedSelectable: Story = {
-    globals: {
-        viewport: { value: 'phablet', isRotated: false },
-    },
+    parameters: { startViewport: 'phablet' },
     render: () => (
         <>
             <StoryExplanation>
                 Each row&apos;s checkbox is beside its data, at the top. To align it differently, give its cell a
                 className that sets align-self, with selectable.cellAttributes. The header row is hidden, so
-                &quot;Select all&quot; is above the rows. This story is set to the Phablet viewport (576px). The docs
-                page isn&apos;t, so open the story itself to see the stacked rows. Order #1043 is in disabledItems, so
-                it can&apos;t be selected.
+                &quot;Select all&quot; is above the rows. This story opens at the Phablet viewport (576px). The docs
+                page doesn&apos;t, so open the story itself to see the stacked rows, and pick Tablet (768px) or wider in
+                the toolbar&apos;s viewport menu to see the normal table. Order #1043 is in disabledItems, so it
+                can&apos;t be selected.
             </StoryExplanation>
             <SelectableOrders initialSelectedItems={[1]} disabledItems={[2]} stacked={{ stackBelow: 'tablet' }} />
         </>
@@ -847,15 +843,14 @@ export const StackedSelectable: Story = {
 };
 
 export const StackedSortableAndSelectable: Story = {
-    globals: {
-        viewport: { value: 'phablet', isRotated: false },
-    },
+    parameters: { startViewport: 'phablet' },
     render: () => (
         <>
             <StoryExplanation>
                 The header is hidden, so a &quot;Sort by&quot; Select and a &quot;Select all&quot; checkbox are above
-                the rows. This story is set to the Phablet viewport (576px). The docs page isn&apos;t, so open the story
-                itself to see the stacked rows. Status has no sortableKey, so it isn&apos;t in the Select.
+                the rows. This story opens at the Phablet viewport (576px). The docs page doesn&apos;t, so open the
+                story itself to see the stacked rows, and pick Tablet (768px) or wider in the toolbar&apos;s viewport
+                menu to see the normal table. Status has no sortableKey, so it isn&apos;t in the Select.
             </StoryExplanation>
             <SortableOrders initialSortKey="number" isSelectable stacked={{ stackBelow: 'tablet' }} />
         </>
@@ -863,17 +858,16 @@ export const StackedSortableAndSelectable: Story = {
 };
 
 export const StackedCollapsible: Story = {
-    globals: {
-        viewport: { value: 'phablet', isRotated: false },
-    },
+    parameters: { startViewport: 'phablet' },
     render: () => (
         <>
             <StoryExplanation>
                 The checkbox is beside the data at the top, and the button that opens the row in the middle. To align
                 the button differently, give its cell a className that sets align-self, with
                 collapsibleRow.buttonCellAttributes. The content opens below the whole row, before the thicker line
-                where the next row starts. This story is set to the Phablet viewport (576px). The docs page isn&apos;t,
-                so open the story itself to see the stacked rows.
+                where the next row starts. This story opens at the Phablet viewport (576px). The docs page doesn&apos;t,
+                so open the story itself to see the stacked rows, and pick Tablet (768px) or wider in the toolbar&apos;s
+                viewport menu to see the normal table.
             </StoryExplanation>
             <CollapsibleOrders isSelectable stacked={{ stackBelow: 'tablet' }} />
         </>
@@ -881,15 +875,14 @@ export const StackedCollapsible: Story = {
 };
 
 export const StackedWithCheckboxOnOwnLine: Story = {
-    globals: {
-        viewport: { value: 'phablet', isRotated: false },
-    },
+    parameters: { startViewport: 'phablet' },
     render: () => (
         <>
             <StoryExplanation>
                 checkboxOnOwnLine puts each row&apos;s checkbox on its own line above the data. The button that opens
-                the row stays beside the data. This story is set to the Phablet viewport (576px). The docs page
-                isn&apos;t, so open the story itself to see the stacked rows.
+                the row stays beside the data. This story opens at the Phablet viewport (576px). The docs page
+                doesn&apos;t, so open the story itself to see the stacked rows, and pick Tablet (768px) or wider in the
+                toolbar&apos;s viewport menu to see the normal table.
             </StoryExplanation>
             <CollapsibleOrders isSelectable stacked={{ stackBelow: 'tablet', checkboxOnOwnLine: true }} />
         </>
@@ -897,15 +890,14 @@ export const StackedWithCheckboxOnOwnLine: Story = {
 };
 
 export const StackedWithCollapsibleButtonOnOwnLine: Story = {
-    globals: {
-        viewport: { value: 'phablet', isRotated: false },
-    },
+    parameters: { startViewport: 'phablet' },
     render: () => (
         <>
             <StoryExplanation>
                 collapsibleButtonOnOwnLine puts the button that opens a row on its own line below the data. The checkbox
-                stays beside the data. This story is set to the Phablet viewport (576px). The docs page isn&apos;t, so
-                open the story itself to see the stacked rows.
+                stays beside the data. This story opens at the Phablet viewport (576px). The docs page doesn&apos;t, so
+                open the story itself to see the stacked rows, and pick Tablet (768px) or wider in the toolbar&apos;s
+                viewport menu to see the normal table.
             </StoryExplanation>
             <CollapsibleOrders isSelectable stacked={{ stackBelow: 'tablet', collapsibleButtonOnOwnLine: true }} />
         </>
@@ -913,15 +905,14 @@ export const StackedWithCollapsibleButtonOnOwnLine: Story = {
 };
 
 export const StackedWithCheckboxAndCollapsibleButtonOnOwnLine: Story = {
-    globals: {
-        viewport: { value: 'phablet', isRotated: false },
-    },
+    parameters: { startViewport: 'phablet' },
     render: () => (
         <>
             <StoryExplanation>
                 With checkboxOnOwnLine and collapsibleButtonOnOwnLine, the checkbox is above the data and the button
-                that opens the row below it. This story is set to the Phablet viewport (576px). The docs page
-                isn&apos;t, so open the story itself to see the stacked rows.
+                that opens the row below it. This story opens at the Phablet viewport (576px). The docs page
+                doesn&apos;t, so open the story itself to see the stacked rows, and pick Tablet (768px) or wider in the
+                toolbar&apos;s viewport menu to see the normal table.
             </StoryExplanation>
             <CollapsibleOrders
                 isSelectable
@@ -932,16 +923,15 @@ export const StackedWithCheckboxAndCollapsibleButtonOnOwnLine: Story = {
 };
 
 export const StackedClickableRows: Story = {
-    globals: {
-        viewport: { value: 'phablet', isRotated: false },
-    },
+    parameters: { startViewport: 'phablet' },
     render: () => (
         <>
             <StoryExplanation>
                 Click anywhere on a stacked row to follow the link beside its data. The checkbox and the button that
                 opens the row still work on their own. The content that opens below a row isn&apos;t part of the link.
-                This story is set to the Phablet viewport (576px). The docs page isn&apos;t, so open the story itself to
-                see the stacked rows.
+                This story opens at the Phablet viewport (576px). The docs page doesn&apos;t, so open the story itself
+                to see the stacked rows, and pick Tablet (768px) or wider in the toolbar&apos;s viewport menu to see the
+                normal table.
             </StoryExplanation>
             <CollapsibleOrders
                 isSelectable
@@ -953,15 +943,14 @@ export const StackedClickableRows: Story = {
 };
 
 export const StackedWithRowActionOnOwnLine: Story = {
-    globals: {
-        viewport: { value: 'phablet', isRotated: false },
-    },
+    parameters: { startViewport: 'phablet' },
     render: () => (
         <>
             <StoryExplanation>
                 rowActionOnOwnLine puts a row&apos;s link on its own line below the data. The checkbox and the button
-                that opens the row stay beside the data, and the whole row is still clickable. This story is set to the
-                Phablet viewport (576px). The docs page isn&apos;t, so open the story itself to see the stacked rows.
+                that opens the row stay beside the data, and the whole row is still clickable. This story opens at the
+                Phablet viewport (576px). The docs page doesn&apos;t, so open the story itself to see the stacked rows,
+                and pick Tablet (768px) or wider in the toolbar&apos;s viewport menu to see the normal table.
             </StoryExplanation>
             <CollapsibleOrders
                 isSelectable
@@ -973,14 +962,13 @@ export const StackedWithRowActionOnOwnLine: Story = {
 };
 
 export const StackedClickableRowsWithButton: Story = {
-    globals: {
-        viewport: { value: 'phablet', isRotated: false },
-    },
+    parameters: { startViewport: 'phablet' },
     render: () => (
         <>
             <StoryExplanation>
-                Click anywhere on a stacked row to open a dialog about it. This story is set to the Phablet viewport
-                (576px). The docs page isn&apos;t, so open the story itself to see the stacked rows.
+                Click anywhere on a stacked row to open a dialog about it. This story opens at the Phablet viewport
+                (576px). The docs page doesn&apos;t, so open the story itself to see the stacked rows, and pick Tablet
+                (768px) or wider in the toolbar&apos;s viewport menu to see the normal table.
             </StoryExplanation>
             <OrdersWithDialog stacked={{ stackBelow: 'tablet' }} />
         </>
@@ -988,9 +976,7 @@ export const StackedClickableRowsWithButton: Story = {
 };
 
 export const StackedWithFooter: Story = {
-    globals: {
-        viewport: { value: 'phablet', isRotated: false },
-    },
+    parameters: { startViewport: 'phablet' },
     args: {
         ...Footer.args,
         stacked: { stackBelow: 'tablet' },
@@ -999,8 +985,9 @@ export const StackedWithFooter: Story = {
         <>
             <StoryExplanation>
                 The rows stack, but the footer doesn&apos;t. Give the row or cells a className to change it. This story
-                is set to the Phablet viewport (576px). The docs page isn&apos;t, so open the story itself to see the
-                stacked rows.
+                opens at the Phablet viewport (576px). The docs page doesn&apos;t, so open the story itself to see the
+                stacked rows, and pick Tablet (768px) or wider in the toolbar&apos;s viewport menu to see the normal
+                table.
             </StoryExplanation>
             <Table {...args} />
         </>
@@ -1008,16 +995,14 @@ export const StackedWithFooter: Story = {
 };
 
 export const StackedWithHiddenSortSelect: Story = {
-    globals: {
-        viewport: { value: 'phablet', isRotated: false },
-    },
+    parameters: { startViewport: 'phablet' },
     render: () => (
         <>
             <StoryExplanation>
                 The table is sortable and selectable, but hideSortSelect leaves out the &quot;Sort by&quot; Select. The
-                rows can&apos;t be sorted while stacked then, only by the header of the normal table. This story is set
-                to the Phablet viewport (576px). The docs page isn&apos;t, so open the story itself to see the stacked
-                rows.
+                rows can&apos;t be sorted while stacked then, only by the header of the normal table. This story opens
+                at the Phablet viewport (576px). The docs page doesn&apos;t, so open the story itself to see the stacked
+                rows, and pick Tablet (768px) or wider in the toolbar&apos;s viewport menu to see the normal table.
             </StoryExplanation>
             <SortableOrders
                 initialSortKey="number"
@@ -1029,16 +1014,15 @@ export const StackedWithHiddenSortSelect: Story = {
 };
 
 export const StackedWithHiddenSelectAll: Story = {
-    globals: {
-        viewport: { value: 'phablet', isRotated: false },
-    },
+    parameters: { startViewport: 'phablet' },
     render: () => (
         <>
             <StoryExplanation>
                 The table is sortable and selectable, but hideSelectAll leaves out the &quot;Select all&quot; checkbox
                 above the rows. Rows are still selected one by one, and the header of the normal table keeps its own
-                &quot;select all&quot;. To leave it out of both, don&apos;t pass onSelectAll. This story is set to the
-                Phablet viewport (576px). The docs page isn&apos;t, so open the story itself to see the stacked rows.
+                &quot;select all&quot;. To leave it out of both, don&apos;t pass onSelectAll. This story opens at the
+                Phablet viewport (576px). The docs page doesn&apos;t, so open the story itself to see the stacked rows,
+                and pick Tablet (768px) or wider in the toolbar&apos;s viewport menu to see the normal table.
             </StoryExplanation>
             <SortableOrders
                 initialSortKey="number"
@@ -1050,16 +1034,15 @@ export const StackedWithHiddenSelectAll: Story = {
 };
 
 export const StackedWithHiddenControls: Story = {
-    globals: {
-        viewport: { value: 'phablet', isRotated: false },
-    },
+    parameters: { startViewport: 'phablet' },
     render: () => (
         <>
             <StoryExplanation>
                 The table is sortable and selectable, but hideControls leaves out everything above the rows. Rows are
-                still selected one by one, and the header of the normal table still sorts and selects all. This story is
-                set to the Phablet viewport (576px). The docs page isn&apos;t, so open the story itself to see the
-                stacked rows.
+                still selected one by one, and the header of the normal table still sorts and selects all. This story
+                opens at the Phablet viewport (576px). The docs page doesn&apos;t, so open the story itself to see the
+                stacked rows, and pick Tablet (768px) or wider in the toolbar&apos;s viewport menu to see the normal
+                table.
             </StoryExplanation>
             <SortableOrders
                 initialSortKey="number"
@@ -1071,9 +1054,7 @@ export const StackedWithHiddenControls: Story = {
 };
 
 export const StackedEmpty: Story = {
-    globals: {
-        viewport: { value: 'phablet', isRotated: false },
-    },
+    parameters: { startViewport: 'phablet' },
     args: {
         stacked: { stackBelow: 'tablet' },
         rows: NO_ORDERS,
@@ -1082,8 +1063,9 @@ export const StackedEmpty: Story = {
         <>
             <StoryExplanation>
                 Without rows, the message is the only thing that shows: the header is hidden while stacked. This story
-                is set to the Phablet viewport (576px). The docs page isn&apos;t, so open the story itself to see the
-                stacked layout.
+                opens at the Phablet viewport (576px). The docs page doesn&apos;t, so open the story itself to see the
+                stacked layout, and pick Tablet (768px) or wider in the toolbar&apos;s viewport menu to see the normal
+                table.
             </StoryExplanation>
             <Table {...args} />
         </>
@@ -1091,9 +1073,7 @@ export const StackedEmpty: Story = {
 };
 
 export const StackedLoading: Story = {
-    globals: {
-        viewport: { value: 'phablet', isRotated: false },
-    },
+    parameters: { startViewport: 'phablet' },
     args: {
         stacked: { stackBelow: 'tablet' },
         loading: true,
@@ -1101,8 +1081,9 @@ export const StackedLoading: Story = {
     render: args => (
         <>
             <StoryExplanation>
-                While loading, the animation takes the place of the stacked rows. This story is set to the Phablet
-                viewport (576px). The docs page isn&apos;t, so open the story itself to see the stacked layout.
+                While loading, the animation takes the place of the stacked rows. This story opens at the Phablet
+                viewport (576px). The docs page doesn&apos;t, so open the story itself to see the stacked layout, and
+                pick Tablet (768px) or wider in the toolbar&apos;s viewport menu to see the normal table.
             </StoryExplanation>
             <Table {...args} />
         </>
@@ -1110,9 +1091,7 @@ export const StackedLoading: Story = {
 };
 
 export const StackedWithError: Story = {
-    globals: {
-        viewport: { value: 'phablet', isRotated: false },
-    },
+    parameters: { startViewport: 'phablet' },
     args: {
         stacked: { stackBelow: 'tablet' },
         error: true,
@@ -1120,8 +1099,9 @@ export const StackedWithError: Story = {
     render: args => (
         <>
             <StoryExplanation>
-                With error, the message takes the place of the stacked rows. This story is set to the Phablet viewport
-                (576px). The docs page isn&apos;t, so open the story itself to see the stacked layout.
+                With error, the message takes the place of the stacked rows. This story opens at the Phablet viewport
+                (576px). The docs page doesn&apos;t, so open the story itself to see the stacked layout, and pick Tablet
+                (768px) or wider in the toolbar&apos;s viewport menu to see the normal table.
             </StoryExplanation>
             <Table {...args} />
         </>
@@ -1129,16 +1109,15 @@ export const StackedWithError: Story = {
 };
 
 export const StackedControlsWhileLoading: Story = {
-    globals: {
-        viewport: { value: 'phablet', isRotated: false },
-    },
+    parameters: { startViewport: 'phablet' },
     render: () => (
         <>
             <StoryExplanation>
                 While loading, the controls above the rows stay, but do nothing. The &quot;Sort by&quot; Select is
                 read-only instead of disabled, so it keeps its keyboard focus after choosing an option. The &quot;Select
-                all&quot; checkbox is disabled and keeps showing its state. This story is set to the Phablet viewport
-                (576px). The docs page isn&apos;t, so open the story itself to see the stacked layout.
+                all&quot; checkbox is disabled and keeps showing its state. This story opens at the Phablet viewport
+                (576px). The docs page doesn&apos;t, so open the story itself to see the stacked layout, and pick Tablet
+                (768px) or wider in the toolbar&apos;s viewport menu to see the normal table.
             </StoryExplanation>
             <SortableOrders initialSortKey="number" isSelectable initialIsLoading stacked={{ stackBelow: 'tablet' }} />
         </>
