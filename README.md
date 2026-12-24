@@ -71,7 +71,7 @@ There's no sync between Twine UI and a project, and no version record. Once the 
 
 Take the components you want from `components/atoms/` and `components/molecules/`, each a directory with its component, CSS module, specs and stories (the stories also need `.storybook/`). Then the shared files they need, if your project doesn't have them yet.
 
-Each component's docs page in Storybook (`pnpm storybook`) ends with a **Needs** list: the other components, hooks, utils, types, consts, dictionary files, Sass partials and providers it uses, directly or through another component. In `dictionary/messages.ts`, keep only the namespaces you copied. On top of that list, every component needs the base in `styles/` (`layers.css`, `reset.css`, `variables.css`, `theme.css`, `utilities.css` and `fonts.ts`), and its spec needs `utils/run-axe.ts` and the test setup files.
+Each component's docs page in Storybook (`pnpm storybook`) ends with a **Needs** list: the other components, hooks, utils, types, consts, dictionary files, Sass partials and providers it uses, directly or through another component. In `dictionary/messages.ts`, keep only the namespaces you copied. On top of that list, every component needs the base in `styles/` (`layers.css`, `reset.css`, `variables.css`, `theme.css`, `utilities.css` and `fonts.ts`), and its spec needs `utils/run-axe.ts` and the test setup files. The list covers the component itself: its spec and stories can use a few more components, like a Button to submit a form with.
 
 This is what the shared folders hold, if you'd rather copy them whole:
 
