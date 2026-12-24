@@ -41,6 +41,7 @@
     "devDependencies": {
         "@jest/environment": "^30.5.2",
         "@jest/environment-jsdom-abstract": "^30.5.2",
+        "@storybook/addon-a11y": "^10.6.4",
         "@storybook/addon-docs": "^10.6.4",
         "@storybook/nextjs": "^10.6.4",
         "@testing-library/jest-dom": "^7.0.1",

@@ -48,7 +48,10 @@ export function SelectAllCheckbox<R extends Row>(props: Readonly<SelectAllCheckb
     const rowKeys = rows.map(row => row[referenceField]);
     const selectableRowKeys = rowKeys.filter(rowKey => !disabledItems.includes(rowKey));
 
-    if (!isShownAtPosition || !onSelectAll || !selectableRowKeys.length) return null;
+    if (!isShownAtPosition || !onSelectAll || !selectableRowKeys.length) {
+        // A header cell needs text of its own, next to its aria-label.
+        return isInHeader ? <span className="sr-only">{dictionary('table.select')}</span> : null;
+    }
 
     const isSelected = (rowKey: (typeof rowKeys)[number]) => selectedItems.includes(rowKey);
     const areSomeSelected = selectableRowKeys.some(isSelected);

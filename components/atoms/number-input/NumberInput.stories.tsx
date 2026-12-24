@@ -11,6 +11,7 @@ const meta = {
     title: 'Atoms/NumberInput',
     component: NumberInput,
     args: {
+        'aria-label': 'Quantity',
         defaultValue: 4,
         min: 1,
         max: 10,
@@ -36,23 +37,23 @@ export const States: Story = {
     render: () => (
         <ExampleGroup>
             <LabeledExample label="default" formControl>
-                <NumberInput defaultValue={4} />
+                <NumberInput aria-label="Quantity" defaultValue={4} />
             </LabeledExample>
             <LabeledExample label="hover (+)" formControl>
-                <NumberInput defaultValue={4} data-state="hover" />
+                <NumberInput aria-label="Quantity" defaultValue={4} data-state="hover" />
             </LabeledExample>
             <LabeledExample label="focus" formControl>
-                <NumberInput defaultValue={4} data-state="focus" />
+                <NumberInput aria-label="Quantity" defaultValue={4} data-state="focus" />
             </LabeledExample>
             <LabeledExample label="disabled" formControl>
-                <NumberInput defaultValue={4} disabled />
+                <NumberInput aria-label="Quantity" defaultValue={4} disabled />
             </LabeledExample>
             <LabeledExample label="read-only" formControl>
-                <NumberInput defaultValue={4} readOnly />
+                <NumberInput aria-label="Quantity" defaultValue={4} readOnly />
             </LabeledExample>
             <LabeledExample label="invalid" formControl>
                 <InvalidField>
-                    <NumberInput defaultValue={0} />
+                    <NumberInput aria-label="Quantity" defaultValue={0} />
                 </InvalidField>
             </LabeledExample>
         </ExampleGroup>
@@ -68,10 +69,10 @@ export const MinAndMax: Story = {
             </StoryExplanation>
             <ExampleGroup>
                 <LabeledExample label="at min (1)" formControl>
-                    <NumberInput defaultValue={1} min={1} max={10} />
+                    <NumberInput aria-label="Quantity" defaultValue={1} min={1} max={10} />
                 </LabeledExample>
                 <LabeledExample label="at max (10)" formControl>
-                    <NumberInput defaultValue={10} min={1} max={10} />
+                    <NumberInput aria-label="Quantity" defaultValue={10} min={1} max={10} />
                 </LabeledExample>
             </ExampleGroup>
         </>

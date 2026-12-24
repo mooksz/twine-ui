@@ -1,4 +1,5 @@
 export const DATE_PICKER = {
+    calendar: 'Calendar',
     countLabel: {
         singular: 'date',
         plural: 'dates',

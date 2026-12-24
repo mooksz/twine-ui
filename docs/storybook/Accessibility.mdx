@@ -18,6 +18,28 @@ What every component takes care of, and what's still up to the page that uses it
 - **Motion can be reduced.** For a visitor who asks for reduced motion, the mobile navigation and a turning chevron don't animate, a Skeleton doesn't pulse, and a loading button's spinner turns slower.
 - **Readable status colours.** Text on a solid status colour is white, and every status colour reaches WCAG AA's contrast with it.
 
+## What Storybook checks
+
+Every story has an **Accessibility** panel next to its controls. It runs [axe](https://github.com/dequelabs/axe-core) on what the story renders and lists what breaks a rule, with the element and how to fix it.
+
+- **It finds** what can be told from the page itself: too little contrast, a control or image without a name, a wrong role and invalid ARIA.
+- **It can't tell** whether a name or an error message makes sense, whether the focus moves in a logical order, or what a screen reader says. Check those by hand, with the keyboard and a screen reader.
+- **It checks a story as it is.** What only shows after a click, like an open menu, is checked once it's open.
+- A story that breaks a rule on purpose turns that rule off in its own `parameters.a11y`, with a one-line reason.
+
+```tsx
+export const LowContrast: Story = {
+    parameters: {
+        a11y: {
+            config: {
+                // Shows the colour that's too light on purpose.
+                rules: [{ id: 'color-contrast', enabled: false }],
+            },
+        },
+    },
+};
+```
+
 ## What the page still owes
 
 - **A name for every control.** A control outside a FormField has no label: give it an `aria-label`. The same goes for a Button that only shows an icon.

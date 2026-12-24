@@ -12,6 +12,7 @@ const meta = {
     title: 'Atoms/TimeInput',
     component: TimeInput,
     args: {
+        'aria-label': 'Time',
         placeholder: 'Choose a time',
         min: '09:00',
         max: '23:00',
@@ -48,25 +49,25 @@ export const States: Story = {
     render: () => (
         <ExampleGroup>
             <LabeledExample label="default (placeholder)" formControl>
-                <TimeInput placeholder="Choose a time" />
+                <TimeInput aria-label="Time" placeholder="Choose a time" />
             </LabeledExample>
             <LabeledExample label="focus" formControl>
                 <ForcedStateWrapper state="focus">
-                    <TimeInput placeholder="Choose a time" />
+                    <TimeInput aria-label="Time" placeholder="Choose a time" />
                 </ForcedStateWrapper>
             </LabeledExample>
             <LabeledExample label="filled" formControl>
-                <TimeInput defaultValue="19:30" />
+                <TimeInput aria-label="Time" defaultValue="19:30" />
             </LabeledExample>
             <LabeledExample label="disabled" formControl>
-                <TimeInput defaultValue="19:30" disabled />
+                <TimeInput aria-label="Time" defaultValue="19:30" disabled />
             </LabeledExample>
             <LabeledExample label="read-only" formControl>
-                <TimeInput defaultValue="19:30" readOnly />
+                <TimeInput aria-label="Time" defaultValue="19:30" readOnly />
             </LabeledExample>
             <LabeledExample label="invalid" formControl>
                 <InvalidField>
-                    <TimeInput placeholder="Choose a time" />
+                    <TimeInput aria-label="Time" placeholder="Choose a time" />
                 </InvalidField>
             </LabeledExample>
         </ExampleGroup>
@@ -80,7 +81,7 @@ export const Multiple: Story = {
                 With multiple, more than one time can be chosen. The trigger lists them.
             </StoryExplanation>
             <FormControlWrapper>
-                <TimeInput multiple placeholder="Choose times" defaultValue={['09:00', '10:30']} />
+                <TimeInput aria-label="Time" multiple placeholder="Choose times" defaultValue={['09:00', '10:30']} />
             </FormControlWrapper>
         </>
     ),
@@ -95,10 +96,17 @@ export const MultipleWithCount: Story = {
             </StoryExplanation>
             <ExampleGroup>
                 <LabeledExample label="showCount" formControl>
-                    <TimeInput multiple showCount placeholder="Choose times" defaultValue={['09:00', '10:30']} />
+                    <TimeInput
+                        aria-label="Time"
+                        multiple
+                        showCount
+                        placeholder="Choose times"
+                        defaultValue={['09:00', '10:30']}
+                    />
                 </LabeledExample>
                 <LabeledExample label="countLabel" formControl>
                     <TimeInput
+                        aria-label="Time"
                         multiple
                         showCount
                         countLabel={{ singular: 'slot', plural: 'slots' }}

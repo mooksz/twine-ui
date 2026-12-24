@@ -301,6 +301,14 @@ describe('DatePickerField', () => {
             expect(footer).toHaveClass(css.footer);
         });
 
+        it('names its popup', () => {
+            render(<TestField open />);
+
+            const popup = screen.getByRole('dialog', { name: dictionary('datePicker.calendar') });
+
+            expect(popup).toBeInTheDocument();
+        });
+
         it('shows no footer by default', () => {
             render(<TestField open />);
 

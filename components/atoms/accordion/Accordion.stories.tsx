@@ -79,9 +79,9 @@ export const States: Story = {
     },
     render: () => (
         <>
-            {(['default', 'hover', 'focus'] as const).map(state => (
+            {(['default', 'hover', 'focus'] as const).map((state, index) => (
                 <ExampleGroup key={state} title={state} layout="full-width">
-                    <Accordion items={ITEMS.slice(0, 1)} data-state={state} />
+                    <Accordion items={[ITEMS[index]]} data-state={state} />
                 </ExampleGroup>
             ))}
         </>

@@ -46,7 +46,7 @@ describe('SelectAllCheckbox', () => {
     it('renders nothing without onSelectAll', () => {
         const { container } = render(
             <SelectAllCheckbox
-                location="header"
+                location="controls"
                 rows={PEOPLE}
                 selectableConfig={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn() }}
             />,
@@ -58,7 +58,7 @@ describe('SelectAllCheckbox', () => {
     it('renders nothing when every row shown is disabled', () => {
         const { container } = render(
             <SelectAllCheckbox
-                location="header"
+                location="controls"
                 rows={PEOPLE}
                 selectableConfig={{
                     referenceField: 'id',
