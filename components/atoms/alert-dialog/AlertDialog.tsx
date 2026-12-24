@@ -4,7 +4,7 @@ import { AlertDialog as BaseAlertDialog } from '@base-ui/react/alert-dialog';
 import css from './AlertDialog.module.scss';
 import { useRef, useState, type ReactElement, type ReactNode } from 'react';
 import { clsx } from 'clsx';
-import type { DialogSize } from '@/types/dialog';
+import type { DialogPopupProps, DialogSize } from '@/types/dialog';
 import { Button } from '../button/Button';
 import { Heading } from '../heading/Heading';
 import { Text } from '../text/Text';
@@ -16,21 +16,20 @@ type AlertDialogBaseUIProps = Pick<
     'open' | 'defaultOpen' | 'onOpenChange' | 'onOpenChangeComplete'
 >;
 
-type AlertDialogProps = AlertDialogBaseUIProps & {
-    size?: DialogSize;
-    trigger?: ReactElement;
-    type: AlertDialogType;
-    title: ReactNode;
-    description?: ReactNode;
-    cancelLabel: string;
-    confirmLabel: string;
-    confirmLoading?: boolean;
-    confirmLoadingLabel?: string;
-    confirmDisabled?: boolean;
-    onConfirm: () => void | Promise<unknown>;
-    className?: string;
-    children?: ReactNode;
-};
+type AlertDialogProps = AlertDialogBaseUIProps &
+    DialogPopupProps & {
+        size?: DialogSize;
+        trigger?: ReactElement;
+        type: AlertDialogType;
+        title: ReactNode;
+        description?: ReactNode;
+        cancelLabel: string;
+        confirmLabel: string;
+        confirmLoading?: boolean;
+        confirmLoadingLabel?: string;
+        confirmDisabled?: boolean;
+        onConfirm: () => void | Promise<unknown>;
+    };
 
 const CONFIRM_VARIANTS = {
     warning: 'primary',
@@ -56,6 +55,7 @@ export function AlertDialog(props: Readonly<AlertDialogProps>) {
         onConfirm,
         className,
         children,
+        ...rest
     } = props;
     const cancelButtonRef = useRef<HTMLButtonElement>(null);
     const popupRef = useRef<HTMLDivElement>(null);
@@ -112,6 +112,7 @@ export function AlertDialog(props: Readonly<AlertDialogProps>) {
                     ref={popupRef}
                     className={clsx(css.popup, css[`size-${size}`], className)}
                     initialFocus={focusPopupWhenItOverflows}
+                    {...rest}
                 >
                     <div className={css.content}>
                         <BaseAlertDialog.Title

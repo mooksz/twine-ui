@@ -431,6 +431,17 @@ describe('MobileNavigation', () => {
         expect(root).toHaveClass('custom');
     });
 
+    it('passes its id and data attributes on to its root', () => {
+        const { container } = render(<MobileNavigation label="Main" items={ITEMS} id="own-id" data-track="order" />, {
+            wrapper: LayoutProvider,
+        });
+
+        const root = container.firstElementChild;
+
+        expect(root).toHaveAttribute('id', 'own-id');
+        expect(root).toHaveAttribute('data-track', 'order');
+    });
+
     it('tells LayoutProvider it opened', async () => {
         const user = userEvent.setup();
         const setMobileNavigationOpen = jest.fn();

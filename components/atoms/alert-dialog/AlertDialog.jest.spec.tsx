@@ -386,4 +386,24 @@ describe('AlertDialog', () => {
 
         expect(alertDialog).toHaveClass(css[`size-${size}`]);
     });
+
+    it('passes its id and data attributes on to its popup', () => {
+        render(
+            <AlertDialog
+                defaultOpen
+                type="error"
+                title={TITLE}
+                cancelLabel={CANCEL}
+                confirmLabel={CONFIRM}
+                onConfirm={jest.fn()}
+                id="own-id"
+                data-track="order"
+            />,
+        );
+
+        const alertDialog = screen.getByRole('alertdialog', { name: TITLE });
+
+        expect(alertDialog).toHaveAttribute('id', 'own-id');
+        expect(alertDialog).toHaveAttribute('data-track', 'order');
+    });
 });
