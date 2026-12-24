@@ -23,6 +23,7 @@ describe('BodyRow', () => {
                         rowIndex={0}
                         rowKey="1"
                         columnCount={1}
+                        rowNameKeys={[]}
                         columns={[
                             { header: 'Name', renderer: ({ row }) => row.name },
                             { header: 'Age', renderer: ({ row }) => row.age },
@@ -46,6 +47,7 @@ describe('BodyRow', () => {
                         rowIndex={0}
                         rowKey="1"
                         columnCount={1}
+                        rowNameKeys={[]}
                         rowAttributes={{ 'aria-describedby': 'people-help' }}
                         columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
                     />
@@ -67,6 +69,7 @@ describe('BodyRow', () => {
                         rowIndex={1}
                         rowKey="1"
                         columnCount={1}
+                        rowNameKeys={[]}
                         rowAttributes={({ row, rowIndex }) => ({ id: `person-${row.id}-${rowIndex}` })}
                         columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
                     />
@@ -88,6 +91,7 @@ describe('BodyRow', () => {
                         rowIndex={0}
                         rowKey="1"
                         columnCount={1}
+                        rowNameKeys={[]}
                         rowAttributes={{ className: 'highlighted' }}
                         columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
                     />
@@ -109,6 +113,7 @@ describe('BodyRow', () => {
                         rowIndex={0}
                         rowKey="1"
                         columnCount={1}
+                        rowNameKeys={[]}
                         rowAttributes={{ className: ({ row }) => (row.age > 30 ? 'senior' : undefined) }}
                         columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
                     />
@@ -130,6 +135,7 @@ describe('BodyRow', () => {
                         rowIndex={1}
                         rowKey="1"
                         columnCount={1}
+                        rowNameKeys={[]}
                         rowAttributes={({ row }) => ({ className: row.age > 30 ? 'senior' : 'junior' })}
                         columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
                     />
@@ -179,6 +185,7 @@ describe('BodyRow', () => {
                         rowIndex={0}
                         rowKey="1"
                         columnCount={1}
+                        rowNameKeys={[]}
                         columns={[
                             { header: 'Name', renderer: ({ row }) => row.name },
                             { header: 'Age', renderer: ({ row }) => row.age },
@@ -354,6 +361,7 @@ describe('BodyRow', () => {
                         rowIndex={0}
                         rowKey="1"
                         columnCount={2}
+                        rowNameKeys={[]}
                         rowActionConfig={rowActionConfig}
                         columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
                     />

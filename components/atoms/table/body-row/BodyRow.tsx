@@ -24,7 +24,7 @@ type BodyRowProps<R extends Row> = {
     rowKey: string;
     columns: TableColumn<R>[];
     /** The `alternativeKey` or `header` of each column that names the row. Empty: all cells name it. */
-    rowNameKeys?: string[];
+    rowNameKeys: string[];
     rowAttributes?: TableRowAttributes<R> | ((state: TableRowState<R>) => TableRowAttributes<R>);
     selectableConfig?: TableSelectableConfig<R>;
     collapsibleRowConfig?: TableCollapsibleRowConfig<R>;
@@ -39,7 +39,7 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
         rowIndex,
         rowKey,
         columns,
-        rowNameKeys = [],
+        rowNameKeys,
         rowAttributes,
         selectableConfig,
         collapsibleRowConfig,

@@ -116,8 +116,8 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
     const { className: footClassName, ...footElementAttributes } = footer?.footerAttributes ?? {};
 
     const rowNameKeys = rowName ? [rowName].flat() : [];
-    const columnKeys = columns.map(column => getColumnKey(column));
-    const unknownRowNameKeys = rowNameKeys.filter(key => !columnKeys.includes(key));
+    const columnKeys = new Set(columns.map(column => getColumnKey(column)));
+    const unknownRowNameKeys = rowNameKeys.filter(key => !columnKeys.has(key));
 
     if (!isProd()) {
         unknownRowNameKeys.forEach(key =>
