@@ -19,7 +19,7 @@ describe('useDatePickerRange', () => {
             useDatePickerRange({ ...OPTIONS, defaultValue: { from: JUNE_10_2030, to: JUNE_20_2030 } }),
         );
 
-        expect(result.current.formattedValue).toBe('June 10\u2009–\u200920, 2030');
+        expect(result.current.formattedValue).toBe('June 10 – 20, 2030');
     });
 
     it('formats a range across months as its formatted value', () => {
@@ -27,7 +27,7 @@ describe('useDatePickerRange', () => {
             useDatePickerRange({ ...OPTIONS, defaultValue: { from: JUNE_15_2030, to: JULY_2_2030 } }),
         );
 
-        expect(result.current.formattedValue).toBe('June 15\u2009–\u2009July 2, 2030');
+        expect(result.current.formattedValue).toBe('June 15 – July 2, 2030');
     });
 
     it('formats the start date alone as its formatted value without an end date', () => {
