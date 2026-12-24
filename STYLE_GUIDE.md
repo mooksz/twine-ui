@@ -156,10 +156,11 @@ expect(emailInput).toHaveAttribute('data-disabled');
     - **Exception: an Atom or Molecule with nothing to see** (a `<main>` landmark) gets a docs page instead, titled `<Tier>/<Name>`.
 - **Global styles** get a story too, titled `Foundations/<Name>`, next to their stylesheet in `styles/`.
 - Stories are colocated: `MyAtom.stories.tsx` next to `MyAtom.tsx`.
-- **A story's title is `<Tier>/<Name>`** (`Atoms/MyAtom`), without groups or subfolders. A part of a component sits alongside the rest: `Atoms/MyAtomPart`, not `Atoms/MyAtom/MyAtomPart`.
+- **A story's title is `<Tier>/<Name>`** (`Atoms/MyAtom`), without groups or subfolders, except the settings below. A part of a component sits alongside the rest: `Atoms/MyAtomPart`, not `Atoms/MyAtom/MyAtomPart`.
+- **A component with many settings** gets a stories file per setting, next to its own: `MyAtomSortable.stories.tsx`, titled `Atoms/MyAtom/Sortable`. The example data and components they share go in `my-atom/story-examples/`.
 - **Docs pages** are MDX files in `docs/storybook/`, titled `Docs/<Name>`, `Foundations/<Name>` for a page about design tokens, `Providers/<Name>` for a provider, or `<Tier>/<Name>` for a component with nothing to see. Give each its place in `storySort` in `.storybook/preview.tsx`.
 - Stories and docs pages are project-agnostic: English, no project copy.
-- **The first story is `Default`**: it takes its props from `args` and is tagged `'!dev'`. The other stories are fixed examples.
+- **The first story is `Default`**, except in a setting's own file: it takes its props from `args` and is tagged `'!dev'`. The other stories are fixed examples.
 - An arg that holds a React element (`children`, a `control`) gets `argTypes: { children: { control: false } }`.
 - **Show every state, side by side** (default, hover, focus, disabled; for controls also filled and invalid). Don't copy a state's CSS into a story: force it with **`storybook-addon-pseudo-states`**.
 - **Story-only code lives in `.storybook/`**, laid out like the root: `components/`, `decorators/`, `consts/` and `types/`, with CSS Modules like any component. It never imports from the component library (`components/`).

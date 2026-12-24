@@ -15,7 +15,8 @@ How to write a component's stories, and the helpers for it. The rules are in the
 ## Where they go and what they're called
 
 - A story file sits next to its component: `MyAtom.stories.tsx` beside `MyAtom.tsx`.
-- Its title is `<Tier>/<Name>` (`Atoms/Button`). No groups or subfolders.
+- Its title is `<Tier>/<Name>` (`Atoms/Button`). No groups or subfolders, with one exception:
+- A component with many settings, like the Table, gets a stories file per setting: `MyAtomSortable.stories.tsx`, titled `Atoms/MyAtom/Sortable`. `MyAtom.stories.tsx` keeps the basics, `Default` included. The example data and components the files share go in `my-atom/story-examples/`.
 - A docs page like this one is an MDX file in `docs/storybook/`, titled `Docs/<Name>`, or `Foundations/<Name>` for a page about design tokens. Add a new page to the order in `.storybook/preview.tsx`.
 
 ## What a component's stories show
