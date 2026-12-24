@@ -192,9 +192,10 @@ export const Unstyled: Story = {
     render: () => (
         <>
             <StoryExplanation>
-                This variant has the link&apos;s behaviour, but none of its look: no padding, colors, underline or font,
-                and only the browser&apos;s own focus outline. The place that uses it adds its look, the focus ring
-                included. An external link still opens in a new tab and shows its icon.
+                This variant has the link&apos;s behaviour, but none of its look: no padding, colors, underline or font.
+                Only the focus ring is still there, so a keyboard user always sees where they are. The place that uses
+                it adds its look. If you don&apos;t want the ring, remove it there yourself. An external link still
+                opens in a new tab and shows its icon.
             </StoryExplanation>
             <ExampleGroup>
                 <Link href="/" variant="unstyled">

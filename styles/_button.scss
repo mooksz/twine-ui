@@ -4,7 +4,7 @@
 
 @layer atoms {
     /*
-     * Only takes the browser's own look away, except the focus outline.
+     * Only takes the browser's own look away, and has the focus ring.
      * :where() is for an Atom that styles an unstyled Button or Link inside it: both classes are in the
      * atoms layer then, so without it the import order decides which one wins. The other variants, like
      * .primary, don't need it: they already have their look, so an Atom doesn't restyle them.
@@ -20,6 +20,11 @@
         text-decoration: none;
         appearance: none;
         cursor: pointer;
+    }
+
+    :where(.unstyled:focus-visible) {
+        outline: var(--focus-ring-width) solid var(--clr-ring);
+        outline-offset: var(--focus-ring-offset-text);
     }
 
     .button {

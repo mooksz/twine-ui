@@ -7,11 +7,6 @@
         gap: var(--spacing-xs);
         padding: 0;
         text-align: left;
-
-        &:focus-visible {
-            outline: var(--focus-ring-width) solid var(--clr-ring);
-            outline-offset: var(--focus-ring-offset-text);
-        }
     }
 
     .sort-button[data-disabled] {
