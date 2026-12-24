@@ -8,6 +8,7 @@ import type { TableRowActionConfig } from '../types/table-row-action-config';
 import type { TableSelectableConfig } from '../types/table-selectable-config';
 import type { TableStackedConfig } from '../types/table-stacked-config';
 import type { Row, TableRowAttributes, TableRowState } from '../types/row';
+import { getColumnKey } from '../utils/get-column-key';
 import { BodyCell } from './body-cell/BodyCell';
 import { CollapsibleRow } from './collapsible-row/CollapsibleRow';
 import { CollapsibleRowCell } from './collapsible-row-cell/CollapsibleRowCell';
@@ -66,7 +67,7 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
         const { id = `${rowId}-${columnIndex}` } =
             resolveStateProps({ props: cellAttributes, state: { row, rowIndex } }) ?? {};
 
-        return { id, key: column.alternativeKey ?? column.header, column };
+        return { id, key: getColumnKey(column), column };
     });
 
     // With rowNameKeys, only those columns' cells name the row. Otherwise all cells do, except omitFromRowName ones.

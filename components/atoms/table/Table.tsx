@@ -12,6 +12,7 @@ import { CollapsibleRowsProvider } from './collapsible-rows-provider/Collapsible
 import { LoadingIndicator } from './loading-indicator/LoadingIndicator';
 import { SpanningRow } from './spanning-row/SpanningRow';
 import { StackedControls } from './stacked-controls/StackedControls';
+import { getColumnKey } from './utils/get-column-key';
 import css from './Table.module.scss';
 import type { TableCollapsibleRowConfig } from './types/table-collapsible-row-config';
 import type { TableColumn } from './types/table-column';
@@ -115,7 +116,7 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
     const { className: footClassName, ...footElementAttributes } = footer?.footerAttributes ?? {};
 
     const rowNameKeys = rowName ? [rowName].flat() : [];
-    const columnKeys = columns.map(column => column.alternativeKey ?? column.header);
+    const columnKeys = columns.map(column => getColumnKey(column));
     const unknownRowNameKeys = rowNameKeys.filter(key => !columnKeys.includes(key));
 
     if (!isProd()) {
