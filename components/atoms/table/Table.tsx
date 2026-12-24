@@ -189,6 +189,7 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
 
             <table
                 role="table"
+                tabIndex={-1}
                 aria-busy={loading || undefined}
                 className={clsx(css.table, tableClassName)}
                 {...tableElementAttributes}
