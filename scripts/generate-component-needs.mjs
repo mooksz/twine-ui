@@ -16,7 +16,7 @@ const DICTIONARY = 'dictionary/dictionary.ts';
 const MESSAGES = 'dictionary/messages.ts';
 
 const NOT_COPIED = /\.(spec|test|stories)\.tsx?$|\/story-examples\//;
-const DOCS_TITLE = /title(?:: |=)['"]((?:Atoms|Molecules|Internals)\/[^'"/]+)/;
+const DOCS_TITLE = /(?:^ {4}title: '|^<Meta title=")((?:Atoms|Molecules|Internals)\/[^'"/]+)/m;
 
 /** The kinds of files a component can need, in the order the docs page lists them. */
 const KINDS = [
