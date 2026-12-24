@@ -8,6 +8,7 @@ export const TABLE = {
     noResults: 'No results.',
     select: 'Select',
     selectAll: 'Select all',
+    selectedCount: '{count} selected',
     sortBy: 'Sort by',
     view: 'View',
 } as const;

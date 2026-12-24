@@ -10,6 +10,7 @@ import { FootRow } from './foot-row/FootRow';
 import { HeadRow } from './head-row/HeadRow';
 import { CollapsibleRowsProvider } from './collapsible-rows-provider/CollapsibleRowsProvider';
 import { LoadingIndicator } from './loading-indicator/LoadingIndicator';
+import { SelectedCount } from './selected-count/SelectedCount';
 import { SpanningRow } from './spanning-row/SpanningRow';
 import { StackedControls } from './stacked-controls/StackedControls';
 import { getColumnKey } from './utils/get-column-key';
@@ -183,6 +184,8 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
                     selectableConfig={selectableConfig}
                 />
             )}
+
+            {selectableConfig && <SelectedCount selectableConfig={selectableConfig} />}
 
             <table
                 role="table"
