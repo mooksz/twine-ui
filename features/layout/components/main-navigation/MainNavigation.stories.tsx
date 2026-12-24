@@ -30,9 +30,7 @@ export const Default: Story = {
 };
 
 export const Desktop: Story = {
-    globals: {
-        viewport: { value: 'desktop', isRotated: false },
-    },
+    parameters: { startViewport: 'desktop' },
     render: () => (
         <>
             <StoryExplanation>
@@ -49,10 +47,8 @@ export const Desktop: Story = {
 };
 
 export const Mobile: Story = {
-    globals: {
-        viewport: { value: 'phone', isRotated: false },
-    },
     parameters: {
+        startViewport: 'phone',
         docs: { story: { inline: false, iframeHeight: 560 } },
     },
     render: () => (

@@ -36,6 +36,7 @@ const config: Config = {
         '!jest.setup.ts',
         '!jest.environment.ts',
         '!.storybook/main.ts',
+        '!.storybook/manager.ts',
         '!.storybook/preview.tsx',
         '!.storybook/consts/**',
         '!scripts/**',
