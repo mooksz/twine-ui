@@ -21,19 +21,47 @@ type TableSortButtonOwnAttributes =
     | 'render'
     | 'variant';
 
-type TableSortButtonAttributes = OmitStrict<ComponentProps<typeof Button>, TableSortButtonOwnAttributes>;
+export type TableSortButtonAttributes = OmitStrict<ComponentProps<typeof Button>, TableSortButtonOwnAttributes>;
 
 /** Without what makes sorting work: the table sets that itself. */
-type TableSortSelectAttributes = Omit<
+export type TableSortSelectAttributes = Omit<
     ComponentProps<typeof Select<Option, string>>,
     'clearable' | 'defaultValue' | 'items' | 'multiple' | 'onValueChange' | 'options' | 'readOnly' | 'value'
 >;
 
-export type TableSortConfig<R extends Row, K extends string = string> = {
+export type TableSortChange<K extends string = string> = { sortKey: K; direction: SortDirection };
+
+type TableSortUrlStateOptions = {
+    /** Also re-renders the page from the server, for a page that sorts there. Off by default: then only the URL changes. */
+    refreshPage?: boolean;
+    /** The search param for the sorted column, `sortBy` by default. Give each table on a page its own params. */
+    sortByParam?: string;
+    /** The search param for the direction, `sortDirection` by default. */
+    sortDirectionParam?: string;
+};
+
+export type TableSortUrlState = boolean | TableSortUrlStateOptions;
+
+type TableSortWithUrlStateProps<K extends string> = {
+    /**
+     * Saves the sort in the URL's search params on every sort, with the browser's Back button unaffected.
+     * The table doesn't read them: the page does, and passes them on as `activeSortKey` and `activeSortDirection`.
+     */
+    urlState: true | TableSortUrlStateOptions;
+    onSort?: (change: TableSortChange<K>) => void;
+};
+
+type TableSortWithoutUrlStateProps<K extends string> = {
+    urlState?: false;
+    onSort: (change: TableSortChange<K>) => void;
+};
+
+type TableSortHandlingProps<K extends string> = TableSortWithUrlStateProps<K> | TableSortWithoutUrlStateProps<K>;
+
+export type TableSortConfig<R extends Row, K extends string = string> = TableSortHandlingProps<K> & {
     /** `null` when the table isn't sorted by a column yet. */
     activeSortKey: K | null;
     activeSortDirection: SortDirection | null;
-    onSort: (change: { sortKey: K; direction: SortDirection }) => void;
     /** For the sort buttons in the header. An object goes to every button, so give an `id` with a callback. */
     sortButtonAttributes?:
         TableSortButtonAttributes | ((state: { column: TableColumn<R, K> }) => TableSortButtonAttributes);

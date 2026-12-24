@@ -9,6 +9,7 @@ import { Button } from '../button/Button';
 import { Dialog } from '../dialog/Dialog';
 import { Text } from '../text/Text';
 import { Table, type TableProps } from './Table';
+import type { TableColumn } from './types/table-column';
 
 type Order = { id: number; number: string; customer: string; date: string; status: string; total: string };
 
@@ -21,6 +22,28 @@ const ORDERS: Order[] = [
 const NO_ORDERS: Order[] = [];
 
 type OrderSortKey = 'number' | 'customer' | 'date' | 'total';
+
+const SORTABLE_COLUMNS: TableColumn<Order, OrderSortKey>[] = [
+    { header: 'Order', sortableKey: 'number', renderer: ({ row }) => row.number },
+    { header: 'Customer', sortableKey: 'customer', renderer: ({ row }) => row.customer },
+    { header: 'Date', sortableKey: 'date', renderer: ({ row }) => row.date },
+    { header: 'Status', renderer: ({ row }) => row.status },
+    { header: 'Total', sortableKey: 'total', renderer: ({ row }) => row.total },
+];
+
+type SortOrdersOptions = { sortKey: OrderSortKey | null; direction: SortDirection | null };
+
+function sortOrders(options: SortOrdersOptions) {
+    const { sortKey, direction } = options;
+
+    return ORDERS.toSorted((orderA, orderB) => {
+        if (!sortKey) return 0;
+
+        const order = orderA[sortKey].localeCompare(orderB[sortKey], 'en', { numeric: true });
+
+        return direction === 'descending' ? -order : order;
+    });
+}
 
 type SortableOrdersProps = {
     initialSortKey: OrderSortKey | null;
@@ -37,13 +60,7 @@ function SortableOrders(props: Readonly<SortableOrdersProps>) {
     const [selectedItems, setSelectedItems] = useState([1]);
     const [isLoading, setIsLoading] = useState(initialIsLoading);
 
-    const sortedOrders = ORDERS.toSorted((orderA, orderB) => {
-        if (!sortKey) return 0;
-
-        const order = orderA[sortKey].localeCompare(orderB[sortKey], 'en', { numeric: true });
-
-        return direction === 'descending' ? -order : order;
-    });
+    const sortedOrders = sortOrders({ sortKey, direction });
 
     function onSortOrders(change: { sortKey: OrderSortKey; direction: SortDirection }) {
         setSortKey(change.sortKey);
@@ -74,16 +91,138 @@ function SortableOrders(props: Readonly<SortableOrdersProps>) {
                       }
                     : undefined
             }
+            columns={SORTABLE_COLUMNS}
+        />
+    );
+}
+
+function isOrderSortKey(value: string | null): value is OrderSortKey {
+    return value !== null && ['number', 'customer', 'date', 'total'].includes(value);
+}
+
+function OrdersSortedByUrl() {
+    // Storybook has no page that follows the URL, so the story reads it again after each sort.
+    const [search, setSearch] = useState(() => window.location.search);
+    const searchParams = new URLSearchParams(search);
+    const sortBy = searchParams.get('sortBy');
+    const sortKey = isOrderSortKey(sortBy) ? sortBy : null;
+    const direction = searchParams.get('sortDirection') === 'descending' ? 'descending' : 'ascending';
+
+    const sortedOrders = sortOrders({ sortKey, direction });
+
+    return (
+        <>
+            <Table
+                caption="Orders"
+                rowKey="id"
+                rowName="Order"
+                rows={sortedOrders}
+                sortable={{
+                    activeSortKey: sortKey,
+                    activeSortDirection: sortKey && direction,
+                    urlState: true,
+                    onSort: () => setSearch(window.location.search),
+                }}
+                columns={SORTABLE_COLUMNS}
+            />
+            <Text>
+                In the URL: sortBy={sortBy ?? 'none'}, sortDirection={searchParams.get('sortDirection') ?? 'none'}
+            </Text>
+        </>
+    );
+}
+
+function OrdersSortedByServer() {
+    const [sortKey, setSortKey] = useState<OrderSortKey | null>(null);
+    const [direction, setDirection] = useState<SortDirection | null>(null);
+
+    // Storybook has no server, so the story waits a second and then sorts the rows itself.
+    function onSortOrders(change: { sortKey: OrderSortKey; direction: SortDirection }) {
+        setTimeout(() => {
+            setSortKey(change.sortKey);
+            setDirection(change.direction);
+        }, 1000);
+    }
+
+    return (
+        <Table
+            caption="Orders"
+            rowKey="id"
+            rowName="Order"
+            rows={sortOrders({ sortKey, direction })}
+            sortable={{
+                activeSortKey: sortKey,
+                activeSortDirection: direction,
+                urlState: { refreshPage: true },
+                onSort: onSortOrders,
+            }}
+            columns={SORTABLE_COLUMNS}
+        />
+    );
+}
+
+/** The code the URL state stories show: a real page, which a story can't have. */
+const URL_STATE_IN_BROWSER_CODE = `
+'use client';
+
+const SORT_KEYS = ['number', 'customer'] as const;
+
+// Render it inside <Suspense>: a static page needs that for useSearchParams.
+export function Orders(props: Readonly<OrdersProps>) {
+    const { orders } = props;
+    const searchParams = useSearchParams();
+    // Anyone can edit the URL, so only accept a column that can be sorted.
+    const sortKey = SORT_KEYS.find(key => key === searchParams.get('sortBy')) ?? null;
+    const direction = searchParams.get('sortDirection') === 'descending' ? 'descending' : 'ascending';
+
+    return (
+        <Table
+            caption="Orders"
+            rowKey="id"
+            rows={sortOrders({ orders, sortKey, direction })}
+            sortable={{
+                activeSortKey: sortKey,
+                activeSortDirection: sortKey && direction,
+                urlState: true,
+            }}
             columns={[
                 { header: 'Order', sortableKey: 'number', renderer: ({ row }) => row.number },
                 { header: 'Customer', sortableKey: 'customer', renderer: ({ row }) => row.customer },
-                { header: 'Date', sortableKey: 'date', renderer: ({ row }) => row.date },
-                { header: 'Status', renderer: ({ row }) => row.status },
-                { header: 'Total', sortableKey: 'total', renderer: ({ row }) => row.total },
             ]}
         />
     );
 }
+`.trim();
+
+const URL_STATE_ON_SERVER_CODE = `
+// app/orders/page.tsx
+const SORT_KEYS = ['number', 'customer'] as const;
+
+export default async function OrdersPage(props: Readonly<PageProps<'/orders'>>) {
+    const { sortBy, sortDirection } = await props.searchParams;
+    // Anyone can edit the URL, so only accept a column that can be sorted.
+    const sortKey = SORT_KEYS.find(key => key === sortBy) ?? null;
+    const direction = sortDirection === 'descending' ? 'descending' : 'ascending';
+    const orders = await getOrders({ sortKey, direction });
+
+    return (
+        <Table
+            caption="Orders"
+            rowKey="id"
+            rows={orders}
+            sortable={{
+                activeSortKey: sortKey,
+                activeSortDirection: sortKey && direction,
+                urlState: { refreshPage: true },
+            }}
+            columns={[
+                { header: 'Order', sortableKey: 'number', renderer: ({ row }) => row.number },
+                { header: 'Customer', sortableKey: 'customer', renderer: ({ row }) => row.customer },
+            ]}
+        />
+    );
+}
+`.trim();
 
 type SelectableOrdersProps = {
     initialSelectedItems: number[];
@@ -136,11 +275,7 @@ function CollapsibleOrders(props: Readonly<CollapsibleOrdersProps>) {
     const [direction, setDirection] = useState<SortDirection>('ascending');
     const [selectedItems, setSelectedItems] = useState<number[]>([]);
 
-    const sortedOrders = ORDERS.toSorted((orderA, orderB) => {
-        const order = orderA[sortKey].localeCompare(orderB[sortKey], 'en', { numeric: true });
-
-        return direction === 'descending' ? -order : order;
-    });
+    const sortedOrders = sortOrders({ sortKey, direction });
 
     return (
         <Table
@@ -299,6 +434,9 @@ const meta = {
             { header: 'Status', renderer: ({ row }) => row.status },
             { header: 'Total', renderer: ({ row }) => row.total },
         ],
+    },
+    parameters: {
+        nextjs: { appDirectory: true },
     },
     argTypes: {
         columns: { control: false },
@@ -494,6 +632,39 @@ export const SortableWithLoading: Story = {
                 before the request would start.
             </StoryExplanation>
             <SortableOrders initialSortKey="number" isSlow />
+        </>
+    ),
+};
+
+export const SortableWithUrlStateInBrowser: Story = {
+    parameters: {
+        docs: { source: { code: URL_STATE_IN_BROWSER_CODE, language: 'tsx' } },
+    },
+    render: () => (
+        <>
+            <StoryExplanation>
+                Click a header: with urlState on and refreshPage off, the table saves the sort in the URL, without
+                refreshing the page from the server. It replaces the history entry instead of adding one, and calls
+                onSort.
+            </StoryExplanation>
+            <OrdersSortedByUrl />
+        </>
+    ),
+};
+
+export const SortableWithUrlStateOnServer: Story = {
+    parameters: {
+        docs: { source: { code: URL_STATE_ON_SERVER_CODE, language: 'tsx' } },
+    },
+    render: () => (
+        <>
+            <StoryExplanation>
+                Click a header: with urlState and refreshPage on, the table saves the sort in the URL and refreshes the
+                page from the server, which can then send the rows in the new order. It replaces the history entry
+                instead of adding one, and calls onSort. Storybook has no server, so in this story the URL doesn&apos;t
+                change and the rows are sorted after a second.
+            </StoryExplanation>
+            <OrdersSortedByServer />
         </>
     ),
 };

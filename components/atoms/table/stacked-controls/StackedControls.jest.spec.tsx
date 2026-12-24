@@ -5,6 +5,8 @@ import { dictionary } from '@/dictionary/dictionary';
 import type { TableColumn } from '../types/table-column';
 import { StackedControls } from './StackedControls';
 
+jest.mock('next/navigation', () => ({ __esModule: true, useRouter: () => ({ replace: jest.fn() }) }));
+
 type Person = { id: number; name: string };
 
 const PEOPLE: Person[] = [

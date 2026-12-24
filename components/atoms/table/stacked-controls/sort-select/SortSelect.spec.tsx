@@ -6,6 +6,8 @@ import selectCss from '../../../select/Select.module.scss';
 import type { TableColumn } from '../../types/table-column';
 import { SortSelect } from './SortSelect';
 
+vi.mock('next/navigation', () => ({ useRouter: () => ({ replace: vi.fn() }) }));
+
 type Person = { id: number; name: string; age: number; city: string };
 
 const COLUMNS: TableColumn<Person, 'name' | 'age'>[] = [
@@ -19,10 +21,7 @@ describe('SortSelect', () => {
         const user = userEvent.setup();
 
         render(
-            <SortSelect
-                columns={COLUMNS}
-                sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort: vi.fn() }}
-            />,
+            <SortSelect columns={COLUMNS} activeSortKey={'name'} activeSortDirection={'ascending'} onSort={vi.fn()} />,
         );
 
         const select = screen.getByRole('combobox');
@@ -40,10 +39,7 @@ describe('SortSelect', () => {
         const onSort = vi.fn();
 
         render(
-            <SortSelect
-                columns={COLUMNS}
-                sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort }}
-            />,
+            <SortSelect columns={COLUMNS} activeSortKey={'name'} activeSortDirection={'ascending'} onSort={onSort} />,
         );
 
         const select = screen.getByRole('combobox');
@@ -60,10 +56,7 @@ describe('SortSelect', () => {
 
     it('is named "Sort by" and shows the active sort, without a button to clear it', () => {
         render(
-            <SortSelect
-                columns={COLUMNS}
-                sortable={{ activeSortKey: 'age', activeSortDirection: 'descending', onSort: vi.fn() }}
-            />,
+            <SortSelect columns={COLUMNS} activeSortKey={'age'} activeSortDirection={'descending'} onSort={vi.fn()} />,
         );
 
         const select = screen.getByRole('combobox', { name: dictionary('table.sortBy') });
@@ -74,32 +67,21 @@ describe('SortSelect', () => {
     });
 
     it('shows the placeholder while no sort is active', () => {
-        render(
-            <SortSelect
-                columns={COLUMNS}
-                sortable={{ activeSortKey: null, activeSortDirection: null, onSort: vi.fn() }}
-            />,
-        );
+        render(<SortSelect columns={COLUMNS} activeSortKey={null} activeSortDirection={null} onSort={vi.fn()} />);
 
         const select = screen.getByRole('combobox');
 
         expect(select).toHaveTextContent(dictionary('select.placeholder'));
     });
 
-    it('passes sortSelectAttributes on to the Select, which keeps its name', () => {
+    it('passes attributes on to the Select, which keeps its name', () => {
         render(
             <SortSelect
                 columns={COLUMNS}
-                sortable={{
-                    activeSortKey: null,
-                    activeSortDirection: null,
-                    onSort: vi.fn(),
-                    sortSelectAttributes: {
-                        id: 'sort',
-                        'aria-describedby': 'sort-help',
-                        className: 'sort',
-                    },
-                }}
+                activeSortKey={null}
+                activeSortDirection={null}
+                onSort={vi.fn()}
+                attributes={{ id: 'sort', 'aria-describedby': 'sort-help', className: 'sort' }}
             />,
         );
 

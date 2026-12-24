@@ -10,7 +10,10 @@ export type TableHeaderCellAttributes = Omit<ComponentProps<'th'>, 'style'>;
 export type TableColumn<R extends Row, K extends string = string> = {
     header: string;
     headerSrOnly?: boolean;
-    /** Makes the column sortable: `sortable.onSort` gets it as `sortKey` when its header is clicked. */
+    /**
+     * Makes the column sortable: `sortable.onSort` gets it as `sortKey` when its header is clicked, and
+     * `sortable.urlState` saves it in the URL.
+     */
     sortableKey?: K;
     width?: string;
     minWidth?: string;

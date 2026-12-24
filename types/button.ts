@@ -1,6 +1,9 @@
 import type { ReactNode } from 'react';
 
-/** `unstyled` keeps the behaviour of a Button or Link without its look, for a place that styles it itself. */
+/**
+ * `unstyled` keeps the behaviour, cursor and focus ring of a Button or Link without the rest of its look, for a
+ * place that styles it itself.
+ */
 export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'link' | 'inline-link' | 'destructive' | 'unstyled';
 
 /** A button with text, optionally with an icon before or after it. */

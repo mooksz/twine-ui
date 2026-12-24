@@ -189,16 +189,25 @@ export const External: Story = {
 };
 
 export const Unstyled: Story = {
+    parameters: PSEUDO_STATE_PARAMETERS,
     render: () => (
         <>
             <StoryExplanation>
-                This variant has the link&apos;s behaviour, but none of its look: no padding, colors, underline or font,
-                and only the browser&apos;s own focus outline. The place that uses it adds its look, the focus ring
-                included. An external link still opens in a new tab and shows its icon.
+                This variant has the link&apos;s behaviour, but none of its look: no padding, colors, underline or font.
+                Only the focus ring and the cursor are still there: a keyboard user always sees where they are, and a
+                disabled link shows that it can&apos;t be clicked. The place that uses it adds its look. If you
+                don&apos;t want the ring, remove it there yourself. An external link still opens in a new tab and shows
+                its icon.
             </StoryExplanation>
             <ExampleGroup>
                 <Link href="/" variant="unstyled">
                     Home
+                </Link>
+                <Link href="/" variant="unstyled" data-state="focus">
+                    Home (focus)
+                </Link>
+                <Link href="/" variant="unstyled" disabled>
+                    Home (disabled)
                 </Link>
                 <Link href="https://example.com" variant="unstyled">
                     External

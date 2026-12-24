@@ -1,11 +1,9 @@
 import { clsx } from 'clsx';
-import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
-import { resolveStateClassName } from '@/utils/resolve-state-class-name';
 import { resolveStateProps } from '@/utils/resolve-state-props';
-import { Button } from '../../../button/Button';
 import type { TableColumn } from '../../types/table-column';
 import type { TableSortConfig } from '../../types/table-sort-config';
 import type { Row } from '../../types/row';
+import { SortButton } from './sort-button/SortButton';
 import css from './HeadCell.module.scss';
 
 type HeadCellProps<R extends Row, K extends string> = {
@@ -18,12 +16,9 @@ export function HeadCell<R extends Row, K extends string = string>(props: Readon
     const { column, sortable, loading } = props;
     const { header, headerSrOnly, sortableKey, width, minWidth, headerCellAttributes } = column;
     const { className, ...attributes } = headerCellAttributes ?? {};
-    const { className: sortButtonClassName, ...sortButtonAttributes } =
-        resolveStateProps({ props: sortableKey && sortable?.sortButtonAttributes, state: { column } }) ?? {};
 
     const activeDirection =
         sortableKey && sortable?.activeSortKey === sortableKey ? sortable.activeSortDirection : null;
-    const nextDirection = activeDirection === 'ascending' ? 'descending' : 'ascending';
 
     const headerText = <span className={clsx(css['header-text'], headerSrOnly && 'sr-only')}>{header}</span>;
 
@@ -38,21 +33,16 @@ export function HeadCell<R extends Row, K extends string = string>(props: Readon
             {...attributes}
         >
             {sortable && sortableKey ? (
-                <Button
-                    variant="unstyled"
-                    className={state =>
-                        clsx(css['sort-button'], resolveStateClassName({ className: sortButtonClassName, state }))
-                    }
-                    disabled={loading}
-                    focusableWhenDisabled
-                    onClick={() => sortable.onSort({ sortKey: sortableKey, direction: nextDirection })}
-                    {...sortButtonAttributes}
+                <SortButton
+                    sortKey={sortableKey}
+                    activeDirection={activeDirection}
+                    urlState={sortable.urlState}
+                    onSort={sortable.onSort}
+                    loading={loading}
+                    attributes={resolveStateProps({ props: sortable.sortButtonAttributes, state: { column } })}
                 >
                     {headerText}
-                    {!activeDirection && <ArrowUpDown className={css['sort-icon']} />}
-                    {activeDirection === 'ascending' && <ArrowUp className={clsx(css['sort-icon'], css.active)} />}
-                    {activeDirection === 'descending' && <ArrowDown className={clsx(css['sort-icon'], css.active)} />}
-                </Button>
+                </SortButton>
             ) : (
                 headerText
             )}
