@@ -26,4 +26,4 @@ return (
 
 ## Use Style, not a style attribute
 
-A nonce only works on a `<style>` tag. A strict CSP blocks every `style` attribute in server-rendered HTML, and no nonce can allow it. So write styles that are only known at runtime with [Style](?path=/docs/atoms-style--docs): it takes the nonce from this provider. The components don't take a `style` prop for the same reason: use `className`. Only Skeleton does, because it writes it with Style.
+A nonce only works on a `<style>` tag. A strict CSP blocks every `style` attribute in server-rendered HTML, and no nonce can allow it. So write styles that are only known at runtime with [Style](?path=/docs/atoms-style--docs): it takes the nonce from this provider. The components don't take a `style` prop for the same reason: use `className`. Only Skeleton takes one: it writes those styles with Style.

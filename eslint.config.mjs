@@ -52,7 +52,7 @@ const NO_STYLE_ATTRIBUTE = {
     message: 'Write runtime styles with the Style Atom, not a style attribute (STYLE_GUIDE.md → CSS Class Naming).',
 };
 
-// STYLE_GUIDE.md → CSS Class Naming: a component's props type leaves `style` out.
+// STYLE_GUIDE.md → CSS Class Naming: a component's props type leaves out the `style` of a native element. Base UI's props aren't checked.
 const NO_STYLE_PROP = {
     selector:
         "TSTypeAliasDeclaration TSTypeReference:matches([typeName.name='ComponentProps'], [typeName.right.name='ComponentProps'])[typeArguments.params.0.type='TSLiteralType']:not(TSTypeReference[typeName.name='WithoutStyle'] > TSTypeParameterInstantiation > TSTypeReference)",
