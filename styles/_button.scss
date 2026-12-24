@@ -4,7 +4,7 @@
 
 @layer atoms {
     /*
-     * Only takes the browser's own look away, and has the focus ring.
+     * Only takes the browser's own look away, and has the focus ring, which follows the border-radius.
      * :where() is for an Atom that styles an unstyled Button or Link inside it: both classes are in the
      * atoms layer then, so without it the import order decides which one wins. The other variants, like
      * .primary, don't need it: they already have their look, so an Atom doesn't restyle them.
@@ -13,6 +13,7 @@
         margin: 0;
         padding: 0;
         border: 0 none;
+        border-radius: var(--radius-sm);
         background: transparent none;
         color: inherit;
         font: inherit;
