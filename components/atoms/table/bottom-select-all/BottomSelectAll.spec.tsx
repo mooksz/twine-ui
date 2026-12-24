@@ -27,14 +27,7 @@ describe('BottomSelectAll', () => {
         render(
             <BottomSelectAll
                 rows={PEOPLE}
-                selectableConfig={{
-                    referenceField: 'id',
-                    selectedItems: [1],
-                    onSelect: vi.fn(),
-                    onSelectAll,
-                    disabledItems: [3],
-                    selectAllPosition: 'both',
-                }}
+                selectableConfig={{ ...SELECTABLE_CONFIG, selectedItems: [1], onSelectAll, disabledItems: [3] }}
             />,
         );
 

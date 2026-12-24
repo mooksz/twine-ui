@@ -106,9 +106,10 @@ describe('SelectAllCheckbox', () => {
 
             const checkbox = screen.getByRole('checkbox');
             const input = container.querySelector('input');
+            const elementWithId = container.querySelector('#select-all');
 
             expect(checkbox).toHaveAttribute('aria-describedby', 'people-help');
-            expect(container.querySelector('#select-all') !== null).toBe(id !== null);
+            expect(elementWithId?.id ?? null).toBe(id);
             expect(input?.name).toBe(id ? 'everyone' : '');
             expect(inputRef.current).toBe(id ? input : null);
         },

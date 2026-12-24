@@ -1,6 +1,11 @@
 @use './stacked' as stacked-table;
 
 @layer atoms {
+    // Lets the table scroll sideways in a flex or grid parent too.
+    .with-bottom-select-all {
+        min-width: 0;
+    }
+
     .wrapper {
         overflow-x: auto;
     }

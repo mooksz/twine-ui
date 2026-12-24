@@ -257,7 +257,7 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
 
     // Outside the box the table scrolls in, so the checkbox doesn't scroll sideways with the columns.
     return (
-        <div>
+        <div className={css['with-bottom-select-all']}>
             {table}
 
             <BottomSelectAll rows={rows} selectableConfig={selectableConfig} />
