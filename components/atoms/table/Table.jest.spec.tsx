@@ -452,6 +452,23 @@ describe('Table', () => {
         );
     });
 
+    it('logs no error in production when no column matches rowName', () => {
+        jest.replaceProperty(process, 'env', { ...process.env, NODE_ENV: 'production' });
+        const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
+
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rowName="Nmae"
+                rows={PEOPLE}
+                columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        expect(consoleError).not.toHaveBeenCalled();
+    });
+
     it('logs no error when a column matches rowName', () => {
         const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
 
