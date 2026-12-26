@@ -53,12 +53,12 @@ export const FollowingTheText: Story = {
             <ExampleGroup>
                 <LabeledExample label="in a heading">
                     <Heading level={1}>
-                        <Spinner />
+                        <Spinner /> Loading
                     </Heading>
                 </LabeledExample>
                 <LabeledExample label="in a text">
                     <Text>
-                        <Spinner />
+                        <Spinner /> Loading
                     </Text>
                 </LabeledExample>
             </ExampleGroup>

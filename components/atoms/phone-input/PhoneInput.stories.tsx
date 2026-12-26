@@ -10,6 +10,7 @@ const meta = {
     title: 'Atoms/PhoneInput',
     component: PhoneInput,
     args: {
+        'aria-label': 'Phone number',
         placeholder: '(555) 123-4567',
     },
 } satisfies Meta<typeof PhoneInput>;
@@ -28,23 +29,23 @@ export const States: Story = {
     render: () => (
         <ExampleGroup>
             <LabeledExample label="default (placeholder)" formControl>
-                <PhoneInput placeholder="(555) 123-4567" />
+                <PhoneInput aria-label="Phone number" placeholder="(555) 123-4567" />
             </LabeledExample>
             <LabeledExample label="focus" formControl>
-                <PhoneInput placeholder="(555) 123-4567" data-state="focus" />
+                <PhoneInput aria-label="Phone number" placeholder="(555) 123-4567" data-state="focus" />
             </LabeledExample>
             <LabeledExample label="filled" formControl>
-                <PhoneInput defaultValue="(555) 987-6543" />
+                <PhoneInput aria-label="Phone number" defaultValue="(555) 987-6543" />
             </LabeledExample>
             <LabeledExample label="disabled" formControl>
-                <PhoneInput defaultValue="(555) 987-6543" disabled />
+                <PhoneInput aria-label="Phone number" defaultValue="(555) 987-6543" disabled />
             </LabeledExample>
             <LabeledExample label="read-only" formControl>
-                <PhoneInput defaultValue="(555) 987-6543" readOnly />
+                <PhoneInput aria-label="Phone number" defaultValue="(555) 987-6543" readOnly />
             </LabeledExample>
             <LabeledExample label="invalid" formControl>
                 <InvalidField>
-                    <PhoneInput defaultValue="(555) 987-6543" />
+                    <PhoneInput aria-label="Phone number" defaultValue="(555) 987-6543" />
                 </InvalidField>
             </LabeledExample>
         </ExampleGroup>

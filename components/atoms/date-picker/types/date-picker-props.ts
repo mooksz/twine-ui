@@ -27,6 +27,8 @@ type DatePickerBaseProps = DatePickerTriggerProps &
         disabledDays?: Matcher | Matcher[];
         required?: boolean;
         placeholder?: string;
+        // The calendar popup's name for screen readers, "Calendar" by default. An `aria-label` goes on the trigger.
+        calendarLabel?: string;
         defaultOpen?: boolean;
         readOnly?: boolean;
         clearable?: boolean;

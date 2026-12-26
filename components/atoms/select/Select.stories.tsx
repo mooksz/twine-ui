@@ -38,6 +38,7 @@ const meta = {
     title: 'Atoms/Select',
     component: Select,
     args: {
+        'aria-label': 'Topic',
         options: SELECT_TOPIC_OPTIONS_WITH_DISABLED_OPTION,
         placeholder: 'Choose a topic',
     },
@@ -72,25 +73,51 @@ export const States: Story = {
     render: () => (
         <ExampleGroup>
             <LabeledExample label="default (placeholder)" formControl>
-                <Select options={SELECT_TOPIC_OPTIONS_WITH_DISABLED_OPTION} placeholder="Choose a topic" />
+                <Select
+                    aria-label="Topic"
+                    options={SELECT_TOPIC_OPTIONS_WITH_DISABLED_OPTION}
+                    placeholder="Choose a topic"
+                />
             </LabeledExample>
             <LabeledExample label="focus" formControl>
                 <ForcedStateWrapper state="focus">
-                    <Select options={SELECT_TOPIC_OPTIONS_WITH_DISABLED_OPTION} placeholder="Choose a topic" />
+                    <Select
+                        aria-label="Topic"
+                        options={SELECT_TOPIC_OPTIONS_WITH_DISABLED_OPTION}
+                        placeholder="Choose a topic"
+                    />
                 </ForcedStateWrapper>
             </LabeledExample>
             <LabeledExample label="filled" formControl>
-                <Select options={SELECT_TOPIC_OPTIONS_WITH_DISABLED_OPTION} defaultValue="general-question" />
+                <Select
+                    aria-label="Topic"
+                    options={SELECT_TOPIC_OPTIONS_WITH_DISABLED_OPTION}
+                    defaultValue="general-question"
+                />
             </LabeledExample>
             <LabeledExample label="disabled" formControl>
-                <Select options={SELECT_TOPIC_OPTIONS_WITH_DISABLED_OPTION} defaultValue="general-question" disabled />
+                <Select
+                    aria-label="Topic"
+                    options={SELECT_TOPIC_OPTIONS_WITH_DISABLED_OPTION}
+                    defaultValue="general-question"
+                    disabled
+                />
             </LabeledExample>
             <LabeledExample label="read-only" formControl>
-                <Select options={SELECT_TOPIC_OPTIONS_WITH_DISABLED_OPTION} defaultValue="general-question" readOnly />
+                <Select
+                    aria-label="Topic"
+                    options={SELECT_TOPIC_OPTIONS_WITH_DISABLED_OPTION}
+                    defaultValue="general-question"
+                    readOnly
+                />
             </LabeledExample>
             <LabeledExample label="invalid" formControl>
                 <InvalidField>
-                    <Select options={SELECT_TOPIC_OPTIONS_WITH_DISABLED_OPTION} placeholder="Choose a topic" />
+                    <Select
+                        aria-label="Topic"
+                        options={SELECT_TOPIC_OPTIONS_WITH_DISABLED_OPTION}
+                        placeholder="Choose a topic"
+                    />
                 </InvalidField>
             </LabeledExample>
         </ExampleGroup>
@@ -139,6 +166,7 @@ export const MultiSelectWithCount: Story = {
             <ExampleGroup>
                 <LabeledExample label="showCount" formControl>
                     <Select
+                        aria-label="Topic"
                         multiple
                         showCount
                         options={SELECT_TOPIC_OPTIONS}
@@ -147,6 +175,7 @@ export const MultiSelectWithCount: Story = {
                 </LabeledExample>
                 <LabeledExample label="countLabel" formControl>
                     <Select
+                        aria-label="Topic"
                         multiple
                         showCount
                         countLabel={{ singular: 'topic', plural: 'topics' }}
@@ -169,16 +198,31 @@ export const Clearable: Story = {
             </StoryExplanation>
             <ExampleGroup>
                 <LabeledExample label="clearable" formControl>
-                    <Select options={SELECT_TOPIC_OPTIONS} defaultValue="general-question" />
+                    <Select aria-label="Topic" options={SELECT_TOPIC_OPTIONS} defaultValue="general-question" />
                 </LabeledExample>
                 <LabeledExample label="clearable={false}" formControl>
-                    <Select options={SELECT_TOPIC_OPTIONS} defaultValue="general-question" clearable={false} />
+                    <Select
+                        aria-label="Topic"
+                        options={SELECT_TOPIC_OPTIONS}
+                        defaultValue="general-question"
+                        clearable={false}
+                    />
                 </LabeledExample>
                 <LabeledExample label="disabled" formControl>
-                    <Select options={SELECT_TOPIC_OPTIONS} defaultValue="general-question" disabled />
+                    <Select
+                        aria-label="Topic"
+                        options={SELECT_TOPIC_OPTIONS}
+                        defaultValue="general-question"
+                        disabled
+                    />
                 </LabeledExample>
                 <LabeledExample label="read-only" formControl>
-                    <Select options={SELECT_TOPIC_OPTIONS} defaultValue="general-question" readOnly />
+                    <Select
+                        aria-label="Topic"
+                        options={SELECT_TOPIC_OPTIONS}
+                        defaultValue="general-question"
+                        readOnly
+                    />
                 </LabeledExample>
             </ExampleGroup>
         </>

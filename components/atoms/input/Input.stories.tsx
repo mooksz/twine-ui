@@ -12,6 +12,7 @@ const meta = {
     title: 'Atoms/Input',
     component: Input,
     args: {
+        'aria-label': 'Name',
         placeholder: 'First and last name',
     },
 } satisfies Meta<typeof Input>;
@@ -35,23 +36,23 @@ function InputStates(props: Readonly<InputStatesProps>) {
     return (
         <>
             <LabeledExample label="default (placeholder)" formControl>
-                <Input placeholder="name@example.com" icon={icon} />
+                <Input aria-label="Email address" placeholder="name@example.com" icon={icon} />
             </LabeledExample>
             <LabeledExample label="focus" formControl>
-                <Input placeholder="name@example.com" icon={icon} data-state="focus" />
+                <Input aria-label="Email address" placeholder="name@example.com" icon={icon} data-state="focus" />
             </LabeledExample>
             <LabeledExample label="filled" formControl>
-                <Input defaultValue="john@example.com" icon={icon} />
+                <Input aria-label="Email address" defaultValue="john@example.com" icon={icon} />
             </LabeledExample>
             <LabeledExample label="disabled" formControl>
-                <Input defaultValue="john@example.com" icon={icon} disabled />
+                <Input aria-label="Email address" defaultValue="john@example.com" icon={icon} disabled />
             </LabeledExample>
             <LabeledExample label="read-only" formControl>
-                <Input defaultValue="john@example.com" icon={icon} readOnly />
+                <Input aria-label="Email address" defaultValue="john@example.com" icon={icon} readOnly />
             </LabeledExample>
             <LabeledExample label="invalid" formControl>
                 <InvalidField>
-                    <Input defaultValue="john@example" icon={icon} />
+                    <Input aria-label="Email address" defaultValue="john@example" icon={icon} />
                 </InvalidField>
             </LabeledExample>
         </>
@@ -76,10 +77,10 @@ export const IconPositions: Story = {
     render: () => (
         <ExampleGroup>
             <LabeledExample label="icon at the start" formControl>
-                <Input placeholder="Search" icon={<Search />} />
+                <Input aria-label="Search" placeholder="Search" icon={<Search />} />
             </LabeledExample>
             <LabeledExample label="icon at the end" formControl>
-                <Input placeholder="name@example.com" icon={<Mail />} alignIcon="end" />
+                <Input aria-label="Email address" placeholder="name@example.com" icon={<Mail />} alignIcon="end" />
             </LabeledExample>
         </ExampleGroup>
     ),

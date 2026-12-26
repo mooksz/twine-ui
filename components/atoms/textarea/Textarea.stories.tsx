@@ -13,6 +13,7 @@ const meta = {
     title: 'Atoms/Textarea',
     component: Textarea,
     args: {
+        'aria-label': 'Message',
         placeholder: 'Type your message',
     },
 } satisfies Meta<typeof Textarea>;
@@ -31,23 +32,23 @@ export const States: Story = {
     render: () => (
         <ExampleGroup>
             <LabeledExample label="default (placeholder)" formControl>
-                <Textarea placeholder="Type your message" />
+                <Textarea aria-label="Message" placeholder="Type your message" />
             </LabeledExample>
             <LabeledExample label="focus" formControl>
-                <Textarea placeholder="Type your message" data-state="focus" />
+                <Textarea aria-label="Message" placeholder="Type your message" data-state="focus" />
             </LabeledExample>
             <LabeledExample label="filled" formControl>
-                <Textarea defaultValue={MESSAGE} />
+                <Textarea aria-label="Message" defaultValue={MESSAGE} />
             </LabeledExample>
             <LabeledExample label="disabled" formControl>
-                <Textarea defaultValue={MESSAGE} disabled />
+                <Textarea aria-label="Message" defaultValue={MESSAGE} disabled />
             </LabeledExample>
             <LabeledExample label="read-only" formControl>
-                <Textarea defaultValue={MESSAGE} readOnly />
+                <Textarea aria-label="Message" defaultValue={MESSAGE} readOnly />
             </LabeledExample>
             <LabeledExample label="invalid" formControl>
                 <InvalidField>
-                    <Textarea defaultValue="Hi" />
+                    <Textarea aria-label="Message" defaultValue="Hi" />
                 </InvalidField>
             </LabeledExample>
         </ExampleGroup>
@@ -64,19 +65,24 @@ export const MaxLength: Story = {
             </StoryExplanation>
             <ExampleGroup>
                 <LabeledExample label="with maxLength" formControl>
-                    <Textarea maxLength={500} defaultValue={MESSAGE} />
+                    <Textarea aria-label="Message" maxLength={500} defaultValue={MESSAGE} />
                 </LabeledExample>
                 <LabeledExample label="with trailing text" formControl>
-                    <Textarea maxLength={500} defaultValue={MESSAGE} characterCountTrailingText="characters" />
+                    <Textarea
+                        aria-label="Message"
+                        maxLength={500}
+                        defaultValue={MESSAGE}
+                        characterCountTrailingText="characters"
+                    />
                 </LabeledExample>
                 <LabeledExample label="count hidden" formControl>
-                    <Textarea maxLength={500} defaultValue={MESSAGE} hideCharacterCount />
+                    <Textarea aria-label="Message" maxLength={500} defaultValue={MESSAGE} hideCharacterCount />
                 </LabeledExample>
                 <LabeledExample label="past maxLength" formControl>
-                    <Textarea maxLength={50} defaultValue={MESSAGE} />
+                    <Textarea aria-label="Message" maxLength={50} defaultValue={MESSAGE} />
                 </LabeledExample>
                 <LabeledExample label="disabled" formControl>
-                    <Textarea maxLength={50} defaultValue={MESSAGE} disabled />
+                    <Textarea aria-label="Message" maxLength={50} defaultValue={MESSAGE} disabled />
                 </LabeledExample>
             </ExampleGroup>
         </>

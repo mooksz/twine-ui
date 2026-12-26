@@ -8,7 +8,12 @@ const config: StorybookConfig = {
         '../features/*/components/**/*.stories.tsx',
         '../styles/**/*.stories.tsx',
     ],
-    addons: ['@storybook/addon-docs', 'storybook-addon-pseudo-states', '@whitespace/storybook-addon-html'],
+    addons: [
+        '@storybook/addon-docs',
+        '@storybook/addon-a11y',
+        'storybook-addon-pseudo-states',
+        '@whitespace/storybook-addon-html',
+    ],
     /**
      * Link needs the site's own URL to tell internal from external links. A
      * .env.local or the shell can set it; otherwise Storybook uses the local

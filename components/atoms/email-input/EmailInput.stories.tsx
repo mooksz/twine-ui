@@ -10,6 +10,7 @@ const meta = {
     title: 'Atoms/EmailInput',
     component: EmailInput,
     args: {
+        'aria-label': 'Email address',
         placeholder: 'name@example.com',
     },
 } satisfies Meta<typeof EmailInput>;
@@ -28,23 +29,23 @@ export const States: Story = {
     render: () => (
         <ExampleGroup>
             <LabeledExample label="default (placeholder)" formControl>
-                <EmailInput placeholder="name@example.com" />
+                <EmailInput aria-label="Email address" placeholder="name@example.com" />
             </LabeledExample>
             <LabeledExample label="focus" formControl>
-                <EmailInput placeholder="name@example.com" data-state="focus" />
+                <EmailInput aria-label="Email address" placeholder="name@example.com" data-state="focus" />
             </LabeledExample>
             <LabeledExample label="filled" formControl>
-                <EmailInput defaultValue="john@example.com" />
+                <EmailInput aria-label="Email address" defaultValue="john@example.com" />
             </LabeledExample>
             <LabeledExample label="disabled" formControl>
-                <EmailInput defaultValue="john@example.com" disabled />
+                <EmailInput aria-label="Email address" defaultValue="john@example.com" disabled />
             </LabeledExample>
             <LabeledExample label="read-only" formControl>
-                <EmailInput defaultValue="john@example.com" readOnly />
+                <EmailInput aria-label="Email address" defaultValue="john@example.com" readOnly />
             </LabeledExample>
             <LabeledExample label="invalid" formControl>
                 <InvalidField>
-                    <EmailInput defaultValue="john@example" />
+                    <EmailInput aria-label="Email address" defaultValue="john@example" />
                 </InvalidField>
             </LabeledExample>
         </ExampleGroup>

@@ -45,10 +45,10 @@ export const States: Story = {
                     <Pagination {...args} />
                 </LabeledExample>
                 <LabeledExample label="hover">
-                    <Pagination {...args} data-state="hover" />
+                    <Pagination {...args} aria-label="Pagination, hover" data-state="hover" />
                 </LabeledExample>
                 <LabeledExample label="focus">
-                    <Pagination {...args} data-state="focus" />
+                    <Pagination {...args} aria-label="Pagination, focus" data-state="focus" />
                 </LabeledExample>
             </ExampleGroup>
         </>

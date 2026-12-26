@@ -235,9 +235,11 @@ describe('SelectAllCell', () => {
         );
 
         const header = screen.getByRole('columnheader', { name: dictionary('table.select') });
+        const text = screen.getByText(dictionary('table.select'));
         const checkbox = screen.queryByRole('checkbox');
 
-        expect(header).toBeInTheDocument();
+        expect(header).toContainElement(text);
+        expect(text).toHaveClass('sr-only');
         expect(checkbox).not.toBeInTheDocument();
     });
 
