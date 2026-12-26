@@ -28,15 +28,11 @@ const config: StorybookConfig = {
             shouldExtractLiteralValuesFromEnum: true,
             shouldRemoveUndefinedFromOptional: true,
             /*
-             * Storybook leaves out every prop typed in node_modules. We show the ones our components take from
-             * Base UI and DayPicker, and leave out the ones they don't take: OmitStrict types those as undefined.
+             * Leaves out the HTML props typed by React and Next,
+             * and the props a component doesn't take: OmitStrict types those as undefined.
              */
-            propFilter: ({ parent, type }) => {
-                const isLibraryProp = /node_modules\/(@base-ui|react-day-picker)\//.test(parent?.fileName ?? '');
-                const isOwnProp = !parent?.fileName.includes('node_modules');
-
-                return (isOwnProp || isLibraryProp) && type.name !== 'undefined';
-            },
+            propFilter: ({ parent, type }) =>
+                !/node_modules\/(@types\/react|next)\//.test(parent?.fileName ?? '') && type.name !== 'undefined',
         },
     },
     /**
