@@ -4,6 +4,11 @@ import type { DateRange, DayPickerProps, Matcher } from 'react-day-picker';
 
 export type OnErrorChange = (error: string | undefined) => void;
 
+export type DatePickerMessages = {
+    // The error for a chosen date that's one of the disabled days, before `minDate` or after `maxDate`.
+    unavailableDate?: string;
+};
+
 export type DatePickerTriggerProps = Omit<
     ComponentProps<'button'>,
     'type' | 'value' | 'defaultValue' | 'onChange' | 'children'
@@ -24,8 +29,8 @@ type DatePickerBaseProps = DatePickerTriggerProps &
         defaultOpen?: boolean;
         readOnly?: boolean;
         clearable?: boolean;
-        /** Replaces the error for a chosen date that's one of the disabled days, before `minDate` or after `maxDate`. */
-        unavailableDateMessage?: string;
+        // Replaces the DatePicker's own messages. One that's left out keeps its default.
+        messages?: DatePickerMessages;
         /**
          * Called with the message while a chosen date is one of the disabled days, and with undefined when it
          * isn't: on mount, once the date is changed and when the DatePicker unmounts.
