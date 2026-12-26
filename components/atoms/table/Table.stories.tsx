@@ -247,7 +247,6 @@ type SelectableOrdersProps = {
     hasSelectAll?: boolean;
     selectAllPosition?: TableSelectableConfig<Order>['selectAllPosition'];
     selectAllLabel?: TableSelectableConfig<Order>['selectAllLabel'];
-    announceSelectedCount?: boolean;
     selectedCountLabel?: TableSelectableConfig<Order>['selectedCountLabel'];
     rowCheckboxLabel?: string;
     stacked?: TableProps<Order>['stacked'];
@@ -261,7 +260,6 @@ function SelectableOrders(props: Readonly<SelectableOrdersProps>) {
         hasSelectAll = true,
         selectAllPosition,
         selectAllLabel,
-        announceSelectedCount,
         selectedCountLabel,
         rowCheckboxLabel,
         stacked,
@@ -284,7 +282,6 @@ function SelectableOrders(props: Readonly<SelectableOrdersProps>) {
                 disabled,
                 selectAllPosition,
                 selectAllLabel,
-                announceSelectedCount,
                 selectedCountLabel,
                 rowCheckboxLabel,
             }}
@@ -459,6 +456,44 @@ function FailedOrders() {
     );
 }
 
+function FilteredOrders(props: Readonly<TableProps<Order>>) {
+    const [hasFilters, setHasFilters] = useState(true);
+
+    return (
+        <Table
+            {...props}
+            rows={hasFilters ? NO_ORDERS : ORDERS}
+            noDataRender={
+                <>
+                    <Text>No orders match your filters.</Text>
+                    <Button variant="link" onClick={() => setHasFilters(false)}>
+                        Clear filters
+                    </Button>
+                </>
+            }
+        />
+    );
+}
+
+function CancelableOrders(props: Readonly<TableProps<Order>>) {
+    const [isLoading, setIsLoading] = useState(true);
+
+    return (
+        <Table
+            {...props}
+            loading={isLoading}
+            loadingRender={
+                <>
+                    <Text>Fetching your latest orders. This can take a few seconds.</Text>
+                    <Button variant="link" onClick={() => setIsLoading(false)}>
+                        Cancel
+                    </Button>
+                </>
+            }
+        />
+    );
+}
+
 const meta = {
     title: 'Atoms/Table',
     component: Table<Order>,
@@ -504,10 +539,15 @@ export const Empty: Story = {
 };
 
 export const EmptyWithCustomContent: Story = {
-    args: {
-        rows: NO_ORDERS,
-        noDataRender: <Button variant="secondary">Place your first order</Button>,
-    },
+    render: args => (
+        <>
+            <StoryExplanation>
+                noDataRender replaces the default message. Clear filters shows the orders. Use Tab to focus the button
+                and press Space or Enter: the button disappears and the focus moves to the table, which gets a ring.
+            </StoryExplanation>
+            <FilteredOrders {...args} />
+        </>
+    ),
 };
 
 export const Loading: Story = {
@@ -526,17 +566,15 @@ export const Loading: Story = {
 };
 
 export const LoadingWithCustomContent: Story = {
-    args: {
-        loading: true,
-        loadingRender: 'Fetching your orders. This can take a few seconds.',
-    },
     render: args => (
         <>
             <StoryExplanation>
                 loadingRender replaces the animation and its hidden message. The row is as tall as this content, so pass
-                something about as tall as the rows to keep the content below the table from jumping.
+                something about as tall as the rows to keep the content below the table from jumping. Cancel stops
+                loading and shows the orders the page already had. Use Tab to focus the button and press Space or Enter:
+                the button disappears and the focus moves to the table, which gets a ring.
             </StoryExplanation>
-            <Table {...args} />
+            <CancelableOrders {...args} />
         </>
     ),
 };
@@ -562,8 +600,8 @@ export const ErrorWithCustomContent: Story = {
         <>
             <StoryExplanation>
                 errorRender replaces the default message. Click Try again: the story turns loading on, which wins over
-                the error, and shows the orders after two seconds. The focus moves to the table, because the button is
-                gone. With the keyboard, you see a ring around the table.
+                the error, and shows the orders after two seconds. Use Tab to focus the button and press Space or Enter:
+                the button disappears and the focus moves to the table, which gets a ring.
             </StoryExplanation>
             <FailedOrders />
         </>
@@ -746,7 +784,8 @@ export const Selectable: Story = {
                 onSelect and onSelectAll; this story keeps the selection. The table names each checkbox for screen
                 readers: &quot;Select&quot; plus the row&apos;s name. Here rowName is &quot;Order&quot;, so the first
                 one is &quot;Select #1042&quot;. See the Row Name story for how to choose the row&apos;s name. After
-                each change, a screen reader also reads out how many orders are selected: &quot;2 selected&quot;.
+                each change, a screen reader also reads out how many orders are selected: &quot;{'{count}'}{' '}
+                selected&quot; by default.
             </StoryExplanation>
             <SelectableOrders initialSelectedItems={[1]} />
         </>
@@ -757,27 +796,15 @@ export const SelectableWithSelectedCountLabel: Story = {
     render: () => (
         <>
             <StoryExplanation>
-                selectedCountLabel replaces the hidden &quot;2 selected&quot; a screen reader reads out when the
-                selection changes. It&apos;s a callback here. Turn on a screen reader and tick a second order: it reads
-                out &quot;2 orders selected&quot;.
+                When the selection changes, a screen reader reads out a hidden text: &quot;{'{count}'} selected&quot; by
+                default. selectedCountLabel replaces it. Here it&apos;s a callback that makes it &quot;{'{count}'}{' '}
+                orders selected&quot;. Turn on a screen reader and tick a second order: it reads out &quot;2 orders
+                selected&quot;.
             </StoryExplanation>
             <SelectableOrders
                 initialSelectedItems={[1]}
                 selectedCountLabel={({ selectedCount }) => `${selectedCount} orders selected`}
             />
-        </>
-    ),
-};
-
-export const SelectableWithoutSelectedCount: Story = {
-    render: () => (
-        <>
-            <StoryExplanation>
-                With announceSelectedCount set to false, a screen reader only reads out the checkbox when you tick an
-                order, not how many are selected. Use it when the page announces the count itself, e.g. in a toolbar, or
-                it&apos;s read out twice.
-            </StoryExplanation>
-            <SelectableOrders initialSelectedItems={[1]} announceSelectedCount={false} />
         </>
     ),
 };

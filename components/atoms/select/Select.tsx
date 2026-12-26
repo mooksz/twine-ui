@@ -12,11 +12,11 @@ import type { CountLabel } from '@/types/count-label';
 import { useLocale } from '@/hooks/use-locale/use-locale';
 import { useStopOwnPress } from '@/hooks/use-stop-own-press/use-stop-own-press';
 import { listFormatter } from '@/utils/list-formatter';
-import type { WithoutStyle } from '@/types/without-style';
 import { resolveStateClassName } from '@/utils/resolve-state-class-name';
 import { GroupedOptions } from './grouped-options/GroupedOptions';
 import { Options } from './options/Options';
 import type { GroupOptions, Option } from './types/options';
+import type { OmitStrict } from '@/types/omit-strict';
 
 // What onValueChange reports: an array with multiple (empty when nothing is chosen), otherwise one value or null.
 type SelectValue<Value, Multiple extends boolean | undefined> = Multiple extends true ? Value[] : Value | null;
@@ -25,13 +25,13 @@ type SelectValue<Value, Multiple extends boolean | undefined> = Multiple extends
  * Base UI's onValueChange is replaced: its eventDetails argument is required, but the X clears the value outside
  * Base UI, without an event to pass. Ours reports only the value.
  */
-type SelectBaseUIProps<Value, Multiple extends boolean | undefined = false> = Omit<
-    BaseSelect.Root.Props<Value, Multiple>,
-    'children' | 'items' | 'onValueChange'
+type SelectBaseUIProps<Value, Multiple extends boolean | undefined = false> = OmitStrict<
+    Omit<BaseSelect.Root.Props<Value, Multiple>, 'onValueChange'>,
+    'children' | 'items'
 > &
-    Omit<
-        WithoutStyle<BaseSelect.Trigger.Props>,
-        keyof BaseSelect.Root.Props<Value> | 'nativeButton' | 'ref' | 'render' | 'role' | 'tabIndex' | 'type'
+    OmitStrict<
+        Omit<BaseSelect.Trigger.Props, keyof BaseSelect.Root.Props<Value>>,
+        'nativeButton' | 'ref' | 'render' | 'role' | 'tabIndex' | 'type'
     >;
 
 type SelectProps<TOption extends Option, Value, Multiple extends boolean | undefined = false> = SelectBaseUIProps<

@@ -20,7 +20,6 @@ import { Calendar } from 'lucide-react';
 import { useLocale } from '@/hooks/use-locale/use-locale';
 import { useStopOwnPress } from '@/hooks/use-stop-own-press/use-stop-own-press';
 import { dictionary } from '@/dictionary/dictionary';
-import type { WithoutStyle } from '@/types/without-style';
 import { Chevron } from '../../chevron/Chevron';
 import { ClearButton } from '../../clear-button/ClearButton';
 import { DAY_PICKER_LOCALES } from '../consts/day-picker-locales';
@@ -103,7 +102,7 @@ export type DatePickerFieldProps = {
  * What Field.Control passes its render function. Base UI types it as generic HTML props without name, value and
  * required, but they are there at runtime, hence the cast below.
  */
-type FieldControlProps = Omit<WithoutStyle<ComponentProps<'button'>>, 'ref'> & {
+type FieldControlProps = Omit<ComponentProps<'button'>, 'ref'> & {
     ref: Ref<HTMLInputElement>;
     onChange: ChangeEventHandler<HTMLInputElement>;
     required: boolean;

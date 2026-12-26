@@ -1,9 +1,8 @@
 import type { ComponentProps } from 'react';
 import css from './Section.module.scss';
 import { clsx } from 'clsx';
-import type { WithoutStyle } from '@/types/without-style';
 
-export type SectionProps = WithoutStyle<ComponentProps<'section'>> & {
+export type SectionProps = ComponentProps<'section'> & {
     noPaddingTop?: boolean;
 };
 

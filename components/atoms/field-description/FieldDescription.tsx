@@ -1,9 +1,8 @@
 import type { ComponentProps, ReactNode } from 'react';
 import css from './FieldDescription.module.scss';
 import { clsx } from 'clsx';
-import type { WithoutStyle } from '@/types/without-style';
 
-export type FieldDescriptionProps = WithoutStyle<ComponentProps<'p'>> & {
+export type FieldDescriptionProps = ComponentProps<'p'> & {
     align?: 'start' | 'center' | 'end';
     children: ReactNode;
 };

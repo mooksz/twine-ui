@@ -1,7 +1,7 @@
 import type { ComponentProps } from 'react';
 import { clsx } from 'clsx';
-import type { WithoutStyle } from '@/types/without-style';
 import css from './BrandIcon.module.scss';
+import type { OmitStrict } from '@/types/omit-strict';
 
 // Tabler Icons' brand outlines (MIT), on the same 24px grid as Lucide.
 const BRAND_PATHS = {
@@ -18,7 +18,7 @@ const BRAND_PATHS = {
     ],
 } as const;
 
-type BrandIconProps = Omit<WithoutStyle<ComponentProps<'svg'>>, 'children'> & {
+type BrandIconProps = OmitStrict<ComponentProps<'svg'>, 'children'> & {
     brand: keyof typeof BRAND_PATHS;
 };
 
