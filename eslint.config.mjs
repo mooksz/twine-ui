@@ -228,7 +228,7 @@ const eslintConfig = defineConfig([
         },
     },
     {
-        files: ['**/components/**/*.tsx', 'providers/**/*.tsx'],
+        files: ['**/components/**/*.tsx', '**/providers/**/*.tsx'],
         rules: {
             'check-file/filename-naming-convention': [
                 'error',
