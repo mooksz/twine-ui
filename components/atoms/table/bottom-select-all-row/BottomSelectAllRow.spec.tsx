@@ -1,8 +1,8 @@
-// Generated from BottomSelectAll.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
 import type { TableSelectableConfig } from '../types/table-selectable-config';
-import { BottomSelectAll } from './BottomSelectAll';
+import { BottomSelectAllRow } from './BottomSelectAllRow';
 
 type Person = { id: number; name: string };
 
@@ -15,20 +15,30 @@ const PEOPLE: Person[] = [
 const SELECTABLE_CONFIG: TableSelectableConfig<Person> = {
     referenceField: 'id',
     selectedItems: [],
-    onSelect: jest.fn(),
-    onSelectAll: jest.fn(),
+    onSelect: vi.fn(),
+    onSelectAll: vi.fn(),
     selectAllPosition: 'both',
 };
 
-describe('BottomSelectAll', () => {
+function createFooter() {
+    const table = document.createElement('table');
+
+    document.body.append(table);
+
+    return table.createTFoot();
+}
+
+describe('BottomSelectAllRow', () => {
     it('shows a dash when some rows are selected, and selects the rest without disabled rows', async () => {
         const user = userEvent.setup();
-        const onSelectAll = jest.fn();
+        const onSelectAll = vi.fn();
         render(
-            <BottomSelectAll
+            <BottomSelectAllRow
                 rows={PEOPLE}
                 selectableConfig={{ ...SELECTABLE_CONFIG, selectedItems: [1], onSelectAll, disabledItems: [3] }}
+                columnCount={2}
             />,
+            { container: createFooter() },
         );
 
         const checkbox = screen.getByRole('checkbox');
@@ -47,7 +57,14 @@ describe('BottomSelectAll', () => {
             selectAllLabel: ({ selectedCount }: { selectedCount: number }) => `Invite ${selectedCount} people`,
         },
     ])('shows selectAllLabel as $type', ({ selectAllLabel }) => {
-        render(<BottomSelectAll rows={PEOPLE} selectableConfig={{ ...SELECTABLE_CONFIG, selectAllLabel }} />);
+        render(
+            <BottomSelectAllRow
+                rows={PEOPLE}
+                selectableConfig={{ ...SELECTABLE_CONFIG, selectAllLabel }}
+                columnCount={2}
+            />,
+            { container: createFooter() },
+        );
 
         const label = screen.getByText('Invite 0 people');
 

@@ -1,10 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { Dialog } from '../../../dialog/Dialog';
-import { Text } from '../../../text/Text';
+import { Dialog } from '../../../../dialog/Dialog';
+import { Text } from '../../../../text/Text';
 import { ORDERS, type Order } from '../orders';
-import { Table, type TableProps } from '../../Table';
+import { Table, type TableProps } from '../../../Table';
 
 type OrdersWithDialogProps = {
     stacked?: TableProps<Order>['stacked'];

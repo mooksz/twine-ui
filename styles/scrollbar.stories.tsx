@@ -11,6 +11,14 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
+    parameters: {
+        a11y: {
+            config: {
+                // Only shows what the scrollbar looks like.
+                rules: [{ id: 'scrollable-region-focusable', enabled: false }],
+            },
+        },
+    },
     render: () => (
         <>
             <StoryExplanation>

@@ -4,8 +4,9 @@ import { dictionary } from '@/dictionary/dictionary';
 import { Select } from '../select/Select';
 import type { Option } from '../select/types/options';
 import { createTimeSlots } from './utils/create-time-slots';
+import type { OmitStrict } from '@/types/omit-strict';
 
-type TimeInputProps<Multiple extends boolean | undefined = false> = Omit<
+type TimeInputProps<Multiple extends boolean | undefined = false> = OmitStrict<
     ComponentProps<typeof Select<Option, string, Multiple>>,
     'options' | 'icon'
 > & {

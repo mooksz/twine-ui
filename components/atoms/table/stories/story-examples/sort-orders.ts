@@ -1,6 +1,6 @@
 import type { SortDirection } from '@/types/sort-direction';
 import { ORDERS, type Order } from './orders';
-import type { TableColumn } from '../types/table-column';
+import type { TableColumn } from '../../types/table-column';
 
 export type OrderSortKey = 'number' | 'customer' | 'date' | 'total';
 

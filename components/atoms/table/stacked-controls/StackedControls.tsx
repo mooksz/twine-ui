@@ -46,7 +46,9 @@ export function StackedControls<R extends Row, K extends string = string>(props:
                 />
             )}
 
-            {showSelectAll && <SelectAllCheckbox location="controls" rows={rows} selectableConfig={selectableConfig} />}
+            {showSelectAll && (
+                <SelectAllCheckbox location="stacked-controls" rows={rows} selectableConfig={selectableConfig} />
+            )}
         </div>
     );
 }

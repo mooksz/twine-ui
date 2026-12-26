@@ -11,12 +11,12 @@ import { dictionary } from '@/dictionary/dictionary';
 import { useContextOrDie } from '@/hooks/use-context-or-die/use-context-or-die';
 import { LayoutContext } from '@/providers/layout-provider/layout-context';
 import type { NavigationItem } from '@/types/navigation';
-import type { WithoutStyle } from '@/types/without-style';
 import { isCurrentPage } from '@/utils/is-current-page';
 import css from './MobileNavigation.module.scss';
 import { useMobileNavigation } from './use-mobile-navigation/use-mobile-navigation';
+import type { OmitStrict } from '@/types/omit-strict';
 
-type MobileNavigationProps = Omit<WithoutStyle<ComponentProps<'div'>>, 'children'> & {
+type MobileNavigationProps = OmitStrict<ComponentProps<'div'>, 'children'> & {
     /** Names the `<nav>`. The button that opens it has `triggerLabel`. */
     label: string;
     /** The name of the button that opens the navigation: "Menu" by default. */

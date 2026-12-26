@@ -5,14 +5,14 @@ type ComponentNeed = { label: string; paths: string[] };
 export const COMPONENT_NEEDS: Record<string, ComponentNeed[] | undefined> = {
     'Atoms/Accordion': [
         { label: 'Components', paths: ['components/atoms/chevron/'] },
-        { label: 'Types', paths: ['types/without-style.ts'] },
+        { label: 'Types', paths: ['types/omit-strict.ts'] },
     ],
     'Atoms/Alert': [
         {
             label: 'Components',
             paths: ['components/atoms/close-button/', 'components/atoms/heading/', 'components/atoms/text/'],
         },
-        { label: 'Types', paths: ['types/without-style.ts'] },
+        { label: 'Types', paths: ['types/omit-strict.ts'] },
         {
             label: 'Dictionary',
             paths: ['dictionary/alert.ts', 'dictionary/close-button.ts', 'dictionary/dictionary.ts'],
@@ -30,16 +30,16 @@ export const COMPONENT_NEEDS: Record<string, ComponentNeed[] | undefined> = {
             ],
         },
         { label: 'Utils', paths: ['utils/is-func.ts', 'utils/resolve-state-class-name.ts'] },
-        { label: 'Types', paths: ['types/button.ts', 'types/dialog.ts', 'types/without-style.ts'] },
+        { label: 'Types', paths: ['types/button.ts', 'types/dialog.ts', 'types/omit-strict.ts'] },
         { label: 'Sass partials', paths: ['styles/_breakpoints.scss', 'styles/_button.scss', 'styles/_dialog.scss'] },
     ],
-    'Atoms/Badge': [{ label: 'Types', paths: ['types/without-style.ts'] }],
-    'Atoms/Blockquote': [{ label: 'Types', paths: ['types/without-style.ts'] }],
-    'Atoms/BrandIcon': [{ label: 'Types', paths: ['types/without-style.ts'] }],
+    'Atoms/Badge': [],
+    'Atoms/Blockquote': [],
+    'Atoms/BrandIcon': [{ label: 'Types', paths: ['types/omit-strict.ts'] }],
     'Atoms/Button': [
         { label: 'Components', paths: ['components/atoms/spinner/'] },
         { label: 'Utils', paths: ['utils/is-func.ts', 'utils/resolve-state-class-name.ts'] },
-        { label: 'Types', paths: ['types/button.ts', 'types/without-style.ts'] },
+        { label: 'Types', paths: ['types/button.ts', 'types/omit-strict.ts'] },
         { label: 'Sass partials', paths: ['styles/_button.scss'] },
     ],
     'Atoms/Card': [
@@ -54,7 +54,7 @@ export const COMPONENT_NEEDS: Record<string, ComponentNeed[] | undefined> = {
             ],
         },
         { label: 'Utils', paths: ['utils/get-host-without-www.ts', 'utils/parse-url.ts'] },
-        { label: 'Types', paths: ['types/button.ts', 'types/without-style.ts'] },
+        { label: 'Types', paths: ['types/button.ts', 'types/omit-strict.ts'] },
         { label: 'Dictionary', paths: ['dictionary/dictionary.ts', 'dictionary/link.ts'] },
         { label: 'Sass partials', paths: ['styles/_button.scss'] },
     ],
@@ -68,7 +68,7 @@ export const COMPONENT_NEEDS: Record<string, ComponentNeed[] | undefined> = {
                 'components/atoms/form-field-errors/',
             ],
         },
-        { label: 'Types', paths: ['types/without-style.ts'] },
+        { label: 'Types', paths: ['types/omit-strict.ts'] },
         { label: 'Sass partials', paths: ['styles/_checkable-option.scss'] },
     ],
     'Atoms/CheckboxGroup': [
@@ -84,18 +84,12 @@ export const COMPONENT_NEEDS: Record<string, ComponentNeed[] | undefined> = {
             ],
         },
         { label: 'Utils', paths: ['utils/is-func.ts', 'utils/resolve-state-class-name.ts'] },
-        { label: 'Types', paths: ['types/without-style.ts'] },
+        { label: 'Types', paths: ['types/omit-strict.ts'] },
         { label: 'Dictionary', paths: ['dictionary/dictionary.ts', 'dictionary/label.ts'] },
         { label: 'Sass partials', paths: ['styles/_checkable-option-group.scss', 'styles/_checkable-option.scss'] },
     ],
-    'Atoms/Column': [
-        { label: 'Types', paths: ['types/without-style.ts'] },
-        { label: 'Sass partials', paths: ['styles/_breakpoints.scss', 'styles/_grid.scss'] },
-    ],
-    'Atoms/Container': [
-        { label: 'Types', paths: ['types/without-style.ts'] },
-        { label: 'Sass partials', paths: ['styles/_breakpoints.scss', 'styles/_grid.scss'] },
-    ],
+    'Atoms/Column': [{ label: 'Sass partials', paths: ['styles/_breakpoints.scss', 'styles/_grid.scss'] }],
+    'Atoms/Container': [{ label: 'Sass partials', paths: ['styles/_breakpoints.scss', 'styles/_grid.scss'] }],
     'Atoms/DatePicker': [
         {
             label: 'Components',
@@ -134,7 +128,7 @@ export const COMPONENT_NEEDS: Record<string, ComponentNeed[] | undefined> = {
                 'utils/to-iso-date.ts',
             ],
         },
-        { label: 'Types', paths: ['types/count-label.ts', 'types/locale.ts', 'types/without-style.ts'] },
+        { label: 'Types', paths: ['types/count-label.ts', 'types/locale.ts', 'types/omit-strict.ts'] },
         { label: 'Consts', paths: ['consts/locales.ts'] },
         {
             label: 'Dictionary',
@@ -155,7 +149,7 @@ export const COMPONENT_NEEDS: Record<string, ComponentNeed[] | undefined> = {
             label: 'Components',
             paths: ['components/atoms/close-button/', 'components/atoms/heading/', 'components/atoms/text/'],
         },
-        { label: 'Types', paths: ['types/dialog.ts', 'types/without-style.ts'] },
+        { label: 'Types', paths: ['types/dialog.ts', 'types/omit-strict.ts'] },
         {
             label: 'Dictionary',
             paths: ['dictionary/close-button.ts', 'dictionary/dialog.ts', 'dictionary/dictionary.ts'],
@@ -167,7 +161,7 @@ export const COMPONENT_NEEDS: Record<string, ComponentNeed[] | undefined> = {
             label: 'Components',
             paths: ['components/atoms/close-button/', 'components/atoms/heading/', 'components/atoms/text/'],
         },
-        { label: 'Types', paths: ['types/dialog.ts', 'types/without-style.ts'] },
+        { label: 'Types', paths: ['types/dialog.ts', 'types/omit-strict.ts'] },
         {
             label: 'Dictionary',
             paths: ['dictionary/close-button.ts', 'dictionary/dictionary.ts', 'dictionary/drawer.ts'],
@@ -177,10 +171,10 @@ export const COMPONENT_NEEDS: Record<string, ComponentNeed[] | undefined> = {
     'Atoms/EmailInput': [
         { label: 'Components', paths: ['components/atoms/input/'] },
         { label: 'Utils', paths: ['utils/is-func.ts', 'utils/resolve-state-class-name.ts'] },
-        { label: 'Types', paths: ['types/without-style.ts'] },
+        { label: 'Types', paths: ['types/omit-strict.ts'] },
         { label: 'Sass partials', paths: ['styles/_input.scss'] },
     ],
-    'Atoms/ErrorMessage': [{ label: 'Types', paths: ['types/without-style.ts'] }],
+    'Atoms/ErrorMessage': [],
     'Atoms/FeatureCard': [
         {
             label: 'Components',
@@ -194,19 +188,19 @@ export const COMPONENT_NEEDS: Record<string, ComponentNeed[] | undefined> = {
             ],
         },
         { label: 'Utils', paths: ['utils/get-host-without-www.ts', 'utils/parse-url.ts'] },
-        { label: 'Types', paths: ['types/button.ts', 'types/without-style.ts'] },
+        { label: 'Types', paths: ['types/button.ts', 'types/omit-strict.ts'] },
         { label: 'Dictionary', paths: ['dictionary/dictionary.ts', 'dictionary/link.ts'] },
         { label: 'Sass partials', paths: ['styles/_button.scss'] },
     ],
-    'Atoms/FieldDescription': [{ label: 'Types', paths: ['types/without-style.ts'] }],
+    'Atoms/FieldDescription': [],
     'Atoms/FilterPill': [
         { label: 'Components', paths: ['components/atoms/filter-pill-group/', 'components/atoms/pill/'] },
         { label: 'Utils', paths: ['utils/is-func.ts', 'utils/resolve-state-class-name.ts'] },
-        { label: 'Types', paths: ['types/without-style.ts'] },
+        { label: 'Types', paths: ['types/omit-strict.ts'] },
         { label: 'Dictionary', paths: ['dictionary/dictionary.ts', 'dictionary/filter-pill.ts'] },
     ],
-    'Atoms/FilterPillGroup': [{ label: 'Types', paths: ['types/without-style.ts'] }],
-    'Atoms/Form': [{ label: 'Types', paths: ['types/without-style.ts'] }],
+    'Atoms/FilterPillGroup': [{ label: 'Types', paths: ['types/omit-strict.ts'] }],
+    'Atoms/Form': [],
     'Atoms/FormField': [
         {
             label: 'Components',
@@ -245,7 +239,7 @@ export const COMPONENT_NEEDS: Record<string, ComponentNeed[] | undefined> = {
                 'utils/to-iso-date.ts',
             ],
         },
-        { label: 'Types', paths: ['types/count-label.ts', 'types/locale.ts', 'types/without-style.ts'] },
+        { label: 'Types', paths: ['types/count-label.ts', 'types/locale.ts', 'types/omit-strict.ts'] },
         { label: 'Consts', paths: ['consts/locales.ts'] },
         {
             label: 'Dictionary',
@@ -261,66 +255,56 @@ export const COMPONENT_NEEDS: Record<string, ComponentNeed[] | undefined> = {
         },
         { label: 'Sass partials', paths: ['styles/_checkable-option.scss', 'styles/_input.scss'] },
     ],
-    'Atoms/FormFieldColumn': [
-        { label: 'Types', paths: ['types/without-style.ts'] },
-        { label: 'Sass partials', paths: ['styles/_breakpoints.scss', 'styles/_grid.scss'] },
-    ],
-    'Atoms/FormFieldRow': [
-        { label: 'Types', paths: ['types/without-style.ts'] },
-        { label: 'Sass partials', paths: ['styles/_breakpoints.scss', 'styles/_grid.scss'] },
-    ],
-    'Atoms/Heading': [{ label: 'Types', paths: ['types/without-style.ts'] }],
-    'Atoms/IconChip': [{ label: 'Types', paths: ['types/without-style.ts'] }],
+    'Atoms/FormFieldColumn': [{ label: 'Sass partials', paths: ['styles/_breakpoints.scss', 'styles/_grid.scss'] }],
+    'Atoms/FormFieldRow': [{ label: 'Sass partials', paths: ['styles/_breakpoints.scss', 'styles/_grid.scss'] }],
+    'Atoms/Heading': [],
+    'Atoms/IconChip': [{ label: 'Types', paths: ['types/omit-strict.ts'] }],
     'Atoms/ImageGrid': [
         { label: 'Components', paths: ['components/atoms/style/'] },
         { label: 'Providers', paths: ['providers/csp-provider/'] },
         { label: 'Utils', paths: ['utils/style-to-string.ts', 'utils/to-attribute-selector.ts'] },
-        { label: 'Types', paths: ['types/without-style.ts'] },
+        { label: 'Types', paths: ['types/omit-strict.ts'] },
         { label: 'Sass partials', paths: ['styles/_breakpoints.scss', 'styles/_grid.scss'] },
     ],
     'Atoms/Input': [
         { label: 'Utils', paths: ['utils/is-func.ts', 'utils/resolve-state-class-name.ts'] },
-        { label: 'Types', paths: ['types/without-style.ts'] },
         { label: 'Sass partials', paths: ['styles/_input.scss'] },
     ],
-    'Atoms/Label': [
-        { label: 'Types', paths: ['types/without-style.ts'] },
-        { label: 'Dictionary', paths: ['dictionary/dictionary.ts', 'dictionary/label.ts'] },
-    ],
+    'Atoms/Label': [{ label: 'Dictionary', paths: ['dictionary/dictionary.ts', 'dictionary/label.ts'] }],
     'Atoms/Link': [
         { label: 'Utils', paths: ['utils/get-host-without-www.ts', 'utils/parse-url.ts'] },
-        { label: 'Types', paths: ['types/button.ts', 'types/without-style.ts'] },
+        { label: 'Types', paths: ['types/button.ts'] },
         { label: 'Dictionary', paths: ['dictionary/dictionary.ts', 'dictionary/link.ts'] },
         { label: 'Sass partials', paths: ['styles/_button.scss'] },
     ],
-    'Atoms/List': [{ label: 'Types', paths: ['types/without-style.ts'] }],
+    'Atoms/List': [],
     'Atoms/Main': [
         { label: 'Hooks', paths: ['hooks/use-context-or-die/'] },
         { label: 'Providers', paths: ['providers/layout-provider/'] },
-        { label: 'Types', paths: ['types/without-style.ts'] },
+        { label: 'Types', paths: ['types/omit-strict.ts'] },
     ],
     'Atoms/NumberInput': [
         { label: 'Utils', paths: ['utils/split-aria-props.ts'] },
-        { label: 'Types', paths: ['types/without-style.ts'] },
+        { label: 'Types', paths: ['types/omit-strict.ts'] },
         { label: 'Dictionary', paths: ['dictionary/dictionary.ts', 'dictionary/number-input.ts'] },
         { label: 'Sass partials', paths: ['styles/_input.scss'] },
     ],
     'Atoms/Pagination': [
         { label: 'Components', paths: ['components/atoms/link/'] },
         { label: 'Utils', paths: ['utils/get-host-without-www.ts', 'utils/parse-url.ts'] },
-        { label: 'Types', paths: ['types/button.ts', 'types/without-style.ts'] },
+        { label: 'Types', paths: ['types/button.ts', 'types/omit-strict.ts'] },
         { label: 'Dictionary', paths: ['dictionary/dictionary.ts', 'dictionary/link.ts', 'dictionary/pagination.ts'] },
         { label: 'Sass partials', paths: ['styles/_breakpoints.scss', 'styles/_button.scss'] },
     ],
     'Atoms/PhoneInput': [
         { label: 'Components', paths: ['components/atoms/input/'] },
         { label: 'Utils', paths: ['utils/is-func.ts', 'utils/resolve-state-class-name.ts'] },
-        { label: 'Types', paths: ['types/without-style.ts'] },
+        { label: 'Types', paths: ['types/omit-strict.ts'] },
         { label: 'Sass partials', paths: ['styles/_input.scss'] },
     ],
     'Atoms/Pill': [
         { label: 'Utils', paths: ['utils/is-func.ts', 'utils/resolve-state-class-name.ts'] },
-        { label: 'Types', paths: ['types/without-style.ts'] },
+        { label: 'Types', paths: ['types/omit-strict.ts'] },
     ],
     'Atoms/RadioGroup': [
         {
@@ -333,31 +317,25 @@ export const COMPONENT_NEEDS: Record<string, ComponentNeed[] | undefined> = {
             ],
         },
         { label: 'Utils', paths: ['utils/is-func.ts', 'utils/resolve-state-class-name.ts'] },
-        { label: 'Types', paths: ['types/without-style.ts'] },
+        { label: 'Types', paths: ['types/omit-strict.ts'] },
         { label: 'Dictionary', paths: ['dictionary/dictionary.ts', 'dictionary/label.ts'] },
         { label: 'Sass partials', paths: ['styles/_checkable-option-group.scss', 'styles/_checkable-option.scss'] },
     ],
     'Atoms/Rating': [
         { label: 'Hooks', paths: ['hooks/use-locale/'] },
         { label: 'Utils', paths: ['utils/get-locale.ts', 'utils/number-formatter.ts'] },
-        { label: 'Types', paths: ['types/locale.ts', 'types/without-style.ts'] },
+        { label: 'Types', paths: ['types/locale.ts'] },
         { label: 'Consts', paths: ['consts/locales.ts'] },
         { label: 'Dictionary', paths: ['dictionary/dictionary.ts', 'dictionary/rating.ts'] },
     ],
-    'Atoms/Row': [
-        { label: 'Types', paths: ['types/without-style.ts'] },
-        { label: 'Sass partials', paths: ['styles/_breakpoints.scss', 'styles/_grid.scss'] },
-    ],
+    'Atoms/Row': [{ label: 'Sass partials', paths: ['styles/_breakpoints.scss', 'styles/_grid.scss'] }],
     'Atoms/SearchInput': [
         { label: 'Components', paths: ['components/atoms/input/'] },
         { label: 'Utils', paths: ['utils/is-func.ts', 'utils/resolve-state-class-name.ts'] },
-        { label: 'Types', paths: ['types/without-style.ts'] },
+        { label: 'Types', paths: ['types/omit-strict.ts'] },
         { label: 'Sass partials', paths: ['styles/_input.scss'] },
     ],
-    'Atoms/Section': [
-        { label: 'Types', paths: ['types/without-style.ts'] },
-        { label: 'Sass partials', paths: ['styles/_breakpoints.scss'] },
-    ],
+    'Atoms/Section': [{ label: 'Sass partials', paths: ['styles/_breakpoints.scss'] }],
     'Atoms/Select': [
         {
             label: 'Components',
@@ -373,7 +351,7 @@ export const COMPONENT_NEEDS: Record<string, ComponentNeed[] | undefined> = {
                 'utils/resolve-state-class-name.ts',
             ],
         },
-        { label: 'Types', paths: ['types/count-label.ts', 'types/locale.ts', 'types/without-style.ts'] },
+        { label: 'Types', paths: ['types/count-label.ts', 'types/locale.ts', 'types/omit-strict.ts'] },
         { label: 'Consts', paths: ['consts/locales.ts'] },
         {
             label: 'Dictionary',
@@ -381,19 +359,20 @@ export const COMPONENT_NEEDS: Record<string, ComponentNeed[] | undefined> = {
         },
         { label: 'Sass partials', paths: ['styles/_checkable-option.scss', 'styles/_input.scss'] },
     ],
-    'Atoms/Separator': [{ label: 'Types', paths: ['types/without-style.ts'] }],
+    'Atoms/Separator': [],
     'Atoms/Skeleton': [
         { label: 'Components', paths: ['components/atoms/style/'] },
         { label: 'Providers', paths: ['providers/csp-provider/'] },
         { label: 'Utils', paths: ['utils/style-to-string.ts'] },
+        { label: 'Types', paths: ['types/omit-strict.ts'] },
     ],
     'Atoms/SkipLink': [{ label: 'Dictionary', paths: ['dictionary/dictionary.ts', 'dictionary/skip-link.ts'] }],
-    'Atoms/StepChip': [{ label: 'Types', paths: ['types/without-style.ts'] }],
+    'Atoms/StepChip': [{ label: 'Types', paths: ['types/omit-strict.ts'] }],
     'Atoms/Style': [
         { label: 'Providers', paths: ['providers/csp-provider/'] },
         { label: 'Utils', paths: ['utils/style-to-string.ts'] },
     ],
-    'Atoms/Surface': [{ label: 'Types', paths: ['types/without-style.ts'] }],
+    'Atoms/Surface': [],
     'Atoms/Table': [
         {
             label: 'Components',
@@ -453,7 +432,6 @@ export const COMPONENT_NEEDS: Record<string, ComponentNeed[] | undefined> = {
                 'types/omit-strict.ts',
                 'types/property-values.ts',
                 'types/sort-direction.ts',
-                'types/without-style.ts',
             ],
         },
         { label: 'Consts', paths: ['consts/locales.ts'] },
@@ -481,11 +459,10 @@ export const COMPONENT_NEEDS: Record<string, ComponentNeed[] | undefined> = {
             ],
         },
     ],
-    'Atoms/Tabs': [{ label: 'Types', paths: ['types/without-style.ts'] }],
-    'Atoms/Text': [{ label: 'Types', paths: ['types/without-style.ts'] }],
+    'Atoms/Tabs': [{ label: 'Types', paths: ['types/omit-strict.ts'] }],
+    'Atoms/Text': [],
     'Atoms/Textarea': [
         { label: 'Components', paths: ['components/atoms/field-description/'] },
-        { label: 'Types', paths: ['types/without-style.ts'] },
         { label: 'Sass partials', paths: ['styles/_input.scss'] },
     ],
     'Atoms/TimeInput': [
@@ -508,7 +485,7 @@ export const COMPONENT_NEEDS: Record<string, ComponentNeed[] | undefined> = {
                 'utils/resolve-state-class-name.ts',
             ],
         },
-        { label: 'Types', paths: ['types/count-label.ts', 'types/locale.ts', 'types/without-style.ts'] },
+        { label: 'Types', paths: ['types/count-label.ts', 'types/locale.ts', 'types/omit-strict.ts'] },
         { label: 'Consts', paths: ['consts/locales.ts'] },
         {
             label: 'Dictionary',
@@ -527,7 +504,6 @@ export const COMPONENT_NEEDS: Record<string, ComponentNeed[] | undefined> = {
             paths: ['components/atoms/close-button/', 'components/atoms/heading/', 'components/atoms/text/'],
         },
         { label: 'Hooks', paths: ['hooks/use-toast/'] },
-        { label: 'Types', paths: ['types/without-style.ts'] },
         {
             label: 'Dictionary',
             paths: ['dictionary/close-button.ts', 'dictionary/dictionary.ts', 'dictionary/toast.ts'],
@@ -536,31 +512,29 @@ export const COMPONENT_NEEDS: Record<string, ComponentNeed[] | undefined> = {
     ],
     'Internals/CheckboxItem': [
         { label: 'Components', paths: ['components/atoms/checkbox-marker/'] },
-        { label: 'Types', paths: ['types/without-style.ts'] },
+        { label: 'Types', paths: ['types/omit-strict.ts'] },
         { label: 'Sass partials', paths: ['styles/_checkable-option.scss'] },
     ],
     'Internals/CheckboxMarker': [
-        { label: 'Types', paths: ['types/without-style.ts'] },
+        { label: 'Types', paths: ['types/omit-strict.ts'] },
         { label: 'Sass partials', paths: ['styles/_checkable-option.scss'] },
     ],
     'Internals/Chevron': [],
     'Internals/ClearButton': [
-        { label: 'Types', paths: ['types/without-style.ts'] },
         { label: 'Dictionary', paths: ['dictionary/clear-button.ts', 'dictionary/dictionary.ts'] },
     ],
     'Internals/CloseButton': [
-        { label: 'Types', paths: ['types/without-style.ts'] },
         { label: 'Dictionary', paths: ['dictionary/close-button.ts', 'dictionary/dictionary.ts'] },
     ],
     'Internals/FormFieldErrors': [
         { label: 'Components', paths: ['components/atoms/error-message/'] },
-        { label: 'Types', paths: ['types/without-style.ts'] },
+        { label: 'Types', paths: ['types/omit-strict.ts'] },
     ],
-    'Internals/Spinner': [{ label: 'Types', paths: ['types/without-style.ts'] }],
+    'Internals/Spinner': [{ label: 'Types', paths: ['types/omit-strict.ts'] }],
     'Molecules/DesktopNavigation': [
         { label: 'Components', paths: ['components/atoms/chevron/', 'components/atoms/link/'] },
         { label: 'Utils', paths: ['utils/get-host-without-www.ts', 'utils/is-current-page.ts', 'utils/parse-url.ts'] },
-        { label: 'Types', paths: ['types/button.ts', 'types/navigation.ts', 'types/without-style.ts'] },
+        { label: 'Types', paths: ['types/button.ts', 'types/navigation.ts', 'types/omit-strict.ts'] },
         { label: 'Dictionary', paths: ['dictionary/dictionary.ts', 'dictionary/link.ts'] },
         { label: 'Sass partials', paths: ['styles/_button.scss'] },
     ],
@@ -586,7 +560,7 @@ export const COMPONENT_NEEDS: Record<string, ComponentNeed[] | undefined> = {
                 'utils/resolve-state-class-name.ts',
             ],
         },
-        { label: 'Types', paths: ['types/button.ts', 'types/navigation.ts', 'types/without-style.ts'] },
+        { label: 'Types', paths: ['types/button.ts', 'types/navigation.ts', 'types/omit-strict.ts'] },
         {
             label: 'Dictionary',
             paths: ['dictionary/dictionary.ts', 'dictionary/link.ts', 'dictionary/mobile-navigation.ts'],
@@ -598,7 +572,7 @@ export const COMPONENT_NEEDS: Record<string, ComponentNeed[] | undefined> = {
             label: 'Components',
             paths: ['components/atoms/badge/', 'components/atoms/checkbox-marker/', 'components/atoms/surface/'],
         },
-        { label: 'Types', paths: ['types/without-style.ts'] },
+        { label: 'Types', paths: ['types/omit-strict.ts'] },
         { label: 'Sass partials', paths: ['styles/_checkable-option.scss'] },
     ],
     'Molecules/OptionCardGroup': [
@@ -616,7 +590,7 @@ export const COMPONENT_NEEDS: Record<string, ComponentNeed[] | undefined> = {
                 'components/molecules/option-card/',
             ],
         },
-        { label: 'Types', paths: ['types/without-style.ts'] },
+        { label: 'Types', paths: ['types/omit-strict.ts'] },
         { label: 'Dictionary', paths: ['dictionary/dictionary.ts', 'dictionary/label.ts'] },
         {
             label: 'Sass partials',
@@ -639,7 +613,7 @@ export const COMPONENT_NEEDS: Record<string, ComponentNeed[] | undefined> = {
             ],
         },
         { label: 'Utils', paths: ['utils/get-host-without-www.ts', 'utils/parse-url.ts'] },
-        { label: 'Types', paths: ['types/button.ts', 'types/without-style.ts'] },
+        { label: 'Types', paths: ['types/button.ts', 'types/omit-strict.ts'] },
         { label: 'Dictionary', paths: ['dictionary/dictionary.ts', 'dictionary/link.ts'] },
         { label: 'Sass partials', paths: ['styles/_breakpoints.scss', 'styles/_button.scss'] },
     ],
@@ -648,6 +622,6 @@ export const COMPONENT_NEEDS: Record<string, ComponentNeed[] | undefined> = {
             label: 'Components',
             paths: ['components/atoms/heading/', 'components/atoms/step-chip/', 'components/atoms/text/'],
         },
-        { label: 'Types', paths: ['types/without-style.ts'] },
+        { label: 'Types', paths: ['types/omit-strict.ts'] },
     ],
 };

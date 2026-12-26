@@ -18,7 +18,7 @@ type TableSelectionState = {
     selectedCount: number;
 };
 
-type TableSelectAllPosition = 'top' | 'bottom';
+export type TableSelectAllPosition = 'top' | 'bottom';
 
 type TableSelectAllState = {
     /** `'top'` is both the checkbox in the header and the one above stacked rows. */
@@ -37,7 +37,7 @@ type TableSelectableFieldConfig<R extends Row, F extends StringOrNumberPropertyV
     onSelectAll?: (change: { selectedItems: R[F][]; changedItems: R[F][]; checked: boolean }) => void;
     /**
      * Where the "select all" checkbox shows, `'top'` by default: in the header, or above the rows while they're stacked.
-     * `'bottom'` is below the table, also while its rows are stacked.
+     * `'bottom'` is the first row of the footer, also while the rows are stacked.
      */
     selectAllPosition?: TableSelectAllPosition | 'both';
     /**
@@ -50,7 +50,7 @@ type TableSelectableFieldConfig<R extends Row, F extends StringOrNumberPropertyV
      * Turn it off when the page announces the count itself, or it's read out twice.
      */
     announceSelectedCount?: boolean;
-    /** The text of that announcement, "2 selected" by default. */
+    /** The text of that announcement, "{count} selected" by default. To put the count in your own text, pass a callback. */
     selectedCountLabel?: string | ((state: TableSelectionState) => string);
     /** The rows that can't be selected. "Select all" skips them. */
     disabledItems?: R[F][];
@@ -61,7 +61,8 @@ type TableSelectableFieldConfig<R extends Row, F extends StringOrNumberPropertyV
     rowCheckboxAttributes?: TableRowCheckboxAttributes | ((state: TableRowState<R>) => TableRowCheckboxAttributes);
     /**
      * Go to every "select all" checkbox, except `id`, `name` and the refs: only one gets those, the header's or, with
-     * `selectAllPosition: 'bottom'`, the one at the bottom. With a callback, the top and the bottom each get their own.
+     * `selectAllPosition: 'bottom'`, the one at the bottom. With a callback, the top and the bottom both get them, so use
+     * `position` to give each its own.
      */
     checkAllCheckboxAttributes?: TableCheckboxAttributes | ((state: TableSelectAllState) => TableCheckboxAttributes);
     headerCellAttributes?: TableHeaderCellAttributes;

@@ -1,13 +1,18 @@
 import type { CountLabel } from '@/types/count-label';
-import type { WithoutStyle } from '@/types/without-style';
 import type { ComponentProps } from 'react';
 import type { DateRange, DayPickerProps, Matcher } from 'react-day-picker';
+import type { OmitStrict } from '@/types/omit-strict';
 
 export type OnErrorChange = (error: string | undefined) => void;
 
-export type DatePickerTriggerProps = Omit<
-    WithoutStyle<ComponentProps<'button'>>,
-    'type' | 'value' | 'defaultValue' | 'onChange' | 'children'
+export type DatePickerMessages = {
+    // The error for a chosen date that's one of the disabled days, before `minDate` or after `maxDate`.
+    unavailableDate?: string;
+};
+
+export type DatePickerTriggerProps = OmitStrict<
+    Omit<ComponentProps<'button'>, 'value' | 'defaultValue'>,
+    'type' | 'onChange' | 'children'
 >;
 
 export type DatePickerCalendarProps = Pick<
@@ -22,11 +27,13 @@ type DatePickerBaseProps = DatePickerTriggerProps &
         disabledDays?: Matcher | Matcher[];
         required?: boolean;
         placeholder?: string;
+        // The calendar popup's name for screen readers, "Calendar" by default. An `aria-label` goes on the trigger.
+        calendarLabel?: string;
         defaultOpen?: boolean;
         readOnly?: boolean;
         clearable?: boolean;
-        /** Replaces the error for a chosen date that's one of the disabled days, before `minDate` or after `maxDate`. */
-        unavailableDateMessage?: string;
+        // Replaces the DatePicker's own messages. One that's left out keeps its default.
+        messages?: DatePickerMessages;
         /**
          * Called with the message while a chosen date is one of the disabled days, and with undefined when it
          * isn't: on mount, once the date is changed and when the DatePicker unmounts.
