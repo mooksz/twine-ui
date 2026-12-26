@@ -22,7 +22,7 @@ export function useDatePickerSingle(props: Readonly<DatePickerSingleProps>): Dat
         placeholder,
         disabled,
         readOnly,
-        errorMessages,
+        messages,
         onErrorChange,
         defaultOpen,
         clearable = true,
@@ -62,7 +62,7 @@ export function useDatePickerSingle(props: Readonly<DatePickerSingleProps>): Dat
         clearable,
         disabled,
         readOnly,
-        errorMessages,
+        messages,
         onErrorChange,
     });
     const locale = useLocale();
