@@ -26,10 +26,15 @@ const config: StorybookConfig = {
             shouldRemoveUndefinedFromOptional: true,
             savePropValueAsString: true,
             /*
-             * Leaves out the props of an HTML element or a library, like Storybook does by default,
-             * and the ones a component doesn't take: OmitStrict types those as undefined.
+             * Storybook leaves out every prop typed in node_modules. We show the ones our components take from
+             * Base UI and DayPicker, and leave out the ones they don't take: OmitStrict types those as undefined.
              */
-            propFilter: prop => !prop.parent?.fileName.includes('node_modules') && prop.type.name !== 'undefined',
+            propFilter: ({ parent, type }) => {
+                const isLibraryProp = /node_modules\/(@base-ui|react-day-picker)\//.test(parent?.fileName ?? '');
+                const isOwnProp = !parent?.fileName.includes('node_modules');
+
+                return (isOwnProp || isLibraryProp) && type.name !== 'undefined';
+            },
         },
     },
     /**
