@@ -43,6 +43,30 @@ describe('MobileNavigation', () => {
         expect(trigger).toHaveAttribute('aria-expanded', 'false');
     });
 
+    it('names the trigger with its triggerLabel', () => {
+        render(<MobileNavigation label="Account" triggerLabel="Account menu" items={ITEMS} />, {
+            wrapper: LayoutProvider,
+        });
+
+        const trigger = screen.getByRole('button');
+
+        expect(trigger).toHaveAccessibleName('Account menu');
+    });
+
+    it('keeps its triggerLabel once open', async () => {
+        const user = userEvent.setup();
+        render(<MobileNavigation label="Account" triggerLabel="Account menu" items={ITEMS} />, {
+            wrapper: LayoutProvider,
+        });
+
+        const trigger = screen.getByRole('button');
+
+        await user.click(trigger);
+
+        expect(trigger).toHaveAttribute('aria-expanded', 'true');
+        expect(trigger).toHaveAccessibleName('Account menu');
+    });
+
     it('has no navigation while closed', () => {
         render(<MobileNavigation label="Main" items={ITEMS} />, { wrapper: LayoutProvider });
 

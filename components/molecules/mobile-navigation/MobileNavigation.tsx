@@ -16,7 +16,10 @@ import css from './MobileNavigation.module.scss';
 import { useMobileNavigation } from './use-mobile-navigation/use-mobile-navigation';
 
 type MobileNavigationProps = {
+    /** Names the `<nav>`. The button that opens it has `triggerLabel`. */
     label: string;
+    /** The name of the button that opens the navigation: "Menu" by default. */
+    triggerLabel?: string;
     items: NavigationItem[];
     /** The element it sits in, e.g. the Header: a click or focus inside it doesn't close the navigation. */
     containerRef?: RefObject<HTMLElement | null>;
@@ -27,7 +30,14 @@ type MobileNavigationProps = {
 };
 
 export function MobileNavigation(props: Readonly<MobileNavigationProps>) {
-    const { label, items, className, onOpenChange, ...options } = props;
+    const {
+        label,
+        triggerLabel = dictionary('mobileNavigation.menu'),
+        items,
+        className,
+        onOpenChange,
+        ...options
+    } = props;
     const pathname = usePathname();
     const { setMobileNavigationOpen } = useContextOrDie(LayoutContext);
     const { open, setOpen, triggerRef, navigationRef } = useMobileNavigation({
@@ -55,7 +65,7 @@ export function MobileNavigation(props: Readonly<MobileNavigationProps>) {
                                 <X className={css['close-icon']} />
                             </span>
                         }
-                        aria-label={dictionary('mobileNavigation.menu')}
+                        aria-label={triggerLabel}
                     />
                 }
             />
