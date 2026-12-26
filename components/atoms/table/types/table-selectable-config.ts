@@ -18,7 +18,7 @@ type TableSelectionState = {
     selectedCount: number;
 };
 
-type TableSelectAllPosition = 'top' | 'bottom';
+export type TableSelectAllPosition = 'top' | 'bottom';
 
 type TableSelectAllState = {
     /** `'top'` is both the checkbox in the header and the one above stacked rows. */
@@ -37,7 +37,7 @@ type TableSelectableFieldConfig<R extends Row, F extends StringOrNumberPropertyV
     onSelectAll?: (change: { selectedItems: R[F][]; changedItems: R[F][]; checked: boolean }) => void;
     /**
      * Where the "select all" checkbox shows, `'top'` by default: in the header, or above the rows while they're stacked.
-     * `'bottom'` is below the table, also while its rows are stacked.
+     * `'bottom'` is the first row of the footer, also while the rows are stacked.
      */
     selectAllPosition?: TableSelectAllPosition | 'both';
     /**

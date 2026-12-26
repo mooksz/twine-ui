@@ -813,8 +813,8 @@ export const SelectableWithSelectAllAtBottom: Story = {
     render: () => (
         <>
             <StoryExplanation>
-                With selectAllPosition set to &quot;bottom&quot;, the checkbox that selects every row is below the
-                table, with a visible label. The header has none.
+                With selectAllPosition set to &quot;bottom&quot;, the checkbox that selects every row is the first row
+                of the footer, with a visible label. The header has none.
             </StoryExplanation>
             <SelectableOrders initialSelectedItems={[1]} selectAllPosition="bottom" />
         </>
@@ -825,8 +825,8 @@ export const SelectableWithSelectAllAtTopAndBottom: Story = {
     render: () => (
         <>
             <StoryExplanation>
-                With selectAllPosition set to &quot;both&quot;, there&apos;s a checkbox in the header and one below the
-                table. Tick one of them: the other one follows. selectAllLabel is a callback here, so only the one at
+                With selectAllPosition set to &quot;both&quot;, there&apos;s a checkbox in the header and one in the
+                footer. Tick one of them: the other one follows. selectAllLabel is a callback here, so only the one at
                 the bottom shows how many orders are selected.
             </StoryExplanation>
             <SelectableOrders

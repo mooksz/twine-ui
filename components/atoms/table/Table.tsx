@@ -6,15 +6,16 @@ import { toAttributeSelector } from '@/utils/to-attribute-selector';
 import { ErrorMessage } from '../error-message/ErrorMessage';
 import { Style } from '../style/Style';
 import { BodyRow } from './body-row/BodyRow';
-import { BottomSelectAll } from './bottom-select-all/BottomSelectAll';
 import { FootRow } from './foot-row/FootRow';
 import { HeadRow } from './head-row/HeadRow';
 import { CollapsibleRowsProvider } from './collapsible-rows-provider/CollapsibleRowsProvider';
 import { LoadingIndicator } from './loading-indicator/LoadingIndicator';
+import { SelectAllRow } from './select-all-row/SelectAllRow';
 import { SelectedCount } from './selected-count/SelectedCount';
 import { SpanningRow } from './spanning-row/SpanningRow';
 import { StackedControls } from './stacked-controls/StackedControls';
 import { getColumnKey } from './utils/get-column-key';
+import { hasSelectAll } from './utils/has-select-all';
 import css from './Table.module.scss';
 import type { TableCollapsibleRowConfig } from './types/table-collapsible-row-config';
 import type { TableColumn } from './types/table-column';
@@ -133,21 +134,20 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
         ...selectable,
         disabled: loading || error || selectable.disabled,
     };
-    const hasBottomSelectAll =
-        selectableConfig?.selectAllPosition === 'bottom' || selectableConfig?.selectAllPosition === 'both';
     const showLoading = loading;
     const showError = error && !loading;
     const showEmpty = !rows.length && !error && !loading;
     const showRows = !!rows.length && !error && !loading;
     const footerRows = footer?.rows.filter(footerRow => footerRow.cells.length) ?? [];
-    const showFooter = !!footerRows.length && showRows;
+    const showFooterRows = !!footerRows.length && showRows;
+    const showSelectAllRow = selectableConfig && hasSelectAll({ rows, selectableConfig, position: 'bottom' });
     const columnCount =
         columns.length + (selectableConfig ? 1 : 0) + (collapsibleRowConfig ? 1 : 0) + (rowActionConfig ? 1 : 0);
 
     // How many lines a stacked row's data takes: one per column.
     const stackedLineCount = stacked && columns.length;
 
-    const table = (
+    return (
         <div
             data-stack-below={stacked?.stackBelow}
             data-stacked-line-count={stackedLineCount}
@@ -241,25 +241,19 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
                     </CollapsibleRowsProvider>
                 </tbody>
 
-                {showFooter && (
+                {(showSelectAllRow || showFooterRows) && (
                     <tfoot role="rowgroup" className={clsx(css.foot, footClassName)} {...footElementAttributes}>
-                        {footerRows.map((footerRow, footerRowIndex) => (
-                            <FootRow key={footerRowIndex} footerRow={footerRow} columnCount={columnCount} />
-                        ))}
+                        {showSelectAllRow && (
+                            <SelectAllRow rows={rows} selectableConfig={selectableConfig} columnCount={columnCount} />
+                        )}
+
+                        {showFooterRows &&
+                            footerRows.map((footerRow, footerRowIndex) => (
+                                <FootRow key={footerRowIndex} footerRow={footerRow} columnCount={columnCount} />
+                            ))}
                     </tfoot>
                 )}
             </table>
-        </div>
-    );
-
-    if (!selectableConfig || !hasBottomSelectAll) return table;
-
-    // Outside the box the table scrolls in, so the checkbox doesn't scroll sideways with the columns.
-    return (
-        <div className={css['with-bottom-select-all']}>
-            {table}
-
-            <BottomSelectAll rows={rows} selectableConfig={selectableConfig} />
         </div>
     );
 }
