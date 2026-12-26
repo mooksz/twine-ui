@@ -298,9 +298,9 @@ function planStyleGuide(setup) {
     );
     plan.replace(
         path,
-        '- **Vitest** or **Jest** is the test runner, whichever your project kept (see the README), with **React Testing Library** for component tests. Where the two differ, see [If you chose Vitest](#if-you-chose-vitest) and [If you chose Jest](#if-you-chose-jest).',
+        '- Write component tests with **React Testing Library**. Where Vitest and Jest differ, see [If you chose Vitest](#if-you-chose-vitest) and [If you chose Jest](#if-you-chose-jest).',
         [
-            `- **${name}** is the test runner, with **React Testing Library** for component tests.`,
+            '- Write component tests with **React Testing Library**.',
             ...bullets.filter(line => line !== coverageBullet),
         ].join('\n'),
     );
