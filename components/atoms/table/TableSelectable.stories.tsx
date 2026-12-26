@@ -49,8 +49,8 @@ export const Selectable: Story = {
                 onSelect and onSelectAll; this story keeps the selection. The table names each checkbox for screen
                 readers: &quot;Select&quot; plus the row&apos;s name. Here rowName is &quot;Order&quot;, so the first
                 one is &quot;Select #1042&quot;. See the Row Name story under Table for how to choose the row&apos;s
-                name. After each change, a screen reader also reads out how many orders are selected: &quot;2
-                selected&quot;.
+                name. After each change, a screen reader also reads out how many orders are selected: &quot;{'{count}'}{' '}
+                selected&quot; by default.
             </StoryExplanation>
             <SelectableOrders initialSelectedItems={[1]} />
         </>
@@ -61,9 +61,10 @@ export const SelectableWithSelectedCountLabel: Story = {
     render: () => (
         <>
             <StoryExplanation>
-                selectedCountLabel replaces the hidden &quot;2 selected&quot; a screen reader reads out when the
-                selection changes. It&apos;s a callback here. Turn on a screen reader and tick a second order: it reads
-                out &quot;2 orders selected&quot;.
+                When the selection changes, a screen reader reads out a hidden text: &quot;{'{count}'} selected&quot; by
+                default. selectedCountLabel replaces it. Here it&apos;s a callback that makes it &quot;{'{count}'}{' '}
+                orders selected&quot;. Turn on a screen reader and tick a second order: it reads out &quot;2 orders
+                selected&quot;.
             </StoryExplanation>
             <SelectableOrders
                 initialSelectedItems={[1]}
@@ -73,25 +74,12 @@ export const SelectableWithSelectedCountLabel: Story = {
     ),
 };
 
-export const SelectableWithoutSelectedCount: Story = {
-    render: () => (
-        <>
-            <StoryExplanation>
-                With announceSelectedCount set to false, a screen reader only reads out the checkbox when you tick an
-                order, not how many are selected. Use it when the page announces the count itself, e.g. in a toolbar, or
-                it&apos;s read out twice.
-            </StoryExplanation>
-            <SelectableOrders initialSelectedItems={[1]} announceSelectedCount={false} />
-        </>
-    ),
-};
-
 export const SelectableWithSelectAllAtBottom: Story = {
     render: () => (
         <>
             <StoryExplanation>
-                With selectAllPosition set to &quot;bottom&quot;, the checkbox that selects every row is below the
-                table, with a visible label. The header has none.
+                With selectAllPosition set to &quot;bottom&quot;, the checkbox that selects every row is the first row
+                of the footer, with a visible label. The header has none.
             </StoryExplanation>
             <SelectableOrders initialSelectedItems={[1]} selectAllPosition="bottom" />
         </>
@@ -102,8 +90,8 @@ export const SelectableWithSelectAllAtTopAndBottom: Story = {
     render: () => (
         <>
             <StoryExplanation>
-                With selectAllPosition set to &quot;both&quot;, there&apos;s a checkbox in the header and one below the
-                table. Tick one of them: the other one follows. selectAllLabel is a callback here, so only the one at
+                With selectAllPosition set to &quot;both&quot;, there&apos;s a checkbox in the header and one in the
+                footer. Tick one of them: the other one follows. selectAllLabel is a callback here, so only the one at
                 the bottom shows how many orders are selected.
             </StoryExplanation>
             <SelectableOrders

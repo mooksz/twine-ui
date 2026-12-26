@@ -1,8 +1,30 @@
 import type { Meta, StoryObj } from '@storybook/nextjs';
+import { useState } from 'react';
 import { StoryExplanation } from '@/.storybook/components/story-explanation/StoryExplanation';
+import { Button } from '../button/Button';
+import { Text } from '../text/Text';
 import type { Order } from './story-examples/orders';
 import { ORDERS_META } from './story-examples/orders-meta';
-import { Table } from './Table';
+import { Table, type TableProps } from './Table';
+
+function CancelableOrders(props: Readonly<TableProps<Order>>) {
+    const [isLoading, setIsLoading] = useState(true);
+
+    return (
+        <Table
+            {...props}
+            loading={isLoading}
+            loadingRender={
+                <>
+                    <Text>Fetching your latest orders. This can take a few seconds.</Text>
+                    <Button variant="link" onClick={() => setIsLoading(false)}>
+                        Cancel
+                    </Button>
+                </>
+            }
+        />
+    );
+}
 
 const meta = {
     ...ORDERS_META,
@@ -30,17 +52,15 @@ export const Loading: Story = {
 };
 
 export const LoadingWithCustomContent: Story = {
-    args: {
-        loading: true,
-        loadingRender: 'Fetching your orders. This can take a few seconds.',
-    },
     render: args => (
         <>
             <StoryExplanation>
                 loadingRender replaces the animation and its hidden message. The row is as tall as this content, so pass
-                something about as tall as the rows to keep the content below the table from jumping.
+                something about as tall as the rows to keep the content below the table from jumping. Cancel stops
+                loading and shows the orders the page already had. Use Tab to focus the button and press Space or Enter:
+                the button disappears and the focus moves to the table, which gets a ring.
             </StoryExplanation>
-            <Table {...args} />
+            <CancelableOrders {...args} />
         </>
     ),
 };

@@ -12,7 +12,6 @@ type SelectableOrdersProps = {
     hasSelectAll?: boolean;
     selectAllPosition?: TableSelectableConfig<Order>['selectAllPosition'];
     selectAllLabel?: TableSelectableConfig<Order>['selectAllLabel'];
-    announceSelectedCount?: boolean;
     selectedCountLabel?: TableSelectableConfig<Order>['selectedCountLabel'];
     rowCheckboxLabel?: string;
     stacked?: TableProps<Order>['stacked'];
@@ -26,7 +25,6 @@ export function SelectableOrders(props: Readonly<SelectableOrdersProps>) {
         hasSelectAll = true,
         selectAllPosition,
         selectAllLabel,
-        announceSelectedCount,
         selectedCountLabel,
         rowCheckboxLabel,
         stacked,
@@ -49,7 +47,6 @@ export function SelectableOrders(props: Readonly<SelectableOrdersProps>) {
                 disabled,
                 selectAllPosition,
                 selectAllLabel,
-                announceSelectedCount,
                 selectedCountLabel,
                 rowCheckboxLabel,
             }}

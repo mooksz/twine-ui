@@ -75,8 +75,8 @@ export const ErrorWithCustomContent: Story = {
         <>
             <StoryExplanation>
                 errorRender replaces the default message. Click Try again: the story turns loading on, which wins over
-                the error, and shows the orders after two seconds. The focus moves to the table, because the button is
-                gone. With the keyboard, you see a ring around the table.
+                the error, and shows the orders after two seconds. Use Tab to focus the button and press Space or Enter:
+                the button disappears and the focus moves to the table, which gets a ring.
             </StoryExplanation>
             <FailedOrders />
         </>

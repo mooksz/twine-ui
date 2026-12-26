@@ -1266,13 +1266,93 @@ describe('Table', () => {
         },
     );
 
-    it('puts the "Select all" checkbox at the bottom outside the box the table scrolls in', () => {
-        render(<PeopleWithSelectAllPosition selectAllPosition="bottom" />);
+    it('puts the "Select all" checkbox at the bottom in the first footer row, above the footer of the page', () => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                selectable={{
+                    referenceField: 'id',
+                    selectedItems: [],
+                    onSelect: jest.fn(),
+                    onSelectAll: jest.fn(),
+                    selectAllPosition: 'bottom',
+                }}
+                footer={{ rows: [{ cells: [{ renderer: 'Total' }] }] }}
+                columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
+            />,
+        );
 
-        const scrollBox = screen.getByRole('table', { name: 'People' }).parentElement;
-        const bottomCheckbox = screen.getByRole('checkbox', { name: 'Select all at the bottom' });
+        const [selectAllRow, totalRow] = screen.getAllByRole('row').slice(-2);
+        const checkbox = within(selectAllRow).getByRole('checkbox');
+        const cell = within(selectAllRow).getByRole('cell');
 
-        expect(scrollBox).not.toContainElement(bottomCheckbox);
+        expect(checkbox).toBeInTheDocument();
+        expect(cell).toHaveAttribute('colspan', '2');
+        expect(totalRow).toHaveTextContent('Total');
+    });
+
+    it('passes footerAttributes without rows to the footer with the "Select all" checkbox', () => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                selectable={{
+                    referenceField: 'id',
+                    selectedItems: [],
+                    onSelect: jest.fn(),
+                    onSelectAll: jest.fn(),
+                    selectAllPosition: 'bottom',
+                }}
+                footer={{ footerAttributes: { className: 'custom' } }}
+                columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const footer = screen.getAllByRole('rowgroup').at(-1);
+
+        expect(footer).toHaveClass('custom');
+    });
+
+    it('has no footer with only footerAttributes', () => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                footer={{ footerAttributes: { className: 'custom' } }}
+                columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const headerAndBody = screen.getAllByRole('rowgroup');
+
+        expect(headerAndBody).toHaveLength(2);
+    });
+
+    it('has no footer with selectAllPosition "bottom" when no row can be selected', () => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                selectable={{
+                    referenceField: 'id',
+                    selectedItems: [],
+                    onSelect: jest.fn(),
+                    onSelectAll: jest.fn(),
+                    selectAllPosition: 'bottom',
+                    disabledItems: PEOPLE.map(({ id }) => id),
+                }}
+                columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const headerAndBody = screen.getAllByRole('rowgroup');
+
+        expect(headerAndBody).toHaveLength(2);
     });
 
     it('updates the "Select all" checkbox at the top when the one at the bottom is used', async () => {

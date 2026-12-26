@@ -10,17 +10,17 @@ type SelectedCountProps<R extends Row> = {
 /** Also rendered at "0 selected": a screen reader can miss a status that's added together with its text. */
 export function SelectedCount<R extends Row>(props: Readonly<SelectedCountProps<R>>) {
     const { selectableConfig } = props;
-    const { selectedItems, announceSelectedCount = true, selectedCountLabel } = selectableConfig;
-    const selectedCount = selectedItems.length;
+    const {
+        selectedItems,
+        announceSelectedCount = true,
+        selectedCountLabel = dictionary('table.selectedCount', { count: selectedItems.length }),
+    } = selectableConfig;
 
     if (!announceSelectedCount) return null;
 
     return (
         <div role="status" className="sr-only">
-            {resolveStateProps({
-                props: selectedCountLabel ?? dictionary('table.selectedCount', { count: selectedCount }),
-                state: { selectedCount },
-            })}
+            {resolveStateProps({ props: selectedCountLabel, state: { selectedCount: selectedItems.length } })}
         </div>
     );
 }

@@ -75,10 +75,10 @@ describe('SelectAllCheckbox', () => {
 
     it.each([
         { location: 'header', selectAllPosition: 'top', id: 'select-all' },
-        { location: 'controls', selectAllPosition: 'top', id: null },
+        { location: 'stacked-controls', selectAllPosition: 'top', id: null },
         { location: 'bottom', selectAllPosition: 'bottom', id: 'select-all' },
         { location: 'header', selectAllPosition: 'both', id: 'select-all' },
-        { location: 'controls', selectAllPosition: 'both', id: null },
+        { location: 'stacked-controls', selectAllPosition: 'both', id: null },
         { location: 'bottom', selectAllPosition: 'both', id: null },
     ] as const)(
         'has the id $id in $location with $selectAllPosition and checkAllCheckboxAttributes as an object',
@@ -147,7 +147,7 @@ describe('SelectAllCheckbox', () => {
             onSelectAll: jest.fn(),
         };
         const { rerender } = render(
-            <SelectAllCheckbox location="controls" rows={PEOPLE} selectableConfig={selectableConfig} />,
+            <SelectAllCheckbox location="stacked-controls" rows={PEOPLE} selectableConfig={selectableConfig} />,
         );
 
         const label = screen.getByText(dictionary('table.selectAll'));

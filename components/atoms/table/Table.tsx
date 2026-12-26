@@ -6,7 +6,7 @@ import { toAttributeSelector } from '@/utils/to-attribute-selector';
 import { ErrorMessage } from '../error-message/ErrorMessage';
 import { Style } from '../style/Style';
 import { BodyRow } from './body-row/BodyRow';
-import { BottomSelectAll } from './bottom-select-all/BottomSelectAll';
+import { BottomSelectAllRow } from './bottom-select-all-row/BottomSelectAllRow';
 import { FootRow } from './foot-row/FootRow';
 import { HeadRow } from './head-row/HeadRow';
 import { CollapsibleRowsProvider } from './collapsible-rows-provider/CollapsibleRowsProvider';
@@ -15,6 +15,7 @@ import { SelectedCount } from './selected-count/SelectedCount';
 import { SpanningRow } from './spanning-row/SpanningRow';
 import { StackedControls } from './stacked-controls/StackedControls';
 import { getColumnKey } from './utils/get-column-key';
+import { shouldShowSelectAllCheckbox } from './utils/should-show-select-all-checkbox';
 import css from './Table.module.scss';
 import type { TableCollapsibleRowConfig } from './types/table-collapsible-row-config';
 import type { TableColumn } from './types/table-column';
@@ -24,7 +25,6 @@ import type { TableSelectableConfig } from './types/table-selectable-config';
 import type { TableSortConfig } from './types/table-sort-config';
 import type { TableStackedConfig } from './types/table-stacked-config';
 import type { StringOrNumberPropertyValues } from '@/types/property-values';
-import type { WithoutStyle } from '@/types/without-style';
 import type { Row, TableRowAttributes, TableRowState } from './types/row';
 
 export type TableProps<R extends Row, K extends string = string> = {
@@ -48,10 +48,10 @@ export type TableProps<R extends Row, K extends string = string> = {
     error?: boolean;
     /** Shown with `error`, an error message by default. Give your own `role="alert"` to have it read out. */
     errorRender?: ReactNode;
-    tableAttributes?: WithoutStyle<ComponentProps<'table'>>;
-    wrapperAttributes?: WithoutStyle<ComponentProps<'div'>>;
-    headAttributes?: WithoutStyle<ComponentProps<'thead'>>;
-    bodyAttributes?: WithoutStyle<ComponentProps<'tbody'>>;
+    tableAttributes?: ComponentProps<'table'>;
+    wrapperAttributes?: ComponentProps<'div'>;
+    headAttributes?: ComponentProps<'thead'>;
+    bodyAttributes?: ComponentProps<'tbody'>;
     rowAttributes?: TableRowAttributes<R> | ((state: TableRowState<R>) => TableRowAttributes<R>);
     sortable?: TableSortConfig<R, K>;
     /** Adds a first column of checkboxes to select rows with. The page keeps the selection. */
@@ -66,8 +66,9 @@ export type TableProps<R extends Row, K extends string = string> = {
     rowAction?: TableRowActionConfig<R>;
     /**
      * Ends the table with rows of your own, e.g. for totals. It doesn't stack: it stays a normal footer.
-     * It only shows with the rows: not while loading, with an error or without rows.
-     * A footer row without cells is left out, and so is a footer without rows.
+     * Your rows only show with the table's rows: not while loading, with an error or without results.
+     * A footer row without cells is left out. With `selectAllPosition` `'bottom'` or `'both'`, the "select all" checkbox
+     * is the footer's first row. Without any row, there's no footer.
      */
     footer?: TableFooterConfig;
     columns: TableColumn<R, K>[];
@@ -134,21 +135,21 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
         ...selectable,
         disabled: loading || error || selectable.disabled,
     };
-    const hasBottomSelectAll =
-        selectableConfig?.selectAllPosition === 'bottom' || selectableConfig?.selectAllPosition === 'both';
     const showLoading = loading;
     const showError = error && !loading;
     const showEmpty = !rows.length && !error && !loading;
     const showRows = !!rows.length && !error && !loading;
-    const footerRows = footer?.rows.filter(footerRow => footerRow.cells.length) ?? [];
-    const showFooter = !!footerRows.length && showRows;
+    const footerRows = footer?.rows?.filter(footerRow => footerRow.cells.length) ?? [];
+    const showFooterRows = !!footerRows.length && showRows;
+    const showBottomSelectAllRow =
+        selectableConfig && shouldShowSelectAllCheckbox({ rows, selectableConfig, position: 'bottom' });
     const columnCount =
         columns.length + (selectableConfig ? 1 : 0) + (collapsibleRowConfig ? 1 : 0) + (rowActionConfig ? 1 : 0);
 
     // How many lines a stacked row's data takes: one per column.
     const stackedLineCount = stacked && columns.length;
 
-    const table = (
+    return (
         <div
             data-stack-below={stacked?.stackBelow}
             data-stacked-line-count={stackedLineCount}
@@ -242,25 +243,23 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
                     </CollapsibleRowsProvider>
                 </tbody>
 
-                {showFooter && (
+                {(showBottomSelectAllRow || showFooterRows) && (
                     <tfoot role="rowgroup" className={clsx(css.foot, footClassName)} {...footElementAttributes}>
-                        {footerRows.map((footerRow, footerRowIndex) => (
-                            <FootRow key={footerRowIndex} footerRow={footerRow} columnCount={columnCount} />
-                        ))}
+                        {showBottomSelectAllRow && (
+                            <BottomSelectAllRow
+                                rows={rows}
+                                selectableConfig={selectableConfig}
+                                columnCount={columnCount}
+                            />
+                        )}
+
+                        {showFooterRows &&
+                            footerRows.map((footerRow, footerRowIndex) => (
+                                <FootRow key={footerRowIndex} footerRow={footerRow} columnCount={columnCount} />
+                            ))}
                     </tfoot>
                 )}
             </table>
-        </div>
-    );
-
-    if (!selectableConfig || !hasBottomSelectAll) return table;
-
-    // Outside the box the table scrolls in, so the checkbox doesn't scroll sideways with the columns.
-    return (
-        <div className={css['with-bottom-select-all']}>
-            {table}
-
-            <BottomSelectAll rows={rows} selectableConfig={selectableConfig} />
         </div>
     );
 }
