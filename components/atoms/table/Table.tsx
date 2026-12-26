@@ -15,7 +15,7 @@ import { SelectedCount } from './selected-count/SelectedCount';
 import { SpanningRow } from './spanning-row/SpanningRow';
 import { StackedControls } from './stacked-controls/StackedControls';
 import { getColumnKey } from './utils/get-column-key';
-import { hasSelectAll } from './utils/has-select-all';
+import { shouldShowSelectAllCheckbox } from './utils/should-show-select-all-checkbox';
 import css from './Table.module.scss';
 import type { TableCollapsibleRowConfig } from './types/table-collapsible-row-config';
 import type { TableColumn } from './types/table-column';
@@ -141,7 +141,8 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
     const showRows = !!rows.length && !error && !loading;
     const footerRows = footer?.rows?.filter(footerRow => footerRow.cells.length) ?? [];
     const showFooterRows = !!footerRows.length && showRows;
-    const showSelectAllRow = selectableConfig && hasSelectAll({ rows, selectableConfig, position: 'bottom' });
+    const showBottomSelectAllRow =
+        selectableConfig && shouldShowSelectAllCheckbox({ rows, selectableConfig, position: 'bottom' });
     const columnCount =
         columns.length + (selectableConfig ? 1 : 0) + (collapsibleRowConfig ? 1 : 0) + (rowActionConfig ? 1 : 0);
 
@@ -242,9 +243,9 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
                     </CollapsibleRowsProvider>
                 </tbody>
 
-                {(showSelectAllRow || showFooterRows) && (
+                {(showBottomSelectAllRow || showFooterRows) && (
                     <tfoot role="rowgroup" className={clsx(css.foot, footClassName)} {...footElementAttributes}>
-                        {showSelectAllRow && (
+                        {showBottomSelectAllRow && (
                             <SelectAllRow rows={rows} selectableConfig={selectableConfig} columnCount={columnCount} />
                         )}
 

@@ -1,6 +1,6 @@
-// Generated from has-select-all.spec.ts by `pnpm jest:sync`: edit that file, not this one.
+import { describe, expect, it, vi } from 'vitest';
 import type { TableSelectableConfig } from '../types/table-selectable-config';
-import { hasSelectAll } from './has-select-all';
+import { shouldShowSelectAllCheckbox } from './should-show-select-all-checkbox';
 
 type Person = { id: number; name: string };
 
@@ -12,11 +12,11 @@ const PEOPLE: Person[] = [
 const SELECTABLE_CONFIG: TableSelectableConfig<Person> = {
     referenceField: 'id',
     selectedItems: [],
-    onSelect: jest.fn(),
-    onSelectAll: jest.fn(),
+    onSelect: vi.fn(),
+    onSelectAll: vi.fn(),
 };
 
-describe('hasSelectAll', () => {
+describe('shouldShowSelectAllCheckbox', () => {
     it.each([
         { selectAllPosition: undefined, top: true, bottom: false },
         { selectAllPosition: 'top', top: true, bottom: false },
@@ -27,8 +27,8 @@ describe('hasSelectAll', () => {
         ({ selectAllPosition, top, bottom }) => {
             const options = { rows: PEOPLE, selectableConfig: { ...SELECTABLE_CONFIG, selectAllPosition } };
 
-            expect(hasSelectAll({ ...options, position: 'top' })).toBe(top);
-            expect(hasSelectAll({ ...options, position: 'bottom' })).toBe(bottom);
+            expect(shouldShowSelectAllCheckbox({ ...options, position: 'top' })).toBe(top);
+            expect(shouldShowSelectAllCheckbox({ ...options, position: 'bottom' })).toBe(bottom);
         },
     );
 
@@ -37,7 +37,7 @@ describe('hasSelectAll', () => {
         { reason: 'without rows', rows: [], config: {} },
         { reason: 'when every row is disabled', rows: PEOPLE, config: { disabledItems: [1, 2] } },
     ])('returns false $reason', ({ rows, config }) => {
-        const isShown = hasSelectAll({
+        const isShown = shouldShowSelectAllCheckbox({
             rows,
             selectableConfig: { ...SELECTABLE_CONFIG, ...config },
             position: 'top',

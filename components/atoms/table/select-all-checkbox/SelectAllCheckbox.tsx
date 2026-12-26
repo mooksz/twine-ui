@@ -5,7 +5,7 @@ import { resolveStateProps } from '@/utils/resolve-state-props';
 import { Checkbox } from '../../checkbox/Checkbox';
 import type { Row } from '../types/row';
 import type { TableSelectableConfig } from '../types/table-selectable-config';
-import { hasSelectAll } from '../utils/has-select-all';
+import { shouldShowSelectAllCheckbox } from '../utils/should-show-select-all-checkbox';
 import css from './SelectAllCheckbox.module.scss';
 
 type SelectAllCheckboxProps<R extends Row> = {
@@ -48,7 +48,7 @@ export function SelectAllCheckbox<R extends Row>(props: Readonly<SelectAllCheckb
     const rowKeys = rows.map(row => row[referenceField]);
     const selectableRowKeys = rowKeys.filter(rowKey => !disabledItems.includes(rowKey));
 
-    if (!onSelectAll || !hasSelectAll({ rows, selectableConfig, position })) return null;
+    if (!onSelectAll || !shouldShowSelectAllCheckbox({ rows, selectableConfig, position })) return null;
 
     const isSelected = (rowKey: (typeof rowKeys)[number]) => selectedItems.includes(rowKey);
     const areSomeSelected = selectableRowKeys.some(isSelected);
