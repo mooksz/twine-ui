@@ -2,11 +2,11 @@ import type { Meta, StoryObj } from '@storybook/nextjs';
 import { useState } from 'react';
 import { ExampleGroup } from '@/.storybook/components/example-group/ExampleGroup';
 import { StoryExplanation } from '@/.storybook/components/story-explanation/StoryExplanation';
-import { Button } from '../button/Button';
+import { Button } from '../../button/Button';
 import type { Order } from './story-examples/orders';
 import { ORDERS_META } from './story-examples/orders-meta';
 import { SelectableOrders } from './story-examples/selectable-orders/SelectableOrders';
-import { Table } from './Table';
+import { Table } from '../Table';
 
 function SavingOrders() {
     const [isSaving, setIsSaving] = useState(false);

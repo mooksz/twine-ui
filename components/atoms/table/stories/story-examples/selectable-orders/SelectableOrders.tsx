@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import { ORDERS, type Order } from '../orders';
-import { Table, type TableProps } from '../../Table';
-import type { TableSelectableConfig } from '../../types/table-selectable-config';
+import { Table, type TableProps } from '../../../Table';
+import type { TableSelectableConfig } from '../../../types/table-selectable-config';
 
 type SelectableOrdersProps = {
     initialSelectedItems: number[];

@@ -2,10 +2,10 @@
 
 import { useState } from 'react';
 import type { SortDirection } from '@/types/sort-direction';
-import { Text } from '../../../text/Text';
+import { Text } from '../../../../text/Text';
 import type { Order } from '../orders';
 import { sortOrders } from '../sort-orders';
-import { Table, type TableProps } from '../../Table';
+import { Table, type TableProps } from '../../../Table';
 
 type CollapsibleOrdersProps = {
     rowAction?: TableProps<Order>['rowAction'];

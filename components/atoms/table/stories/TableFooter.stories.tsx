@@ -3,7 +3,7 @@ import { StoryExplanation } from '@/.storybook/components/story-explanation/Stor
 import type { Order } from './story-examples/orders';
 import { ORDERS_META } from './story-examples/orders-meta';
 import { TOTAL_FOOTER } from './story-examples/total-footer';
-import { Table } from './Table';
+import { Table } from '../Table';
 
 const meta = {
     ...ORDERS_META,

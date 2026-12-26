@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/nextjs';
 import { useState } from 'react';
 import { StoryExplanation } from '@/.storybook/components/story-explanation/StoryExplanation';
-import { Button } from '../button/Button';
-import { Text } from '../text/Text';
+import { Button } from '../../button/Button';
+import { Text } from '../../text/Text';
 import { NO_ORDERS, ORDERS, type Order } from './story-examples/orders';
 import { ORDERS_META } from './story-examples/orders-meta';
-import { Table, type TableProps } from './Table';
+import { Table, type TableProps } from '../Table';
 
 function FilteredOrders(props: Readonly<TableProps<Order>>) {
     const [hasFilters, setHasFilters] = useState(true);

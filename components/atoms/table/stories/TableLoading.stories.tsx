@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/nextjs';
 import { useState } from 'react';
 import { StoryExplanation } from '@/.storybook/components/story-explanation/StoryExplanation';
-import { Button } from '../button/Button';
-import { Text } from '../text/Text';
+import { Button } from '../../button/Button';
+import { Text } from '../../text/Text';
 import type { Order } from './story-examples/orders';
 import { ORDERS_META } from './story-examples/orders-meta';
-import { Table, type TableProps } from './Table';
+import { Table, type TableProps } from '../Table';
 
 function CancelableOrders(props: Readonly<TableProps<Order>>) {
     const [isLoading, setIsLoading] = useState(true);

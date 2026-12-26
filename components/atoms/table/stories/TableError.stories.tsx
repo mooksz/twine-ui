@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/nextjs';
 import { useState } from 'react';
 import { StoryExplanation } from '@/.storybook/components/story-explanation/StoryExplanation';
-import { Button } from '../button/Button';
-import { Text } from '../text/Text';
+import { Button } from '../../button/Button';
+import { Text } from '../../text/Text';
 import { ORDERS, type Order } from './story-examples/orders';
 import { ORDERS_META } from './story-examples/orders-meta';
-import { Table } from './Table';
+import { Table } from '../Table';
 
 function FailedOrders() {
     const [hasFailed, setHasFailed] = useState(true);

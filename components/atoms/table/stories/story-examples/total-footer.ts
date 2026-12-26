@@ -1,4 +1,4 @@
-import type { TableFooterConfig } from '../types/table-footer-config';
+import type { TableFooterConfig } from '../../types/table-footer-config';
 
 export const TOTAL_FOOTER: TableFooterConfig = {
     rows: [

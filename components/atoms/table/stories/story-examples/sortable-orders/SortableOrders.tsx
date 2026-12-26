@@ -4,8 +4,8 @@ import { useState } from 'react';
 import type { SortDirection } from '@/types/sort-direction';
 import type { Order } from '../orders';
 import { type OrderSortKey, SORTABLE_COLUMNS, sortOrders } from '../sort-orders';
-import { Table, type TableProps } from '../../Table';
-import type { TableColumn } from '../../types/table-column';
+import { Table, type TableProps } from '../../../Table';
+import type { TableColumn } from '../../../types/table-column';
 
 type SortableOrdersProps = {
     initialSortKey: OrderSortKey | null;
