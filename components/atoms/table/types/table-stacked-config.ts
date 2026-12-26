@@ -8,7 +8,7 @@ export type TableStackedConfig = {
     hideSortSelect?: boolean;
     /** Leaves out the "Select all" checkbox above the rows. The header and the bottom keep theirs. */
     hideSelectAll?: boolean;
-    /** Leaves out everything above the rows. A "Select all" checkbox at the bottom stays. */
+    /** Leaves out all controls above the stacked rows. The "Select all" checkboxes in the header and at the bottom stay. */
     hideControls?: boolean;
     /** Puts a row's checkbox on its own line above the data. By default, it's beside the data. */
     checkboxOnOwnLine?: boolean;

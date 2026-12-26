@@ -61,7 +61,8 @@ type TableSelectableFieldConfig<R extends Row, F extends StringOrNumberPropertyV
     rowCheckboxAttributes?: TableRowCheckboxAttributes | ((state: TableRowState<R>) => TableRowCheckboxAttributes);
     /**
      * Go to every "select all" checkbox, except `id`, `name` and the refs: only one gets those, the header's or, with
-     * `selectAllPosition: 'bottom'`, the one at the bottom. With a callback, the top and the bottom each get their own.
+     * `selectAllPosition: 'bottom'`, the one at the bottom. With a callback, the top and the bottom both get them, so use
+     * `position` to give each its own.
      */
     checkAllCheckboxAttributes?: TableCheckboxAttributes | ((state: TableSelectAllState) => TableCheckboxAttributes);
     headerCellAttributes?: TableHeaderCellAttributes;
