@@ -22,7 +22,7 @@ export function SelectAllCell<R extends Row>(props: Readonly<SelectAllCellProps<
             className={clsx(css.cell, className)}
             {...cellAttributes}
         >
-            <SelectAllCheckbox isInHeader rows={rows} selectableConfig={selectableConfig} />
+            <SelectAllCheckbox location="header" rows={rows} selectableConfig={selectableConfig} />
         </th>
     );
 }

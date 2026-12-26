@@ -245,6 +245,7 @@ type SelectableOrdersProps = {
     disabledItems?: number[];
     disabled?: boolean;
     hasSelectAll?: boolean;
+    selectAllPosition?: TableSelectableConfig<Order>['selectAllPosition'];
     selectAllLabel?: TableSelectableConfig<Order>['selectAllLabel'];
     selectedCountLabel?: TableSelectableConfig<Order>['selectedCountLabel'];
     rowCheckboxLabel?: string;
@@ -257,6 +258,7 @@ function SelectableOrders(props: Readonly<SelectableOrdersProps>) {
         disabledItems,
         disabled,
         hasSelectAll = true,
+        selectAllPosition,
         selectAllLabel,
         selectedCountLabel,
         rowCheckboxLabel,
@@ -278,6 +280,7 @@ function SelectableOrders(props: Readonly<SelectableOrdersProps>) {
                 onSelectAll: hasSelectAll ? change => setSelectedItems(change.selectedItems) : undefined,
                 disabledItems,
                 disabled,
+                selectAllPosition,
                 selectAllLabel,
                 selectedCountLabel,
                 rowCheckboxLabel,
@@ -806,6 +809,37 @@ export const SelectableWithSelectedCountLabel: Story = {
     ),
 };
 
+export const SelectableWithSelectAllAtBottom: Story = {
+    render: () => (
+        <>
+            <StoryExplanation>
+                With selectAllPosition set to &quot;bottom&quot;, the checkbox that selects every row is the first row
+                of the footer, with a visible label. The header has none.
+            </StoryExplanation>
+            <SelectableOrders initialSelectedItems={[1]} selectAllPosition="bottom" />
+        </>
+    ),
+};
+
+export const SelectableWithSelectAllAtTopAndBottom: Story = {
+    render: () => (
+        <>
+            <StoryExplanation>
+                With selectAllPosition set to &quot;both&quot;, there&apos;s a checkbox in the header and one in the
+                footer. Tick one of them: the other one follows. selectAllLabel is a callback here, so only the one at
+                the bottom shows how many orders are selected.
+            </StoryExplanation>
+            <SelectableOrders
+                initialSelectedItems={[1]}
+                selectAllPosition="both"
+                selectAllLabel={({ position, selectedCount }) =>
+                    position === 'bottom' ? `Select all (${selectedCount} selected)` : 'Select all'
+                }
+            />
+        </>
+    ),
+};
+
 export const SelectableWithoutSelectAll: Story = {
     render: () => (
         <>
@@ -1171,6 +1205,40 @@ export const StackedWithSelectAllLabel: Story = {
                 rowCheckboxLabel="Add to export"
                 stacked={{ stackBelow: 'tablet' }}
             />
+        </>
+    ),
+};
+
+export const StackedWithSelectAllAtBottom: Story = {
+    parameters: { startViewport: 'phablet' },
+    render: () => (
+        <>
+            <StoryExplanation>
+                With selectAllPosition set to &quot;bottom&quot;, the &quot;Select all&quot; checkbox is below the
+                stacked rows, not above them. This story opens at the Phablet viewport (576px). The docs page
+                doesn&apos;t, so open the story itself to see the stacked rows, and pick Tablet (768px) or wider in the
+                toolbar&apos;s viewport menu to see the normal table.
+            </StoryExplanation>
+            <SelectableOrders
+                initialSelectedItems={[1]}
+                selectAllPosition="bottom"
+                stacked={{ stackBelow: 'tablet' }}
+            />
+        </>
+    ),
+};
+
+export const StackedWithSelectAllAtTopAndBottom: Story = {
+    parameters: { startViewport: 'phablet' },
+    render: () => (
+        <>
+            <StoryExplanation>
+                With selectAllPosition set to &quot;both&quot;, there&apos;s a &quot;Select all&quot; checkbox above and
+                below the stacked rows. Tick one of them: the other one follows. This story opens at the Phablet
+                viewport (576px). The docs page doesn&apos;t, so open the story itself to see the stacked rows, and pick
+                Tablet (768px) or wider in the toolbar&apos;s viewport menu to see the normal table.
+            </StoryExplanation>
+            <SelectableOrders initialSelectedItems={[1]} selectAllPosition="both" stacked={{ stackBelow: 'tablet' }} />
         </>
     ),
 };

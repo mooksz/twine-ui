@@ -6,6 +6,7 @@ import { toAttributeSelector } from '@/utils/to-attribute-selector';
 import { ErrorMessage } from '../error-message/ErrorMessage';
 import { Style } from '../style/Style';
 import { BodyRow } from './body-row/BodyRow';
+import { BottomSelectAllRow } from './bottom-select-all-row/BottomSelectAllRow';
 import { FootRow } from './foot-row/FootRow';
 import { HeadRow } from './head-row/HeadRow';
 import { CollapsibleRowsProvider } from './collapsible-rows-provider/CollapsibleRowsProvider';
@@ -14,6 +15,7 @@ import { SelectedCount } from './selected-count/SelectedCount';
 import { SpanningRow } from './spanning-row/SpanningRow';
 import { StackedControls } from './stacked-controls/StackedControls';
 import { getColumnKey } from './utils/get-column-key';
+import { shouldShowSelectAllCheckbox } from './utils/should-show-select-all-checkbox';
 import css from './Table.module.scss';
 import type { TableCollapsibleRowConfig } from './types/table-collapsible-row-config';
 import type { TableColumn } from './types/table-column';
@@ -64,8 +66,9 @@ export type TableProps<R extends Row, K extends string = string> = {
     rowAction?: TableRowActionConfig<R>;
     /**
      * Ends the table with rows of your own, e.g. for totals. It doesn't stack: it stays a normal footer.
-     * It only shows with the rows: not while loading, with an error or without rows.
-     * A footer row without cells is left out, and so is a footer without rows.
+     * Your rows only show with the table's rows: not while loading, with an error or without results.
+     * A footer row without cells is left out. With `selectAllPosition` `'bottom'` or `'both'`, the "select all" checkbox
+     * is the footer's first row. Without any row, there's no footer.
      */
     footer?: TableFooterConfig;
     columns: TableColumn<R, K>[];
@@ -136,8 +139,10 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
     const showError = error && !loading;
     const showEmpty = !rows.length && !error && !loading;
     const showRows = !!rows.length && !error && !loading;
-    const footerRows = footer?.rows.filter(footerRow => footerRow.cells.length) ?? [];
-    const showFooter = !!footerRows.length && showRows;
+    const footerRows = footer?.rows?.filter(footerRow => footerRow.cells.length) ?? [];
+    const showFooterRows = !!footerRows.length && showRows;
+    const showBottomSelectAllRow =
+        selectableConfig && shouldShowSelectAllCheckbox({ rows, selectableConfig, position: 'bottom' });
     const columnCount =
         columns.length + (selectableConfig ? 1 : 0) + (collapsibleRowConfig ? 1 : 0) + (rowActionConfig ? 1 : 0);
 
@@ -238,11 +243,20 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
                     </CollapsibleRowsProvider>
                 </tbody>
 
-                {showFooter && (
+                {(showBottomSelectAllRow || showFooterRows) && (
                     <tfoot role="rowgroup" className={clsx(css.foot, footClassName)} {...footElementAttributes}>
-                        {footerRows.map((footerRow, footerRowIndex) => (
-                            <FootRow key={footerRowIndex} footerRow={footerRow} columnCount={columnCount} />
-                        ))}
+                        {showBottomSelectAllRow && (
+                            <BottomSelectAllRow
+                                rows={rows}
+                                selectableConfig={selectableConfig}
+                                columnCount={columnCount}
+                            />
+                        )}
+
+                        {showFooterRows &&
+                            footerRows.map((footerRow, footerRowIndex) => (
+                                <FootRow key={footerRowIndex} footerRow={footerRow} columnCount={columnCount} />
+                            ))}
                     </tfoot>
                 )}
             </table>

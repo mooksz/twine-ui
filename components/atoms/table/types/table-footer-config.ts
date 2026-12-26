@@ -15,6 +15,6 @@ export type TableFooterRow = {
 };
 
 export type TableFooterConfig = {
-    rows: TableFooterRow[];
+    rows?: TableFooterRow[];
     footerAttributes?: ComponentProps<'tfoot'>;
 };
