@@ -30,8 +30,8 @@ A story that breaks a rule on purpose turns it off, see [Writing stories](?path=
 
 ## What the page still owes
 
-- **A name for every control.** A control outside a FormField has no label: give it an `aria-label`. The same goes for a Button that only shows an icon.
+- **A name for every control.** A control outside a FormField has no label. Give it an `id` and a `<label htmlFor>` of your own, or an `aria-label` when there's no visible text. A Button that only shows an icon needs an `aria-label` too.
 - **The words.** Error messages, descriptions and labels are the app's copy. Say what's wrong and how to fix it, not only that something is.
 - **A sensible outline.** Choose a Heading's `level` for the page's structure (one `h1`, then `h2` for sections and so on) and `size` for its look, not the other way round.
-- **A main landmark.** The SkipLink jumps to `#main`, so the page's `<main>` needs `id="main"`.
+- **A main landmark.** Put the page's content in [Main](?path=/docs/atoms-main--docs). It renders the `<main id="main">` the SkipLink jumps to.
 - **Language.** Set the page's `lang`, so a screen reader pronounces the copy right.

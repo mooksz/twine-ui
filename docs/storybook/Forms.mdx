@@ -12,7 +12,7 @@ How the form Atoms work together: what wraps what, where an error message comes 
 
 - **[Form](?path=/docs/atoms-form--docs)** is the `<form>`. It checks every field on submit and hands errors to its fields by name.
 - **[FormField](?path=/docs/atoms-formfield--docs)** is one question: a label, its control, an optional description and the field's errors, linked together so a screen reader reads them with the control. Lay a form's fields out with `FormFieldRow` and a `FormFieldColumn` per field.
-- **A bare control**, like an `Input` without a FormField, has no label, description or errors of its own. Give it a name with `aria-label`, or put it in a FormField.
+- **A bare control**, like an `Input` without a FormField, has no label, description or errors of its own. Give it a name with your own `<label htmlFor>` or an `aria-label`, or put it in a FormField.
 - **Checkbox, CheckboxGroup and RadioGroup carry their own label and errors, so they can't be a FormField's `control`.** They can sit beside it, through `wrapControl`.
 
 The `errors` you pass to our `Form` component only show in a FormField whose control has the matching `name`. A bare control has no errors slot, so show the errors yourself.
