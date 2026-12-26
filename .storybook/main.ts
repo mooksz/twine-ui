@@ -21,10 +21,12 @@ const config: StorybookConfig = {
     typescript: {
         reactDocgen: 'react-docgen-typescript',
         reactDocgenTypescriptOptions: {
-            // Storybook's own defaults: setting propFilter replaces them all.
+            /*
+             * Storybook sets these two itself, but not anymore once we add our own options.
+             * They show a prop's choices, like "sm" | "md".
+             */
             shouldExtractLiteralValuesFromEnum: true,
             shouldRemoveUndefinedFromOptional: true,
-            savePropValueAsString: true,
             /*
              * Storybook leaves out every prop typed in node_modules. We show the ones our components take from
              * Base UI and DayPicker, and leave out the ones they don't take: OmitStrict types those as undefined.
