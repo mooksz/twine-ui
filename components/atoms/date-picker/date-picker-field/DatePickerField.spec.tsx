@@ -301,7 +301,7 @@ describe('DatePickerField', () => {
             expect(footer).toHaveClass(css.footer);
         });
 
-        it('names its popup', () => {
+        it('names its popup "Calendar" by default', () => {
             render(<TestField open />);
 
             const popup = screen.getByRole('dialog', { name: dictionary('datePicker.calendar') });

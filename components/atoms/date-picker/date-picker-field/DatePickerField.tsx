@@ -74,6 +74,7 @@ export type DatePickerFieldProps = {
     // The month the calendar opens on: the (first) chosen date's, or today's when undefined.
     defaultMonth?: Date;
     placeholder?: string;
+    calendarLabel?: string;
     disabled?: boolean;
     readOnly?: boolean;
     open: boolean;
@@ -123,6 +124,7 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
         formattedValue,
         defaultMonth,
         placeholder = dictionary('datePicker.placeholder'),
+        calendarLabel = dictionary('datePicker.calendar'),
         disabled,
         readOnly,
         open,
@@ -288,11 +290,7 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
                 <Popover.Positioner side="bottom" align="start" sideOffset={6} className={css.positioner}>
                     {/* initialFocus={false}: the popup doesn't move focus itself; DayPicker's autoFocus puts it on
                         the chosen day or today. */}
-                    <Popover.Popup
-                        aria-label={dictionary('datePicker.calendar')}
-                        className={css.popup}
-                        initialFocus={false}
-                    >
+                    <Popover.Popup aria-label={calendarLabel} className={css.popup} initialFocus={false}>
                         <DayPicker
                             {...dayPickerProps}
                             {...calendarProps}

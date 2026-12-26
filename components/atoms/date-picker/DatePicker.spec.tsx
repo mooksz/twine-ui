@@ -18,22 +18,24 @@ const JULY_2_2030 = new Date(2030, 6, 2);
 const UNAVAILABLE_DATE = dictionary('datePicker.unavailableDate');
 const FULLY_BOOKED = 'This day is fully booked.';
 
+type CalendarOptions = DatePickerCalendarProps & { calendarLabel?: string };
+
 const CALENDAR_OPTION_MODES = [
     {
         mode: 'single',
-        renderDatePicker: (props: DatePickerCalendarProps) => (
+        renderDatePicker: (props: CalendarOptions) => (
             <DatePicker aria-label={LABEL} defaultValue={JUNE_15_2030} defaultOpen {...props} />
         ),
     },
     {
         mode: 'multiple',
-        renderDatePicker: (props: DatePickerCalendarProps) => (
+        renderDatePicker: (props: CalendarOptions) => (
             <DatePicker mode="multiple" aria-label={LABEL} defaultValue={[JUNE_15_2030]} defaultOpen {...props} />
         ),
     },
     {
         mode: 'range',
-        renderDatePicker: (props: DatePickerCalendarProps) => (
+        renderDatePicker: (props: CalendarOptions) => (
             <DatePicker mode="range" aria-label={LABEL} defaultValue={{ from: JUNE_15_2030 }} defaultOpen {...props} />
         ),
     },
@@ -732,6 +734,14 @@ describe('DatePicker', () => {
             const months = await screen.findAllByRole('grid');
 
             expect(months).toHaveLength(2);
+        });
+
+        it('names the calendar popup after calendarLabel', async () => {
+            render(renderDatePicker({ calendarLabel: 'Choose a delivery date' }));
+
+            const popup = await screen.findByRole('dialog', { name: 'Choose a delivery date' });
+
+            expect(popup).toBeInTheDocument();
         });
 
         it('shows the footer under the calendar', async () => {
