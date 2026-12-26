@@ -772,7 +772,7 @@ describe('DatePicker', () => {
             expect(onErrorChange).toHaveBeenLastCalledWith(UNAVAILABLE_DATE);
         });
 
-        it('shows its own unavailableDate message in its FormField', () => {
+        it('shows the unavailableDate message from errorMessages in its FormField', () => {
             render(
                 <FormField
                     label={LABEL}
@@ -791,7 +791,7 @@ describe('DatePicker', () => {
             expect(trigger).toHaveAccessibleDescription(FULLY_BOOKED);
         });
 
-        it('reports its own unavailableDate message with onErrorChange', () => {
+        it('reports the unavailableDate message from errorMessages with onErrorChange', () => {
             const onErrorChange = jest.fn();
             render(
                 <DatePicker
@@ -806,7 +806,7 @@ describe('DatePicker', () => {
             expect(onErrorChange).toHaveBeenLastCalledWith(FULLY_BOOKED);
         });
 
-        it('shows its own unavailableDate message in its FormField in multiple mode', () => {
+        it('shows the unavailableDate message from errorMessages in its FormField in multiple mode', () => {
             render(
                 <FormField
                     label={LABEL}
@@ -826,7 +826,7 @@ describe('DatePicker', () => {
             expect(trigger).toHaveAccessibleDescription(FULLY_BOOKED);
         });
 
-        it('reports its own unavailableDate message with onErrorChange in multiple mode', () => {
+        it('reports the unavailableDate message from errorMessages with onErrorChange in multiple mode', () => {
             const onErrorChange = jest.fn();
             render(
                 <DatePicker
@@ -842,7 +842,7 @@ describe('DatePicker', () => {
             expect(onErrorChange).toHaveBeenLastCalledWith(FULLY_BOOKED);
         });
 
-        it('shows its own unavailableDate message in its FormField in range mode', () => {
+        it('shows the unavailableDate message from errorMessages in its FormField in range mode', () => {
             render(
                 <FormField
                     label={LABEL}
@@ -862,7 +862,7 @@ describe('DatePicker', () => {
             expect(trigger).toHaveAccessibleDescription(FULLY_BOOKED);
         });
 
-        it('reports its own unavailableDate message with onErrorChange in range mode', () => {
+        it('reports the unavailableDate message from errorMessages with onErrorChange in range mode', () => {
             const onErrorChange = jest.fn();
             render(
                 <DatePicker
