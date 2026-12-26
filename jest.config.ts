@@ -31,6 +31,7 @@ const config: Config = {
         '!**/*.d.ts',
         '!**/*.spec.{ts,tsx}',
         '!**/*.stories.tsx',
+        '!**/story-examples/**',
         '!*.config.{ts,mjs,js}',
         '!vitest.setup.ts',
         '!jest.setup.ts',

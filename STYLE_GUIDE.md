@@ -79,7 +79,10 @@ my-project/
     │       ├── MyAtom.tsx
     │       ├── MyAtom.spec.tsx
     │       ├── MyAtom.stories.tsx
-    │       └── MyAtom.module.scss
+    │       ├── MyAtom.module.scss
+    │       └── stories/                            # only for a component with many settings
+    │           ├── MyAtomSortable.stories.tsx
+    │           └── story-examples/                 # what the stories files share
     └── molecules/
         └── my-molecule/
             ├── MyMolecule.tsx
@@ -166,13 +169,13 @@ expect(emailInput).toHaveAttribute('data-disabled');
 - **Global styles** get a story too, titled `Foundations/<Name>`, next to their stylesheet in `styles/`.
 - Stories are colocated: `MyAtom.stories.tsx` next to `MyAtom.tsx`.
 - **A story's title is `<Tier>/<Name>`** (`Atoms/MyAtom`), without groups or subfolders, except the settings below. A part of a component sits alongside the rest: `Atoms/MyAtomPart`, not `Atoms/MyAtom/MyAtomPart`.
-- **A component with many settings** gets a stories file per setting, next to its own: `MyAtomSortable.stories.tsx`, titled `Atoms/MyAtom/Sortable`. The example data and components they share go in `my-atom/story-examples/`.
+- **A component with many settings** gets a stories file per setting, in `my-atom/stories/`: `MyAtomSortable.stories.tsx`, titled `Atoms/MyAtom/Sortable`. Its basics stay in `MyAtom.stories.tsx`, next to the component. The example data and components they share go in `my-atom/stories/story-examples/`.
 - **Docs pages** are MDX files in `docs/storybook/`, titled `Docs/<Name>`, `Foundations/<Name>` for a page about design tokens, `Providers/<Name>` for a provider, or `<Tier>/<Name>` for a component with nothing to see. Give each its place in `storySort` in `.storybook/preview.tsx`.
 - Stories and docs pages are project-agnostic: English, no project copy.
-- **The first story is `Default`**: it takes its props from `args` and is tagged `'!dev'`. The other stories are fixed examples.
+- **The first story is `Default`**: it takes its props from `args` and is tagged `'!dev'`. The other stories are fixed examples. Only `MyAtom.stories.tsx` has a `Default`; the files in `my-atom/stories/` don't.
 - An arg that holds a React element (`children`, a `control`) gets `argTypes: { children: { control: false } }`.
 - **Show every state, side by side** (default, hover, focus, disabled; for controls also filled and invalid). Don't copy a state's CSS into a story: force it with **`storybook-addon-pseudo-states`**.
-- **Story-only code lives in `.storybook/`**, laid out like the root: `components/`, `decorators/`, `consts/` and `types/`, with CSS Modules like any component. It never imports from the component library (`components/`); examples that do go in the component's `story-examples/`.
+- **Story-only code lives in `.storybook/`**, laid out like the root: `components/`, `decorators/`, `consts/` and `types/`, with CSS Modules like any component. It never imports from the component library (`components/`). Does an example use a component, and do several stories files share it? Then it goes in that component's `stories/story-examples/`.
 - Lay a story out with the components and decorators in `.storybook/`, not with one-off markup or inline styles.
 - A story that renders a `Form` lays its fields out with `FormFieldRow` and a `FormFieldColumn` per field (a `CheckboxGroup`, `RadioGroup` and `Checkbox` included; anything else in a `Row` and `Column`), so a field is as wide as in a real form at every breakpoint.
 - **Explain a story to its reader on the story itself**, with a `StoryExplanation` above it (it shows on the docs page too), not in a comment. Comments stay for notes to developers. A story that changes with the viewport says how to test it there: it names the toolbar's viewport menu by the sizes it lists (Phone … Desktop) and says what each size should show.
