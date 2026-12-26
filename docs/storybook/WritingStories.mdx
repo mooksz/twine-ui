@@ -4,7 +4,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # Writing stories
 
-How to write a component's stories, and the helpers for it. The rules are in the [style guide](https://github.com/mooksz/twine-ui/blob/main/STYLE_GUIDE.md)'s Storybook section.
+How to write stories for a component, and which ready-made components and decorators in `.storybook/` help you with that. The rules are in the [style guide](https://github.com/mooksz/twine-ui/blob/main/STYLE_GUIDE.md)'s Storybook section.
 
 ## What gets stories
 
@@ -15,7 +15,8 @@ How to write a component's stories, and the helpers for it. The rules are in the
 ## Where they go and what they're called
 
 - A story file sits next to its component: `MyAtom.stories.tsx` beside `MyAtom.tsx`.
-- Its title is `<Tier>/<Name>` (`Atoms/Button`). No groups or subfolders.
+- Its title is `<Tier>/<Name>` (`Atoms/Button`). No groups or subfolders, except for settings.
+- A component with many settings, like the Table, gets a stories file per setting: `MyAtomSortable.stories.tsx`, titled `Atoms/MyAtom/Sortable`. `MyAtom.stories.tsx` keeps the basics, `Default` included. The example data and components the files share go in `my-atom/story-examples/`.
 - A docs page like this one is an MDX file in `docs/storybook/`, titled `Docs/<Name>`, or `Foundations/<Name>` for a page about design tokens. Add a new page to the order in `.storybook/preview.tsx`.
 
 ## What a component's stories show
@@ -26,11 +27,11 @@ How to write a component's stories, and the helpers for it. The rules are in the
 - **Every state, side by side**: default, hover, focus and disabled, and for a control also filled and invalid. Force hover and focus with `storybook-addon-pseudo-states`; never copy a state's CSS into a story.
 - **Explain the story on the story.** A `StoryExplanation` above it says what it shows and how to try it, and shows on the docs page too. A story that changes with the viewport names the viewport menu's sizes (Phone … Desktop) and says what each should show.
 - No inline styles: lay a story out with the helpers below.
-- A story with a `Form` lays out its fields with `FormFieldRow` and a `FormFieldColumn` per field, a Checkbox, CheckboxGroup or RadioGroup included, so each field is as wide as in a real form. Anything else goes in a `Row` and `Column`.
+- A story with a `Form` lays out its fields with `FormFieldRow` and a `FormFieldColumn` per field, so each field is as wide as in a real form.
 
 ## The `.storybook/` helpers
 
-Story-only code lives in `.storybook/`, laid out like the project root. It never imports from the component library, so it works for any project's components.
+Story-only code lives in `.storybook/`, laid out like the project root. It never imports from the component library, so it works for any project's components. Examples that render a component, shared by its stories files, go in its `story-examples/`.
 
 **Layout and captions** (`.storybook/components/`)
 
