@@ -1,13 +1,10 @@
 import type { ComponentProps } from 'react';
-import type { WithoutStyle } from './without-style';
+import type { OmitStrict } from './omit-strict';
 
 export type DialogSize = 'md' | 'lg';
 
 /** What a dialog's popup takes, without what the dialog sets on it itself. */
-export type DialogPopupProps = Omit<
-    WithoutStyle<ComponentProps<'div'>>,
-    'aria-describedby' | 'aria-labelledby' | 'hidden' | 'ref' | 'role' | 'tabIndex' | 'title'
-> & {
-    'aria-describedby'?: never;
-    'aria-labelledby'?: never;
-};
+export type DialogPopupProps = OmitStrict<
+    Omit<ComponentProps<'div'>, 'title'>,
+    'aria-describedby' | 'aria-labelledby' | 'hidden' | 'ref' | 'role' | 'tabIndex'
+>;

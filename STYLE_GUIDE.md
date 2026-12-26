@@ -42,6 +42,7 @@ Code, comments and documentation are in **English**. **User-facing** text (UI la
 
 ## 🧭 Project Conventions
 
+- **Package manager**: always `pnpm`, never npm or yarn.
 - We use these casing conventions:
     - **Directories**: _kebab-case_
     - **Next.js framework files (e.g., page.tsx, error.tsx, loading.tsx)**: _kebab-case_
@@ -49,13 +50,13 @@ Code, comments and documentation are in **English**. **User-facing** text (UI la
     - **All other TS/JS files (hooks, utils, types, consts)**: _kebab-case_
     - **Test files**: Match the casing of their associated file (`MyComponent.spec.tsx`, `my-service-fn-1.spec.ts`)
 - Every **component** lives in its **own directory** with its **own CSS module and tests**.
-- **One component per file**, except the helper components in specs and stories. A part only one component uses gets its own directory inside that component's, e.g. `my-atom/my-atom-part/`, and the types its parts share go in a `types/` file there.
+- **One component per file.** Only a spec or story file may also define small helper components for its own use. A part only one component uses gets its own directory inside that component's, e.g. `my-atom/my-atom-part/`, and the types its parts share go in a `types/` file there.
 - We **do not** use barrel files.
 - Shared consts, components, hooks etc live in the root dir following the same conventions as the feature scoped directories. See below.
-- **Shared types** (used by more than one component or feature) live in the root **`types/`** directory and are imported as `@/types/...`, never through an `@types/...` alias.
+- **Shared types** (used by more than one component or feature) live in the root **`types/`** directory and are imported as `@/types/...`. Never give it an `@types/...` alias: that would collide with npm's `@types` packages.
 - Group constants, types and utils into subdirectories once a directory gets crowded.
 - **Shared components** (root `components/`) are organized by component-library tier — `atoms/`, `molecules/` (see `CONTEXT.md`'s Design System vocabulary for what qualifies as each). **Feature-scoped components** (`features/*/components`) stay flat.
-- **Providers** (a component that holds shared state and the React context it fills) live in the root **`providers/`**, one directory per provider with its context next to it: `providers/my-provider/MyProvider.tsx` and `my-context.ts`. An Atom may read a provider's context.
+- **Providers** (a component that holds shared state and the React context it fills) live in the root **`providers/`**, or in `features/*/providers/` when only that feature uses it. Each has its own directory with its context next to it: `providers/my-provider/MyProvider.tsx` and `my-context.ts`. An Atom may read a provider's context.
 - **Build an Atom on [Base UI](https://base-ui.com)** if it has the primitive, otherwise on a headless library or native HTML. Wrap the parts into one component with one props type, never re-export them. On native HTML, add the accessibility the HTML doesn't have by itself.
 - **Icons** come from **[Lucide](https://lucide.dev)**, colored through `color`, never a literal `fill` or `stroke` color. Only brand logos are inline SVGs.
 - **Copy goes in a `dictionary/`**, not in components: shared copy in the root `dictionary/`, a feature's in `features/*/dictionary/`. Values go in `{placeholders}`, and the UI's punctuation goes in the component: `'optional'`, not `'(optional)'`.
@@ -78,7 +79,10 @@ my-project/
     │       ├── MyAtom.tsx
     │       ├── MyAtom.spec.tsx
     │       ├── MyAtom.stories.tsx
-    │       └── MyAtom.module.scss
+    │       ├── MyAtom.module.scss
+    │       └── stories/                            # only for a component with many settings
+    │           ├── MyAtomSortable.stories.tsx
+    │           └── story-examples/                 # what the stories files share
     └── molecules/
         └── my-molecule/
             ├── MyMolecule.tsx
@@ -102,6 +106,11 @@ my-project/
                 └── MyOrganism.module.scss
         └── dictionary/
             └── my-feature.ts
+        └── providers/
+            └── my-feature-provider/
+                ├── MyFeatureProvider.tsx
+                ├── MyFeatureProvider.spec.tsx
+                └── my-feature-context.ts
 └── hooks/
     └── use-my-hook/
         ├── use-my-hook.ts
@@ -142,11 +151,14 @@ expect(emailInput).toHaveAttribute('data-disabled');
 
 ### If you chose Vitest
 
+- Config and setup: `vitest.config.ts` and `vitest.setup.ts`. The setup cleans up the rendered components after each test and mocks `next/font`, which Vitest can't run.
 - A spec imports its test functions from `vitest` (`import { describe, expect, it, vi } from 'vitest'`).
 - A file that isn't meant to be tested goes in `coverage.exclude` in `vitest.config.ts`.
 
 ### If you chose Jest
 
+- Config and setup: `jest.config.ts` (built with `next/jest`, which compiles with Next's SWC, maps CSS Modules and mocks `next/font`), `jest.setup.ts` (jest-dom's matchers) and `jest.environment.ts`.
+- `jest.environment.ts` runs Jest on the project's own jsdom: `jest-environment-jsdom` still bundles jsdom 26, which has no `PointerEvent` (Base UI 1.7+ clicks a Checkbox's or Radio's input with one) and adds stray spaces to accessible names. Delete it and set `testEnvironment: 'jsdom'` once `jest-environment-jsdom` ships a jsdom with both fixed.
 - A spec uses Jest's globals (`describe`, `it`, `expect`, `jest`) without importing them.
 - A file that isn't meant to be tested goes in `collectCoverageFrom` in `jest.config.ts`, as a `!` pattern.
 
@@ -158,19 +170,21 @@ expect(emailInput).toHaveAttribute('data-disabled');
 - **Global styles** get a story too, titled `Foundations/<Name>`, next to their stylesheet in `styles/`.
 - Stories are colocated: `MyAtom.stories.tsx` next to `MyAtom.tsx`.
 - **A story's title is `<Tier>/<Name>`** (`Atoms/MyAtom`), without groups or subfolders, except the settings below. A part of a component sits alongside the rest: `Atoms/MyAtomPart`, not `Atoms/MyAtom/MyAtomPart`.
-- **A component with many settings** gets a stories file per setting, next to its own: `MyAtomSortable.stories.tsx`, titled `Atoms/MyAtom/Sortable`. The example data and components they share go in `my-atom/story-examples/`.
+- **A component with many settings** gets a stories file per setting, in `my-atom/stories/`: `MyAtomSortable.stories.tsx`, titled `Atoms/MyAtom/Sortable`. Its basics stay in `MyAtom.stories.tsx`, next to the component. The example data and components they share go in `my-atom/stories/story-examples/`.
 - **Docs pages** are MDX files in `docs/storybook/`, titled `Docs/<Name>`, `Foundations/<Name>` for a page about design tokens, `Providers/<Name>` for a provider, or `<Tier>/<Name>` for a component with nothing to see. Give each its place in `storySort` in `.storybook/preview.tsx`.
 - Stories and docs pages are project-agnostic: English, no project copy.
-- **The first story is `Default`**: it takes its props from `args` and is tagged `'!dev'`. The other stories are fixed examples. A setting's own stories file has no `Default`.
+- **The first story is `Default`**: it takes its props from `args` and is tagged `'!dev'`. The other stories are fixed examples. Only `MyAtom.stories.tsx` has a `Default`; the files in `my-atom/stories/` don't.
 - An arg that holds a React element (`children`, a `control`) gets `argTypes: { children: { control: false } }`.
 - **Show every state, side by side** (default, hover, focus, disabled; for controls also filled and invalid). Don't copy a state's CSS into a story: force it with **`storybook-addon-pseudo-states`**.
-- **Story-only code lives in `.storybook/`**, laid out like the root: `components/`, `decorators/`, `consts/` and `types/`, with CSS Modules like any component. It never imports from the component library (`components/`); examples that do go in the component's `story-examples/`.
+- **Story-only code lives in `.storybook/`**, laid out like the root: `components/`, `decorators/`, `consts/` and `types/`, with CSS Modules like any component. It never imports from the component library (`components/`). Does an example use a component, and do several stories files share it? Then it goes in that component's `stories/story-examples/`.
 - Lay a story out with the components and decorators in `.storybook/`, not with one-off markup or inline styles.
-- **Explain a story to its reader on the story itself**, above it, not in a comment. A story that changes with the viewport says how to test it there: it names the toolbar's viewport menu by the sizes it lists (Phone … Desktop) and says what each size should show.
+- A story that renders a `Form` lays its fields out with `FormFieldRow` and a `FormFieldColumn` per field (a `CheckboxGroup`, `RadioGroup` and `Checkbox` included; anything else in a `Row` and `Column`), so a field is as wide as in a real form at every breakpoint.
+- **Explain a story to its reader on the story itself**, with a `StoryExplanation` above it (it shows on the docs page too), not in a comment. Comments stay for notes to developers. A story that changes with the viewport says how to test it there: it names the toolbar's viewport menu by the sizes it lists (Phone … Desktop) and says what each size should show.
 
 ## 🛠 Linting & Formatting
 
 - Enforce a rule with a linter when that's possible, not in code review.
+- Rules that aren't mechanically checkable (e.g. descriptive naming) stay code-review-enforced.
 - Delete what Knip reports. Only ignore something used outside the import graph, with a comment saying why.
 
 ## 📋 Forms
@@ -219,7 +233,7 @@ export const listFormatter = new Intl.ListFormat('en', { type: 'conjunction' });
 - Props are defined using Readonly and destructured inside the function body.
 - **A function declaration destructures its parameters on its first line**, never in its parameter list: `function getArea(size: Size) { const { width, height } = size; … }`. This goes for every function declaration, not only components.
 - The props type should follow the convention `{ComponentName}Props` and be defined in the **same** file as the component logic.
-- **The remaining props are spread last**: `<p className={clsx(css.text, className)} {...rest} />`, never before the props the component sets. A prop the component must control is destructured out of `rest` or left out of the props type with `Omit`, never protected by the spread's position.
+- **The remaining props are spread last**: `<p className={clsx(css.text, className)} {...rest} />`, never before the props the component sets. A prop the component must control is destructured out of `rest` or left out of the props type with `OmitStrict` (`@/types/omit-strict`), never protected by the spread's position. Use `Omit` only for a prop the component gives another type.
 - **A union in an intersection is a named type**: name each alternative and their union, then intersect the names, never a union in parentheses. Name the union by what it chooses, prefixed with the component: `{ComponentName}ElementProps` for the element it renders, `{ComponentName}ActionProps` for an optional action.
 - **A component that can render another element takes a `render` element, never an `as` prop**: `<MyComponent render={<ul />}>`. Build it with Base UI's [`useRender`](https://base-ui.com/react/utils/use-render).
 
@@ -232,10 +246,10 @@ type MyComponentProps = { title: string } & MyComponentElementProps;
 // not: type MyComponentProps = { title: string } & (MyComponentLinkProps | MyComponentButtonProps);
 ```
 
-- **The Base UI props a component takes are one named type**, `{ComponentName}BaseUIProps`: every `Pick` and `Omit` from Base UI, intersected there, and the props type intersects the name. A `Pick` or `Omit` from anything else stays inline.
+- **The Base UI props a component takes are one named type**, `{ComponentName}BaseUIProps`: every `Pick`, `Omit` and `OmitStrict` from Base UI, intersected there, and the props type intersects the name. One from anything else stays inline.
 
 ```ts
-type MyComponentBaseUIProps = Omit<WithoutStyle<BaseComponent.Root.Props>, 'className' | 'render'> &
+type MyComponentBaseUIProps = OmitStrict<BaseComponent.Root.Props, 'className' | 'render'> &
     Pick<Field.Root.Props, 'invalid' | 'disabled'>;
 
 type MyComponentProps = MyComponentBaseUIProps & { label: ReactNode };
@@ -284,13 +298,13 @@ Global styles live in `styles/` at the root, loaded once from the root layout, i
 4. **`theme.css`** — maps primitive tokens to semantic/component-level tokens, e.g. `--my-component-clr-bg: var(--clr-primary)`. For color, Atoms and Molecules use these, never the color primitives from `variables.css`. For everything else (spacing, radii, borders, type, motion, z-index) they use the `variables.css` tokens directly.
 5. **`utilities.css`** — global utility classes, used by their plain name (`className="sr-only"`). The one place a non-module class is fine.
 
-**Text is at least 14px, and at least 16px in form fields.** Every `font-size` comes from the type scale in `variables.css` (or is `inherit`). A new size goes into the scale with the same naming pattern, never as a literal.
+**Text is at least 14px, and at least 16px in form fields**: iOS zooms the page into a field with smaller text. Every `font-size` comes from the type scale in `variables.css` (or is `inherit`). A new size goes into the scale with the same naming pattern, never as a literal.
 
 **Fonts** load in `styles/fonts.ts`, only in the weights the type scale uses. Components use the `--font-family-*` tokens.
 
 **Only existing tokens.** A component stylesheet only uses custom properties from `variables.css`/`theme.css`, from its own component (its stylesheet, its code or its parts), or set at runtime by a library. Missing a value? Add the token (primitive in `variables.css`, semantic in `theme.css`) rather than hard-coding it.
 
-**Breakpoints** are Sass mixins from `styles/_breakpoints.scss`, never a literal width in a media query. Write the phone's styles without a mixin and add the larger layouts on top:
+**Breakpoints** are Sass mixins from `styles/_breakpoints.scss`, never a literal width in a media query. They're Sass because custom properties can't be used inside `@media (min-width: ...)` conditions. Write the phone's styles without a mixin and add the larger layouts on top:
 
 ```scss
 @use '../../../styles/breakpoints' as bp;
@@ -324,7 +338,6 @@ styles/
 
 - **CSS Modules** are mandatory, written in **Sass** (`.module.scss`). Global utilities live in `styles/utilities.css` (see Styling Foundation).
 - **No `style` attributes** on elements, except in specs and `.storybook/`. Write styles only known at runtime with the `Style` Atom.
-- **No `style` prop** on a component, or in a prop that holds an element's attributes: wrap the element's or Base UI's props type in `WithoutStyle` (`@/types/without-style`). Exception: a Client Component that uses `Style` for its own props may take `style` and pass it on through `Style`.
 - Class names use **kebab-case**.
 - Access styles via bracket notation when using dashes in the className: `css['email-button']`.
 - Combine class names with `clsx`, never with a template literal or `+`.
@@ -438,7 +451,7 @@ A stylesheet wraps all its CSS in its layer; `@use` stays above it. A partial wi
 }
 ```
 
-**A value set through a prop, like `width`, overrules every `className`**: it's written with the `Style` Atom. Never use `!important` in a stylesheet to beat one.
+**Inline styles overrule every `className`**, and so do styles written with the `Style` Atom. Never use `!important` in a stylesheet to beat one.
 
 Only those runtime styles and Storybook's own styles in `.storybook/` stay outside the layers.
 
@@ -476,7 +489,7 @@ declare global {
 
 ## 📦 Minimize Function Arguments
 
-Keep the number of function arguments to a minimum. When multiple parameters are needed, combine them into an **options object**.
+Keep the number of function arguments to a minimum. When multiple parameters are needed, combine them into an **options object**. This makes functions easier to maintain and extend later.
 
 ```ts
 // ❌ Avoid

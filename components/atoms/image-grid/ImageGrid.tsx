@@ -3,18 +3,18 @@ import Image from 'next/image';
 import type { ImageProps } from 'next/image';
 import type { ComponentProps } from 'react';
 import { toAttributeSelector } from '@/utils/to-attribute-selector';
-import type { WithoutStyle } from '@/types/without-style';
 import { Style } from '../style/Style';
 import css from './ImageGrid.module.scss';
 import { type ColumnCount, getColumnSizes } from './utils/get-column-sizes';
 import { getImageData } from './utils/get-image-data';
 import { getMasonryRowSpan } from './utils/get-masonry-row-span';
+import type { OmitStrict } from '@/types/omit-strict';
 
-type ImageGridImage = Omit<WithoutStyle<ImageProps>, 'fill' | 'sizes'>;
+type ImageGridImage = OmitStrict<ImageProps, 'fill' | 'sizes'>;
 
 type ImageGridLayout = 'grid' | 'masonry';
 
-type ImageGridProps = WithoutStyle<ComponentProps<'div'>> & {
+type ImageGridProps = ComponentProps<'div'> & {
     /** Each image's width and height come from its static import, or are passed with its URL. */
     images: ImageGridImage[];
     /** `grid`: even tiles, cropped to fill. `masonry`: each image at its own height. */

@@ -20,22 +20,24 @@ const JULY_2_2030 = new Date(2030, 6, 2);
 const UNAVAILABLE_DATE = dictionary('datePicker.unavailableDate');
 const FULLY_BOOKED = 'This day is fully booked.';
 
+type CalendarOptions = DatePickerCalendarProps & { calendarLabel?: string };
+
 const CALENDAR_OPTION_MODES = [
     {
         mode: 'single',
-        renderDatePicker: (props: DatePickerCalendarProps) => (
+        renderDatePicker: (props: CalendarOptions) => (
             <DatePicker aria-label={LABEL} defaultValue={JUNE_15_2030} defaultOpen {...props} />
         ),
     },
     {
         mode: 'multiple',
-        renderDatePicker: (props: DatePickerCalendarProps) => (
+        renderDatePicker: (props: CalendarOptions) => (
             <DatePicker mode="multiple" aria-label={LABEL} defaultValue={[JUNE_15_2030]} defaultOpen {...props} />
         ),
     },
     {
         mode: 'range',
-        renderDatePicker: (props: DatePickerCalendarProps) => (
+        renderDatePicker: (props: CalendarOptions) => (
             <DatePicker mode="range" aria-label={LABEL} defaultValue={{ from: JUNE_15_2030 }} defaultOpen {...props} />
         ),
     },
@@ -736,6 +738,14 @@ describe('DatePicker', () => {
             expect(months).toHaveLength(2);
         });
 
+        it('names the calendar popup after calendarLabel', async () => {
+            render(renderDatePicker({ calendarLabel: 'Choose a delivery date' }));
+
+            const popup = await screen.findByRole('dialog', { name: 'Choose a delivery date' });
+
+            expect(popup).toBeInTheDocument();
+        });
+
         it('shows the footer under the calendar', async () => {
             render(renderDatePicker({ footer: 'Weekends are not available.' }));
 
@@ -774,7 +784,7 @@ describe('DatePicker', () => {
             expect(onErrorChange).toHaveBeenLastCalledWith(UNAVAILABLE_DATE);
         });
 
-        it('shows its unavailableDateMessage in its FormField', () => {
+        it('shows the unavailableDate message from messages in its FormField', () => {
             render(
                 <FormField
                     label={LABEL}
@@ -782,7 +792,7 @@ describe('DatePicker', () => {
                         <DatePicker
                             defaultValue={JUNE_15_2030}
                             disabledDays={JUNE_15_2030}
-                            unavailableDateMessage={FULLY_BOOKED}
+                            messages={{ unavailableDate: FULLY_BOOKED }}
                         />
                     }
                 />,
@@ -793,14 +803,14 @@ describe('DatePicker', () => {
             expect(trigger).toHaveAccessibleDescription(FULLY_BOOKED);
         });
 
-        it('reports its unavailableDateMessage with onErrorChange', () => {
+        it('reports the unavailableDate message from messages with onErrorChange', () => {
             const onErrorChange = vi.fn();
             render(
                 <DatePicker
                     aria-label={LABEL}
                     defaultValue={JUNE_15_2030}
                     disabledDays={JUNE_15_2030}
-                    unavailableDateMessage={FULLY_BOOKED}
+                    messages={{ unavailableDate: FULLY_BOOKED }}
                     onErrorChange={onErrorChange}
                 />,
             );
@@ -808,7 +818,7 @@ describe('DatePicker', () => {
             expect(onErrorChange).toHaveBeenLastCalledWith(FULLY_BOOKED);
         });
 
-        it('shows its unavailableDateMessage in its FormField in multiple mode', () => {
+        it('shows the unavailableDate message from messages in its FormField in multiple mode', () => {
             render(
                 <FormField
                     label={LABEL}
@@ -817,7 +827,7 @@ describe('DatePicker', () => {
                             mode="multiple"
                             defaultValue={[JUNE_10_2030, JUNE_15_2030]}
                             disabledDays={JUNE_15_2030}
-                            unavailableDateMessage={FULLY_BOOKED}
+                            messages={{ unavailableDate: FULLY_BOOKED }}
                         />
                     }
                 />,
@@ -828,7 +838,7 @@ describe('DatePicker', () => {
             expect(trigger).toHaveAccessibleDescription(FULLY_BOOKED);
         });
 
-        it('reports its unavailableDateMessage with onErrorChange in multiple mode', () => {
+        it('reports the unavailableDate message from messages with onErrorChange in multiple mode', () => {
             const onErrorChange = vi.fn();
             render(
                 <DatePicker
@@ -836,7 +846,7 @@ describe('DatePicker', () => {
                     aria-label={LABEL}
                     defaultValue={[JUNE_10_2030, JUNE_15_2030]}
                     disabledDays={JUNE_15_2030}
-                    unavailableDateMessage={FULLY_BOOKED}
+                    messages={{ unavailableDate: FULLY_BOOKED }}
                     onErrorChange={onErrorChange}
                 />,
             );
@@ -844,7 +854,7 @@ describe('DatePicker', () => {
             expect(onErrorChange).toHaveBeenLastCalledWith(FULLY_BOOKED);
         });
 
-        it('shows its unavailableDateMessage in its FormField in range mode', () => {
+        it('shows the unavailableDate message from messages in its FormField in range mode', () => {
             render(
                 <FormField
                     label={LABEL}
@@ -853,7 +863,7 @@ describe('DatePicker', () => {
                             mode="range"
                             defaultValue={{ from: JUNE_10_2030, to: JUNE_15_2030 }}
                             disabledDays={JUNE_15_2030}
-                            unavailableDateMessage={FULLY_BOOKED}
+                            messages={{ unavailableDate: FULLY_BOOKED }}
                         />
                     }
                 />,
@@ -864,7 +874,7 @@ describe('DatePicker', () => {
             expect(trigger).toHaveAccessibleDescription(FULLY_BOOKED);
         });
 
-        it('reports its unavailableDateMessage with onErrorChange in range mode', () => {
+        it('reports the unavailableDate message from messages with onErrorChange in range mode', () => {
             const onErrorChange = vi.fn();
             render(
                 <DatePicker
@@ -872,7 +882,7 @@ describe('DatePicker', () => {
                     aria-label={LABEL}
                     defaultValue={{ from: JUNE_10_2030, to: JUNE_15_2030 }}
                     disabledDays={JUNE_15_2030}
-                    unavailableDateMessage={FULLY_BOOKED}
+                    messages={{ unavailableDate: FULLY_BOOKED }}
                     onErrorChange={onErrorChange}
                 />,
             );

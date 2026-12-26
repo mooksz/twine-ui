@@ -6,10 +6,10 @@ import { clsx } from 'clsx';
 import { Badge } from '@/components/atoms/badge/Badge';
 import { CheckboxMarker } from '@/components/atoms/checkbox-marker/CheckboxMarker';
 import { Surface } from '@/components/atoms/surface/Surface';
-import type { WithoutStyle } from '@/types/without-style';
 import css from './OptionCard.module.scss';
+import type { OmitStrict } from '@/types/omit-strict';
 
-type OptionCardBaseUIProps = Omit<WithoutStyle<BaseCheckbox.Root.Props>, 'className' | 'render' | 'children'>;
+type OptionCardBaseUIProps = OmitStrict<Omit<BaseCheckbox.Root.Props, 'className'>, 'render' | 'children'>;
 
 type OptionCardProps = OptionCardBaseUIProps & {
     image: Pick<ImageProps, 'src' | 'sizes'>;

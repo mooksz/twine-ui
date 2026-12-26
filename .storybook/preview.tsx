@@ -43,6 +43,8 @@ const preview: Preview = {
                 desktop: { name: 'Desktop (1200px)', styles: { width: '1200px', height: '900px' } },
             },
         },
+        // Base UI's own invisible elements, which keep the focus inside an open popup: axe takes them for a mistake.
+        a11y: { context: { exclude: ['[data-base-ui-focus-guard]'] } },
         /** The HTML panel shows the component's markup, without Storybook's own helpers; see stripStoryHelpers. */
         html: {
             transform: stripStoryHelpers,
