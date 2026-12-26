@@ -55,7 +55,10 @@ function StackedPeople(props: Readonly<StackedPeopleProps>) {
     );
 }
 
-function PeopleWithSelectedCount() {
+type PeopleWithSelectedCountProps = Pick<TableSelectableConfig<Person>, 'selectedCountLabel'>;
+
+function PeopleWithSelectedCount(props: Readonly<PeopleWithSelectedCountProps>) {
+    const { selectedCountLabel } = props;
     const [selectedItems, setSelectedItems] = useState<number[]>([]);
 
     return (
@@ -69,6 +72,7 @@ function PeopleWithSelectedCount() {
                 onSelect: change => setSelectedItems(change.selectedItems),
                 onSelectAll: change => setSelectedItems(change.selectedItems),
                 selectAllLabel: ({ selectedCount }) => `${selectedCount} selected`,
+                selectedCountLabel,
             }}
             columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
         />
@@ -1185,6 +1189,122 @@ describe('Table', () => {
         await user.click(janeCheckbox);
 
         expect(selectAllCheckbox).toHaveAccessibleName('1 selected');
+    });
+
+    it('announces the number of selected items in a visually hidden status, with disabled rows and other pages', () => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                selectable={{
+                    referenceField: 'id',
+                    selectedItems: [1, 2, 99],
+                    disabledItems: [2],
+                    onSelect: vi.fn(),
+                }}
+                columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const status = screen.getByRole('status');
+
+        expect(status).toHaveTextContent(dictionary('table.selectedCount', { count: 3 }));
+        expect(status).toHaveClass('sr-only');
+    });
+
+    it('updates the announced count when a row or "Select all" changes the selection', async () => {
+        const user = userEvent.setup();
+
+        render(<PeopleWithSelectedCount />);
+
+        const status = screen.getByRole('status');
+        const janeCheckbox = screen.getByRole('checkbox', { name: `${dictionary('table.select')} Jane Doe` });
+        const selectAllCheckbox = screen.getByRole('checkbox', { name: '0 selected' });
+
+        expect(status).toHaveTextContent(dictionary('table.selectedCount', { count: 0 }));
+
+        await user.click(janeCheckbox);
+
+        expect(status).toHaveTextContent(dictionary('table.selectedCount', { count: 1 }));
+
+        await user.click(selectAllCheckbox);
+
+        expect(status).toHaveTextContent(dictionary('table.selectedCount', { count: 2 }));
+    });
+
+    it('announces selectedCountLabel as a string', () => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                selectable={{
+                    referenceField: 'id',
+                    selectedItems: [1],
+                    onSelect: vi.fn(),
+                    selectedCountLabel: 'Selection changed',
+                }}
+                columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const status = screen.getByRole('status');
+
+        expect(status).toHaveTextContent('Selection changed');
+    });
+
+    it('updates the text of selectedCountLabel as a callback when the selection changes', async () => {
+        const user = userEvent.setup();
+
+        render(
+            <PeopleWithSelectedCount selectedCountLabel={({ selectedCount }) => `${selectedCount} people chosen`} />,
+        );
+
+        const status = screen.getByRole('status');
+        const janeCheckbox = screen.getByRole('checkbox', { name: `${dictionary('table.select')} Jane Doe` });
+
+        expect(status).toHaveTextContent('0 people chosen');
+
+        await user.click(janeCheckbox);
+
+        expect(status).toHaveTextContent('1 people chosen');
+    });
+
+    it('announces no count with announceSelectedCount false', () => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                selectable={{
+                    referenceField: 'id',
+                    selectedItems: [1],
+                    onSelect: vi.fn(),
+                    announceSelectedCount: false,
+                }}
+                columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const status = screen.queryByRole('status');
+
+        expect(status).not.toBeInTheDocument();
+    });
+
+    it('announces no count without selectable', () => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const status = screen.queryByRole('status');
+
+        expect(status).not.toBeInTheDocument();
     });
 
     it('has no "Sort by" Select and one "Select all" checkbox without stacked', () => {
