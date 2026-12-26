@@ -168,4 +168,13 @@ describe('Drawer', () => {
 
         await waitFor(() => expect(onOpenChangeComplete).toHaveBeenCalledWith(false));
     });
+
+    it('passes its id and data attributes on to its popup', () => {
+        render(<Drawer title={TITLE} defaultOpen id="own-id" data-track="order" />);
+
+        const drawer = screen.getByRole('dialog', { name: TITLE });
+
+        expect(drawer).toHaveAttribute('id', 'own-id');
+        expect(drawer).toHaveAttribute('data-track', 'order');
+    });
 });

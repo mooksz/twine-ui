@@ -4,8 +4,9 @@ import css from './Checkbox.module.scss';
 import type { ReactNode } from 'react';
 import { CheckboxItem } from '../checkbox-item/CheckboxItem';
 import { FormFieldErrors } from '../form-field-errors/FormFieldErrors';
+import type { OmitStrict } from '@/types/omit-strict';
 
-type CheckboxBaseUIProps = Omit<BaseCheckbox.Root.Props, 'className' | 'render'> &
+type CheckboxBaseUIProps = OmitStrict<Omit<BaseCheckbox.Root.Props, 'className'>, 'render'> &
     Pick<
         Field.Root.Props,
         'validationMode' | 'validationDebounceTime' | 'invalid' | 'disabled' | 'dirty' | 'touched' | 'actionsRef'

@@ -10,10 +10,11 @@ import { Surface } from '@/components/atoms/surface/Surface';
 import { Text } from '@/components/atoms/text/Text';
 import type { ButtonVariant } from '@/types/button';
 import css from './Card.module.scss';
+import type { OmitStrict } from '@/types/omit-strict';
 
 const ONE_TO_FOUR_ACROSS_SIZES = '(min-width: 1200px) 25vw, (min-width: 992px) 33vw, (min-width: 768px) 50vw, 100vw';
 
-type CardImageProps = Omit<ImageProps, 'fill' | 'width' | 'height'> & {
+type CardImageProps = OmitStrict<ImageProps, 'fill' | 'width' | 'height'> & {
     shape?: 'square' | 'landscape' | 'portrait';
 };
 

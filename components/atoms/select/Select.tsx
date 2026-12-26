@@ -3,7 +3,7 @@
 import { useFieldRootContext } from '@base-ui/react/internals/field-root-context';
 import { Select as BaseSelect } from '@base-ui/react/select';
 import css from './Select.module.scss';
-import { type AriaAttributes, type ReactElement, type ReactNode, useId, useRef, useState } from 'react';
+import { type ReactElement, type ReactNode, useId, useRef, useState } from 'react';
 import { clsx } from 'clsx';
 import { Chevron } from '../chevron/Chevron';
 import { ClearButton } from '../clear-button/ClearButton';
@@ -13,10 +13,10 @@ import { useLocale } from '@/hooks/use-locale/use-locale';
 import { useStopOwnPress } from '@/hooks/use-stop-own-press/use-stop-own-press';
 import { listFormatter } from '@/utils/list-formatter';
 import { resolveStateClassName } from '@/utils/resolve-state-class-name';
-import { splitAriaProps } from '@/utils/split-aria-props';
 import { GroupedOptions } from './grouped-options/GroupedOptions';
 import { Options } from './options/Options';
 import type { GroupOptions, Option } from './types/options';
+import type { OmitStrict } from '@/types/omit-strict';
 
 // What onValueChange reports: an array with multiple (empty when nothing is chosen), otherwise one value or null.
 type SelectValue<Value, Multiple extends boolean | undefined> = Multiple extends true ? Value[] : Value | null;
@@ -25,11 +25,14 @@ type SelectValue<Value, Multiple extends boolean | undefined> = Multiple extends
  * Base UI's onValueChange is replaced: its eventDetails argument is required, but the X clears the value outside
  * Base UI, without an event to pass. Ours reports only the value.
  */
-type SelectBaseUIProps<Value, Multiple extends boolean | undefined = false> = Omit<
-    BaseSelect.Root.Props<Value, Multiple>,
-    'onValueChange'
+type SelectBaseUIProps<Value, Multiple extends boolean | undefined = false> = OmitStrict<
+    Omit<BaseSelect.Root.Props<Value, Multiple>, 'onValueChange'>,
+    'children' | 'items'
 > &
-    Pick<BaseSelect.Trigger.Props, 'onFocus' | 'onBlur' | keyof AriaAttributes>;
+    OmitStrict<
+        Omit<BaseSelect.Trigger.Props, keyof BaseSelect.Root.Props<Value>>,
+        'nativeButton' | 'ref' | 'render' | 'role' | 'tabIndex' | 'type'
+    >;
 
 type SelectProps<TOption extends Option, Value, Multiple extends boolean | undefined = false> = SelectBaseUIProps<
     Value,
@@ -38,7 +41,6 @@ type SelectProps<TOption extends Option, Value, Multiple extends boolean | undef
     options: TOption[] | GroupOptions<TOption>[];
     noOptionsText?: string;
     optionsRender?: (item: TOption) => ReactNode;
-    className?: BaseSelect.Trigger.Props['className'];
     placeholder?: string;
     icon?: ReactElement;
     // Only for multiple: shows "3 options" instead of the list. Ignored without multiple.
@@ -75,11 +77,22 @@ export function Select<TOption extends Option, Value, Multiple extends boolean |
         open,
         defaultOpen,
         onOpenChange,
-        onFocus,
+        onOpenChangeComplete,
+        actionsRef,
+        autoComplete,
+        form,
+        highlightItemOnHover,
+        id,
+        inputRef,
+        isItemEqualToValue,
+        itemToStringLabel,
+        itemToStringValue,
+        modal,
+        name,
+        required,
         onBlur,
         ...rest
     } = props;
-    const { ariaProps, otherProps } = splitAriaProps(rest);
     // multiple is a runtime boolean, so TypeScript can't link it to the Multiple type: hence the cast.
     const emptyValue = (multiple ? [] : null) as SelectValue<Value, Multiple>;
     // The Select keeps its own value too, so the X can empty an uncontrolled Select (Base UI has no clear action).
@@ -186,12 +199,23 @@ export function Select<TOption extends Option, Value, Multiple extends boolean |
             readOnly={readOnly}
             open={(open ?? openState) && isEditable}
             onOpenChange={onOpenChangeSelect}
-            {...otherProps}
+            onOpenChangeComplete={onOpenChangeComplete}
+            actionsRef={actionsRef}
+            autoComplete={autoComplete}
+            form={form}
+            highlightItemOnHover={highlightItemOnHover}
+            id={id}
+            inputRef={inputRef}
+            isItemEqualToValue={isItemEqualToValue}
+            itemToStringLabel={itemToStringLabel}
+            itemToStringValue={itemToStringValue}
+            modal={modal}
+            name={name}
+            required={required}
         >
             <div ref={controlRef} className={css.control}>
                 <BaseSelect.Trigger
                     ref={triggerRef}
-                    onFocus={onFocus}
                     onBlur={event => {
                         // Focus moving into the popup isn't leaving the Select.
                         if (!popupRef.current?.contains(event.relatedTarget)) onBlur?.(event);
@@ -203,7 +227,7 @@ export function Select<TOption extends Option, Value, Multiple extends boolean |
                             resolveStateClassName({ className, state }),
                         )
                     }
-                    {...ariaProps}
+                    {...rest}
                 >
                     {icon && (
                         <span className={css.icon} aria-hidden="true">

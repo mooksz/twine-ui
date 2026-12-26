@@ -39,4 +39,12 @@ describe('Main', () => {
 
         expect(main).not.toHaveAttribute('inert');
     });
+
+    it('passes its data attributes on to the main landmark', () => {
+        render(<Main data-track="order">Page</Main>, { wrapper: LayoutProvider });
+
+        const main = screen.getByRole('main');
+
+        expect(main).toHaveAttribute('data-track', 'order');
+    });
 });

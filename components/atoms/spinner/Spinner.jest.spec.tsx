@@ -28,4 +28,13 @@ describe('Spinner', () => {
         expect(spinner).toHaveClass(css.spinner, css.lg, 'custom-spinner');
         expect(spinner).not.toHaveClass(css['font-size']);
     });
+
+    it('passes its id and data attributes on to the icon', () => {
+        const { container } = render(<Spinner id="own-id" data-track="order" />);
+
+        const spinner = container.querySelector('svg');
+
+        expect(spinner).toHaveAttribute('id', 'own-id');
+        expect(spinner).toHaveAttribute('data-track', 'order');
+    });
 });

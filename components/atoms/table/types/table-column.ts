@@ -1,12 +1,13 @@
 import type { ComponentProps, ReactNode } from 'react';
 import type { SortDirection } from '@/types/sort-direction';
 import type { Row, TableRowState } from './row';
+import type { OmitStrict } from '@/types/omit-strict';
 
 export type TableCellAttributes<R extends Row> = Omit<ComponentProps<'td'>, 'className'> & {
     className?: string | ((state: TableRowState<R>) => string | undefined);
 };
 
-export type TableHeaderCellAttributes = Omit<ComponentProps<'th'>, 'style'>;
+export type TableHeaderCellAttributes = OmitStrict<ComponentProps<'th'>, 'style'>;
 
 export type TableColumn<R extends Row, K extends string = string> = {
     header: string;

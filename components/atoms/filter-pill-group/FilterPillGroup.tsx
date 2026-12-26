@@ -5,8 +5,12 @@ import css from './FilterPillGroup.module.scss';
 import type { ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { type CountLabel, FilterPillGroupContext } from './filter-pill-group-context';
+import type { OmitStrict } from '@/types/omit-strict';
 
-type FilterPillGroupBaseUIProps = Omit<ToggleGroup.Props<string>, 'className' | 'children' | 'render' | 'multiple'>;
+type FilterPillGroupBaseUIProps = OmitStrict<
+    Omit<ToggleGroup.Props<string>, 'className' | 'children'>,
+    'render' | 'multiple'
+>;
 
 type FilterPillGroupProps = FilterPillGroupBaseUIProps & {
     label: string;

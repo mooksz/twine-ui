@@ -253,4 +253,13 @@ describe('Dialog', () => {
 
         expect(heading).not.toHaveClass(headingCss['no-margin-bottom']);
     });
+
+    it('passes its id and data attributes on to its popup', () => {
+        render(<Dialog title={TITLE} defaultOpen id="own-id" data-track="order" />);
+
+        const dialog = screen.getByRole('dialog', { name: TITLE });
+
+        expect(dialog).toHaveAttribute('id', 'own-id');
+        expect(dialog).toHaveAttribute('data-track', 'order');
+    });
 });

@@ -20,6 +20,20 @@ const config: StorybookConfig = {
     }),
     typescript: {
         reactDocgen: 'react-docgen-typescript',
+        reactDocgenTypescriptOptions: {
+            /*
+             * Storybook sets these two itself, but not anymore once we add our own options.
+             * They show a prop's choices, like "sm" | "md".
+             */
+            shouldExtractLiteralValuesFromEnum: true,
+            shouldRemoveUndefinedFromOptional: true,
+            /*
+             * Leaves out the HTML props typed by React and Next,
+             * and the props a component doesn't take: OmitStrict types those as undefined.
+             */
+            propFilter: ({ parent, type }) =>
+                !/node_modules\/(@types\/react|next)\//.test(parent?.fileName ?? '') && type.name !== 'undefined',
+        },
     },
     /**
      * Fixes for stories in their own frame on a docs page (inline: false):

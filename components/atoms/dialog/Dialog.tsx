@@ -4,7 +4,7 @@ import { Dialog as BaseDialog } from '@base-ui/react/dialog';
 import css from './Dialog.module.scss';
 import { useRef, type ReactElement, type ReactNode } from 'react';
 import { clsx } from 'clsx';
-import type { DialogSize } from '@/types/dialog';
+import type { DialogPopupProps, DialogSize } from '@/types/dialog';
 import { dictionary } from '@/dictionary/dictionary';
 import { CloseButton } from '../close-button/CloseButton';
 import { Heading } from '../heading/Heading';
@@ -15,15 +15,14 @@ type DialogBaseUIProps = Pick<
     'open' | 'defaultOpen' | 'onOpenChange' | 'onOpenChangeComplete' | 'disablePointerDismissal'
 >;
 
-type DialogProps = DialogBaseUIProps & {
-    size?: DialogSize;
-    trigger?: ReactElement;
-    title: ReactNode;
-    description?: ReactNode;
-    actions?: ReactNode;
-    className?: string;
-    children?: ReactNode;
-};
+type DialogProps = DialogBaseUIProps &
+    DialogPopupProps & {
+        size?: DialogSize;
+        trigger?: ReactElement;
+        title: ReactNode;
+        description?: ReactNode;
+        actions?: ReactNode;
+    };
 
 export function Dialog(props: Readonly<DialogProps>) {
     const {
@@ -39,6 +38,7 @@ export function Dialog(props: Readonly<DialogProps>) {
         actions,
         className,
         children,
+        ...rest
     } = props;
 
     const popupRef = useRef<HTMLDivElement>(null);
@@ -66,6 +66,7 @@ export function Dialog(props: Readonly<DialogProps>) {
                     ref={popupRef}
                     className={clsx(css.popup, css[`size-${size}`], className)}
                     initialFocus={focusPopupWhenItOverflows}
+                    {...rest}
                 >
                     <div className={css.content}>
                         <BaseDialog.Title

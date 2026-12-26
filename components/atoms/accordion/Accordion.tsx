@@ -5,6 +5,7 @@ import css from './Accordion.module.scss';
 import type { ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { Chevron } from '../chevron/Chevron';
+import type { OmitStrict } from '@/types/omit-strict';
 
 type AccordionItem = {
     value: string;
@@ -12,7 +13,7 @@ type AccordionItem = {
     content: ReactNode;
 };
 
-type AccordionBaseUIProps = Omit<BaseAccordion.Root.Props<string>, 'children'>;
+type AccordionBaseUIProps = OmitStrict<BaseAccordion.Root.Props<string>, 'children'>;
 
 type AccordionProps = {
     items: AccordionItem[];

@@ -3,6 +3,7 @@ import css from './Drawer.module.scss';
 import type { ReactElement, ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { dictionary } from '@/dictionary/dictionary';
+import type { DialogPopupProps } from '@/types/dialog';
 import { CloseButton } from '../close-button/CloseButton';
 import { Heading } from '../heading/Heading';
 import { Text } from '../text/Text';
@@ -21,16 +22,15 @@ type DrawerBaseUIProps = Pick<
     'open' | 'defaultOpen' | 'onOpenChange' | 'onOpenChangeComplete' | 'disablePointerDismissal'
 >;
 
-type DrawerProps = DrawerBaseUIProps & {
-    side?: DrawerSide;
-    trigger?: ReactElement;
-    title: ReactNode;
-    titleSrOnly?: boolean;
-    description?: ReactNode;
-    closeLabel?: string;
-    className?: string;
-    children?: ReactNode;
-};
+type DrawerProps = DrawerBaseUIProps &
+    DialogPopupProps & {
+        side?: DrawerSide;
+        trigger?: ReactElement;
+        title: ReactNode;
+        titleSrOnly?: boolean;
+        description?: ReactNode;
+        closeLabel?: string;
+    };
 
 export function Drawer(props: Readonly<DrawerProps>) {
     const {
@@ -47,6 +47,7 @@ export function Drawer(props: Readonly<DrawerProps>) {
         closeLabel = dictionary('drawer.close'),
         className,
         children,
+        ...rest
     } = props;
 
     return (
@@ -62,7 +63,7 @@ export function Drawer(props: Readonly<DrawerProps>) {
             <BaseDrawer.Portal>
                 <BaseDrawer.Backdrop className={css.backdrop} />
                 <BaseDrawer.Viewport>
-                    <BaseDrawer.Popup className={clsx(css.popup, css[side], className)}>
+                    <BaseDrawer.Popup className={clsx(css.popup, css[side], className)} {...rest}>
                         <div className={css.header}>
                             <BaseDrawer.Title
                                 render={
