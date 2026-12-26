@@ -4,13 +4,14 @@ import { StepChip } from '@/components/atoms/step-chip/StepChip';
 import { Text } from '@/components/atoms/text/Text';
 import css from './Steps.module.scss';
 import { clsx } from 'clsx';
+import type { OmitStrict } from '@/types/omit-strict';
 
 type Step = {
     title: string;
     text: string;
 };
 
-export type StepsProps = Omit<ComponentProps<'ol'>, 'children'> & {
+export type StepsProps = OmitStrict<ComponentProps<'ol'>, 'children'> & {
     steps: Step[];
     headingLevel?: HeadingProps['level'];
 };

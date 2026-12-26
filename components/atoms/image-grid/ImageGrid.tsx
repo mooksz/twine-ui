@@ -8,8 +8,9 @@ import css from './ImageGrid.module.scss';
 import { type ColumnCount, getColumnSizes } from './utils/get-column-sizes';
 import { getImageData } from './utils/get-image-data';
 import { getMasonryRowSpan } from './utils/get-masonry-row-span';
+import type { OmitStrict } from '@/types/omit-strict';
 
-type ImageGridImage = Omit<ImageProps, 'fill' | 'sizes'>;
+type ImageGridImage = OmitStrict<ImageProps, 'fill' | 'sizes'>;
 
 type ImageGridLayout = 'grid' | 'masonry';
 

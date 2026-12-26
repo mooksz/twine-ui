@@ -1,8 +1,9 @@
 import type { ComponentProps } from 'react';
 import css from './StepChip.module.scss';
 import { clsx } from 'clsx';
+import type { OmitStrict } from '@/types/omit-strict';
 
-export type StepChipProps = Omit<ComponentProps<'div'>, 'children'> & {
+export type StepChipProps = OmitStrict<ComponentProps<'div'>, 'children'> & {
     step: number;
 };
 

@@ -9,8 +9,9 @@ import { Link } from '@/components/atoms/link/Link';
 import { dictionary } from '@/dictionary/dictionary';
 import { getPaginationItems } from '../utils/get-pagination-items';
 import css from './PaginationContent.module.scss';
+import type { OmitStrict } from '@/types/omit-strict';
 
-type PaginationContentProps = Omit<ComponentProps<'nav'>, 'children'> & {
+type PaginationContentProps = OmitStrict<ComponentProps<'nav'>, 'children'> & {
     pageSize: number;
     totalItems: number;
     /** The search param that holds the page, so several Paginations can share a URL. */

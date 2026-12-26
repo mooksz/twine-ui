@@ -2,11 +2,11 @@ import type { ComponentProps } from 'react';
 import css from './Spinner.module.scss';
 import { clsx } from 'clsx';
 import { LoaderCircle } from 'lucide-react';
+import type { OmitStrict } from '@/types/omit-strict';
 
-type SpinnerProps = Omit<ComponentProps<'svg'>, 'aria-hidden' | 'children'> & {
+type SpinnerProps = OmitStrict<ComponentProps<'svg'>, 'aria-hidden' | 'children'> & {
     /** `font-size` is as big as the text around it, `md` fits a part of a page, `lg` a full page. A className can set any other size. */
     size?: 'font-size' | 'md' | 'lg';
-    'aria-hidden'?: never;
 };
 
 /** Hidden from screen readers: the place that uses it says what is loading. */

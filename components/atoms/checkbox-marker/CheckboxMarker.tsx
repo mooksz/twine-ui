@@ -2,8 +2,9 @@ import type { ComponentProps } from 'react';
 import css from './CheckboxMarker.module.scss';
 import { clsx } from 'clsx';
 import { Check, Minus } from 'lucide-react';
+import type { OmitStrict } from '@/types/omit-strict';
 
-export type CheckboxMarkerProps = Omit<ComponentProps<'span'>, 'children'> & {
+export type CheckboxMarkerProps = OmitStrict<ComponentProps<'span'>, 'children'> & {
     size?: 'sm' | 'md';
 };
 

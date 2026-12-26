@@ -229,7 +229,7 @@ export const listFormatter = new Intl.ListFormat('en', { type: 'conjunction' });
 - Props are defined using Readonly and destructured inside the function body.
 - **A function declaration destructures its parameters on its first line**, never in its parameter list: `function getArea(size: Size) { const { width, height } = size; … }`. This goes for every function declaration, not only components.
 - The props type should follow the convention `{ComponentName}Props` and be defined in the **same** file as the component logic.
-- **The remaining props are spread last**: `<p className={clsx(css.text, className)} {...rest} />`, never before the props the component sets. A prop the component must control is destructured out of `rest` or left out of the props type with `Omit`, never protected by the spread's position.
+- **The remaining props are spread last**: `<p className={clsx(css.text, className)} {...rest} />`, never before the props the component sets. A prop the component must control is destructured out of `rest` or left out of the props type with `OmitStrict` (`@/types/omit-strict`), never protected by the spread's position. Use `Omit` only for a prop the component gives another type.
 - **A union in an intersection is a named type**: name each alternative and their union, then intersect the names, never a union in parentheses. Name the union by what it chooses, prefixed with the component: `{ComponentName}ElementProps` for the element it renders, `{ComponentName}ActionProps` for an optional action.
 - **A component that can render another element takes a `render` element, never an `as` prop**: `<MyComponent render={<ul />}>`. Build it with Base UI's [`useRender`](https://base-ui.com/react/utils/use-render).
 
@@ -242,10 +242,10 @@ type MyComponentProps = { title: string } & MyComponentElementProps;
 // not: type MyComponentProps = { title: string } & (MyComponentLinkProps | MyComponentButtonProps);
 ```
 
-- **The Base UI props a component takes are one named type**, `{ComponentName}BaseUIProps`: every `Pick` and `Omit` from Base UI, intersected there, and the props type intersects the name. A `Pick` or `Omit` from anything else stays inline.
+- **The Base UI props a component takes are one named type**, `{ComponentName}BaseUIProps`: every `Pick`, `Omit` and `OmitStrict` from Base UI, intersected there, and the props type intersects the name. One from anything else stays inline.
 
 ```ts
-type MyComponentBaseUIProps = Omit<BaseComponent.Root.Props, 'className' | 'render'> &
+type MyComponentBaseUIProps = OmitStrict<BaseComponent.Root.Props, 'className' | 'render'> &
     Pick<Field.Root.Props, 'invalid' | 'disabled'>;
 
 type MyComponentProps = MyComponentBaseUIProps & { label: ReactNode };

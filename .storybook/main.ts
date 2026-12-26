@@ -20,6 +20,17 @@ const config: StorybookConfig = {
     }),
     typescript: {
         reactDocgen: 'react-docgen-typescript',
+        reactDocgenTypescriptOptions: {
+            // Storybook's own defaults: setting propFilter replaces them all.
+            shouldExtractLiteralValuesFromEnum: true,
+            shouldRemoveUndefinedFromOptional: true,
+            savePropValueAsString: true,
+            /*
+             * Leaves out the props of an HTML element or a library, like Storybook does by default,
+             * and the ones a component doesn't take: OmitStrict types those as undefined.
+             */
+            propFilter: prop => !prop.parent?.fileName.includes('node_modules') && prop.type.name !== 'undefined',
+        },
     },
     /**
      * Fixes for stories in their own frame on a docs page (inline: false):

@@ -3,8 +3,9 @@
 import type { ComponentProps, ReactNode } from 'react';
 import { useContextOrDie } from '@/hooks/use-context-or-die/use-context-or-die';
 import { LayoutContext } from '@/providers/layout-provider/layout-context';
+import type { OmitStrict } from '@/types/omit-strict';
 
-type MainProps = Omit<ComponentProps<'main'>, 'id' | 'inert'> & {
+type MainProps = OmitStrict<ComponentProps<'main'>, 'id' | 'inert'> & {
     children: ReactNode;
 };
 

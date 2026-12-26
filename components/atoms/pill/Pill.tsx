@@ -6,8 +6,9 @@ import type { ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { Check } from 'lucide-react';
 import { resolveStateClassName } from '@/utils/resolve-state-class-name';
+import type { OmitStrict } from '@/types/omit-strict';
 
-type PillBaseUIProps = Omit<BaseToggle.Props, 'children' | 'render'>;
+type PillBaseUIProps = OmitStrict<Omit<BaseToggle.Props, 'children'>, 'render'>;
 
 type PillProps = PillBaseUIProps & {
     children: ReactNode;

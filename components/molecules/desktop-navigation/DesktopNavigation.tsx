@@ -8,8 +8,12 @@ import { Link } from '@/components/atoms/link/Link';
 import type { NavigationItem } from '@/types/navigation';
 import { isCurrentPage } from '@/utils/is-current-page';
 import css from './DesktopNavigation.module.scss';
+import type { OmitStrict } from '@/types/omit-strict';
 
-type DesktopNavigationBaseUIProps = Omit<NavigationMenu.Root.Props<string>, 'children' | 'className' | 'orientation'>;
+type DesktopNavigationBaseUIProps = OmitStrict<
+    Omit<NavigationMenu.Root.Props<string>, 'className'>,
+    'children' | 'orientation'
+>;
 
 type DesktopNavigationProps = {
     label: string;

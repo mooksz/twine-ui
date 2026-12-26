@@ -6,6 +6,7 @@ import { dictionary } from '@/dictionary/dictionary';
 import { CloseButton } from '../close-button/CloseButton';
 import { Heading, type HeadingProps } from '../heading/Heading';
 import { Text } from '../text/Text';
+import type { OmitStrict } from '@/types/omit-strict';
 
 type AlertType = 'info' | 'warning' | 'success' | 'error';
 
@@ -21,7 +22,7 @@ type ChildrenAlertProps = {
 
 type AlertContentProps = DescriptionAlertProps | ChildrenAlertProps;
 
-type AlertProps = Omit<ComponentProps<'div'>, 'role' | 'title' | 'children'> & {
+type AlertProps = OmitStrict<Omit<ComponentProps<'div'>, 'title' | 'children'>, 'role'> & {
     type?: AlertType;
     title: ReactNode;
     titleLevel?: HeadingProps['level'];

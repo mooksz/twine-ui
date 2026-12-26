@@ -7,8 +7,9 @@ import { Badge } from '@/components/atoms/badge/Badge';
 import { CheckboxMarker } from '@/components/atoms/checkbox-marker/CheckboxMarker';
 import { Surface } from '@/components/atoms/surface/Surface';
 import css from './OptionCard.module.scss';
+import type { OmitStrict } from '@/types/omit-strict';
 
-type OptionCardBaseUIProps = Omit<BaseCheckbox.Root.Props, 'className' | 'render' | 'children'>;
+type OptionCardBaseUIProps = OmitStrict<Omit<BaseCheckbox.Root.Props, 'className'>, 'render' | 'children'>;
 
 type OptionCardProps = OptionCardBaseUIProps & {
     image: Pick<ImageProps, 'src' | 'sizes'>;

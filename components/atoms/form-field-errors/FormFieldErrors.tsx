@@ -7,8 +7,9 @@ import { clsx } from 'clsx';
 import type { ComponentProps } from 'react';
 import css from './FormFieldErrors.module.scss';
 import { ErrorMessage } from '../error-message/ErrorMessage';
+import type { OmitStrict } from '@/types/omit-strict';
 
-type FormFieldErrorsProps = Omit<ComponentProps<'div'>, 'children'> & {
+type FormFieldErrorsProps = OmitStrict<ComponentProps<'div'>, 'children'> & {
     error?: string | string[];
 };
 

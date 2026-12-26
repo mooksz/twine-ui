@@ -1,6 +1,7 @@
 import type { CountLabel } from '@/types/count-label';
 import type { ComponentProps } from 'react';
 import type { DateRange, DayPickerProps, Matcher } from 'react-day-picker';
+import type { OmitStrict } from '@/types/omit-strict';
 
 export type OnErrorChange = (error: string | undefined) => void;
 
@@ -9,9 +10,9 @@ export type DatePickerMessages = {
     unavailableDate?: string;
 };
 
-export type DatePickerTriggerProps = Omit<
-    ComponentProps<'button'>,
-    'type' | 'value' | 'defaultValue' | 'onChange' | 'children'
+export type DatePickerTriggerProps = OmitStrict<
+    Omit<ComponentProps<'button'>, 'value' | 'defaultValue'>,
+    'type' | 'onChange' | 'children'
 >;
 
 export type DatePickerCalendarProps = Pick<
