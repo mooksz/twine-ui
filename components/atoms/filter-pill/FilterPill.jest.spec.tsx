@@ -1,5 +1,6 @@
 // Generated from FilterPill.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
+import { runAxe } from '@/utils/run-axe';
 import pillCss from '@/components/atoms/pill/Pill.module.scss';
 import { dictionary } from '@/dictionary/dictionary';
 import { FilterPill } from './FilterPill';
@@ -82,5 +83,18 @@ describe('FilterPill', () => {
         const filterPill = screen.getByRole('button', { name: LABEL });
 
         expect(filterPill).toHaveClass(css['filter-pill'], 'custom-filter-pill');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(
+            <>
+                <FilterPill count={3}>{LABEL}</FilterPill>
+                <FilterPill disabled>{LABEL}</FilterPill>
+            </>,
+        );
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { runAxe } from '@/utils/run-axe';
 import { LayoutContext } from '@/providers/layout-provider/layout-context';
 import { LayoutProvider } from '@/providers/layout-provider/LayoutProvider';
 import { Main } from './Main';
@@ -46,5 +47,13 @@ describe('Main', () => {
         const main = screen.getByRole('main');
 
         expect(main).toHaveAttribute('data-track', 'order');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<Main>Page</Main>, { wrapper: LayoutProvider });
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

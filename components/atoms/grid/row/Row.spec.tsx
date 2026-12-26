@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { createRef, type ComponentProps } from 'react';
 import { describe, expect, it } from 'vitest';
+import { runAxe } from '@/utils/run-axe';
 import { Row } from './Row';
 import css from './Row.module.scss';
 
@@ -131,5 +132,13 @@ describe('Row', () => {
 
         expect(ownRef.current).toBe(row);
         expect(renderedRef.current).toBe(row);
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<Row>Content</Row>);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

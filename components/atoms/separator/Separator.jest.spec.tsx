@@ -1,5 +1,6 @@
 // Generated from Separator.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
+import { runAxe } from '@/utils/run-axe';
 import { Separator } from './Separator';
 import css from './Separator.module.scss';
 
@@ -27,5 +28,13 @@ describe('Separator', () => {
 
         expect(separator).toHaveAttribute('id', 'section-break');
         expect(separator).toHaveClass(css.separator, 'extra');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<Separator aria-label="Section break" />);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

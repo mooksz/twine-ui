@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { runAxe } from '@/utils/run-axe';
 import { CheckboxMarker } from './CheckboxMarker';
 import css from './CheckboxMarker.module.scss';
 
@@ -77,5 +78,17 @@ describe('CheckboxMarker', () => {
         expect(marker).toHaveAttribute('id', 'gift-wrap');
         expect(marker).toHaveAttribute('data-checked');
         expect(marker).toHaveClass(css.marker, 'extra');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(
+            <section aria-label={OPTION}>
+                <CheckboxMarker />
+            </section>,
+        );
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

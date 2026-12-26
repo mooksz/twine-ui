@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { runAxe } from '@/utils/run-axe';
 import { FieldDescription } from './FieldDescription';
 import css from './FieldDescription.module.scss';
 
@@ -39,5 +40,13 @@ describe('FieldDescription', () => {
         expect(description).toHaveClass(css['field-description'], 'extra');
         // align is a (legacy) div attribute too: it must stay a class, not reach the element.
         expect(description).not.toHaveAttribute('align');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<FieldDescription>{MESSAGE}</FieldDescription>);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

@@ -3,6 +3,7 @@ import { Field } from '@base-ui/react/field';
 import { render, screen } from '@testing-library/react';
 import { createRef } from 'react';
 import userEvent from '@testing-library/user-event';
+import { runAxe } from '@/utils/run-axe';
 import { RadioGroup } from './RadioGroup';
 import css from './RadioGroup.module.scss';
 import { Button } from '../button/Button';
@@ -322,5 +323,19 @@ describe('RadioGroup', () => {
         );
 
         expect(root).toHaveClass(css['radio-group'], 'invalid-group');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(
+            <>
+                <RadioGroup legend={LEGEND} description={DESCRIPTION} options={OPTIONS} />
+                <RadioGroup legend={LEGEND} options={OPTIONS} disabled />
+                <RadioGroup legend={LEGEND} options={OPTIONS} error={ERROR} />
+            </>,
+        );
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

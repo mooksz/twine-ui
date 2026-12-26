@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { runAxe } from '@/utils/run-axe';
 import { ImageGrid } from './ImageGrid';
 import css from './ImageGrid.module.scss';
 
@@ -216,5 +217,13 @@ describe('ImageGrid', () => {
 
         expect(imageGrid).toHaveAttribute('id', 'gallery');
         expect(imageGrid).toHaveClass('extra');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<ImageGrid images={IMAGES} />);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

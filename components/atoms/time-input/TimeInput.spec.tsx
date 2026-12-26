@@ -1,6 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { Field } from '@base-ui/react/field';
+import { runAxe } from '@/utils/run-axe';
 import { dictionary } from '@/dictionary/dictionary';
 import { TimeInput } from './TimeInput';
 
@@ -299,5 +301,29 @@ describe('TimeInput', () => {
         const trigger = screen.getByRole('combobox');
 
         expect(trigger).toHaveAttribute('data-track', 'order');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(
+            <>
+                <TimeInput aria-label="Start time" />
+                <TimeInput aria-label="Start time" disabled />
+                <Field.Root invalid>
+                    <TimeInput aria-label="Start time" />
+                </Field.Root>
+            </>,
+        );
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
+    });
+
+    it('has no accessibility violations while open', async () => {
+        render(<TimeInput aria-label="Start time" defaultOpen />);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

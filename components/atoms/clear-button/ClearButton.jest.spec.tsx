@@ -1,6 +1,7 @@
 // Generated from ClearButton.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { runAxe } from '@/utils/run-axe';
 import { dictionary } from '@/dictionary/dictionary';
 import { ClearButton } from './ClearButton';
 import css from './ClearButton.module.scss';
@@ -48,5 +49,13 @@ describe('ClearButton', () => {
         const icon = clearButton.querySelector('svg');
 
         expect(icon).toHaveAttribute('aria-hidden', 'true');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<ClearButton />);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

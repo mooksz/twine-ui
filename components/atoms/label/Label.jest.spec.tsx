@@ -2,6 +2,7 @@
 import { Fieldset } from '@base-ui/react/fieldset';
 import { render, screen } from '@testing-library/react';
 import { createRef } from 'react';
+import { runAxe } from '@/utils/run-axe';
 import { Label } from './Label';
 import css from './Label.module.scss';
 import { dictionary } from '@/dictionary/dictionary';
@@ -135,5 +136,18 @@ describe('Label', () => {
 
         expect(label).toHaveAttribute('id', 'email-label');
         expect(label).toHaveClass(css.label, 'extra');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(
+            <>
+                <Label htmlFor="email">{EMAIL_ADDRESS}</Label>
+                <input id="email" />
+            </>,
+        );
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

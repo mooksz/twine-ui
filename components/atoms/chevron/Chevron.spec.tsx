@@ -1,5 +1,6 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { runAxe } from '@/utils/run-axe';
 import { Chevron } from './Chevron';
 import css from './Chevron.module.scss';
 
@@ -42,5 +43,13 @@ describe('Chevron', () => {
         const chevron = container.querySelector('svg');
 
         expect(chevron).toHaveClass(css.chevron, 'custom-chevron');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<Chevron />);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

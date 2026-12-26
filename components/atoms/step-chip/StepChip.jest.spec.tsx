@@ -1,5 +1,6 @@
 // Generated from StepChip.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
+import { runAxe } from '@/utils/run-axe';
 import { StepChip } from './StepChip';
 import css from './StepChip.module.scss';
 
@@ -20,5 +21,13 @@ describe('StepChip', () => {
         expect(stepChip).toHaveAttribute('id', 'current-step');
         expect(stepChip).toHaveAttribute('aria-hidden', 'true');
         expect(stepChip).toHaveClass(css['step-chip'], 'extra');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<StepChip step={3} />);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

@@ -2,6 +2,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ComponentProps } from 'react';
+import { runAxe } from '@/utils/run-axe';
 import { dictionary } from '@/dictionary/dictionary';
 import { Link } from './Link';
 import css from './Link.module.scss';
@@ -286,5 +287,23 @@ describe('Link', () => {
 
         expect(link).toHaveClass(css.unstyled);
         expect(link).not.toHaveClass(css['icon-only']);
+    });
+
+    it('has no accessibility violations', async () => {
+        render(
+            <>
+                <Link href="/">Home</Link>
+                <Link href="/" disabled>
+                    About
+                </Link>
+                <Link href="https://other-site.com" target="_blank">
+                    Partner
+                </Link>
+            </>,
+        );
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

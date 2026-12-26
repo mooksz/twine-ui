@@ -1,5 +1,6 @@
 // Generated from Blockquote.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen, within } from '@testing-library/react';
+import { runAxe } from '@/utils/run-axe';
 import { Blockquote } from './Blockquote';
 import css from './Blockquote.module.scss';
 
@@ -68,5 +69,17 @@ describe('Blockquote', () => {
 
         expect(figure).toHaveAttribute('id', 'review');
         expect(figure).toHaveClass(css.blockquote, 'extra');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(
+            <Blockquote cite={SOURCE} attribution={ATTRIBUTION}>
+                {QUOTE}
+            </Blockquote>,
+        );
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

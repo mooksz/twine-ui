@@ -1,5 +1,6 @@
 // Generated from ImageGrid.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
+import { runAxe } from '@/utils/run-axe';
 import { ImageGrid } from './ImageGrid';
 import css from './ImageGrid.module.scss';
 
@@ -216,5 +217,13 @@ describe('ImageGrid', () => {
 
         expect(imageGrid).toHaveAttribute('id', 'gallery');
         expect(imageGrid).toHaveClass('extra');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<ImageGrid images={IMAGES} />);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

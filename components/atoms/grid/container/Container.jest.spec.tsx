@@ -1,6 +1,7 @@
 // Generated from Container.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
 import { createRef } from 'react';
+import { runAxe } from '@/utils/run-axe';
 import { Container } from './Container';
 import css from './Container.module.scss';
 
@@ -72,5 +73,13 @@ describe('Container', () => {
 
         expect(ownRef.current).toBe(container);
         expect(renderedRef.current).toBe(container);
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<Container>Content</Container>);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

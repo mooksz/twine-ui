@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+import { runAxe } from '@/utils/run-axe';
 import { Tabs } from './Tabs';
 
 const TABS = [
@@ -75,5 +76,13 @@ describe('Tabs', () => {
 
         expect(specificationsTab).toHaveAttribute('aria-disabled', 'true');
         expect(specificationsTab).toHaveAttribute('aria-selected', 'false');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<Tabs tabs={TABS.map(tab => ({ ...tab, disabled: tab.value === 'specifications' }))} />);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

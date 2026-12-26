@@ -2,6 +2,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { cloneElement, type ComponentProps, type FormEvent, type ReactElement } from 'react';
+import { runAxe } from '@/utils/run-axe';
 import { FormField } from './FormField';
 import css from './FormField.module.scss';
 import { Form } from '../form/Form';
@@ -971,5 +972,19 @@ describe('FormField', () => {
 
             expect(onFormSubmit).not.toHaveBeenCalled();
         });
+    });
+
+    it('has no accessibility violations', async () => {
+        render(
+            <>
+                <FormField label={LABEL} description={DESCRIPTION} control={<Input />} />
+                <FormField label={LABEL} disabled control={<Input />} />
+                <FormField label={LABEL} error={ERROR} control={<Input />} />
+            </>,
+        );
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

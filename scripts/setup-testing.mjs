@@ -31,17 +31,19 @@ const RUNNERS = {
 
 /**
  * The dependencies only one runner uses. Everything else (Testing Library,
- * jest-dom, jsdom) both use.
+ * jest-dom, jsdom, axe-core) both use.
  */
 const RUNNER_DEPENDENCIES = {
-    vitest: ['vitest', '@vitest/coverage-v8', '@vitest/eslint-plugin', '@vitejs/plugin-react'],
+    vitest: ['vitest', '@vitest/coverage-v8', '@vitest/eslint-plugin', '@vitejs/plugin-react', 'vitest-axe'],
     jest: [
         'jest',
         '@jest/environment',
         '@jest/environment-jsdom-abstract',
         '@types/jest',
+        '@types/jest-axe',
         '@types/jsdom',
         'eslint-plugin-jest',
+        'jest-axe',
     ],
 };
 

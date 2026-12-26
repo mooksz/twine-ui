@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+import { runAxe } from '@/utils/run-axe';
 import { dictionary } from '@/dictionary/dictionary';
 import { CloseButton } from './CloseButton';
 import css from './CloseButton.module.scss';
@@ -41,5 +42,13 @@ describe('CloseButton', () => {
         const closeButton = screen.queryByRole('button', { name: 'Close message' });
 
         expect(closeButton).toBeInTheDocument();
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<CloseButton />);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

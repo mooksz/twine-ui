@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+import { runAxe } from '@/utils/run-axe';
 import { dictionary } from '@/dictionary/dictionary';
 import { Alert } from './Alert';
 import textCss from '../text/Text.module.scss';
@@ -115,5 +116,13 @@ describe('Alert', () => {
         const alert = screen.getByRole('status');
 
         expect(alert).toHaveAttribute('id', 'delivery');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<Alert title={TITLE} description={DESCRIPTION} onClose={vi.fn()} />);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

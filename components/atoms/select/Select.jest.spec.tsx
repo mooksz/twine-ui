@@ -1,6 +1,8 @@
 // Generated from Select.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { Field } from '@base-ui/react/field';
+import { runAxe } from '@/utils/run-axe';
 import { dictionary } from '@/dictionary/dictionary';
 import { Select } from './Select';
 import css from './Select.module.scss';
@@ -977,5 +979,29 @@ describe('Select', () => {
         const trigger = screen.getByRole('combobox');
 
         expect(trigger).toHaveAttribute('data-track', 'order');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(
+            <>
+                <Select options={OPTIONS} aria-label={LABEL} />
+                <Select options={OPTIONS} aria-label={LABEL} disabled />
+                <Field.Root invalid>
+                    <Select options={OPTIONS} aria-label={LABEL} />
+                </Field.Root>
+            </>,
+        );
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
+    });
+
+    it('has no accessibility violations while open', async () => {
+        render(<Select options={OPTIONS} aria-label={LABEL} defaultOpen />);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

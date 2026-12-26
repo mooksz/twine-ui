@@ -2,6 +2,7 @@
 import { Field } from '@base-ui/react/field';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { runAxe } from '@/utils/run-axe';
 import { CheckboxGroup } from './CheckboxGroup';
 import css from './CheckboxGroup.module.scss';
 import { Form } from '../form/Form';
@@ -231,5 +232,19 @@ describe('CheckboxGroup', () => {
         rerender(<CheckboxGroup legend={LEGEND} options={OPTIONS} error={ERROR} className={pickInvalidClassName} />);
 
         expect(root).toHaveClass(css['checkbox-group'], 'invalid-group');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(
+            <>
+                <CheckboxGroup legend={LEGEND} description={DESCRIPTION} options={OPTIONS} />
+                <CheckboxGroup legend={LEGEND} options={OPTIONS} disabled />
+                <CheckboxGroup legend={LEGEND} options={OPTIONS} error={ERROR} />
+            </>,
+        );
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

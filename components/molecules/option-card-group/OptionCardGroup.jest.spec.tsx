@@ -1,6 +1,7 @@
 // Generated from OptionCardGroup.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { runAxe } from '@/utils/run-axe';
 import { Form } from '@/components/atoms/form/Form';
 import { OptionCardGroup } from './OptionCardGroup';
 import labelCss from '@/components/atoms/label/Label.module.scss';
@@ -144,5 +145,19 @@ describe('OptionCardGroup', () => {
         const group = screen.getByRole('group', { name: LEGEND });
 
         expect(group.parentElement).toHaveClass('extra');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(
+            <>
+                <OptionCardGroup legend={LEGEND} options={OPTIONS} />
+                <OptionCardGroup legend={LEGEND} options={OPTIONS} disabled />
+                <OptionCardGroup legend={LEGEND} options={OPTIONS} error="Pick at least one." />
+            </>,
+        );
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

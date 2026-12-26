@@ -1,5 +1,6 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { runAxe } from '@/utils/run-axe';
 import { BrandIcon } from './BrandIcon';
 import css from './BrandIcon.module.scss';
 
@@ -19,5 +20,13 @@ describe('BrandIcon', () => {
         const icon = container.querySelector('svg');
 
         expect(icon).toHaveClass('custom');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<BrandIcon brand="instagram" />);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

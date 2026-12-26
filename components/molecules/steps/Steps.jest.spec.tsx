@@ -1,5 +1,6 @@
 // Generated from Steps.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen, within } from '@testing-library/react';
+import { runAxe } from '@/utils/run-axe';
 import headingCss from '@/components/atoms/heading/Heading.module.scss';
 import stepChipCss from '@/components/atoms/step-chip/StepChip.module.scss';
 import textCss from '@/components/atoms/text/Text.module.scss';
@@ -113,5 +114,13 @@ describe('Steps', () => {
 
         expect(list).toHaveAttribute('id', 'how-it-works');
         expect(list).toHaveClass(css.steps, 'extra');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(<Steps steps={STEPS} />);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

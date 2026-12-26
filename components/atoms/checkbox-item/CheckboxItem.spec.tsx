@@ -3,6 +3,7 @@ import { Field } from '@base-ui/react/field';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+import { runAxe } from '@/utils/run-axe';
 import { CheckboxItem } from './CheckboxItem';
 import css from './CheckboxItem.module.scss';
 
@@ -98,5 +99,25 @@ describe('CheckboxItem', () => {
         const label = checkbox.closest('label');
 
         expect(label).toHaveClass(css.label, 'custom-checkbox');
+    });
+
+    it('has no accessibility violations', async () => {
+        render(
+            <>
+                <Field.Root>
+                    <CheckboxItem label={LABEL} />
+                </Field.Root>
+                <Field.Root disabled>
+                    <CheckboxItem label={LABEL} />
+                </Field.Root>
+                <Field.Root invalid>
+                    <CheckboxItem label={LABEL} />
+                </Field.Root>
+            </>,
+        );
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });

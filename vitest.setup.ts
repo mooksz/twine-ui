@@ -1,6 +1,15 @@
 import '@testing-library/jest-dom/vitest';
-import { afterEach, vi } from 'vitest';
+import { afterEach, expect, vi } from 'vitest';
 import { cleanup } from '@testing-library/react';
+import type { AxeMatchers } from 'vitest-axe';
+import * as axeMatchers from 'vitest-axe/matchers';
+
+declare module 'vitest' {
+    // eslint-disable-next-line @typescript-eslint/consistent-type-definitions, @typescript-eslint/no-empty-object-type -- An interface can add to Vitest's own.
+    interface Matchers extends AxeMatchers {}
+}
+
+expect.extend(axeMatchers);
 
 afterEach(() => {
     cleanup();

@@ -1,6 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+import { runAxe } from '@/utils/run-axe';
 import { dictionary } from '@/dictionary/dictionary';
 import { useToast, type ShowToastOptions } from '@/hooks/use-toast/use-toast';
 import { ToastProvider } from './ToastProvider';
@@ -139,5 +140,22 @@ describe('ToastProvider', () => {
         await user.click(closeButton);
 
         expect(onClose).toHaveBeenCalledTimes(1);
+    });
+
+    it('has no accessibility violations', async () => {
+        const user = userEvent.setup();
+        render(
+            <ToastProvider>
+                <ShowToastButton toast={{ type: 'success', title: TITLE, description: DESCRIPTION }} />
+            </ToastProvider>,
+        );
+
+        const showButton = screen.getByRole('button', { name: SHOW });
+
+        await user.click(showButton);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
     });
 });
