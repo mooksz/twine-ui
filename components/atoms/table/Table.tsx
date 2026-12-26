@@ -6,11 +6,11 @@ import { toAttributeSelector } from '@/utils/to-attribute-selector';
 import { ErrorMessage } from '../error-message/ErrorMessage';
 import { Style } from '../style/Style';
 import { BodyRow } from './body-row/BodyRow';
+import { BottomSelectAllRow } from './bottom-select-all-row/BottomSelectAllRow';
 import { FootRow } from './foot-row/FootRow';
 import { HeadRow } from './head-row/HeadRow';
 import { CollapsibleRowsProvider } from './collapsible-rows-provider/CollapsibleRowsProvider';
 import { LoadingIndicator } from './loading-indicator/LoadingIndicator';
-import { SelectAllRow } from './select-all-row/SelectAllRow';
 import { SelectedCount } from './selected-count/SelectedCount';
 import { SpanningRow } from './spanning-row/SpanningRow';
 import { StackedControls } from './stacked-controls/StackedControls';
@@ -246,7 +246,11 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
                 {(showBottomSelectAllRow || showFooterRows) && (
                     <tfoot role="rowgroup" className={clsx(css.foot, footClassName)} {...footElementAttributes}>
                         {showBottomSelectAllRow && (
-                            <SelectAllRow rows={rows} selectableConfig={selectableConfig} columnCount={columnCount} />
+                            <BottomSelectAllRow
+                                rows={rows}
+                                selectableConfig={selectableConfig}
+                                columnCount={columnCount}
+                            />
                         )}
 
                         {showFooterRows &&

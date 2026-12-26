@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import type { TableSelectableConfig } from '../types/table-selectable-config';
-import { SelectAllRow } from './SelectAllRow';
+import { BottomSelectAllRow } from './BottomSelectAllRow';
 
 type Person = { id: number; name: string };
 
@@ -28,12 +28,12 @@ function createFooter() {
     return table.createTFoot();
 }
 
-describe('SelectAllRow', () => {
+describe('BottomSelectAllRow', () => {
     it('shows a dash when some rows are selected, and selects the rest without disabled rows', async () => {
         const user = userEvent.setup();
         const onSelectAll = vi.fn();
         render(
-            <SelectAllRow
+            <BottomSelectAllRow
                 rows={PEOPLE}
                 selectableConfig={{ ...SELECTABLE_CONFIG, selectedItems: [1], onSelectAll, disabledItems: [3] }}
                 columnCount={2}
@@ -58,7 +58,11 @@ describe('SelectAllRow', () => {
         },
     ])('shows selectAllLabel as $type', ({ selectAllLabel }) => {
         render(
-            <SelectAllRow rows={PEOPLE} selectableConfig={{ ...SELECTABLE_CONFIG, selectAllLabel }} columnCount={2} />,
+            <BottomSelectAllRow
+                rows={PEOPLE}
+                selectableConfig={{ ...SELECTABLE_CONFIG, selectAllLabel }}
+                columnCount={2}
+            />,
             { container: createFooter() },
         );
 
