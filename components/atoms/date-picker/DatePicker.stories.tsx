@@ -164,12 +164,12 @@ export const UnavailableDate: Story = {
     ),
 };
 
-export const UnavailableDateMessage: Story = {
+export const ErrorMessages: Story = {
     render: () => (
         <>
             <StoryExplanation>
-                unavailableDateMessage replaces the error for a chosen date on a disabled day, for instance to say why
-                the day can&apos;t be chosen.
+                errorMessages replaces the DatePicker&apos;s own errors. Here unavailableDate says why the chosen day
+                can&apos;t be chosen.
             </StoryExplanation>
             <FormFieldRow>
                 <FormFieldColumn spanTablet={6}>
@@ -179,7 +179,7 @@ export const UnavailableDateMessage: Story = {
                             <DatePicker
                                 defaultValue={new Date(2030, 5, 15)}
                                 disabledDays={new Date(2030, 5, 15)}
-                                unavailableDateMessage="This day is fully booked."
+                                errorMessages={{ unavailableDate: 'This day is fully booked.' }}
                                 required
                             />
                         }

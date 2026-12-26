@@ -772,7 +772,7 @@ describe('DatePicker', () => {
             expect(onErrorChange).toHaveBeenLastCalledWith(UNAVAILABLE_DATE);
         });
 
-        it('shows its unavailableDateMessage in its FormField', () => {
+        it('shows its own unavailableDate message in its FormField', () => {
             render(
                 <FormField
                     label={LABEL}
@@ -780,7 +780,7 @@ describe('DatePicker', () => {
                         <DatePicker
                             defaultValue={JUNE_15_2030}
                             disabledDays={JUNE_15_2030}
-                            unavailableDateMessage={FULLY_BOOKED}
+                            errorMessages={{ unavailableDate: FULLY_BOOKED }}
                         />
                     }
                 />,
@@ -791,14 +791,14 @@ describe('DatePicker', () => {
             expect(trigger).toHaveAccessibleDescription(FULLY_BOOKED);
         });
 
-        it('reports its unavailableDateMessage with onErrorChange', () => {
+        it('reports its own unavailableDate message with onErrorChange', () => {
             const onErrorChange = jest.fn();
             render(
                 <DatePicker
                     aria-label={LABEL}
                     defaultValue={JUNE_15_2030}
                     disabledDays={JUNE_15_2030}
-                    unavailableDateMessage={FULLY_BOOKED}
+                    errorMessages={{ unavailableDate: FULLY_BOOKED }}
                     onErrorChange={onErrorChange}
                 />,
             );
@@ -806,7 +806,7 @@ describe('DatePicker', () => {
             expect(onErrorChange).toHaveBeenLastCalledWith(FULLY_BOOKED);
         });
 
-        it('shows its unavailableDateMessage in its FormField in multiple mode', () => {
+        it('shows its own unavailableDate message in its FormField in multiple mode', () => {
             render(
                 <FormField
                     label={LABEL}
@@ -815,7 +815,7 @@ describe('DatePicker', () => {
                             mode="multiple"
                             defaultValue={[JUNE_10_2030, JUNE_15_2030]}
                             disabledDays={JUNE_15_2030}
-                            unavailableDateMessage={FULLY_BOOKED}
+                            errorMessages={{ unavailableDate: FULLY_BOOKED }}
                         />
                     }
                 />,
@@ -826,7 +826,7 @@ describe('DatePicker', () => {
             expect(trigger).toHaveAccessibleDescription(FULLY_BOOKED);
         });
 
-        it('reports its unavailableDateMessage with onErrorChange in multiple mode', () => {
+        it('reports its own unavailableDate message with onErrorChange in multiple mode', () => {
             const onErrorChange = jest.fn();
             render(
                 <DatePicker
@@ -834,7 +834,7 @@ describe('DatePicker', () => {
                     aria-label={LABEL}
                     defaultValue={[JUNE_10_2030, JUNE_15_2030]}
                     disabledDays={JUNE_15_2030}
-                    unavailableDateMessage={FULLY_BOOKED}
+                    errorMessages={{ unavailableDate: FULLY_BOOKED }}
                     onErrorChange={onErrorChange}
                 />,
             );
@@ -842,7 +842,7 @@ describe('DatePicker', () => {
             expect(onErrorChange).toHaveBeenLastCalledWith(FULLY_BOOKED);
         });
 
-        it('shows its unavailableDateMessage in its FormField in range mode', () => {
+        it('shows its own unavailableDate message in its FormField in range mode', () => {
             render(
                 <FormField
                     label={LABEL}
@@ -851,7 +851,7 @@ describe('DatePicker', () => {
                             mode="range"
                             defaultValue={{ from: JUNE_10_2030, to: JUNE_15_2030 }}
                             disabledDays={JUNE_15_2030}
-                            unavailableDateMessage={FULLY_BOOKED}
+                            errorMessages={{ unavailableDate: FULLY_BOOKED }}
                         />
                     }
                 />,
@@ -862,7 +862,7 @@ describe('DatePicker', () => {
             expect(trigger).toHaveAccessibleDescription(FULLY_BOOKED);
         });
 
-        it('reports its unavailableDateMessage with onErrorChange in range mode', () => {
+        it('reports its own unavailableDate message with onErrorChange in range mode', () => {
             const onErrorChange = jest.fn();
             render(
                 <DatePicker
@@ -870,7 +870,7 @@ describe('DatePicker', () => {
                     aria-label={LABEL}
                     defaultValue={{ from: JUNE_10_2030, to: JUNE_15_2030 }}
                     disabledDays={JUNE_15_2030}
-                    unavailableDateMessage={FULLY_BOOKED}
+                    errorMessages={{ unavailableDate: FULLY_BOOKED }}
                     onErrorChange={onErrorChange}
                 />,
             );
