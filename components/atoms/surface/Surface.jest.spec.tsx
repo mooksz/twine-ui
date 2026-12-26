@@ -177,12 +177,16 @@ describe('Surface', () => {
         expect(surface).toHaveClass(css.surface, 'own', 'rendered');
     });
 
-    it("keeps the render element's style", () => {
-        render(<Surface render={<article style={{ color: 'red' }} />}>{CONTENT}</Surface>);
+    it("merges its styles with the render element's", () => {
+        render(
+            <Surface render={<article style={{ color: 'red' }} />} style={{ margin: '4px' }}>
+                {CONTENT}
+            </Surface>,
+        );
 
         const surface = screen.getByRole('article');
 
-        expect(surface).toHaveStyle({ color: 'rgb(255, 0, 0)' });
+        expect(surface).toHaveStyle({ color: 'rgb(255, 0, 0)', margin: '4px' });
     });
 
     it("calls its event handler and the render element's", async () => {

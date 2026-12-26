@@ -5,11 +5,10 @@ import { useFieldRootContext } from '@base-ui/react/internals/field-root-context
 import { useFormContext } from '@base-ui/react/internals/form-context';
 import { clsx } from 'clsx';
 import type { ComponentProps } from 'react';
-import type { WithoutStyle } from '@/types/without-style';
 import css from './FormFieldErrors.module.scss';
 import { ErrorMessage } from '../error-message/ErrorMessage';
 
-type FormFieldErrorsProps = Omit<WithoutStyle<ComponentProps<'div'>>, 'children'> & {
+type FormFieldErrorsProps = Omit<ComponentProps<'div'>, 'children'> & {
     error?: string | string[];
 };
 

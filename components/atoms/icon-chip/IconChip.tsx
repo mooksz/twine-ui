@@ -2,9 +2,8 @@ import type { ComponentProps } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import css from './IconChip.module.scss';
 import { clsx } from 'clsx';
-import type { WithoutStyle } from '@/types/without-style';
 
-export type IconChipProps = Omit<WithoutStyle<ComponentProps<'div'>>, 'children'> & {
+export type IconChipProps = Omit<ComponentProps<'div'>, 'children'> & {
     icon: LucideIcon;
 };
 

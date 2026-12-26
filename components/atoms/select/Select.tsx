@@ -12,7 +12,6 @@ import type { CountLabel } from '@/types/count-label';
 import { useLocale } from '@/hooks/use-locale/use-locale';
 import { useStopOwnPress } from '@/hooks/use-stop-own-press/use-stop-own-press';
 import { listFormatter } from '@/utils/list-formatter';
-import type { WithoutStyle } from '@/types/without-style';
 import { resolveStateClassName } from '@/utils/resolve-state-class-name';
 import { GroupedOptions } from './grouped-options/GroupedOptions';
 import { Options } from './options/Options';
@@ -30,7 +29,7 @@ type SelectBaseUIProps<Value, Multiple extends boolean | undefined = false> = Om
     'children' | 'items' | 'onValueChange'
 > &
     Omit<
-        WithoutStyle<BaseSelect.Trigger.Props>,
+        BaseSelect.Trigger.Props,
         keyof BaseSelect.Root.Props<Value> | 'nativeButton' | 'ref' | 'render' | 'role' | 'tabIndex' | 'type'
     >;
 

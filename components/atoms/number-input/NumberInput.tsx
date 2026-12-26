@@ -4,9 +4,8 @@ import { clsx } from 'clsx';
 import { Minus, Plus } from 'lucide-react';
 import { dictionary } from '@/dictionary/dictionary';
 import { splitAriaProps } from '@/utils/split-aria-props';
-import type { WithoutStyle } from '@/types/without-style';
 
-type NumberInputBaseUIProps = Omit<WithoutStyle<NumberField.Root.Props>, 'children'>;
+type NumberInputBaseUIProps = Omit<NumberField.Root.Props, 'children'>;
 
 type NumberInputProps = NumberInputBaseUIProps & {
     decrementLabel?: string;
