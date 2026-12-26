@@ -12,7 +12,7 @@ type SelectAllCheckboxProps<R extends Row> = {
     rows: R[];
     selectableConfig: TableSelectableConfig<R>;
     /** In the header, the label is visually hidden, and so is the whole checkbox while the header is hidden. */
-    location: 'header' | 'controls' | 'bottom';
+    location: 'header' | 'stacked-controls' | 'bottom';
 };
 
 export function SelectAllCheckbox<R extends Row>(props: Readonly<SelectAllCheckboxProps<R>>) {
