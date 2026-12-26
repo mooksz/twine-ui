@@ -539,8 +539,8 @@ export const EmptyWithCustomContent: Story = {
     render: args => (
         <>
             <StoryExplanation>
-                noDataRender replaces the default message. Clear filters shows the orders. The focus moves to the table,
-                because the button is gone. Use Tab and Enter to see a ring around the table.
+                noDataRender replaces the default message. Clear filters shows the orders. Use Tab to focus the button
+                and press Space or Enter: the button disappears and the focus moves to the table, which gets a ring.
             </StoryExplanation>
             <FilteredOrders {...args} />
         </>
@@ -568,8 +568,8 @@ export const LoadingWithCustomContent: Story = {
             <StoryExplanation>
                 loadingRender replaces the animation and its hidden message. The row is as tall as this content, so pass
                 something about as tall as the rows to keep the content below the table from jumping. Cancel stops
-                loading and shows the orders the page already had. The focus moves to the table, because the button is
-                gone. Use Tab and Enter to see a ring around the table.
+                loading and shows the orders the page already had. Use Tab to focus the button and press Space or Enter:
+                the button disappears and the focus moves to the table, which gets a ring.
             </StoryExplanation>
             <CancelableOrders {...args} />
         </>
@@ -597,8 +597,8 @@ export const ErrorWithCustomContent: Story = {
         <>
             <StoryExplanation>
                 errorRender replaces the default message. Click Try again: the story turns loading on, which wins over
-                the error, and shows the orders after two seconds. The focus moves to the table, because the button is
-                gone. Use Tab and Enter to see a ring around the table.
+                the error, and shows the orders after two seconds. Use Tab to focus the button and press Space or Enter:
+                the button disappears and the focus moves to the table, which gets a ring.
             </StoryExplanation>
             <FailedOrders />
         </>
