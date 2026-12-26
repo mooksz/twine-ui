@@ -1,5 +1,5 @@
 import type { Meta } from '@storybook/nextjs';
-import type { Table } from '../Table';
+import type { Table } from '../../Table';
 import { type Order, ORDERS } from './orders';
 
 /** The args and settings the Table's stories files share. */

@@ -10,6 +10,7 @@ import { Text } from '@/components/atoms/text/Text';
 import type { ButtonVariant } from '@/types/button';
 import css from './FeatureCard.module.scss';
 import { clsx } from 'clsx';
+import type { OmitStrict } from '@/types/omit-strict';
 
 type IconFeatureCardProps = {
     icon: LucideIcon;
@@ -39,7 +40,7 @@ type FeatureCardChipProps = IconFeatureCardProps | StepFeatureCardProps;
 
 type FeatureCardActionProps = ActionFeatureCardProps | NoActionFeatureCardProps;
 
-type FeatureCardProps = Omit<SurfaceProps, 'children' | 'padding' | 'title'> & {
+type FeatureCardProps = OmitStrict<Omit<SurfaceProps, 'title'>, 'children' | 'padding'> & {
     title: string;
     headingLevel?: HeadingProps['level'];
     highlight?: string;

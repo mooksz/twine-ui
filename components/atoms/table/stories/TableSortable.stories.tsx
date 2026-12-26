@@ -4,12 +4,12 @@ import { ExampleGroup } from '@/.storybook/components/example-group/ExampleGroup
 import { ForcedStateWrapper } from '@/.storybook/components/forced-state-wrapper/ForcedStateWrapper';
 import { StoryExplanation } from '@/.storybook/components/story-explanation/StoryExplanation';
 import type { SortDirection } from '@/types/sort-direction';
-import { Text } from '../text/Text';
+import { Text } from '../../text/Text';
 import type { Order } from './story-examples/orders';
 import { ORDERS_META } from './story-examples/orders-meta';
 import { type OrderSortKey, SORTABLE_COLUMNS, sortOrders } from './story-examples/sort-orders';
 import { SortableOrders } from './story-examples/sortable-orders/SortableOrders';
-import { Table } from './Table';
+import { Table } from '../Table';
 
 function isOrderSortKey(value: string | null): value is OrderSortKey {
     return value !== null && ['number', 'customer', 'date', 'total'].includes(value);

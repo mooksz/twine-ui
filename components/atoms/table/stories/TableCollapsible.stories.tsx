@@ -3,7 +3,7 @@ import { StoryExplanation } from '@/.storybook/components/story-explanation/Stor
 import { CollapsibleOrders } from './story-examples/collapsible-orders/CollapsibleOrders';
 import type { Order } from './story-examples/orders';
 import { ORDERS_META } from './story-examples/orders-meta';
-import { Table } from './Table';
+import { Table } from '../Table';
 
 const meta = {
     ...ORDERS_META,

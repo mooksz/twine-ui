@@ -7,12 +7,12 @@ import { Chevron } from '@/components/atoms/chevron/Chevron';
 import { Link } from '@/components/atoms/link/Link';
 import type { NavigationItem } from '@/types/navigation';
 import { isCurrentPage } from '@/utils/is-current-page';
-import type { WithoutStyle } from '@/types/without-style';
 import css from './DesktopNavigation.module.scss';
+import type { OmitStrict } from '@/types/omit-strict';
 
-type DesktopNavigationBaseUIProps = Omit<
-    WithoutStyle<NavigationMenu.Root.Props<string>>,
-    'children' | 'className' | 'orientation'
+type DesktopNavigationBaseUIProps = OmitStrict<
+    Omit<NavigationMenu.Root.Props<string>, 'className'>,
+    'children' | 'orientation'
 >;
 
 type DesktopNavigationProps = {

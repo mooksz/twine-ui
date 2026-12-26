@@ -5,7 +5,7 @@ import { CollapsibleOrders } from './story-examples/collapsible-orders/Collapsib
 import type { Order } from './story-examples/orders';
 import { ORDERS_META } from './story-examples/orders-meta';
 import { OrdersWithDialog } from './story-examples/orders-with-dialog/OrdersWithDialog';
-import { Table } from './Table';
+import { Table } from '../Table';
 
 const meta = {
     ...ORDERS_META,

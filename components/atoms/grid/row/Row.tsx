@@ -1,6 +1,5 @@
 import { useRender } from '@base-ui/react/use-render';
 import { clsx } from 'clsx';
-import type { WithoutStyle } from '@/types/without-style';
 import css from './Row.module.scss';
 
 type RowWrap = 'wrap' | 'nowrap' | 'wrap-reverse';
@@ -11,7 +10,7 @@ type RowAlign = 'start' | 'center' | 'end' | 'stretch' | 'baseline';
  * Per breakpoint (styles/_breakpoints.scss): the base value holds on a phone
  * and up, until a larger breakpoint's value takes over.
  */
-type RowProps = WithoutStyle<useRender.ComponentProps<'div'>> & {
+type RowProps = useRender.ComponentProps<'div'> & {
     /** Whether columns that don't fit go to the next line (default `wrap`). */
     wrap?: RowWrap;
     wrapPhablet?: RowWrap;

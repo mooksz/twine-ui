@@ -10,9 +10,8 @@ import { Route } from 'next';
 import { clsx } from 'clsx';
 import { ExternalLink } from 'lucide-react';
 import { dictionary } from '@/dictionary/dictionary';
-import type { WithoutStyle } from '@/types/without-style';
 
-type LinkProps<T extends string> = Omit<WithoutStyle<ComponentProps<typeof NextLink>>, 'href'> &
+type LinkProps<T extends string> = Omit<ComponentProps<typeof NextLink>, 'href'> &
     BaseButtonProps & {
         href: Route<T>;
         nonNextLink?: boolean;
