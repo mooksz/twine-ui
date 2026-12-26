@@ -1293,6 +1293,45 @@ describe('Table', () => {
         expect(totalRow).toHaveTextContent('Total');
     });
 
+    it('passes footerAttributes without rows to the footer with the "Select all" checkbox', () => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                selectable={{
+                    referenceField: 'id',
+                    selectedItems: [],
+                    onSelect: jest.fn(),
+                    onSelectAll: jest.fn(),
+                    selectAllPosition: 'bottom',
+                }}
+                footer={{ footerAttributes: { className: 'custom' } }}
+                columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const footer = screen.getAllByRole('rowgroup').at(-1);
+
+        expect(footer).toHaveClass('custom');
+    });
+
+    it('has no footer with only footerAttributes', () => {
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                footer={{ footerAttributes: { className: 'custom' } }}
+                columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
+            />,
+        );
+
+        const headerAndBody = screen.getAllByRole('rowgroup');
+
+        expect(headerAndBody).toHaveLength(2);
+    });
+
     it('has no footer with selectAllPosition "bottom" when no row can be selected', () => {
         render(
             <Table

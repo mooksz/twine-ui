@@ -15,6 +15,8 @@ export type TableFooterRow = {
 };
 
 export type TableFooterConfig = {
-    rows: TableFooterRow[];
+    /** Only show with the table's own rows: not while loading, with an error or without results. */
+    rows?: TableFooterRow[];
+    /** Do nothing without a footer: it only shows with `rows` or a "select all" checkbox at the bottom. */
     footerAttributes?: ComponentProps<'tfoot'>;
 };

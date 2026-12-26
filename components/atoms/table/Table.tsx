@@ -138,7 +138,7 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
     const showError = error && !loading;
     const showEmpty = !rows.length && !error && !loading;
     const showRows = !!rows.length && !error && !loading;
-    const footerRows = footer?.rows.filter(footerRow => footerRow.cells.length) ?? [];
+    const footerRows = footer?.rows?.filter(footerRow => footerRow.cells.length) ?? [];
     const showFooterRows = !!footerRows.length && showRows;
     const showSelectAllRow = selectableConfig && hasSelectAll({ rows, selectableConfig, position: 'bottom' });
     const columnCount =
