@@ -10,7 +10,15 @@ export function ScrollBox(props: Readonly<ScrollBoxProps>) {
     const { children } = props;
 
     return (
-        <div className={css['scroll-box']} data-story-helper="unwrap">
+        <div
+            role="region"
+            aria-label="Scrollable content"
+            // Lets a keyboard user scroll it.
+            // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+            tabIndex={0}
+            className={css['scroll-box']}
+            data-story-helper="unwrap"
+        >
             {children}
         </div>
     );
