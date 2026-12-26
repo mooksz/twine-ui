@@ -66,8 +66,9 @@ export type TableProps<R extends Row, K extends string = string> = {
     rowAction?: TableRowActionConfig<R>;
     /**
      * Ends the table with rows of your own, e.g. for totals. It doesn't stack: it stays a normal footer.
-     * It only shows with the rows: not while loading, with an error or without rows.
-     * A footer row without cells is left out, and so is a footer without rows.
+     * Your rows only show with the table's rows: not while loading, with an error or without results.
+     * A footer row without cells is left out. With `selectAllPosition` `'bottom'` or `'both'`, the "select all" checkbox
+     * is the footer's first row. Without any row, there's no footer.
      */
     footer?: TableFooterConfig;
     columns: TableColumn<R, K>[];
