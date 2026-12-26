@@ -38,7 +38,7 @@ type TableSelectableFieldConfig<R extends Row, F extends StringOrNumberPropertyV
      * Turn it off when the page announces the count itself, or it's read out twice.
      */
     announceSelectedCount?: boolean;
-    /** The text of that announcement, "2 selected" by default. */
+    /** The text of that announcement, "{count} selected" by default. To put the count in your own text, pass a callback. */
     selectedCountLabel?: string | ((state: TableSelectionState) => string);
     /** The rows that can't be selected. "Select all" skips them. */
     disabledItems?: R[F][];

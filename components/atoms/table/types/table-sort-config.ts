@@ -24,7 +24,7 @@ type TableSortButtonOwnAttributes =
 export type TableSortButtonAttributes = OmitStrict<ComponentProps<typeof Button>, TableSortButtonOwnAttributes>;
 
 /** Without what makes sorting work: the table sets that itself. */
-export type TableSortSelectAttributes = Omit<
+export type TableSortSelectAttributes = OmitStrict<
     ComponentProps<typeof Select<Option, string>>,
     'clearable' | 'defaultValue' | 'items' | 'multiple' | 'onValueChange' | 'options' | 'readOnly' | 'value'
 >;

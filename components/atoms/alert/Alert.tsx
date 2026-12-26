@@ -3,10 +3,10 @@ import type { ComponentProps, ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { CircleAlert, CircleCheckBig, Info, TriangleAlert } from 'lucide-react';
 import { dictionary } from '@/dictionary/dictionary';
-import type { WithoutStyle } from '@/types/without-style';
 import { CloseButton } from '../close-button/CloseButton';
 import { Heading, type HeadingProps } from '../heading/Heading';
 import { Text } from '../text/Text';
+import type { OmitStrict } from '@/types/omit-strict';
 
 type AlertType = 'info' | 'warning' | 'success' | 'error';
 
@@ -22,7 +22,7 @@ type ChildrenAlertProps = {
 
 type AlertContentProps = DescriptionAlertProps | ChildrenAlertProps;
 
-type AlertProps = Omit<WithoutStyle<ComponentProps<'div'>>, 'role' | 'title' | 'children'> & {
+type AlertProps = OmitStrict<Omit<ComponentProps<'div'>, 'title' | 'children'>, 'role'> & {
     type?: AlertType;
     title: ReactNode;
     titleLevel?: HeadingProps['level'];
