@@ -103,6 +103,11 @@ my-project/
                 └── MyOrganism.module.scss
         └── dictionary/
             └── my-feature.ts
+        └── providers/
+            └── my-feature-provider/
+                ├── MyFeatureProvider.tsx
+                ├── MyFeatureProvider.spec.tsx
+                └── my-feature-context.ts
 └── hooks/
     └── use-my-hook/
         ├── use-my-hook.ts
@@ -167,7 +172,7 @@ expect(emailInput).toHaveAttribute('data-disabled');
 - **The first story is `Default`**: it takes its props from `args` and is tagged `'!dev'`. The other stories are fixed examples.
 - An arg that holds a React element (`children`, a `control`) gets `argTypes: { children: { control: false } }`.
 - **Show every state, side by side** (default, hover, focus, disabled; for controls also filled and invalid). Don't copy a state's CSS into a story: force it with **`storybook-addon-pseudo-states`**.
-- **Story-only code lives in `.storybook/`**, laid out like the root: `components/`, `decorators/`, `consts/` and `types/`, with CSS Modules like any component. It never imports from the component library (`components/`).
+- **Story-only code lives in `.storybook/`**, laid out like the root: `components/`, `decorators/`, `consts/` and `types/`, with CSS Modules like any component. It never imports from the component library (`components/`); examples that do go in the component's `story-examples/`.
 - Lay a story out with the components and decorators in `.storybook/`, not with one-off markup or inline styles.
 - A story that renders a `Form` lays its fields out with `FormFieldRow` and a `FormFieldColumn` per field (a `CheckboxGroup`, `RadioGroup` and `Checkbox` included; anything else in a `Row` and `Column`), so a field is as wide as in a real form at every breakpoint.
 - **Explain a story to its reader on the story itself**, with a `StoryExplanation` above it (it shows on the docs page too), not in a comment. Comments stay for notes to developers. A story that changes with the viewport says how to test it there: it names the toolbar's viewport menu by the sizes it lists (Phone … Desktop) and says what each size should show.
