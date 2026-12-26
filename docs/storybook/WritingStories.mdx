@@ -21,7 +21,7 @@ How to write stories for a component, and which ready-made components and decora
 
 ## What a component's stories show
 
-- **`Default`** comes first. It takes its props from `args`, so the controls drive it, and it's tagged `'!dev'`: it shows on the docs page only, not as its own sidebar entry. A setting's own stories file has no `Default`.
+- **`Default`** comes first. It takes its props from `args`, so the controls drive it, and it's tagged `'!dev'`: it shows on the docs page only, not as its own sidebar entry. Only `MyAtom.stories.tsx` has a `Default`; the files in `my-atom/stories/` don't.
 - An arg that holds a React element (like `children`) gets `control: false`: Storybook can't offer an element to edit.
 - The other stories are fixed examples, one state or variant each.
 - **Every state, side by side**: default, hover, focus and disabled, and for a control also filled and invalid. Force hover and focus with `storybook-addon-pseudo-states`; never copy a state's CSS into a story.

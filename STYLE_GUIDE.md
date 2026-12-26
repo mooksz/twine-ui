@@ -172,7 +172,7 @@ expect(emailInput).toHaveAttribute('data-disabled');
 - **A component with many settings** gets a stories file per setting, in `my-atom/stories/`: `MyAtomSortable.stories.tsx`, titled `Atoms/MyAtom/Sortable`. Its basics stay in `MyAtom.stories.tsx`, next to the component. The example data and components they share go in `my-atom/stories/story-examples/`.
 - **Docs pages** are MDX files in `docs/storybook/`, titled `Docs/<Name>`, `Foundations/<Name>` for a page about design tokens, `Providers/<Name>` for a provider, or `<Tier>/<Name>` for a component with nothing to see. Give each its place in `storySort` in `.storybook/preview.tsx`.
 - Stories and docs pages are project-agnostic: English, no project copy.
-- **The first story is `Default`**: it takes its props from `args` and is tagged `'!dev'`. The other stories are fixed examples. A setting's own stories file has no `Default`.
+- **The first story is `Default`**: it takes its props from `args` and is tagged `'!dev'`. The other stories are fixed examples. Only `MyAtom.stories.tsx` has a `Default`; the files in `my-atom/stories/` don't.
 - An arg that holds a React element (`children`, a `control`) gets `argTypes: { children: { control: false } }`.
 - **Show every state, side by side** (default, hover, focus, disabled; for controls also filled and invalid). Don't copy a state's CSS into a story: force it with **`storybook-addon-pseudo-states`**.
 - **Story-only code lives in `.storybook/`**, laid out like the root: `components/`, `decorators/`, `consts/` and `types/`, with CSS Modules like any component. It never imports from the component library (`components/`); examples that do go in the component's `stories/story-examples/`.
