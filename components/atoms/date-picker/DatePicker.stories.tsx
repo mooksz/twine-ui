@@ -164,6 +164,32 @@ export const UnavailableDate: Story = {
     ),
 };
 
+export const Messages: Story = {
+    render: () => (
+        <>
+            <StoryExplanation>
+                messages replaces the DatePicker&apos;s own messages. Here unavailableDate says why the chosen day
+                can&apos;t be chosen.
+            </StoryExplanation>
+            <FormFieldRow>
+                <FormFieldColumn spanTablet={6}>
+                    <FormField
+                        label="Date"
+                        control={
+                            <DatePicker
+                                defaultValue={new Date(2030, 5, 15)}
+                                disabledDays={new Date(2030, 5, 15)}
+                                messages={{ unavailableDate: 'This day is fully booked.' }}
+                                required
+                            />
+                        }
+                    />
+                </FormFieldColumn>
+            </FormFieldRow>
+        </>
+    ),
+};
+
 export const ShowWeekNumber: Story = {
     render: args => (
         <>
