@@ -40,14 +40,12 @@ export function SelectAllCheckbox<R extends Row>(props: Readonly<SelectAllCheckb
         ...checkboxAttributes
     } = resolveStateProps({ props: checkAllCheckboxAttributes, state: { position } });
 
-    // These can't be on two checkboxes.
-    const uniqueAttributes = { id, name, ref, inputRef, actionsRef };
     /*
-     * Which checkbox gets them:
-     * - The header's always does.
-     * - The bottom one does when it's the only one (`'bottom'`), or when a callback gives it its own.
-     * - The one above stacked rows never does: it's in the HTML together with the header's, with the same attributes.
+     * These can't be on two checkboxes, so unless a callback gives the bottom one its own, only one gets them:
+     * the header's, or the bottom one with `selectAllPosition: 'bottom'`.
+     * The one above stacked rows never does, because the header's is in the HTML then too.
      */
+    const uniqueAttributes = { id, name, ref, inputRef, actionsRef };
     const hasUniqueAttributes =
         isInHeader || (location === 'bottom' && (selectAllPosition === 'bottom' || isFunc(checkAllCheckboxAttributes)));
 
