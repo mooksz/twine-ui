@@ -83,7 +83,7 @@ describe('SelectAllCheckbox', () => {
     ] as const)(
         'has the id $id in $location with $selectAllPosition and checkAllCheckboxAttributes as an object',
         ({ location, selectAllPosition, id }) => {
-            const inputRef = createRef<HTMLInputElement>();
+            const ref = createRef<HTMLElement>();
             const { container } = render(
                 <SelectAllCheckbox
                     location={location}
@@ -97,7 +97,7 @@ describe('SelectAllCheckbox', () => {
                         checkAllCheckboxAttributes: {
                             id: 'select-all',
                             name: 'everyone',
-                            inputRef,
+                            ref,
                             'aria-describedby': 'people-help',
                         },
                     }}
@@ -111,7 +111,7 @@ describe('SelectAllCheckbox', () => {
             expect(checkbox).toHaveAttribute('aria-describedby', 'people-help');
             expect(elementWithId?.id ?? null).toBe(id);
             expect(input?.name).toBe(id ? 'everyone' : '');
-            expect(inputRef.current).toBe(id ? input : null);
+            expect(ref.current).toBe(id ? checkbox : null);
         },
     );
 

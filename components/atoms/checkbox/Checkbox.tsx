@@ -6,7 +6,7 @@ import { CheckboxItem } from '../checkbox-item/CheckboxItem';
 import { FormFieldErrors } from '../form-field-errors/FormFieldErrors';
 import type { OmitStrict } from '@/types/omit-strict';
 
-type CheckboxBaseUIProps = OmitStrict<Omit<BaseCheckbox.Root.Props, 'className'>, 'render'> &
+type CheckboxBaseUIProps = OmitStrict<Omit<BaseCheckbox.Root.Props, 'className'>, 'inputRef' | 'render'> &
     Pick<
         Field.Root.Props,
         'validationMode' | 'validationDebounceTime' | 'invalid' | 'disabled' | 'dirty' | 'touched' | 'actionsRef'

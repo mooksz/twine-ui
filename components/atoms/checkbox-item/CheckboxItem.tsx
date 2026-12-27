@@ -6,7 +6,7 @@ import { clsx } from 'clsx';
 import { CheckboxMarker } from '../checkbox-marker/CheckboxMarker';
 import type { OmitStrict } from '@/types/omit-strict';
 
-type CheckboxItemBaseUIProps = OmitStrict<Omit<BaseCheckbox.Root.Props, 'className'>, 'render'>;
+type CheckboxItemBaseUIProps = OmitStrict<Omit<BaseCheckbox.Root.Props, 'className'>, 'inputRef' | 'render'>;
 
 type CheckboxItemProps = CheckboxItemBaseUIProps & {
     label: ReactNode;

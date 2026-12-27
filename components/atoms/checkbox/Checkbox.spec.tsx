@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import type { FormEvent } from 'react';
+import { createRef, type FormEvent } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { runAxe } from '@/utils/run-axe';
 import { Checkbox } from './Checkbox';
@@ -26,6 +26,15 @@ describe('Checkbox', () => {
         await user.click(checkbox);
 
         expect(checkbox).not.toBeChecked();
+    });
+
+    it('points its ref at the checkbox', () => {
+        const ref = createRef<HTMLElement>();
+        render(<Checkbox ref={ref} label={LABEL} />);
+
+        const checkbox = screen.getByRole('checkbox', { name: LABEL });
+
+        expect(ref.current).toBe(checkbox);
     });
 
     it('toggles when its label is clicked', async () => {
