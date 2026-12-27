@@ -87,13 +87,14 @@ const errors = Object.fromEntries(
 
 Every control takes the `ref` React Hook Form needs: it's in what `register()` returns and in `Controller`'s `field`, so spreading those passes it on.
 
-Need the control yourself too, for example to focus it? Put both refs on it with `mergeRefs` (`utils/merge-refs.ts`):
+Need the control yourself too, for example to focus it? Put both refs on it with `useMergeRefs` (`hooks/use-merge-refs/`):
 
 ```tsx
 const emailRef = useRef<HTMLInputElement>(null);
 const { ref, ...email } = register('email');
+const mergedEmailRef = useMergeRefs(ref, emailRef);
 
-<FormField label="Email" control={<EmailInput {...email} ref={mergeRefs(ref, emailRef)} />} />;
+<FormField label="Email" control={<EmailInput {...email} ref={mergedEmailRef} />} />;
 ```
 
 While a field still shows an error, a new submit stops at that field and the app's validation doesn't run.

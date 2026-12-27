@@ -2,10 +2,10 @@
 
 import { Dialog as BaseDialog } from '@base-ui/react/dialog';
 import css from './Dialog.module.scss';
-import { useMemo, useRef, type ReactElement, type ReactNode } from 'react';
+import { useRef, type ReactElement, type ReactNode } from 'react';
 import { clsx } from 'clsx';
 import type { DialogPopupProps, DialogSize } from '@/types/dialog';
-import { mergeRefs } from '@/utils/merge-refs';
+import { useMergeRefs } from '@/hooks/use-merge-refs/use-merge-refs';
 import { t } from '@/dictionary/dictionary';
 import { CloseButton } from '../close-button/CloseButton';
 import { Heading } from '../heading/Heading';
@@ -44,7 +44,7 @@ export function Dialog(props: Readonly<DialogProps>) {
     } = props;
 
     const popupRef = useRef<HTMLDivElement>(null);
-    const mergedPopupRef = useMemo(() => mergeRefs(popupRef, ref), [ref]);
+    const mergedPopupRef = useMergeRefs(popupRef, ref);
 
     function focusPopupWhenItOverflows() {
         const popup = popupRef.current;
