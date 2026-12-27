@@ -254,6 +254,61 @@ describe('HeadCell', () => {
         expect(onSort).toHaveBeenCalledWith({ sortKey: 'name', direction: 'ascending' });
     });
 
+    it.each([
+        { activeSortKey: null, activeSortDirection: null, description: 'Sort ascending' },
+        { activeSortKey: 'name', activeSortDirection: 'descending', description: 'Sort ascending' },
+        { activeSortKey: 'name', activeSortDirection: 'ascending', description: 'Sort descending' },
+    ] as const)(
+        'describes what a click does as "$description" when the direction is $activeSortDirection',
+        ({ activeSortKey, activeSortDirection, description }) => {
+            render(
+                <table>
+                    <thead>
+                        <tr>
+                            <HeadCell<Person>
+                                column={{ header: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }}
+                                sortable={{ activeSortKey, activeSortDirection, onSort: jest.fn() }}
+                            />
+                        </tr>
+                    </thead>
+                </table>,
+            );
+
+            const header = screen.getByRole('columnheader');
+            const sortButton = screen.getByRole('button');
+
+            expect(sortButton).toHaveAccessibleDescription(description);
+            expect(sortButton).toHaveAccessibleName('Name');
+            expect(header).toHaveAccessibleName('Name');
+        },
+    );
+
+    it("describes what a click does with the column's sortLabels", () => {
+        render(
+            <table>
+                <thead>
+                    <tr>
+                        <HeadCell<Person>
+                            column={{
+                                header: 'Name',
+                                sortableKey: 'name',
+                                sortLabels: { ascending: 'A to Z', descending: 'Z to A' },
+                                renderer: ({ row }) => row.name,
+                            }}
+                            sortable={{ activeSortKey: 'name', activeSortDirection: 'ascending', onSort: jest.fn() }}
+                        />
+                    </tr>
+                </thead>
+            </table>,
+        );
+
+        const header = screen.getByRole('columnheader', { name: 'Name' });
+        const sortButton = screen.getByRole('button', { name: 'Name' });
+
+        expect(sortButton).toHaveAccessibleDescription('Sort Z to A');
+        expect(header).toHaveAttribute('aria-sort', 'ascending');
+    });
+
     it('leaves the active column unmarked when it has no direction', () => {
         render(
             <table>
@@ -286,7 +341,7 @@ describe('HeadCell', () => {
                                 activeSortKey: null,
                                 activeSortDirection: null,
                                 onSort: jest.fn(),
-                                sortButtonAttributes: { 'aria-describedby': 'sort-help', className: 'sort' },
+                                sortButtonAttributes: { lang: 'en', className: 'sort' },
                             }}
                         />
                     </tr>
@@ -296,7 +351,7 @@ describe('HeadCell', () => {
 
         const sortButton = screen.getByRole('button');
 
-        expect(sortButton).toHaveAttribute('aria-describedby', 'sort-help');
+        expect(sortButton).toHaveAttribute('lang', 'en');
         expect(sortButton).toHaveClass(sortButtonCss['sort-button'], 'sort');
     });
 

@@ -96,7 +96,8 @@ export const StackedWithSortLabels: Story = {
                 &quot;ascending&quot; and &quot;descending&quot; in its options: &quot;Date (oldest first)&quot;. The
                 other columns keep the default texts. This story opens at the Phablet viewport (576px). The docs page
                 doesn&apos;t, so open the story itself to see the stacked rows, and pick Tablet (768px) or wider in the
-                toolbar&apos;s viewport menu to see the normal table, where the sort buttons don&apos;t use these texts.
+                toolbar&apos;s viewport menu to see the normal table, where a screen reader reads the sortLabels with
+                the Date column&apos;s sort button: &quot;Sort newest first&quot;.
             </StoryExplanation>
             <SortableOrders
                 initialSortKey="date"
