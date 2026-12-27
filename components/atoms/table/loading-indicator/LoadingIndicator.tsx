@@ -1,11 +1,11 @@
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { Spinner } from '../../spinner/Spinner';
 
 export function LoadingIndicator() {
     return (
         <>
             <Spinner size="md" />
-            <span className="sr-only">{dictionary('table.loading')}</span>
+            <span className="sr-only">{t('table.loading')}</span>
         </>
     );
 }

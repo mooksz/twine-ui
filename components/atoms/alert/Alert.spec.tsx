@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { runAxe } from '@/utils/run-axe';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { Alert } from './Alert';
 import textCss from '../text/Text.module.scss';
 
@@ -85,7 +85,7 @@ describe('Alert', () => {
     it('has no close button without onClose', () => {
         render(<Alert title={TITLE} description={DESCRIPTION} />);
 
-        const closeButton = screen.queryByRole('button', { name: dictionary('alert.close') });
+        const closeButton = screen.queryByRole('button', { name: t('alert.close') });
 
         expect(closeButton).not.toBeInTheDocument();
     });
@@ -95,7 +95,7 @@ describe('Alert', () => {
         const onClose = vi.fn();
         render(<Alert title={TITLE} onClose={onClose} description={DESCRIPTION} />);
 
-        const closeButton = screen.getByRole('button', { name: dictionary('alert.close') });
+        const closeButton = screen.getByRole('button', { name: t('alert.close') });
 
         await user.click(closeButton);
 

@@ -7,7 +7,7 @@ import { type ReactElement, type ReactNode, useId, useRef, useState } from 'reac
 import { clsx } from 'clsx';
 import { Chevron } from '../chevron/Chevron';
 import { ClearButton } from '../clear-button/ClearButton';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import type { CountLabel } from '@/types/count-label';
 import { useLocale } from '@/hooks/use-locale/use-locale';
 import { useStopOwnPress } from '@/hooks/use-stop-own-press/use-stop-own-press';
@@ -59,11 +59,11 @@ export function Select<TOption extends Option, Value, Multiple extends boolean |
     props: Readonly<SelectProps<TOption, Value, Multiple>>,
 ) {
     const {
-        placeholder = dictionary('select.placeholder'),
+        placeholder = t('select.placeholder'),
         options,
         className,
         optionsRender,
-        noOptionsText = dictionary('select.noOptions'),
+        noOptionsText = t('select.noOptions'),
         multiple,
         icon,
         showCount,
@@ -133,8 +133,8 @@ export function Select<TOption extends Option, Value, Multiple extends boolean |
 
     const locale = useLocale();
     const selectedCountLabel: CountLabel = countLabel ?? {
-        singular: dictionary('select.countLabel.singular'),
-        plural: dictionary('select.countLabel.plural'),
+        singular: t('select.countLabel.singular'),
+        plural: t('select.countLabel.plural'),
     };
 
     function renderMultipleValue(selectedValues: Value[]) {

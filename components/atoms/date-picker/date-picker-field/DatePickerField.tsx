@@ -19,7 +19,7 @@ import { clsx } from 'clsx';
 import { Calendar } from 'lucide-react';
 import { useLocale } from '@/hooks/use-locale/use-locale';
 import { useStopOwnPress } from '@/hooks/use-stop-own-press/use-stop-own-press';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { Chevron } from '../../chevron/Chevron';
 import { ClearButton } from '../../clear-button/ClearButton';
 import { DAY_PICKER_LOCALES } from '../consts/day-picker-locales';
@@ -123,8 +123,8 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
         valueInputs = [],
         formattedValue,
         defaultMonth,
-        placeholder = dictionary('datePicker.placeholder'),
-        calendarLabel = dictionary('datePicker.calendar'),
+        placeholder = t('datePicker.placeholder'),
+        calendarLabel = t('datePicker.calendar'),
         disabled,
         readOnly,
         open,
@@ -232,7 +232,7 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
                                         </span>
                                         {readOnly && (
                                             <span id={readOnlyId} className="sr-only">
-                                                {dictionary('datePicker.readOnly')}
+                                                {t('datePicker.readOnly')}
                                             </span>
                                         )}
                                     </Popover.Trigger>

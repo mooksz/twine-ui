@@ -9,7 +9,7 @@ import { getRel } from './utils/get-rel';
 import { Route } from 'next';
 import { clsx } from 'clsx';
 import { ExternalLink } from 'lucide-react';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 
 type LinkProps<T extends string> = Omit<ComponentProps<typeof NextLink>, 'href'> &
     BaseButtonProps & {
@@ -52,9 +52,9 @@ export function Link<T extends string>(props: Readonly<LinkProps<T>>) {
 
     const opensInNewTab = computedTarget === '_blank';
 
-    const externalText = dictionary('link.externalLink');
+    const externalText = t('link.externalLink');
 
-    const newTabText = dictionary('link.opensInNewTab');
+    const newTabText = t('link.opensInNewTab');
 
     /**
      * An aria-label replaces the link's content as its accessible name, so an

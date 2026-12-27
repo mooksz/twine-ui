@@ -6,7 +6,7 @@ import { usePathname, useSearchParams } from 'next/navigation';
 import { ChevronLeft, ChevronRight, Ellipsis } from 'lucide-react';
 import { clsx } from 'clsx';
 import { Link } from '@/components/atoms/link/Link';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { getPaginationItems } from '../utils/get-pagination-items';
 import css from './PaginationContent.module.scss';
 import type { OmitStrict } from '@/types/omit-strict';
@@ -23,7 +23,7 @@ export function PaginationContent(props: Readonly<PaginationContentProps>) {
         pageSize,
         totalItems,
         queryKey = 'page',
-        'aria-label': ariaLabel = dictionary('pagination.label'),
+        'aria-label': ariaLabel = t('pagination.label'),
         className,
         ...rest
     } = props;
@@ -62,9 +62,9 @@ export function PaginationContent(props: Readonly<PaginationContentProps>) {
                             href={getPageHref(currentPage - 1)}
                             variant="tertiary"
                             icon={<ChevronLeft />}
-                            aria-label={dictionary('pagination.previousPage')}
+                            aria-label={t('pagination.previousPage')}
                         >
-                            <span className={css['step-text']}>{dictionary('pagination.previous')}</span>
+                            <span className={css['step-text']}>{t('pagination.previous')}</span>
                         </Link>
                     </li>
                 )}
@@ -78,7 +78,7 @@ export function PaginationContent(props: Readonly<PaginationContentProps>) {
                             <Link
                                 href={getPageHref(item)}
                                 variant={item === currentPage ? 'secondary' : 'tertiary'}
-                                aria-label={dictionary('pagination.page', { page: item })}
+                                aria-label={t('pagination.page', { page: item })}
                                 aria-current={item === currentPage ? 'page' : undefined}
                             >
                                 {item}
@@ -93,9 +93,9 @@ export function PaginationContent(props: Readonly<PaginationContentProps>) {
                             variant="tertiary"
                             icon={<ChevronRight />}
                             iconPosition="end"
-                            aria-label={dictionary('pagination.nextPage')}
+                            aria-label={t('pagination.nextPage')}
                         >
-                            <span className={css['step-text']}>{dictionary('pagination.next')}</span>
+                            <span className={css['step-text']}>{t('pagination.next')}</span>
                         </Link>
                     </li>
                 )}

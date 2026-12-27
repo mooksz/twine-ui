@@ -1,6 +1,6 @@
 import { clsx } from 'clsx';
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { isProd } from '@/utils/is-prod';
 import { toAttributeSelector } from '@/utils/to-attribute-selector';
 import { ErrorMessage } from '../error-message/ErrorMessage';
@@ -93,11 +93,11 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
         caption,
         showCaption,
         stacked,
-        noDataRender = dictionary('table.noResults'),
+        noDataRender = t('table.noResults'),
         loading,
         loadingRender = <LoadingIndicator />,
         error,
-        errorRender = <ErrorMessage role="alert">{dictionary('table.error')}</ErrorMessage>,
+        errorRender = <ErrorMessage role="alert">{t('table.error')}</ErrorMessage>,
         sortable,
         selectable,
         collapsibleRow: collapsibleRowConfig,

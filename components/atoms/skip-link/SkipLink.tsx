@@ -1,10 +1,10 @@
 import css from './SkipLink.module.scss';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 
 export function SkipLink() {
     return (
         <a href="#main" className={css['skip-link']}>
-            {dictionary('skipLink.label')}
+            {t('skipLink.label')}
         </a>
     );
 }

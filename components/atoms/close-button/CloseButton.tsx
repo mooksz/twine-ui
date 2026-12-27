@@ -2,12 +2,12 @@ import type { ComponentProps } from 'react';
 import css from './CloseButton.module.scss';
 import { clsx } from 'clsx';
 import { X } from 'lucide-react';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 
 type CloseButtonProps = ComponentProps<'button'>;
 
 export function CloseButton(props: Readonly<CloseButtonProps>) {
-    const { 'aria-label': ariaLabel = dictionary('closeButton.label'), className, ...rest } = props;
+    const { 'aria-label': ariaLabel = t('closeButton.label'), className, ...rest } = props;
 
     return (
         <button type="button" aria-label={ariaLabel} className={clsx(css['close-button'], className)} {...rest}>

@@ -7,7 +7,7 @@ import type { ComponentProps, RefObject } from 'react';
 import { Button } from '@/components/atoms/button/Button';
 import { Link } from '@/components/atoms/link/Link';
 import { Separator } from '@/components/atoms/separator/Separator';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { useContextOrDie } from '@/hooks/use-context-or-die/use-context-or-die';
 import { LayoutContext } from '@/providers/layout-provider/layout-context';
 import type { NavigationItem } from '@/types/navigation';
@@ -32,7 +32,7 @@ type MobileNavigationProps = OmitStrict<ComponentProps<'div'>, 'children'> & {
 export function MobileNavigation(props: Readonly<MobileNavigationProps>) {
     const {
         label,
-        triggerLabel = dictionary('mobileNavigation.menu'),
+        triggerLabel = t('mobileNavigation.menu'),
         items,
         containerRef,
         open: controlledOpen,

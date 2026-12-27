@@ -2,7 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { runAxe } from '@/utils/run-axe';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import headingCss from '../heading/Heading.module.scss';
 import { Dialog } from './Dialog';
 import css from './Dialog.module.scss';
@@ -106,7 +106,7 @@ describe('Dialog', () => {
 
         await user.click(trigger);
 
-        const closeButton = screen.getByRole('button', { name: dictionary('dialog.close') });
+        const closeButton = screen.getByRole('button', { name: t('dialog.close') });
 
         await user.click(closeButton);
 
@@ -123,7 +123,7 @@ describe('Dialog', () => {
 
         await user.click(trigger);
 
-        const closeButton = screen.getByRole('button', { name: dictionary('dialog.close') });
+        const closeButton = screen.getByRole('button', { name: t('dialog.close') });
 
         await user.click(closeButton);
 
@@ -163,7 +163,7 @@ describe('Dialog', () => {
         const onOpenChangeComplete = vi.fn();
         render(<Dialog title={TITLE} defaultOpen onOpenChangeComplete={onOpenChangeComplete} />);
 
-        const closeButton = screen.getByRole('button', { name: dictionary('dialog.close') });
+        const closeButton = screen.getByRole('button', { name: t('dialog.close') });
 
         await user.click(closeButton);
 

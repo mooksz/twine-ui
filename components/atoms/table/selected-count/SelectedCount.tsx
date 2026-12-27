@@ -1,4 +1,4 @@
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { resolveStateProps } from '@/utils/resolve-state-props';
 import type { Row } from '../types/row';
 import type { TableSelectableConfig } from '../types/table-selectable-config';
@@ -13,7 +13,7 @@ export function SelectedCount<R extends Row>(props: Readonly<SelectedCountProps<
     const {
         selectedItems,
         announceSelectedCount = true,
-        selectedCountLabel = dictionary('table.selectedCount', { count: selectedItems.length }),
+        selectedCountLabel = t('table.selectedCount', { count: selectedItems.length }),
     } = selectableConfig;
 
     if (!announceSelectedCount) return null;

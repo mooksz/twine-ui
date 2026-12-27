@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Field } from '@base-ui/react/field';
 import { runAxe } from '@/utils/run-axe';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { Select } from './Select';
 import css from './Select.module.scss';
 
@@ -293,7 +293,7 @@ describe('Select', () => {
             await user.click(trigger);
 
             const listbox = await screen.findByRole('listbox');
-            const popup = screen.getByRole('group', { name: dictionary('select.noOptions') });
+            const popup = screen.getByRole('group', { name: t('select.noOptions') });
 
             expect(popup).toContainElement(listbox);
         });
@@ -388,7 +388,7 @@ describe('Select', () => {
 
             const trigger = screen.getByRole('combobox');
 
-            expect(trigger).toHaveTextContent(new RegExp(`^2 ${dictionary('select.countLabel.plural')}$`));
+            expect(trigger).toHaveTextContent(new RegExp(`^2 ${t('select.countLabel.plural')}$`));
         });
 
         it('shows the singular with one selected option and showCount', () => {
@@ -396,7 +396,7 @@ describe('Select', () => {
 
             const trigger = screen.getByRole('combobox');
 
-            expect(trigger).toHaveTextContent(new RegExp(`^1 ${dictionary('select.countLabel.singular')}$`));
+            expect(trigger).toHaveTextContent(new RegExp(`^1 ${t('select.countLabel.singular')}$`));
         });
 
         it('shows its own countLabel with showCount', () => {
@@ -669,7 +669,7 @@ describe('Select', () => {
 
         const trigger = screen.getByRole('combobox');
 
-        expect(trigger).toHaveTextContent(dictionary('select.placeholder'));
+        expect(trigger).toHaveTextContent(t('select.placeholder'));
     });
 
     it('shows its own placeholder over the dictionary one', () => {
@@ -684,7 +684,7 @@ describe('Select', () => {
         it('shows the clear button when an option is selected', () => {
             render(<Select options={OPTIONS} placeholder={PLACEHOLDER} defaultValue="apple" />);
 
-            const clearButton = screen.queryByRole('button', { name: dictionary('clearButton.label') });
+            const clearButton = screen.queryByRole('button', { name: t('clearButton.label') });
 
             expect(clearButton).toBeInTheDocument();
         });
@@ -692,7 +692,7 @@ describe('Select', () => {
         it('hides the clear button without a selected option', () => {
             render(<Select options={OPTIONS} placeholder={PLACEHOLDER} />);
 
-            const clearButton = screen.queryByRole('button', { name: dictionary('clearButton.label') });
+            const clearButton = screen.queryByRole('button', { name: t('clearButton.label') });
 
             expect(clearButton).not.toBeInTheDocument();
         });
@@ -701,7 +701,7 @@ describe('Select', () => {
             const user = userEvent.setup();
             render(<Select options={OPTIONS} placeholder={PLACEHOLDER} defaultValue="apple" />);
 
-            const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });
+            const clearButton = screen.getByRole('button', { name: t('clearButton.label') });
             await user.click(clearButton);
             const trigger = screen.getByRole('combobox');
 
@@ -713,7 +713,7 @@ describe('Select', () => {
             const onValueChange = vi.fn();
             render(<Select options={OPTIONS} defaultValue="apple" onValueChange={onValueChange} />);
 
-            const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });
+            const clearButton = screen.getByRole('button', { name: t('clearButton.label') });
             await user.click(clearButton);
 
             expect(onValueChange).toHaveBeenCalledTimes(1);
@@ -725,7 +725,7 @@ describe('Select', () => {
             const onValueChange = vi.fn();
             render(<Select multiple options={OPTIONS} defaultValue={['apple']} onValueChange={onValueChange} />);
 
-            const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });
+            const clearButton = screen.getByRole('button', { name: t('clearButton.label') });
             await user.click(clearButton);
 
             expect(onValueChange).toHaveBeenCalledTimes(1);
@@ -736,7 +736,7 @@ describe('Select', () => {
             const user = userEvent.setup();
             render(<Select options={OPTIONS} defaultValue="apple" />);
 
-            const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });
+            const clearButton = screen.getByRole('button', { name: t('clearButton.label') });
             await user.click(clearButton);
             const trigger = screen.getByRole('combobox');
 
@@ -748,7 +748,7 @@ describe('Select', () => {
             const onValueChange = vi.fn();
             render(<Select options={OPTIONS} value="apple" onValueChange={onValueChange} />);
 
-            const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });
+            const clearButton = screen.getByRole('button', { name: t('clearButton.label') });
             await user.click(clearButton);
 
             expect(onValueChange).toHaveBeenCalledTimes(1);
@@ -758,7 +758,7 @@ describe('Select', () => {
         it('hides the clear button while disabled', () => {
             render(<Select options={OPTIONS} defaultValue="apple" disabled />);
 
-            const clearButton = screen.queryByRole('button', { name: dictionary('clearButton.label') });
+            const clearButton = screen.queryByRole('button', { name: t('clearButton.label') });
 
             expect(clearButton).not.toBeInTheDocument();
         });
@@ -766,7 +766,7 @@ describe('Select', () => {
         it('hides the clear button while readOnly', () => {
             render(<Select options={OPTIONS} defaultValue="apple" readOnly />);
 
-            const clearButton = screen.queryByRole('button', { name: dictionary('clearButton.label') });
+            const clearButton = screen.queryByRole('button', { name: t('clearButton.label') });
 
             expect(clearButton).not.toBeInTheDocument();
         });
@@ -774,7 +774,7 @@ describe('Select', () => {
         it('hides the clear button when not clearable', () => {
             render(<Select options={OPTIONS} defaultValue="apple" clearable={false} />);
 
-            const clearButton = screen.queryByRole('button', { name: dictionary('clearButton.label') });
+            const clearButton = screen.queryByRole('button', { name: t('clearButton.label') });
 
             expect(clearButton).not.toBeInTheDocument();
         });

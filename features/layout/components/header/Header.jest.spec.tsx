@@ -1,7 +1,7 @@
 // Generated from Header.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { LayoutProvider } from '@/providers/layout-provider/LayoutProvider';
 import { MainNavigation } from '../main-navigation/MainNavigation';
 import { Header } from './Header';
@@ -94,7 +94,7 @@ describe('Header', () => {
         );
 
         const header = screen.getByRole('banner');
-        const mobileTrigger = screen.getByRole('button', { name: dictionary('mobileNavigation.menu') });
+        const mobileTrigger = screen.getByRole('button', { name: t('mobileNavigation.menu') });
         scrollPageTo(400);
         await user.click(mobileTrigger);
 
@@ -112,7 +112,7 @@ describe('Header', () => {
         );
 
         const header = screen.getByRole('banner');
-        const mobileTrigger = screen.getByRole('button', { name: dictionary('mobileNavigation.menu') });
+        const mobileTrigger = screen.getByRole('button', { name: t('mobileNavigation.menu') });
         await user.click(mobileTrigger);
         scrollPageTo(400);
 

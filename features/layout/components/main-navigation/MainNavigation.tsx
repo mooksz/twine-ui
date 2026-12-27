@@ -3,7 +3,7 @@
 import type { RefObject } from 'react';
 import { DesktopNavigation } from '@/components/molecules/desktop-navigation/DesktopNavigation';
 import { MobileNavigation } from '@/components/molecules/mobile-navigation/MobileNavigation';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import type { NavigationItem } from '@/types/navigation';
 import css from './MainNavigation.module.scss';
 
@@ -20,12 +20,12 @@ export function MainNavigation(props: Readonly<MainNavigationProps>) {
     return (
         <>
             <DesktopNavigation
-                label={dictionary('mainNavigation.navigation')}
+                label={t('mainNavigation.navigation')}
                 items={items}
                 className={css['desktop-navigation']}
             />
             <MobileNavigation
-                label={dictionary('mainNavigation.navigation')}
+                label={t('mainNavigation.navigation')}
                 items={items}
                 containerRef={containerRef}
                 className={css['mobile-navigation']}

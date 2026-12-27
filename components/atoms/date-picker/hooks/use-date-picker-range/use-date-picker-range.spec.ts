@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { dateMatchModifiers } from 'react-day-picker';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { useDatePickerRange } from './use-date-picker-range';
 
 const JUNE_10_2030 = new Date(2030, 5, 10);
@@ -192,7 +192,7 @@ describe('useDatePickerRange', () => {
             }),
         );
 
-        expect(onErrorChange).toHaveBeenLastCalledWith(dictionary('datePicker.unavailableDate'));
+        expect(onErrorChange).toHaveBeenLastCalledWith(t('datePicker.unavailableDate'));
     });
 
     it('reports an error when the end date is a disabled day', () => {
@@ -206,7 +206,7 @@ describe('useDatePickerRange', () => {
             }),
         );
 
-        expect(onErrorChange).toHaveBeenLastCalledWith(dictionary('datePicker.unavailableDate'));
+        expect(onErrorChange).toHaveBeenLastCalledWith(t('datePicker.unavailableDate'));
     });
 
     it('reports no error for a disabled day between the start and end date', () => {
@@ -234,7 +234,7 @@ describe('useDatePickerRange', () => {
             }),
         );
 
-        expect(onErrorChange).toHaveBeenLastCalledWith(dictionary('datePicker.unavailableDate'));
+        expect(onErrorChange).toHaveBeenLastCalledWith(t('datePicker.unavailableDate'));
     });
 
     it('makes the calendar start a new range on a click past a disabled day with excludeDisabled', () => {

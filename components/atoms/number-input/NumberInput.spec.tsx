@@ -5,7 +5,7 @@ import type { ComponentProps } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { Field } from '@base-ui/react/field';
 import { runAxe } from '@/utils/run-axe';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { NumberInput } from './NumberInput';
 
 const LABEL = 'Quantity';
@@ -92,8 +92,8 @@ describe('NumberInput', () => {
         renderNumberInput({ defaultValue: 4 });
 
         const input = screen.getByRole('textbox', { name: LABEL });
-        const decrementButton = screen.getByRole('button', { name: dictionary('numberInput.decrement') });
-        const incrementButton = screen.getByRole('button', { name: dictionary('numberInput.increment') });
+        const decrementButton = screen.getByRole('button', { name: t('numberInput.decrement') });
+        const incrementButton = screen.getByRole('button', { name: t('numberInput.increment') });
 
         await user.click(decrementButton);
 
@@ -110,8 +110,8 @@ describe('NumberInput', () => {
         renderNumberInput({ defaultValue: 2, min: 1, max: 2 });
 
         const input = screen.getByRole('textbox', { name: LABEL });
-        const decrementButton = screen.getByRole('button', { name: dictionary('numberInput.decrement') });
-        const incrementButton = screen.getByRole('button', { name: dictionary('numberInput.increment') });
+        const decrementButton = screen.getByRole('button', { name: t('numberInput.decrement') });
+        const incrementButton = screen.getByRole('button', { name: t('numberInput.increment') });
 
         expect(incrementButton).toBeDisabled();
         expect(decrementButton).toBeEnabled();
@@ -128,7 +128,7 @@ describe('NumberInput', () => {
         const onValueChange = vi.fn();
         renderNumberInput({ defaultValue: 4, onValueChange });
 
-        const incrementButton = screen.getByRole('button', { name: dictionary('numberInput.increment') });
+        const incrementButton = screen.getByRole('button', { name: t('numberInput.increment') });
 
         await user.click(incrementButton);
 
@@ -139,8 +139,8 @@ describe('NumberInput', () => {
         renderNumberInput({ defaultValue: 4, disabled: true });
 
         const input = screen.getByRole('textbox', { name: LABEL });
-        const decrementButton = screen.getByRole('button', { name: dictionary('numberInput.decrement') });
-        const incrementButton = screen.getByRole('button', { name: dictionary('numberInput.increment') });
+        const decrementButton = screen.getByRole('button', { name: t('numberInput.decrement') });
+        const incrementButton = screen.getByRole('button', { name: t('numberInput.increment') });
 
         expect(input).toBeDisabled();
         expect(decrementButton).toBeDisabled();

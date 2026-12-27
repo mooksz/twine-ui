@@ -2,7 +2,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { runAxe } from '@/utils/run-axe';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { ClearButton } from './ClearButton';
 import css from './ClearButton.module.scss';
 
@@ -10,7 +10,7 @@ describe('ClearButton', () => {
     it('renders a button named by the dictionary', () => {
         render(<ClearButton />);
 
-        const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });
+        const clearButton = screen.getByRole('button', { name: t('clearButton.label') });
 
         expect(clearButton).toHaveAttribute('type', 'button');
     });
@@ -28,7 +28,7 @@ describe('ClearButton', () => {
         const onClick = jest.fn();
         render(<ClearButton onClick={onClick} />);
 
-        const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });
+        const clearButton = screen.getByRole('button', { name: t('clearButton.label') });
         await user.click(clearButton);
 
         expect(onClick).toHaveBeenCalledTimes(1);
@@ -37,7 +37,7 @@ describe('ClearButton', () => {
     it('adds its className to its own class', () => {
         render(<ClearButton className="extra" />);
 
-        const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });
+        const clearButton = screen.getByRole('button', { name: t('clearButton.label') });
 
         expect(clearButton).toHaveClass(css['clear-button'], 'extra');
     });
@@ -45,7 +45,7 @@ describe('ClearButton', () => {
     it('hides its icon from screen readers', () => {
         render(<ClearButton />);
 
-        const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });
+        const clearButton = screen.getByRole('button', { name: t('clearButton.label') });
         const icon = clearButton.querySelector('svg');
 
         expect(icon).toHaveAttribute('aria-hidden', 'true');

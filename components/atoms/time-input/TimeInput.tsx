@@ -1,6 +1,6 @@
 import type { ComponentProps } from 'react';
 import { Clock } from 'lucide-react';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { Select } from '../select/Select';
 import type { Option } from '../select/types/options';
 import { createTimeSlots } from './utils/create-time-slots';
@@ -20,10 +20,10 @@ export function TimeInput<Multiple extends boolean | undefined = false>(props: R
         min = '00:00',
         max = '23:59',
         step = 30,
-        placeholder = dictionary('timeInput.placeholder'),
+        placeholder = t('timeInput.placeholder'),
         countLabel = {
-            singular: dictionary('timeInput.countLabel.singular'),
-            plural: dictionary('timeInput.countLabel.plural'),
+            singular: t('timeInput.countLabel.singular'),
+            plural: t('timeInput.countLabel.plural'),
         },
         ...rest
     } = props;

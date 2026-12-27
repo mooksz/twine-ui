@@ -5,7 +5,7 @@ import css from './Dialog.module.scss';
 import { useRef, type ReactElement, type ReactNode } from 'react';
 import { clsx } from 'clsx';
 import type { DialogPopupProps, DialogSize } from '@/types/dialog';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { CloseButton } from '../close-button/CloseButton';
 import { Heading } from '../heading/Heading';
 import { Text } from '../text/Text';
@@ -80,9 +80,7 @@ export function Dialog(props: Readonly<DialogProps>) {
                         {children}
                         {actions && <div className={css.actions}>{actions}</div>}
                     </div>
-                    <BaseDialog.Close
-                        render={<CloseButton aria-label={dictionary('dialog.close')} className={css.close} />}
-                    />
+                    <BaseDialog.Close render={<CloseButton aria-label={t('dialog.close')} className={css.close} />} />
                 </BaseDialog.Popup>
             </BaseDialog.Portal>
         </BaseDialog.Root>

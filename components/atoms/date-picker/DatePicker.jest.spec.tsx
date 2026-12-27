@@ -3,7 +3,7 @@ import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Field } from '@base-ui/react/field';
 import { runAxe } from '@/utils/run-axe';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { DatePicker } from './DatePicker';
 import { Form } from '../form/Form';
 import { FormField } from '../form-field/FormField';
@@ -17,7 +17,7 @@ const JUNE_20_2030 = new Date(2030, 5, 20);
 const JUNE_12_2030 = new Date(2030, 5, 12);
 const JUNE_16_2030 = new Date(2030, 5, 16);
 const JULY_2_2030 = new Date(2030, 6, 2);
-const UNAVAILABLE_DATE = dictionary('datePicker.unavailableDate');
+const UNAVAILABLE_DATE = t('datePicker.unavailableDate');
 const FULLY_BOOKED = 'This day is fully booked.';
 
 type CalendarOptions = DatePickerCalendarProps & { calendarLabel?: string };
@@ -57,7 +57,7 @@ describe('DatePicker', () => {
 
         const trigger = screen.getByRole('button', { name: LABEL });
 
-        expect(trigger).toHaveTextContent(dictionary('datePicker.placeholder'));
+        expect(trigger).toHaveTextContent(t('datePicker.placeholder'));
     });
 
     it('shows the chosen date in the trigger', () => {
@@ -317,7 +317,7 @@ describe('DatePicker', () => {
 
         const trigger = screen.getByRole('button', { name: LABEL });
 
-        expect(trigger).toHaveAccessibleDescription(dictionary('datePicker.readOnly'));
+        expect(trigger).toHaveAccessibleDescription(t('datePicker.readOnly'));
     });
 
     it("keeps its FormField's description next to read-only", () => {
@@ -331,7 +331,7 @@ describe('DatePicker', () => {
 
         const trigger = screen.getByRole('button', { name: LABEL });
 
-        expect(trigger).toHaveAccessibleDescription(`Pick the day of your event. ${dictionary('datePicker.readOnly')}`);
+        expect(trigger).toHaveAccessibleDescription(`Pick the day of your event. ${t('datePicker.readOnly')}`);
     });
 
     it('keeps its own aria-describedby next to read-only', () => {
@@ -344,7 +344,7 @@ describe('DatePicker', () => {
 
         const trigger = screen.getByRole('button', { name: LABEL });
 
-        expect(trigger).toHaveAccessibleDescription(`Pick the day of your event. ${dictionary('datePicker.readOnly')}`);
+        expect(trigger).toHaveAccessibleDescription(`Pick the day of your event. ${t('datePicker.readOnly')}`);
     });
 
     it("doesn't describe the trigger as read-only without readOnly", () => {
@@ -586,7 +586,7 @@ describe('DatePicker', () => {
         it('shows the clear button with a chosen date', () => {
             render(<DatePicker aria-label={LABEL} defaultValue={JUNE_15_2030} />);
 
-            const clearButton = screen.queryByRole('button', { name: dictionary('clearButton.label') });
+            const clearButton = screen.queryByRole('button', { name: t('clearButton.label') });
 
             expect(clearButton).toBeInTheDocument();
         });
@@ -594,7 +594,7 @@ describe('DatePicker', () => {
         it('hides the clear button without a chosen date', () => {
             render(<DatePicker aria-label={LABEL} />);
 
-            const clearButton = screen.queryByRole('button', { name: dictionary('clearButton.label') });
+            const clearButton = screen.queryByRole('button', { name: t('clearButton.label') });
 
             expect(clearButton).not.toBeInTheDocument();
         });
@@ -602,7 +602,7 @@ describe('DatePicker', () => {
         it('hides the clear button while disabled', () => {
             render(<DatePicker aria-label={LABEL} defaultValue={JUNE_15_2030} disabled />);
 
-            const clearButton = screen.queryByRole('button', { name: dictionary('clearButton.label') });
+            const clearButton = screen.queryByRole('button', { name: t('clearButton.label') });
 
             expect(clearButton).not.toBeInTheDocument();
         });
@@ -610,7 +610,7 @@ describe('DatePicker', () => {
         it('hides the clear button while readOnly', () => {
             render(<DatePicker aria-label={LABEL} defaultValue={JUNE_15_2030} readOnly />);
 
-            const clearButton = screen.queryByRole('button', { name: dictionary('clearButton.label') });
+            const clearButton = screen.queryByRole('button', { name: t('clearButton.label') });
 
             expect(clearButton).not.toBeInTheDocument();
         });
@@ -618,7 +618,7 @@ describe('DatePicker', () => {
         it('hides the clear button when not clearable', () => {
             render(<DatePicker aria-label={LABEL} defaultValue={JUNE_15_2030} clearable={false} />);
 
-            const clearButton = screen.queryByRole('button', { name: dictionary('clearButton.label') });
+            const clearButton = screen.queryByRole('button', { name: t('clearButton.label') });
 
             expect(clearButton).not.toBeInTheDocument();
         });
@@ -627,7 +627,7 @@ describe('DatePicker', () => {
             const user = userEvent.setup();
             render(<DatePicker aria-label={LABEL} placeholder={PLACEHOLDER} defaultValue={JUNE_15_2030} />);
 
-            const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });
+            const clearButton = screen.getByRole('button', { name: t('clearButton.label') });
             await user.click(clearButton);
             const trigger = screen.getByRole('button', { name: LABEL });
 
@@ -639,7 +639,7 @@ describe('DatePicker', () => {
             const onValueChange = jest.fn();
             render(<DatePicker aria-label={LABEL} defaultValue={JUNE_15_2030} onValueChange={onValueChange} />);
 
-            const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });
+            const clearButton = screen.getByRole('button', { name: t('clearButton.label') });
             await user.click(clearButton);
 
             expect(onValueChange).toHaveBeenCalledTimes(1);
@@ -650,7 +650,7 @@ describe('DatePicker', () => {
             const user = userEvent.setup();
             render(<DatePicker aria-label={LABEL} defaultValue={JUNE_15_2030} />);
 
-            const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });
+            const clearButton = screen.getByRole('button', { name: t('clearButton.label') });
             await user.click(clearButton);
             const trigger = screen.getByRole('button', { name: LABEL });
 
@@ -661,7 +661,7 @@ describe('DatePicker', () => {
             const user = userEvent.setup();
             render(<DatePicker aria-label={LABEL} defaultValue={JUNE_15_2030} />);
 
-            const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });
+            const clearButton = screen.getByRole('button', { name: t('clearButton.label') });
             await user.click(clearButton);
             const calendar = screen.queryByRole('grid');
 
@@ -902,7 +902,7 @@ describe('DatePicker', () => {
                 />,
             );
 
-            const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });
+            const clearButton = screen.getByRole('button', { name: t('clearButton.label') });
             await user.click(clearButton);
 
             expect(onErrorChange).toHaveBeenLastCalledWith(undefined);
@@ -1059,7 +1059,7 @@ describe('DatePicker', () => {
             );
 
             const trigger = screen.getByRole('button', { name: /Date/ });
-            const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });
+            const clearButton = screen.getByRole('button', { name: t('clearButton.label') });
             await user.click(clearButton);
 
             expect(trigger).not.toHaveAttribute('aria-invalid');
@@ -1500,7 +1500,7 @@ describe('DatePicker', () => {
                 />,
             );
 
-            const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });
+            const clearButton = screen.getByRole('button', { name: t('clearButton.label') });
             await user.click(clearButton);
 
             expect(onValueChange).toHaveBeenCalledTimes(1);
@@ -1517,7 +1517,7 @@ describe('DatePicker', () => {
                 />,
             );
 
-            const clearButton = screen.queryByRole('button', { name: dictionary('clearButton.label') });
+            const clearButton = screen.queryByRole('button', { name: t('clearButton.label') });
 
             expect(clearButton).not.toBeInTheDocument();
         });
@@ -1546,7 +1546,7 @@ describe('DatePicker', () => {
         it('hides the clear button without a chosen range', () => {
             render(<DatePicker mode="range" aria-label={LABEL} />);
 
-            const clearButton = screen.queryByRole('button', { name: dictionary('clearButton.label') });
+            const clearButton = screen.queryByRole('button', { name: t('clearButton.label') });
 
             expect(clearButton).not.toBeInTheDocument();
         });
@@ -1790,7 +1790,7 @@ describe('DatePicker', () => {
 
             const trigger = screen.getByRole('button', { name: LABEL });
 
-            expect(trigger).toHaveTextContent(new RegExp(`^2 ${dictionary('datePicker.countLabel.plural')}$`));
+            expect(trigger).toHaveTextContent(new RegExp(`^2 ${t('datePicker.countLabel.plural')}$`));
         });
 
         it('counts one chosen date in the singular with showCount', () => {
@@ -1798,7 +1798,7 @@ describe('DatePicker', () => {
 
             const trigger = screen.getByRole('button', { name: LABEL });
 
-            expect(trigger).toHaveTextContent(new RegExp(`^1 ${dictionary('datePicker.countLabel.singular')}$`));
+            expect(trigger).toHaveTextContent(new RegExp(`^1 ${t('datePicker.countLabel.singular')}$`));
         });
 
         it('counts with its own countLabel', () => {
@@ -2146,7 +2146,7 @@ describe('DatePicker', () => {
                 />,
             );
 
-            const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });
+            const clearButton = screen.getByRole('button', { name: t('clearButton.label') });
             await user.click(clearButton);
 
             expect(onValueChange).toHaveBeenCalledTimes(1);
@@ -2189,7 +2189,7 @@ describe('DatePicker', () => {
         it('hides the clear button', () => {
             render(datePicker);
 
-            const clearButton = screen.queryByRole('button', { name: dictionary('clearButton.label') });
+            const clearButton = screen.queryByRole('button', { name: t('clearButton.label') });
 
             expect(clearButton).not.toBeInTheDocument();
         });

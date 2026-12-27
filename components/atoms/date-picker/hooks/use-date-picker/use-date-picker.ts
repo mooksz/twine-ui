@@ -1,7 +1,7 @@
 import { useFieldRootContext } from '@base-ui/react/internals/field-root-context';
 import { use, useEffect, useEffectEvent, useId, useRef, useState } from 'react';
 import { dateMatchModifiers, type Matcher } from 'react-day-picker';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { ControlErrorContext } from '../../../form-field/form-field-root/control-error-context';
 import type { DatePickerMessages, OnErrorChange } from '../../types/date-picker-props';
 
@@ -79,7 +79,7 @@ export function useDatePicker<Value>(options: UseDatePickerOptions<Value>) {
     const hasSelectedUnavailableDate = selectedValueToDates(selected).some(date =>
         dateMatchModifiers(date, unavailableDays),
     );
-    const unavailableDateMessage = messages?.unavailableDate ?? dictionary('datePicker.unavailableDate');
+    const unavailableDateMessage = messages?.unavailableDate ?? t('datePicker.unavailableDate');
     const error = hasSelectedUnavailableDate ? unavailableDateMessage : undefined;
     const reportError = useEffectEvent((reportedError: string | undefined) => {
         setControlError?.({ id: controlId, error: reportedError });

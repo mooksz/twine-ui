@@ -1,5 +1,5 @@
 import { clsx } from 'clsx';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { SelectAllCheckbox } from '../../select-all-checkbox/SelectAllCheckbox';
 import type { Row } from '../../types/row';
 import type { TableSelectableConfig } from '../../types/table-selectable-config';
@@ -18,7 +18,7 @@ export function SelectAllCell<R extends Row>(props: Readonly<SelectAllCellProps<
         <th
             role="columnheader"
             scope="col"
-            aria-label={dictionary('table.select')}
+            aria-label={t('table.select')}
             className={clsx(css.cell, className)}
             {...cellAttributes}
         >

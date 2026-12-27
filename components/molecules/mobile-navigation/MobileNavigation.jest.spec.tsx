@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import type { Route } from 'next';
 import { useRef } from 'react';
 import { runAxe } from '@/utils/run-axe';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import type { NavigationItem } from '@/types/navigation';
 import { LayoutContext } from '@/providers/layout-provider/layout-context';
 import { LayoutProvider } from '@/providers/layout-provider/LayoutProvider';
@@ -39,7 +39,7 @@ describe('MobileNavigation', () => {
     it('has a collapsed trigger named from the dictionary', () => {
         render(<MobileNavigation label="Main" items={ITEMS} />, { wrapper: LayoutProvider });
 
-        const trigger = screen.getByRole('button', { name: dictionary('mobileNavigation.menu') });
+        const trigger = screen.getByRole('button', { name: t('mobileNavigation.menu') });
 
         expect(trigger).toHaveAttribute('aria-expanded', 'false');
     });
@@ -80,7 +80,7 @@ describe('MobileNavigation', () => {
         const user = userEvent.setup();
         render(<MobileNavigation label="Main" items={ITEMS} />, { wrapper: LayoutProvider });
 
-        const trigger = screen.getByRole('button', { name: dictionary('mobileNavigation.menu') });
+        const trigger = screen.getByRole('button', { name: t('mobileNavigation.menu') });
 
         await user.click(trigger);
 
@@ -91,7 +91,7 @@ describe('MobileNavigation', () => {
         const user = userEvent.setup();
         render(<MobileNavigation label="Main" items={ITEMS} />, { wrapper: LayoutProvider });
 
-        const trigger = screen.getByRole('button', { name: dictionary('mobileNavigation.menu') });
+        const trigger = screen.getByRole('button', { name: t('mobileNavigation.menu') });
 
         await user.click(trigger);
 
@@ -104,7 +104,7 @@ describe('MobileNavigation', () => {
         const user = userEvent.setup();
         render(<MobileNavigation label="Main" items={ITEMS} />, { wrapper: LayoutProvider });
 
-        const trigger = screen.getByRole('button', { name: dictionary('mobileNavigation.menu') });
+        const trigger = screen.getByRole('button', { name: t('mobileNavigation.menu') });
 
         await user.click(trigger);
         await user.click(trigger);
@@ -116,7 +116,7 @@ describe('MobileNavigation', () => {
         const user = userEvent.setup();
         render(<MobileNavigation label="Main" items={ITEMS} />, { wrapper: LayoutProvider });
 
-        const trigger = screen.getByRole('button', { name: dictionary('mobileNavigation.menu') });
+        const trigger = screen.getByRole('button', { name: t('mobileNavigation.menu') });
 
         await user.click(trigger);
 
@@ -135,7 +135,7 @@ describe('MobileNavigation', () => {
         const user = userEvent.setup();
         render(<MobileNavigation label="Main" items={ITEMS} />, { wrapper: LayoutProvider });
 
-        const trigger = screen.getByRole('button', { name: dictionary('mobileNavigation.menu') });
+        const trigger = screen.getByRole('button', { name: t('mobileNavigation.menu') });
 
         await user.click(trigger);
 
@@ -149,7 +149,7 @@ describe('MobileNavigation', () => {
         const user = userEvent.setup();
         render(<MobileNavigation label="Main" items={ITEMS} />, { wrapper: LayoutProvider });
 
-        const trigger = screen.getByRole('button', { name: dictionary('mobileNavigation.menu') });
+        const trigger = screen.getByRole('button', { name: t('mobileNavigation.menu') });
 
         await user.click(trigger);
 
@@ -164,7 +164,7 @@ describe('MobileNavigation', () => {
         const user = userEvent.setup();
         render(<MobileNavigation label="Main" items={ITEMS} />, { wrapper: LayoutProvider });
 
-        const trigger = screen.getByRole('button', { name: dictionary('mobileNavigation.menu') });
+        const trigger = screen.getByRole('button', { name: t('mobileNavigation.menu') });
 
         await user.click(trigger);
 
@@ -179,7 +179,7 @@ describe('MobileNavigation', () => {
         const user = userEvent.setup();
         render(<MobileNavigation label="Main" items={ITEMS} />, { wrapper: LayoutProvider });
 
-        const trigger = screen.getByRole('button', { name: dictionary('mobileNavigation.menu') });
+        const trigger = screen.getByRole('button', { name: t('mobileNavigation.menu') });
 
         await user.click(trigger);
 
@@ -190,7 +190,7 @@ describe('MobileNavigation', () => {
         const user = userEvent.setup();
         render(<MobileNavigation label="Main" items={ITEMS} />, { wrapper: LayoutProvider });
 
-        const trigger = screen.getByRole('button', { name: dictionary('mobileNavigation.menu') });
+        const trigger = screen.getByRole('button', { name: t('mobileNavigation.menu') });
 
         await user.click(trigger);
         await user.click(trigger);
@@ -205,7 +205,7 @@ describe('MobileNavigation', () => {
             wrapper: LayoutProvider,
         });
 
-        const trigger = screen.getByRole('button', { name: dictionary('mobileNavigation.menu') });
+        const trigger = screen.getByRole('button', { name: t('mobileNavigation.menu') });
 
         await user.click(trigger);
 
@@ -219,7 +219,7 @@ describe('MobileNavigation', () => {
             wrapper: LayoutProvider,
         });
 
-        const trigger = screen.getByRole('button', { name: dictionary('mobileNavigation.menu') });
+        const trigger = screen.getByRole('button', { name: t('mobileNavigation.menu') });
 
         await user.click(trigger);
         await user.click(trigger);
@@ -231,7 +231,7 @@ describe('MobileNavigation', () => {
         const user = userEvent.setup();
         render(<MobileNavigation label="Main" items={ITEMS} />, { wrapper: LayoutProvider });
 
-        const trigger = screen.getByRole('button', { name: dictionary('mobileNavigation.menu') });
+        const trigger = screen.getByRole('button', { name: t('mobileNavigation.menu') });
 
         await user.click(trigger);
         await user.tab();
@@ -246,7 +246,7 @@ describe('MobileNavigation', () => {
         const user = userEvent.setup();
         render(<MobileNavigation label="Main" items={ITEMS} />, { wrapper: LayoutProvider });
 
-        const trigger = screen.getByRole('button', { name: dictionary('mobileNavigation.menu') });
+        const trigger = screen.getByRole('button', { name: t('mobileNavigation.menu') });
 
         await user.click(trigger);
         await user.tab();
@@ -259,7 +259,7 @@ describe('MobileNavigation', () => {
         const user = userEvent.setup();
         render(<MobileNavigation label="Main" items={ITEMS} />, { wrapper: LayoutProvider });
 
-        const trigger = screen.getByRole('button', { name: dictionary('mobileNavigation.menu') });
+        const trigger = screen.getByRole('button', { name: t('mobileNavigation.menu') });
 
         await user.click(trigger);
 
@@ -281,7 +281,7 @@ describe('MobileNavigation', () => {
             { wrapper: LayoutProvider },
         );
 
-        const trigger = screen.getByRole('button', { name: dictionary('mobileNavigation.menu') });
+        const trigger = screen.getByRole('button', { name: t('mobileNavigation.menu') });
         const outsideText = screen.getByText('Outside');
 
         await user.click(trigger);
@@ -294,7 +294,7 @@ describe('MobileNavigation', () => {
         const user = userEvent.setup();
         render(<MobileNavigation label="Main" items={ITEMS} />, { wrapper: LayoutProvider });
 
-        const trigger = screen.getByRole('button', { name: dictionary('mobileNavigation.menu') });
+        const trigger = screen.getByRole('button', { name: t('mobileNavigation.menu') });
 
         await user.click(trigger);
 
@@ -309,7 +309,7 @@ describe('MobileNavigation', () => {
         const user = userEvent.setup();
         const { rerender } = render(<MobileNavigation label="Main" items={ITEMS} />, { wrapper: LayoutProvider });
 
-        const trigger = screen.getByRole('button', { name: dictionary('mobileNavigation.menu') });
+        const trigger = screen.getByRole('button', { name: t('mobileNavigation.menu') });
 
         await user.click(trigger);
         navigation.pathname = '/about';
@@ -328,7 +328,7 @@ describe('MobileNavigation', () => {
             { wrapper: LayoutProvider },
         );
 
-        const trigger = screen.getByRole('button', { name: dictionary('mobileNavigation.menu') });
+        const trigger = screen.getByRole('button', { name: t('mobileNavigation.menu') });
 
         await user.click(trigger);
 
@@ -344,7 +344,7 @@ describe('MobileNavigation', () => {
         const user = userEvent.setup();
         render(<NavigationInContainer />, { wrapper: LayoutProvider });
 
-        const trigger = screen.getByRole('button', { name: dictionary('mobileNavigation.menu') });
+        const trigger = screen.getByRole('button', { name: t('mobileNavigation.menu') });
         const containerText = screen.getByText('Inside the container');
 
         await user.click(trigger);
@@ -357,7 +357,7 @@ describe('MobileNavigation', () => {
         const user = userEvent.setup();
         render(<NavigationInContainer />, { wrapper: LayoutProvider });
 
-        const trigger = screen.getByRole('button', { name: dictionary('mobileNavigation.menu') });
+        const trigger = screen.getByRole('button', { name: t('mobileNavigation.menu') });
 
         await user.click(trigger);
         await user.tab({ shift: true });
@@ -377,7 +377,7 @@ describe('MobileNavigation', () => {
         const user = userEvent.setup();
         render(<MobileNavigation label="Main" items={ITEMS} open={false} />, { wrapper: LayoutProvider });
 
-        const trigger = screen.getByRole('button', { name: dictionary('mobileNavigation.menu') });
+        const trigger = screen.getByRole('button', { name: t('mobileNavigation.menu') });
 
         await user.click(trigger);
 
@@ -391,7 +391,7 @@ describe('MobileNavigation', () => {
             wrapper: LayoutProvider,
         });
 
-        const trigger = screen.getByRole('button', { name: dictionary('mobileNavigation.menu') });
+        const trigger = screen.getByRole('button', { name: t('mobileNavigation.menu') });
 
         await user.click(trigger);
 
@@ -460,7 +460,7 @@ describe('MobileNavigation', () => {
             </LayoutContext>,
         );
 
-        const trigger = screen.getByRole('button', { name: dictionary('mobileNavigation.menu') });
+        const trigger = screen.getByRole('button', { name: t('mobileNavigation.menu') });
         await user.click(trigger);
 
         expect(setMobileNavigationOpen).toHaveBeenCalledWith(true);

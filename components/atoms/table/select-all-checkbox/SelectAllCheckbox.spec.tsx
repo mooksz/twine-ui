@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import type { TableSelectableConfig } from '../types/table-selectable-config';
 import { SelectAllCheckbox } from './SelectAllCheckbox';
 import css from './SelectAllCheckbox.module.scss';
@@ -34,7 +34,7 @@ describe('SelectAllCheckbox', () => {
             />,
         );
 
-        const checkbox = screen.getByRole('checkbox', { name: dictionary('table.selectAll') });
+        const checkbox = screen.getByRole('checkbox', { name: t('table.selectAll') });
 
         expect(checkbox).toBePartiallyChecked();
 
@@ -150,7 +150,7 @@ describe('SelectAllCheckbox', () => {
             <SelectAllCheckbox location="stacked-controls" rows={PEOPLE} selectableConfig={selectableConfig} />,
         );
 
-        const label = screen.getByText(dictionary('table.selectAll'));
+        const label = screen.getByText(t('table.selectAll'));
 
         expect(label).not.toHaveClass('sr-only');
 

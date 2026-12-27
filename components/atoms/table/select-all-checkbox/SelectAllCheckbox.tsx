@@ -1,5 +1,5 @@
 import { clsx } from 'clsx';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { isFunc } from '@/utils/is-func';
 import { resolveStateProps } from '@/utils/resolve-state-props';
 import { Checkbox } from '../../checkbox/Checkbox';
@@ -26,7 +26,7 @@ export function SelectAllCheckbox<R extends Row>(props: Readonly<SelectAllCheckb
         disabledItems = [],
         onSelectAll,
         selectAllPosition = 'top',
-        selectAllLabel = dictionary('table.selectAll'),
+        selectAllLabel = t('table.selectAll'),
         disabled,
         checkAllCheckboxAttributes = {},
     } = selectableConfig;
@@ -57,7 +57,7 @@ export function SelectAllCheckbox<R extends Row>(props: Readonly<SelectAllCheckb
     const selectableRowKeys = rowKeys.filter(rowKey => !disabledItems.includes(rowKey));
 
     if (!onSelectAll || !shouldShowSelectAllCheckbox({ rows, selectableConfig, position })) {
-        return isInHeader ? <span className="sr-only">{dictionary('table.select')}</span> : null;
+        return isInHeader ? <span className="sr-only">{t('table.select')}</span> : null;
     }
 
     const isSelected = (rowKey: (typeof rowKeys)[number]) => selectedItems.includes(rowKey);

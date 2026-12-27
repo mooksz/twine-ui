@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { dateMatchModifiers } from 'react-day-picker';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { useDatePickerMultiple } from './use-date-picker-multiple';
 
 const JUNE_10_2030 = new Date(2030, 5, 10);
@@ -185,7 +185,7 @@ describe('useDatePickerMultiple', () => {
             }),
         );
 
-        expect(onErrorChange).toHaveBeenLastCalledWith(dictionary('datePicker.unavailableDate'));
+        expect(onErrorChange).toHaveBeenLastCalledWith(t('datePicker.unavailableDate'));
     });
 
     it('reports no error when every chosen date is available', () => {

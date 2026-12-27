@@ -1,7 +1,7 @@
 import { Toast } from '@base-ui/react/toast';
 import css from './ToastProvider.module.scss';
 import type { ReactNode } from 'react';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { ToastList } from './toast-list/ToastList';
 
 type ToastProviderBaseUIProps = Pick<Toast.Provider.Props, 'timeout' | 'limit'>;
@@ -18,7 +18,7 @@ export function ToastProvider(props: Readonly<ToastProviderProps>) {
             {children}
 
             <Toast.Portal>
-                <Toast.Viewport className={css.viewport} aria-label={dictionary('toast.notifications')}>
+                <Toast.Viewport className={css.viewport} aria-label={t('toast.notifications')}>
                     <ToastList />
                 </Toast.Viewport>
             </Toast.Portal>

@@ -1,6 +1,6 @@
 // Generated from DatePickerRange.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { DatePickerRange } from './DatePickerRange';
 
 const LABEL = 'Period';
@@ -42,7 +42,7 @@ describe('DatePickerRange', () => {
     it('is clearable by default', () => {
         render(<DatePickerRange mode="range" aria-label={LABEL} defaultValue={{ from: JUNE_10_2030 }} />);
 
-        const clearButton = screen.queryByRole('button', { name: dictionary('clearButton.label') });
+        const clearButton = screen.queryByRole('button', { name: t('clearButton.label') });
 
         expect(clearButton).toBeInTheDocument();
     });

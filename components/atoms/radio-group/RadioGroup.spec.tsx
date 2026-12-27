@@ -8,7 +8,7 @@ import { RadioGroup } from './RadioGroup';
 import css from './RadioGroup.module.scss';
 import { Button } from '../button/Button';
 import { Form } from '../form/Form';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import labelCss from '@/components/atoms/label/Label.module.scss';
 
 const LEGEND = 'Delivery';
@@ -20,7 +20,7 @@ const OPTIONS = [
     { value: 'express', label: 'Express' },
     { value: 'pickup', label: 'Pick up in store' },
 ];
-const OPTIONAL_MARKER = `(${dictionary('label.optional')})`;
+const OPTIONAL_MARKER = `(${t('label.optional')})`;
 
 function pickInvalidClassName(state: Field.Root.State) {
     return state.valid === false ? 'invalid-group' : undefined;

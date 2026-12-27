@@ -5,11 +5,11 @@ import { createRef } from 'react';
 import { runAxe } from '@/utils/run-axe';
 import { Label } from './Label';
 import css from './Label.module.scss';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 
 const EMAIL_ADDRESS = 'Email address';
 const EXTRAS = 'Extras';
-const OPTIONAL_MARKER = `(${dictionary('label.optional')})`;
+const OPTIONAL_MARKER = `(${t('label.optional')})`;
 
 describe('Label', () => {
     it('renders a label with its children that names the control it points to', () => {

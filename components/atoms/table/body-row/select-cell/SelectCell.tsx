@@ -1,6 +1,6 @@
 import { clsx } from 'clsx';
 import { useId } from 'react';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { resolveStateClassName } from '@/utils/resolve-state-class-name';
 import { resolveStateProps } from '@/utils/resolve-state-props';
 import { Checkbox } from '../../../checkbox/Checkbox';
@@ -26,7 +26,7 @@ export function SelectCell<R extends Row>(props: Readonly<SelectCellProps<R>>) {
         disabledItems = [],
         onSelect,
         disabled,
-        rowCheckboxLabel = dictionary('table.select'),
+        rowCheckboxLabel = t('table.select'),
         rowCheckboxAttributes,
         cellAttributes,
     } = selectableConfig;
