@@ -9,8 +9,9 @@ export type TableCellAttributes<R extends Row> = Omit<ComponentProps<'td'>, 'cla
 
 export type TableHeaderCellAttributes = OmitStrict<ComponentProps<'th'>, 'style'>;
 
-export type TableColumn<R extends Row, K extends string = string> = {
-    header: string;
+export type TableColumn<R extends Row, K extends string = string, H extends string = string> = {
+    /** Identifies the column, so it must be unique in the table: "Price 2025" and "Price 2026", not "Price" twice. */
+    header: H;
     headerSrOnly?: boolean;
     /**
      * Makes the column sortable: `sortable.onSort` gets it as `sortKey` when its header is clicked, and
@@ -29,8 +30,6 @@ export type TableColumn<R extends Row, K extends string = string> = {
     /** The content of the column's cells. */
     renderer: ReactNode | ((state: TableRowState<R>) => ReactNode);
     cellAttributes?: TableCellAttributes<R> | ((state: TableRowState<R>) => TableCellAttributes<R>);
-    /** Identifies the column instead of its `header`. Needed when two columns have the same header. */
-    alternativeKey?: string;
     /**
      * Leaves this column out of the row's name, e.g. a column with buttons.
      * Has no effect when `rowName` names a column.
