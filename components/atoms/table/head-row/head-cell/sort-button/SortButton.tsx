@@ -42,7 +42,7 @@ export function SortButton<K extends string>(props: Readonly<SortButtonProps<K>>
                 disabled={loading}
                 focusableWhenDisabled
                 onClick={() => sort({ sortKey, direction: nextDirection })}
-                aria-describedby={clsx(describedBy, descriptionId)}
+                aria-describedby={describedBy ? `${describedBy} ${descriptionId}` : descriptionId}
                 {...buttonAttributes}
             >
                 {children}
