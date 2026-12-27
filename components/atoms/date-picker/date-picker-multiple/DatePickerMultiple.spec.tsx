@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { DatePickerMultiple } from './DatePickerMultiple';
 
 const LABEL = 'Dates';
@@ -28,7 +28,7 @@ describe('DatePickerMultiple', () => {
 
         const trigger = screen.getByRole('button', { name: LABEL });
 
-        expect(trigger).toHaveTextContent(new RegExp(`^2 ${dictionary('datePicker.countLabel.plural')}$`));
+        expect(trigger).toHaveTextContent(new RegExp(`^2 ${t('datePicker.countLabel.plural')}$`));
     });
 
     it('submits each chosen date under its name', () => {
@@ -55,7 +55,7 @@ describe('DatePickerMultiple', () => {
     it('is clearable by default', () => {
         render(<DatePickerMultiple mode="multiple" aria-label={LABEL} defaultValue={[JUNE_10_2030]} />);
 
-        const clearButton = screen.queryByRole('button', { name: dictionary('clearButton.label') });
+        const clearButton = screen.queryByRole('button', { name: t('clearButton.label') });
 
         expect(clearButton).toBeInTheDocument();
     });

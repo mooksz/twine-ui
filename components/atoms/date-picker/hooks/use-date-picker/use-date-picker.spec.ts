@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { ControlErrorContext } from '../../../form-field/form-field-root/control-error-context';
 import { useDatePicker } from './use-date-picker';
 
@@ -166,7 +166,7 @@ describe('useDatePicker', () => {
             useDatePicker({ ...OPTIONS, onErrorChange, defaultValue: JUNE_15_2030, disabledDays: JUNE_15_2030 }),
         );
 
-        expect(onErrorChange).toHaveBeenLastCalledWith(dictionary('datePicker.unavailableDate'));
+        expect(onErrorChange).toHaveBeenLastCalledWith(t('datePicker.unavailableDate'));
     });
 
     it('reports an error when a chosen date is before minDate', () => {
@@ -175,7 +175,7 @@ describe('useDatePicker', () => {
             useDatePicker({ ...OPTIONS, onErrorChange, defaultValue: JUNE_10_2030, minDate: JUNE_15_2030 }),
         );
 
-        expect(onErrorChange).toHaveBeenLastCalledWith(dictionary('datePicker.unavailableDate'));
+        expect(onErrorChange).toHaveBeenLastCalledWith(t('datePicker.unavailableDate'));
     });
 
     it('reports no error when the chosen dates are available', () => {
@@ -206,7 +206,7 @@ describe('useDatePicker', () => {
 
         expect(setControlError).toHaveBeenLastCalledWith({
             id: expect.any(String),
-            error: dictionary('datePicker.unavailableDate'),
+            error: t('datePicker.unavailableDate'),
         });
 
         act(() => result.current.clear());

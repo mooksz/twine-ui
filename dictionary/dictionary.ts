@@ -30,14 +30,11 @@ type DictionaryValues<Messages, Key> = [Placeholders<MessageAt<Messages, Key>>] 
     : [values: Record<Placeholders<MessageAt<Messages, Key>>, string | number>];
 
 /**
- * Builds a dictionary function for the given messages. The app only uses the one
+ * Builds a t function for the given messages. The app only uses the one
  * below, for MESSAGES; the spec builds its own, so it doesn't depend on the copy.
  */
 export function createDictionary<const Messages extends MessageTree>(messages: Messages) {
-    return function dictionary<Key extends MessageKey<Messages>>(
-        key: Key,
-        ...[values]: DictionaryValues<Messages, Key>
-    ) {
+    return function t<Key extends MessageKey<Messages>>(key: Key, ...[values]: DictionaryValues<Messages, Key>) {
         const message = key
             .split('.')
             .reduce<unknown>((node, part) => (node as Record<string, unknown>)?.[part], messages);
@@ -54,6 +51,6 @@ export function createDictionary<const Messages extends MessageTree>(messages: M
 
 /**
  * The message for a key, with its {placeholders} filled in:
- * dictionary('errors.tooShort', { minLength: 10 }) → 'Use at least 10 characters.'
+ * t('errors.tooShort', { minLength: 10 }) → 'Use at least 10 characters.'
  */
-export const dictionary = createDictionary(MESSAGES);
+export const t = createDictionary(MESSAGES);

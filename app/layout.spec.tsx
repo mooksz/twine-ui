@@ -2,7 +2,7 @@ import { screen } from '@testing-library/react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { WEB_APP } from '@consts/web-app';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import RootLayout, { metadata, viewport } from './layout';
 
 describe('RootLayout metadata', () => {
@@ -37,7 +37,7 @@ describe('RootLayout', () => {
     it('starts with the skip link to the main content', () => {
         renderRootLayout();
 
-        const skipLink = screen.getByRole('link', { name: dictionary('skipLink.label') });
+        const skipLink = screen.getByRole('link', { name: t('skipLink.label') });
         const main = screen.getByRole('main');
 
         expect(document.body.firstElementChild).toBe(skipLink);
@@ -47,7 +47,7 @@ describe('RootLayout', () => {
     it('renders the Header between the skip link and the main content', () => {
         renderRootLayout();
 
-        const skipLink = screen.getByRole('link', { name: dictionary('skipLink.label') });
+        const skipLink = screen.getByRole('link', { name: t('skipLink.label') });
         const header = screen.getByRole('banner');
         const main = screen.getByRole('main');
 

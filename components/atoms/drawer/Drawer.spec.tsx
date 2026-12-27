@@ -2,7 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { runAxe } from '@/utils/run-axe';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { Drawer } from './Drawer';
 import css from './Drawer.module.scss';
 
@@ -121,7 +121,7 @@ describe('Drawer', () => {
 
         await user.click(trigger);
 
-        const closeButton = screen.getByRole('button', { name: dictionary('drawer.close') });
+        const closeButton = screen.getByRole('button', { name: t('drawer.close') });
 
         await user.click(closeButton);
 
@@ -163,7 +163,7 @@ describe('Drawer', () => {
         const onOpenChangeComplete = vi.fn();
         render(<Drawer title={TITLE} defaultOpen onOpenChangeComplete={onOpenChangeComplete} />);
 
-        const closeButton = screen.getByRole('button', { name: dictionary('drawer.close') });
+        const closeButton = screen.getByRole('button', { name: t('drawer.close') });
 
         await user.click(closeButton);
 

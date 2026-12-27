@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import type { TableColumn } from '../types/table-column';
 import { StackedControls } from './StackedControls';
 
@@ -32,7 +32,7 @@ describe('StackedControls', () => {
             />,
         );
 
-        const sortSelect = screen.getByRole('combobox', { name: dictionary('table.sortBy') });
+        const sortSelect = screen.getByRole('combobox', { name: t('table.sortBy') });
         const checkbox = screen.queryByRole('checkbox');
 
         expect(sortSelect).toBeInTheDocument();
@@ -49,7 +49,7 @@ describe('StackedControls', () => {
             />,
         );
 
-        const checkbox = screen.getByRole('checkbox', { name: dictionary('table.selectAll') });
+        const checkbox = screen.getByRole('checkbox', { name: t('table.selectAll') });
         const sortSelect = screen.queryByRole('combobox');
 
         expect(checkbox).toBeInTheDocument();

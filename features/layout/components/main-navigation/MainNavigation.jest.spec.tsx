@@ -1,7 +1,7 @@
 // Generated from MainNavigation.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { LayoutProvider } from '@/providers/layout-provider/LayoutProvider';
 import { MainNavigation } from './MainNavigation';
 
@@ -11,7 +11,7 @@ describe('MainNavigation', () => {
     it('is the desktop navigation, named the main menu', () => {
         render(<MainNavigation />, { wrapper: LayoutProvider });
 
-        const desktopNavigation = screen.queryByRole('navigation', { name: dictionary('mainNavigation.navigation') });
+        const desktopNavigation = screen.queryByRole('navigation', { name: t('mainNavigation.navigation') });
 
         expect(desktopNavigation).toBeInTheDocument();
     });
@@ -20,13 +20,13 @@ describe('MainNavigation', () => {
         const user = userEvent.setup();
         render(<MainNavigation />, { wrapper: LayoutProvider });
 
-        const mobileTrigger = screen.getByRole('button', { name: dictionary('mobileNavigation.menu') });
+        const mobileTrigger = screen.getByRole('button', { name: t('mobileNavigation.menu') });
 
         await user.click(mobileTrigger);
 
         const mobilePanel = document.getElementById(mobileTrigger.getAttribute('aria-controls') ?? '');
         const mobileNavigation = within(mobilePanel!).queryByRole('navigation', {
-            name: dictionary('mainNavigation.navigation'),
+            name: t('mainNavigation.navigation'),
         });
 
         expect(mobileNavigation).toBeInTheDocument();

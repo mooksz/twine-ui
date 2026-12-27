@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { runAxe } from '@/utils/run-axe';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { CloseButton } from './CloseButton';
 import css from './CloseButton.module.scss';
 
@@ -10,7 +10,7 @@ describe('CloseButton', () => {
     it('renders a button named by the dictionary', () => {
         render(<CloseButton />);
 
-        const closeButton = screen.getByRole('button', { name: dictionary('closeButton.label') });
+        const closeButton = screen.getByRole('button', { name: t('closeButton.label') });
 
         expect(closeButton).toHaveAttribute('type', 'button');
     });
@@ -20,7 +20,7 @@ describe('CloseButton', () => {
         const onClick = vi.fn();
         render(<CloseButton onClick={onClick} />);
 
-        const closeButton = screen.getByRole('button', { name: dictionary('closeButton.label') });
+        const closeButton = screen.getByRole('button', { name: t('closeButton.label') });
 
         await user.click(closeButton);
 
@@ -30,7 +30,7 @@ describe('CloseButton', () => {
     it('passes its props on to the button', () => {
         render(<CloseButton id="close-message" className="extra" />);
 
-        const closeButton = screen.getByRole('button', { name: dictionary('closeButton.label') });
+        const closeButton = screen.getByRole('button', { name: t('closeButton.label') });
 
         expect(closeButton).toHaveAttribute('id', 'close-message');
         expect(closeButton).toHaveClass(css['close-button'], 'extra');

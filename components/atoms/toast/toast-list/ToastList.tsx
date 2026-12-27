@@ -5,7 +5,7 @@ import css from './ToastList.module.scss';
 import { clsx } from 'clsx';
 import { CircleAlert, CircleCheckBig, Info, TriangleAlert } from 'lucide-react';
 import type { ToastType } from '@/hooks/use-toast/use-toast';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { CloseButton } from '../../close-button/CloseButton';
 import { Heading } from '../../heading/Heading';
 import { Text } from '../../text/Text';
@@ -38,7 +38,7 @@ export function ToastList() {
                     />
                     {description && <Toast.Description render={<Text muted>{description}</Text>} />}
                 </div>
-                <Toast.Close render={<CloseButton aria-label={dictionary('toast.close')} className={css.close} />} />
+                <Toast.Close render={<CloseButton aria-label={t('toast.close')} className={css.close} />} />
             </Toast.Root>
         );
     });

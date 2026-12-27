@@ -18,7 +18,7 @@ import { SearchInput } from '../search-input/SearchInput';
 import { Select } from '../select/Select';
 import { Textarea } from '../textarea/Textarea';
 import { TimeInput } from '../time-input/TimeInput';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import labelCss from '@/components/atoms/label/Label.module.scss';
 
 const LABEL = 'Category';
@@ -30,7 +30,7 @@ const NEIGHBOUR_LABEL = 'No end date';
 const NEIGHBOUR_OPTIONS = [{ value: 'no-end-date', label: NEIGHBOUR_LABEL }];
 const FORM_ERROR = 'This email address is already in use.';
 
-const OPTIONAL_MARKER = `(${dictionary('label.optional')})`;
+const OPTIONAL_MARKER = `(${t('label.optional')})`;
 const OPTIONAL_LABEL = `${LABEL} ${OPTIONAL_MARKER}`;
 
 type ControlProps = Pick<
@@ -154,7 +154,7 @@ function TestInput() {
     return <input />;
 }
 
-const UNAVAILABLE_DATE = dictionary('datePicker.unavailableDate');
+const UNAVAILABLE_DATE = t('datePicker.unavailableDate');
 const JUNE_15_2030 = new Date(2030, 5, 15);
 
 describe('FormField', () => {
@@ -626,7 +626,7 @@ describe('FormField', () => {
     ])('hides the clear button of a $name in a disabled field', ({ control }) => {
         render(<FormField label={LABEL} disabled control={control} />);
 
-        const clearButton = screen.queryByRole('button', { name: dictionary('clearButton.label') });
+        const clearButton = screen.queryByRole('button', { name: t('clearButton.label') });
 
         expect(clearButton).not.toBeInTheDocument();
     });
@@ -634,8 +634,8 @@ describe('FormField', () => {
     it('disables the step buttons of a NumberInput in a disabled field', () => {
         render(<FormField label={LABEL} disabled control={<NumberInput defaultValue={4} />} />);
 
-        const decrementButton = screen.getByRole('button', { name: dictionary('numberInput.decrement') });
-        const incrementButton = screen.getByRole('button', { name: dictionary('numberInput.increment') });
+        const decrementButton = screen.getByRole('button', { name: t('numberInput.decrement') });
+        const incrementButton = screen.getByRole('button', { name: t('numberInput.increment') });
 
         expect(decrementButton).toBeDisabled();
         expect(incrementButton).toBeDisabled();
@@ -935,7 +935,7 @@ describe('FormField', () => {
             const user = userEvent.setup();
             render(<FormField label={LABEL} control={unavailableDatePicker} />);
 
-            const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });
+            const clearButton = screen.getByRole('button', { name: t('clearButton.label') });
             await user.click(clearButton);
             const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
 

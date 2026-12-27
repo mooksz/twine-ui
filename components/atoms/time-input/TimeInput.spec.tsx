@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Field } from '@base-ui/react/field';
 import { runAxe } from '@/utils/run-axe';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { TimeInput } from './TimeInput';
 
 const PLACEHOLDER = 'Choose a time';
@@ -22,7 +22,7 @@ describe('TimeInput', () => {
 
         const trigger = screen.getByRole('combobox');
 
-        expect(trigger).toHaveTextContent(dictionary('timeInput.placeholder'));
+        expect(trigger).toHaveTextContent(t('timeInput.placeholder'));
     });
 
     it('shows its own placeholder over the dictionary one', () => {
@@ -259,7 +259,7 @@ describe('TimeInput', () => {
 
             const trigger = screen.getByRole('combobox');
 
-            expect(trigger).toHaveTextContent(new RegExp(`^2 ${dictionary('timeInput.countLabel.plural')}$`));
+            expect(trigger).toHaveTextContent(new RegExp(`^2 ${t('timeInput.countLabel.plural')}$`));
         });
 
         it('counts one chosen time in the singular with showCount', () => {
@@ -267,7 +267,7 @@ describe('TimeInput', () => {
 
             const trigger = screen.getByRole('combobox');
 
-            expect(trigger).toHaveTextContent(new RegExp(`^1 ${dictionary('timeInput.countLabel.singular')}$`));
+            expect(trigger).toHaveTextContent(new RegExp(`^1 ${t('timeInput.countLabel.singular')}$`));
         });
 
         it('counts with its own countLabel over its default', () => {

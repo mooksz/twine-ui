@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ComponentProps } from 'react';
 import { runAxe } from '@/utils/run-axe';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { Link } from './Link';
 import css from './Link.module.scss';
 
@@ -108,8 +108,8 @@ describe('Link', () => {
             );
 
             const link = screen.getByRole('link', { name: /^Instagram/ });
-            const externalText = screen.getByText(dictionary('link.externalLink'));
-            const newTabText = screen.queryByText(dictionary('link.opensInNewTab'));
+            const externalText = screen.getByText(t('link.externalLink'));
+            const newTabText = screen.queryByText(t('link.opensInNewTab'));
 
             expect(link).toHaveAttribute('rel', 'me');
             expect(link).toHaveAttribute('target', '_self');
@@ -165,16 +165,14 @@ describe('Link', () => {
             render(<Link href="https://www.instagram.com/">Instagram</Link>);
 
             const link = screen.getByRole('link', { name: /^Instagram/ });
-            const externalText = screen.getByText(dictionary('link.externalLink'));
-            const newTabText = screen.getByText(dictionary('link.opensInNewTab'));
+            const externalText = screen.getByText(t('link.externalLink'));
+            const newTabText = screen.getByText(t('link.opensInNewTab'));
 
             /*
              * textContent, not the accessible name: jsdom's name drops the
              * spaces that keep the texts from running into each other.
              */
-            expect(link.textContent).toBe(
-                `Instagram ${dictionary('link.externalLink')} ${dictionary('link.opensInNewTab')}`,
-            );
+            expect(link.textContent).toBe(`Instagram ${t('link.externalLink')} ${t('link.opensInNewTab')}`);
             expect(externalText).toHaveClass('sr-only');
             expect(newTabText).toHaveClass('sr-only');
         });
@@ -215,7 +213,7 @@ describe('Link', () => {
             render(<Link href="https://www.instagram.com/" iconOnly icon={<svg />} aria-label="Instagram" />);
 
             const link = screen.getByRole('link', {
-                name: `Instagram ${dictionary('link.externalLink')} ${dictionary('link.opensInNewTab')}`,
+                name: `Instagram ${t('link.externalLink')} ${t('link.opensInNewTab')}`,
             });
 
             expect(link.textContent).toBe('');

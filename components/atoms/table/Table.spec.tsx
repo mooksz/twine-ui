@@ -4,7 +4,7 @@ import type { Route } from 'next';
 import { useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { runAxe } from '@/utils/run-axe';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { Table } from './Table';
 import css from './Table.module.scss';
 import collapsibleButtonCellCss from './body-row/collapsible-button-cell/CollapsibleButtonCell.module.scss';
@@ -281,7 +281,7 @@ describe('Table', () => {
             />,
         );
 
-        const emptyCell = screen.getByRole('cell', { name: dictionary('table.noResults') });
+        const emptyCell = screen.getByRole('cell', { name: t('table.noResults') });
 
         expect(emptyCell).toHaveAttribute('colspan', '2');
     });
@@ -298,7 +298,7 @@ describe('Table', () => {
         );
 
         const addButton = screen.getByRole('button', { name: 'Add a person' });
-        const emptyMessage = screen.queryByText(dictionary('table.noResults'));
+        const emptyMessage = screen.queryByText(t('table.noResults'));
 
         expect(addButton).toBeInTheDocument();
         expect(emptyMessage).not.toBeInTheDocument();
@@ -906,7 +906,7 @@ describe('Table', () => {
             />,
         );
 
-        const selectAllCheckbox = screen.getByRole('checkbox', { name: dictionary('table.selectAll') });
+        const selectAllCheckbox = screen.getByRole('checkbox', { name: t('table.selectAll') });
 
         expect(selectAllCheckbox).toBePartiallyChecked();
 
@@ -926,7 +926,7 @@ describe('Table', () => {
             />,
         );
 
-        const emptyCell = screen.getByRole('cell', { name: dictionary('table.noResults') });
+        const emptyCell = screen.getByRole('cell', { name: t('table.noResults') });
 
         expect(emptyCell).toHaveAttribute('colspan', '2');
     });
@@ -1114,7 +1114,7 @@ describe('Table', () => {
             />,
         );
 
-        const sortSelect = screen.getByRole('combobox', { name: dictionary('table.sortBy') });
+        const sortSelect = screen.getByRole('combobox', { name: t('table.sortBy') });
 
         expect(sortSelect).toHaveTextContent('Name (ascending)');
 
@@ -1173,7 +1173,7 @@ describe('Table', () => {
         );
 
         const [stackedCheckbox, headerCheckbox] = screen.getAllByRole('checkbox', {
-            name: dictionary('table.selectAll'),
+            name: t('table.selectAll'),
         });
 
         expect(stackedCheckbox).toBePartiallyChecked();
@@ -1406,7 +1406,7 @@ describe('Table', () => {
         render(<PeopleWithSelectedCount />);
 
         const selectAllCheckbox = screen.getByRole('checkbox', { name: '0 selected' });
-        const janeCheckbox = screen.getByRole('checkbox', { name: `${dictionary('table.select')} Jane Doe` });
+        const janeCheckbox = screen.getByRole('checkbox', { name: `${t('table.select')} Jane Doe` });
 
         await user.click(janeCheckbox);
 
@@ -1431,7 +1431,7 @@ describe('Table', () => {
 
         const status = screen.getByRole('status');
 
-        expect(status).toHaveTextContent(dictionary('table.selectedCount', { count: 3 }));
+        expect(status).toHaveTextContent(t('table.selectedCount', { count: 3 }));
         expect(status).toHaveClass('sr-only');
     });
 
@@ -1441,18 +1441,18 @@ describe('Table', () => {
         render(<PeopleWithSelectedCount />);
 
         const status = screen.getByRole('status');
-        const janeCheckbox = screen.getByRole('checkbox', { name: `${dictionary('table.select')} Jane Doe` });
+        const janeCheckbox = screen.getByRole('checkbox', { name: `${t('table.select')} Jane Doe` });
         const selectAllCheckbox = screen.getByRole('checkbox', { name: '0 selected' });
 
-        expect(status).toHaveTextContent(dictionary('table.selectedCount', { count: 0 }));
+        expect(status).toHaveTextContent(t('table.selectedCount', { count: 0 }));
 
         await user.click(janeCheckbox);
 
-        expect(status).toHaveTextContent(dictionary('table.selectedCount', { count: 1 }));
+        expect(status).toHaveTextContent(t('table.selectedCount', { count: 1 }));
 
         await user.click(selectAllCheckbox);
 
-        expect(status).toHaveTextContent(dictionary('table.selectedCount', { count: 2 }));
+        expect(status).toHaveTextContent(t('table.selectedCount', { count: 2 }));
     });
 
     it('announces selectedCountLabel as a string', () => {
@@ -1484,7 +1484,7 @@ describe('Table', () => {
         );
 
         const status = screen.getByRole('status');
-        const janeCheckbox = screen.getByRole('checkbox', { name: `${dictionary('table.select')} Jane Doe` });
+        const janeCheckbox = screen.getByRole('checkbox', { name: `${t('table.select')} Jane Doe` });
 
         expect(status).toHaveTextContent('0 people chosen');
 
@@ -1542,7 +1542,7 @@ describe('Table', () => {
         );
 
         const sortSelect = screen.queryByRole('combobox');
-        const selectAllCheckboxes = screen.getAllByRole('checkbox', { name: dictionary('table.selectAll') });
+        const selectAllCheckboxes = screen.getAllByRole('checkbox', { name: t('table.selectAll') });
 
         expect(sortSelect).not.toBeInTheDocument();
         expect(selectAllCheckboxes).toHaveLength(1);
@@ -1563,7 +1563,7 @@ describe('Table', () => {
 
         const sortSelect = screen.queryByRole('combobox');
         const sortButton = screen.getByRole('button', { name: 'Name' });
-        const selectAllCheckboxes = screen.getAllByRole('checkbox', { name: dictionary('table.selectAll') });
+        const selectAllCheckboxes = screen.getAllByRole('checkbox', { name: t('table.selectAll') });
 
         expect(sortSelect).not.toBeInTheDocument();
         expect(sortButton).toBeInTheDocument();
@@ -1585,7 +1585,7 @@ describe('Table', () => {
 
         const sortSelect = screen.queryByRole('combobox');
         const sortButton = screen.getByRole('button', { name: 'Name' });
-        const selectAllCheckboxes = screen.getAllByRole('checkbox', { name: dictionary('table.selectAll') });
+        const selectAllCheckboxes = screen.getAllByRole('checkbox', { name: t('table.selectAll') });
 
         expect(sortSelect).not.toBeInTheDocument();
         expect(sortButton).toBeInTheDocument();
@@ -1606,9 +1606,9 @@ describe('Table', () => {
         );
 
         const sortSelect = screen.getByRole('combobox');
-        const header = screen.getByRole('columnheader', { name: dictionary('table.select') });
+        const header = screen.getByRole('columnheader', { name: t('table.select') });
         const headerCheckbox = within(header).getByRole('checkbox');
-        const selectAllCheckboxes = screen.getAllByRole('checkbox', { name: dictionary('table.selectAll') });
+        const selectAllCheckboxes = screen.getAllByRole('checkbox', { name: t('table.selectAll') });
 
         expect(sortSelect).toBeInTheDocument();
         expect(headerCheckbox).toBeInTheDocument();
@@ -1631,7 +1631,7 @@ describe('Table', () => {
         );
 
         const table = screen.getByRole('table');
-        const loadingCell = screen.getByRole('cell', { name: dictionary('table.loading') });
+        const loadingCell = screen.getByRole('cell', { name: t('table.loading') });
         const janeRow = screen.queryByRole('row', { name: 'Jane Doe 34' });
 
         expect(table).toHaveAttribute('aria-busy', 'true');
@@ -1651,7 +1651,7 @@ describe('Table', () => {
         );
 
         const table = screen.getByRole('table');
-        const loadingMessage = screen.queryByText(dictionary('table.loading'));
+        const loadingMessage = screen.queryByText(t('table.loading'));
 
         expect(table).not.toHaveAttribute('aria-busy');
         expect(loadingMessage).not.toBeInTheDocument();
@@ -1670,7 +1670,7 @@ describe('Table', () => {
         );
 
         const loadingCell = screen.getByRole('cell', { name: 'Fetching people' });
-        const loadingMessage = screen.queryByText(dictionary('table.loading'));
+        const loadingMessage = screen.queryByText(t('table.loading'));
 
         expect(loadingCell).toBeInTheDocument();
         expect(loadingMessage).not.toBeInTheDocument();
@@ -1688,7 +1688,7 @@ describe('Table', () => {
             />,
         );
 
-        const loadingMessage = screen.getByText(dictionary('table.loading'));
+        const loadingMessage = screen.getByText(t('table.loading'));
         const emptyMessage = screen.queryByText('Nobody here yet');
 
         expect(loadingMessage).toBeInTheDocument();
@@ -1774,7 +1774,7 @@ describe('Table', () => {
         const errorCell = screen.getByRole('cell');
         const janeRow = screen.queryByRole('row', { name: 'Jane Doe 34' });
 
-        expect(alert).toHaveTextContent(dictionary('table.error'));
+        expect(alert).toHaveTextContent(t('table.error'));
         expect(errorCell).toHaveAttribute('colspan', '2');
         expect(janeRow).not.toBeInTheDocument();
     });
@@ -1930,7 +1930,7 @@ describe('Table', () => {
             />,
         );
 
-        const loadingMessage = screen.getByText(dictionary('table.loading'));
+        const loadingMessage = screen.getByText(t('table.loading'));
         const alert = screen.queryByRole('alert');
 
         expect(loadingMessage).toBeInTheDocument();
@@ -2117,7 +2117,7 @@ describe('Table', () => {
             />,
         );
 
-        const emptyCell = screen.getByRole('cell', { name: dictionary('table.noResults') });
+        const emptyCell = screen.getByRole('cell', { name: t('table.noResults') });
 
         expect(emptyCell).toHaveAttribute('colspan', '2');
     });

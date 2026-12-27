@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from 'react';
 import css from './Label.module.scss';
 import { clsx } from 'clsx';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 
 type FieldsetLabelProps = ComponentProps<'div'> & {
     asFieldsetLabel: true;
@@ -22,7 +22,7 @@ type LabelProps = {
 
 export function Label(props: Readonly<LabelProps>) {
     const optionalMarker = !props.required && !props.hideOptionalMarker && (
-        <span className={css['optional-marker']}>({dictionary('label.optional')})</span>
+        <span className={css['optional-marker']}>({t('label.optional')})</span>
     );
 
     if (props.asFieldsetLabel) {

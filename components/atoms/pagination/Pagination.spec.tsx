@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { runAxe } from '@/utils/run-axe';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { Pagination } from './Pagination';
 import css from './pagination-content/PaginationContent.module.scss';
 
@@ -25,7 +25,7 @@ describe('Pagination', () => {
     it('is a navigation landmark named by the dictionary', () => {
         render(<Pagination pageSize={10} totalItems={50} />);
 
-        const paginationNavigation = screen.queryByRole('navigation', { name: dictionary('pagination.label') });
+        const paginationNavigation = screen.queryByRole('navigation', { name: t('pagination.label') });
 
         expect(paginationNavigation).toBeInTheDocument();
     });
@@ -34,7 +34,7 @@ describe('Pagination', () => {
         navigation.search = 'page=3';
         render(<Pagination pageSize={10} totalItems={50} />);
 
-        const currentPage = screen.getByRole('link', { name: dictionary('pagination.page', { page: 3 }) });
+        const currentPage = screen.getByRole('link', { name: t('pagination.page', { page: 3 }) });
 
         expect(currentPage).toHaveAttribute('aria-current', 'page');
     });
@@ -42,7 +42,7 @@ describe('Pagination', () => {
     it('marks the first page as the current one when the URL has no page', () => {
         render(<Pagination pageSize={10} totalItems={50} />);
 
-        const firstPage = screen.getByRole('link', { name: dictionary('pagination.page', { page: 1 }) });
+        const firstPage = screen.getByRole('link', { name: t('pagination.page', { page: 1 }) });
 
         expect(firstPage).toHaveAttribute('aria-current', 'page');
     });
@@ -60,8 +60,8 @@ describe('Pagination', () => {
         navigation.search = search;
         render(<Pagination pageSize={10} totalItems={50} />);
 
-        const previousLink = screen.queryByRole('link', { name: dictionary('pagination.previousPage') });
-        const nextLink = screen.queryByRole('link', { name: dictionary('pagination.nextPage') });
+        const previousLink = screen.queryByRole('link', { name: t('pagination.previousPage') });
+        const nextLink = screen.queryByRole('link', { name: t('pagination.nextPage') });
 
         expect(previousLink).not.toBeInTheDocument();
         expect(nextLink).not.toBeInTheDocument();
@@ -71,7 +71,7 @@ describe('Pagination', () => {
         navigation.search = 'sort=price&page=3';
         render(<Pagination pageSize={10} totalItems={50} />);
 
-        const fourthPage = screen.getByRole('link', { name: dictionary('pagination.page', { page: 4 }) });
+        const fourthPage = screen.getByRole('link', { name: t('pagination.page', { page: 4 }) });
 
         expect(fourthPage).toHaveAttribute('href', '/products?sort=price&page=4');
     });
@@ -80,7 +80,7 @@ describe('Pagination', () => {
         navigation.search = 'sort=price&page=3';
         render(<Pagination pageSize={10} totalItems={50} />);
 
-        const firstPage = screen.getByRole('link', { name: dictionary('pagination.page', { page: 1 }) });
+        const firstPage = screen.getByRole('link', { name: t('pagination.page', { page: 1 }) });
 
         expect(firstPage).toHaveAttribute('href', '/products?sort=price');
     });
@@ -89,7 +89,7 @@ describe('Pagination', () => {
         navigation.search = 'page=3';
         render(<Pagination pageSize={10} totalItems={50} />);
 
-        const firstPage = screen.getByRole('link', { name: dictionary('pagination.page', { page: 1 }) });
+        const firstPage = screen.getByRole('link', { name: t('pagination.page', { page: 1 }) });
 
         expect(firstPage).toHaveAttribute('href', '/products');
     });
@@ -98,8 +98,8 @@ describe('Pagination', () => {
         navigation.search = 'page=2&reviews=3';
         render(<Pagination pageSize={10} totalItems={50} queryKey="reviews" />);
 
-        const currentPage = screen.getByRole('link', { name: dictionary('pagination.page', { page: 3 }) });
-        const fourthPage = screen.getByRole('link', { name: dictionary('pagination.page', { page: 4 }) });
+        const currentPage = screen.getByRole('link', { name: t('pagination.page', { page: 3 }) });
+        const fourthPage = screen.getByRole('link', { name: t('pagination.page', { page: 4 }) });
 
         expect(currentPage).toHaveAttribute('aria-current', 'page');
         expect(fourthPage).toHaveAttribute('href', '/products?page=2&reviews=4');
@@ -109,8 +109,8 @@ describe('Pagination', () => {
         navigation.search = 'page=3';
         render(<Pagination pageSize={10} totalItems={50} />);
 
-        const previousLink = screen.getByRole('link', { name: dictionary('pagination.previousPage') });
-        const nextLink = screen.getByRole('link', { name: dictionary('pagination.nextPage') });
+        const previousLink = screen.getByRole('link', { name: t('pagination.previousPage') });
+        const nextLink = screen.getByRole('link', { name: t('pagination.nextPage') });
 
         expect(previousLink).toHaveAttribute('href', '/products?page=2');
         expect(nextLink).toHaveAttribute('href', '/products?page=4');
@@ -119,7 +119,7 @@ describe('Pagination', () => {
     it('leaves previous out on the first page', () => {
         render(<Pagination pageSize={10} totalItems={50} />);
 
-        const previousLink = screen.queryByRole('link', { name: dictionary('pagination.previousPage') });
+        const previousLink = screen.queryByRole('link', { name: t('pagination.previousPage') });
 
         expect(previousLink).not.toBeInTheDocument();
     });
@@ -128,7 +128,7 @@ describe('Pagination', () => {
         navigation.search = 'page=5';
         render(<Pagination pageSize={10} totalItems={50} />);
 
-        const nextLink = screen.queryByRole('link', { name: dictionary('pagination.nextPage') });
+        const nextLink = screen.queryByRole('link', { name: t('pagination.nextPage') });
 
         expect(nextLink).not.toBeInTheDocument();
     });
@@ -146,7 +146,7 @@ describe('Pagination', () => {
         navigation.search = 'page=10';
         render(<Pagination pageSize={10} totalItems={200} />);
 
-        const fifthPage = screen.queryByRole('link', { name: dictionary('pagination.page', { page: 5 }) });
+        const fifthPage = screen.queryByRole('link', { name: t('pagination.page', { page: 5 }) });
 
         expect(fifthPage).not.toBeInTheDocument();
     });

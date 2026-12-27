@@ -2,7 +2,7 @@ import css from './Alert.module.scss';
 import type { ComponentProps, ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { CircleAlert, CircleCheckBig, Info, TriangleAlert } from 'lucide-react';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { CloseButton } from '../close-button/CloseButton';
 import { Heading, type HeadingProps } from '../heading/Heading';
 import { Text } from '../text/Text';
@@ -59,7 +59,7 @@ export function Alert(props: Readonly<AlertProps>) {
                 {children}
             </div>
 
-            {onClose && <CloseButton aria-label={dictionary('alert.close')} className={css.close} onClick={onClose} />}
+            {onClose && <CloseButton aria-label={t('alert.close')} className={css.close} onClick={onClose} />}
         </div>
     );
 }

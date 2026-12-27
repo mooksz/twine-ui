@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { DatePickerSingle } from './DatePickerSingle';
 
 const LABEL = 'Date';
@@ -31,7 +31,7 @@ describe('DatePickerSingle', () => {
     it('is clearable by default', () => {
         render(<DatePickerSingle aria-label={LABEL} defaultValue={JUNE_15_2030} />);
 
-        const clearButton = screen.queryByRole('button', { name: dictionary('clearButton.label') });
+        const clearButton = screen.queryByRole('button', { name: t('clearButton.label') });
 
         expect(clearButton).toBeInTheDocument();
     });

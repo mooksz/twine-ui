@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { LoadingIndicator } from './LoadingIndicator';
 
 describe('LoadingIndicator', () => {
@@ -8,7 +8,7 @@ describe('LoadingIndicator', () => {
         const { container } = render(<LoadingIndicator />);
 
         const spinner = container.querySelector('svg');
-        const message = screen.getByText(dictionary('table.loading'));
+        const message = screen.getByText(t('table.loading'));
 
         expect(spinner).toHaveAttribute('aria-hidden', 'true');
         expect(message).toHaveClass('sr-only');

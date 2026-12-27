@@ -1,6 +1,6 @@
 'use client';
 
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import type { SortDirection } from '@/types/sort-direction';
 import { FormField } from '../../../form-field/FormField';
 import { Select } from '../../../select/Select';
@@ -30,7 +30,7 @@ export function SortSelect<K extends string>(props: Readonly<SortSelectProps<K>>
         urlState,
         onSort,
         loading,
-        label = dictionary('table.sortBy'),
+        label = t('table.sortBy'),
         attributes,
     } = props;
     const { sort } = useTableSort({ urlState, onSort });
@@ -39,7 +39,7 @@ export function SortSelect<K extends string>(props: Readonly<SortSelectProps<K>>
         if (!sortableKey) return [];
 
         return SORT_DIRECTIONS.map(direction => ({
-            label: `${header} (${sortLabels?.[direction] ?? dictionary(`table.${direction}`)})`,
+            label: `${header} (${sortLabels?.[direction] ?? t(`table.${direction}`)})`,
             value: `${sortableKey}-${direction}`,
             sortKey: sortableKey,
             direction,

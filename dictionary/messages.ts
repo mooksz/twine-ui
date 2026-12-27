@@ -20,7 +20,7 @@ import { TIME_INPUT } from './time-input';
 import { TOAST } from './toast';
 
 /**
- * Every namespace dictionary() can look up, the shared ones (dictionary/) and each
+ * Every namespace t() can look up, the shared ones (dictionary/) and each
  * feature's (features/<feature>/dictionary/). The only root file that imports from features.
  */
 export const MESSAGES = {

@@ -1,5 +1,5 @@
 import { dateMatchModifiers, type DayPickerProps, type Matcher } from 'react-day-picker';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { useLocale } from '@/hooks/use-locale/use-locale';
 import { listFormatter } from '@/utils/list-formatter';
 import { longDateFormatter } from '@/utils/long-date-formatter';
@@ -34,8 +34,8 @@ export function useDatePickerMultiple(props: Readonly<DatePickerMultipleProps>):
         clearable = true,
         showCount,
         countLabel = {
-            singular: dictionary('datePicker.countLabel.singular'),
-            plural: dictionary('datePicker.countLabel.plural'),
+            singular: t('datePicker.countLabel.singular'),
+            plural: t('datePicker.countLabel.plural'),
         },
         minDays,
         maxDays,

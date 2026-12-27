@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { PaginationContent } from './PaginationContent';
 
 vi.mock('next/navigation', () => ({
@@ -20,7 +20,7 @@ describe('PaginationContent', () => {
     it('marks the page in the URL as the current one', () => {
         render(<PaginationContent pageSize={10} totalItems={50} />);
 
-        const currentPage = screen.getByRole('link', { name: dictionary('pagination.page', { page: 2 }) });
+        const currentPage = screen.getByRole('link', { name: t('pagination.page', { page: 2 }) });
 
         expect(currentPage).toHaveAttribute('aria-current', 'page');
     });

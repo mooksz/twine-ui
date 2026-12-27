@@ -74,7 +74,7 @@ Take the components you want from `components/atoms/` and `components/molecules/
 | Copy                                       | Why                                                                                                                                                 |
 | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `styles/`                                  | Cascade layers, reset, primitive and semantic tokens, fonts, utilities, and the shared Sass partials                                                |
-| `dictionary/` and `features/*/dictionary/` | The `dictionary()` function, `messages.ts` and every namespace the components read their copy from                                                  |
+| `dictionary/` and `features/*/dictionary/` | The `t()` function, `messages.ts` and every namespace the components read their copy from                                                           |
 | `hooks/`, `utils/`, `types/`               | Helpers and types the components import                                                                                                             |
 | `consts/`                                  | The site name, locale, contact details and social accounts                                                                                          |
 | `providers/`                               | The `LayoutProvider`, which the navigation, Main and the Footer read, and the `CSPProvider`, whose nonce `Style` reads                              |
@@ -152,7 +152,7 @@ components/
   molecules/            Molecules, same setup
 features/layout/        The site layout: Header, Footer and MainNavigation, as placeholders to fill in
 providers/              LayoutProvider: state the layout shares, like whether the mobile navigation is open; CSPProvider: the page's CSP nonce
-dictionary/             The dictionary() function and the shared copy, one namespace per file
+dictionary/             The t() function and the shared copy, one namespace per file
 consts/                 Site name, locale, contact details, social accounts
 hooks/, utils/, types/  Shared helpers and types
 styles/                 Global CSS: layers, reset, primitive tokens, semantic theme tokens, utilities; fonts (next/font); Sass partials

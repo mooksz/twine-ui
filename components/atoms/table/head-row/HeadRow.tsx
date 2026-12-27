@@ -1,4 +1,4 @@
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import type { TableCollapsibleRowConfig } from '../types/table-collapsible-row-config';
 import type { TableColumn } from '../types/table-column';
 import type { TableRowActionConfig } from '../types/table-row-action-config';
@@ -33,14 +33,14 @@ export function HeadRow<R extends Row, K extends string = string>(props: Readonl
 
             {collapsibleRowConfig && (
                 <SrOnlyHeadCell
-                    header={collapsibleRowConfig.header ?? dictionary('table.moreInfo')}
+                    header={collapsibleRowConfig.header ?? t('table.moreInfo')}
                     attributes={collapsibleRowConfig.headerCellAttributes}
                 />
             )}
 
             {rowActionConfig && (
                 <SrOnlyHeadCell
-                    header={rowActionConfig.header ?? dictionary('table.view')}
+                    header={rowActionConfig.header ?? t('table.view')}
                     attributes={rowActionConfig.headerCellAttributes}
                 />
             )}

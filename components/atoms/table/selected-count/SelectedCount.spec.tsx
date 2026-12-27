@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { SelectedCount } from './SelectedCount';
 
 type Person = { id: number; name: string };
@@ -13,7 +13,7 @@ describe('SelectedCount', () => {
 
         const status = screen.getByRole('status');
 
-        expect(status).toHaveTextContent(dictionary('table.selectedCount', { count: 0 }));
+        expect(status).toHaveTextContent(t('table.selectedCount', { count: 0 }));
         expect(status).toHaveClass('sr-only');
     });
 

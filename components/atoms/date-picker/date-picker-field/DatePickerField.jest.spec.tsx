@@ -2,7 +2,7 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { type ComponentProps, createRef } from 'react';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { DatePickerField } from './DatePickerField';
 import css from './DatePickerField.module.scss';
 
@@ -53,7 +53,7 @@ describe('DatePickerField', () => {
 
         const trigger = screen.getByRole('button', { name: LABEL });
 
-        expect(trigger).toHaveTextContent(dictionary('datePicker.placeholder'));
+        expect(trigger).toHaveTextContent(t('datePicker.placeholder'));
     });
 
     it('leaves the validation input nameless and empty by default', () => {
@@ -134,7 +134,7 @@ describe('DatePickerField', () => {
     it('shows the clear button with showClearButton', () => {
         render(<TestField showClearButton />);
 
-        const clearButton = screen.queryByRole('button', { name: dictionary('clearButton.label') });
+        const clearButton = screen.queryByRole('button', { name: t('clearButton.label') });
 
         expect(clearButton).toBeInTheDocument();
     });
@@ -144,7 +144,7 @@ describe('DatePickerField', () => {
         const onClear = jest.fn();
         render(<TestField showClearButton onClear={onClear} />);
 
-        const clearButton = screen.getByRole('button', { name: dictionary('clearButton.label') });
+        const clearButton = screen.getByRole('button', { name: t('clearButton.label') });
         await user.click(clearButton);
 
         expect(onClear).toHaveBeenCalledTimes(1);
@@ -304,7 +304,7 @@ describe('DatePickerField', () => {
         it('names its popup "Calendar" by default', () => {
             render(<TestField open />);
 
-            const popup = screen.getByRole('dialog', { name: dictionary('datePicker.calendar') });
+            const popup = screen.getByRole('dialog', { name: t('datePicker.calendar') });
 
             expect(popup).toBeInTheDocument();
         });

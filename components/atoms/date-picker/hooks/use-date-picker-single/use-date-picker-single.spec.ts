@@ -1,6 +1,6 @@
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { useDatePickerSingle } from './use-date-picker-single';
 
 const JUNE_15_2030 = new Date(2030, 5, 15);
@@ -117,7 +117,7 @@ describe('useDatePickerSingle', () => {
             useDatePickerSingle({ ...OPTIONS, onErrorChange, defaultValue: JUNE_15_2030, disabledDays: JUNE_15_2030 }),
         );
 
-        expect(onErrorChange).toHaveBeenLastCalledWith(dictionary('datePicker.unavailableDate'));
+        expect(onErrorChange).toHaveBeenLastCalledWith(t('datePicker.unavailableDate'));
     });
 
     it('reports no error when the chosen date is available', () => {

@@ -1,7 +1,7 @@
 // Generated from SelectAllCell.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { SelectAllCell } from './SelectAllCell';
 import css from './SelectAllCell.module.scss';
 
@@ -39,7 +39,7 @@ describe('SelectAllCell', () => {
             </table>,
         );
 
-        const checkbox = screen.getByRole('checkbox', { name: dictionary('table.selectAll') });
+        const checkbox = screen.getByRole('checkbox', { name: t('table.selectAll') });
 
         await user.click(checkbox);
 
@@ -234,8 +234,8 @@ describe('SelectAllCell', () => {
             </table>,
         );
 
-        const header = screen.getByRole('columnheader', { name: dictionary('table.select') });
-        const text = screen.getByText(dictionary('table.select'));
+        const header = screen.getByRole('columnheader', { name: t('table.select') });
+        const text = screen.getByText(t('table.select'));
         const checkbox = screen.queryByRole('checkbox');
 
         expect(header).toContainElement(text);
@@ -263,9 +263,9 @@ describe('SelectAllCell', () => {
         );
 
         const header = screen.getByRole('columnheader');
-        const checkbox = screen.getByRole('checkbox', { name: dictionary('table.selectAll') });
+        const checkbox = screen.getByRole('checkbox', { name: t('table.selectAll') });
 
-        expect(header).toHaveAccessibleName(dictionary('table.select'));
+        expect(header).toHaveAccessibleName(t('table.select'));
         expect(checkbox).toBeInTheDocument();
     });
 });

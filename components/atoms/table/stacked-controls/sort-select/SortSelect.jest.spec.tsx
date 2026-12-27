@@ -1,7 +1,7 @@
 // Generated from SortSelect.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import selectCss from '../../../select/Select.module.scss';
 import type { TableColumn } from '../../types/table-column';
 import { SortSelect } from './SortSelect';
@@ -69,8 +69,8 @@ describe('SortSelect', () => {
             />,
         );
 
-        const select = screen.getByRole('combobox', { name: dictionary('table.sortBy') });
-        const clearButton = screen.queryByRole('button', { name: dictionary('clearButton.label') });
+        const select = screen.getByRole('combobox', { name: t('table.sortBy') });
+        const clearButton = screen.queryByRole('button', { name: t('clearButton.label') });
 
         expect(select).toHaveTextContent('Age (descending)');
         expect(clearButton).not.toBeInTheDocument();
@@ -81,7 +81,7 @@ describe('SortSelect', () => {
 
         const select = screen.getByRole('combobox');
 
-        expect(select).toHaveTextContent(dictionary('select.placeholder'));
+        expect(select).toHaveTextContent(t('select.placeholder'));
     });
 
     it('passes attributes on to the Select, which keeps its name', () => {
@@ -95,7 +95,7 @@ describe('SortSelect', () => {
             />,
         );
 
-        const select = screen.getByRole('combobox', { name: dictionary('table.sortBy') });
+        const select = screen.getByRole('combobox', { name: t('table.sortBy') });
 
         expect(select).toHaveAttribute('id', 'sort');
         expect(select).toHaveAttribute('aria-describedby', 'sort-help');

@@ -2,7 +2,7 @@ import { NumberField } from '@base-ui/react/number-field';
 import css from './NumberInput.module.scss';
 import { clsx } from 'clsx';
 import { Minus, Plus } from 'lucide-react';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { splitAriaProps } from '@/utils/split-aria-props';
 import type { OmitStrict } from '@/types/omit-strict';
 
@@ -14,11 +14,7 @@ type NumberInputProps = NumberInputBaseUIProps & {
 };
 
 export function NumberInput(props: Readonly<NumberInputProps>) {
-    const {
-        decrementLabel = dictionary('numberInput.decrement'),
-        incrementLabel = dictionary('numberInput.increment'),
-        ...rest
-    } = props;
+    const { decrementLabel = t('numberInput.decrement'), incrementLabel = t('numberInput.increment'), ...rest } = props;
     const { ariaProps, otherProps } = splitAriaProps(rest);
 
     return (

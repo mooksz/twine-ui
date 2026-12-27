@@ -2,7 +2,7 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { runAxe } from '@/utils/run-axe';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { useToast, type ShowToastOptions } from '@/hooks/use-toast/use-toast';
 import { ToastProvider } from './ToastProvider';
 import toastCss from './toast-list/ToastList.module.scss';
@@ -58,7 +58,7 @@ describe('ToastProvider', () => {
 
         await user.click(showButton);
 
-        const region = screen.getByRole('region', { name: dictionary('toast.notifications') });
+        const region = screen.getByRole('region', { name: t('toast.notifications') });
         const toast = screen.getByRole('dialog', { name: TITLE });
 
         expect(region).toHaveAttribute('aria-live', 'polite');
@@ -77,7 +77,7 @@ describe('ToastProvider', () => {
 
         await user.click(showButton);
 
-        const closeButton = screen.getByLabelText(dictionary('toast.close'));
+        const closeButton = screen.getByLabelText(t('toast.close'));
 
         await user.click(closeButton);
 
@@ -135,7 +135,7 @@ describe('ToastProvider', () => {
 
         await user.click(showButton);
 
-        const closeButton = screen.getByLabelText(dictionary('toast.close'));
+        const closeButton = screen.getByLabelText(t('toast.close'));
 
         await user.click(closeButton);
 

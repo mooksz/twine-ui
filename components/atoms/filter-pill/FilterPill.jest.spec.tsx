@@ -2,7 +2,7 @@
 import { render, screen } from '@testing-library/react';
 import { runAxe } from '@/utils/run-axe';
 import pillCss from '@/components/atoms/pill/Pill.module.scss';
-import { dictionary } from '@/dictionary/dictionary';
+import { t } from '@/dictionary/dictionary';
 import { FilterPill } from './FilterPill';
 import css from './FilterPill.module.scss';
 
@@ -13,7 +13,7 @@ describe('FilterPill', () => {
         render(<FilterPill count={3}>{LABEL}</FilterPill>);
 
         const filterPill = screen.queryByRole('button', {
-            name: `${LABEL}, ${dictionary('filterPill.results', { count: 3 })}`,
+            name: `${LABEL}, ${t('filterPill.results', { count: 3 })}`,
         });
 
         expect(filterPill).toBeInTheDocument();
@@ -23,7 +23,7 @@ describe('FilterPill', () => {
         render(<FilterPill count={1}>{LABEL}</FilterPill>);
 
         const filterPill = screen.queryByRole('button', {
-            name: `${LABEL}, ${dictionary('filterPill.result', { count: 1 })}`,
+            name: `${LABEL}, ${t('filterPill.result', { count: 1 })}`,
         });
 
         expect(filterPill).toBeInTheDocument();
