@@ -214,7 +214,7 @@ export function Select<TOption extends Option, Value, Multiple extends boolean |
             <div ref={controlRef} className={css.control}>
                 <BaseSelect.Trigger
                     // Base UI merges this ref with one passed to the Select, which is in rest.
-                    render={<button ref={triggerRef} />}
+                    render={<button ref={triggerRef} />} // axe-linter-disable-line button-name
                     onBlur={event => {
                         // Focus moving into the popup isn't leaving the Select.
                         if (!popupRef.current?.contains(event.relatedTarget)) onBlur?.(event);
