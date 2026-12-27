@@ -30,7 +30,7 @@ type DictionaryValues<Messages, Key> = [Placeholders<MessageAt<Messages, Key>>] 
     : [values: Record<Placeholders<MessageAt<Messages, Key>>, string | number>];
 
 /**
- * Builds a t function for the given messages. The app only uses the one
+ * Builds a t() function for the given messages. The app only uses the one
  * below, for MESSAGES; the spec builds its own, so it doesn't depend on the copy.
  */
 export function createDictionary<const Messages extends MessageTree>(messages: Messages) {
