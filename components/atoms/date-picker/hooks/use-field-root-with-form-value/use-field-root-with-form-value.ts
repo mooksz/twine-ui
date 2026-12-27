@@ -3,8 +3,13 @@ import { useLayoutEffect, useMemo, useRef } from 'react';
 import type { FormValue } from '../../types/form-value';
 
 /**
- * Base UI's Field context, for a Field.Control whose value Form's onFormSubmit gets as formValue instead of the
- * input's text. Without a formValue, it's the Field context as is.
+ * Gives Form's onFormSubmit all the chosen dates of a DatePicker.
+ *
+ * Form reads one text value per field, from its input. That's enough for a single date, but not for multiple dates or
+ * a range. With a formValue, Form gets that instead: `['2030-06-15', '2030-06-20']`, or
+ * `{ from: '2030-06-15', to: '2030-06-20' }`.
+ *
+ * Returns Base UI's Field context, to put around the Field.Control. Without a formValue, the context is unchanged.
  */
 export function useFieldRootWithFormValue(formValue?: FormValue): FieldRootContextType {
     const fieldRootContext = useFieldRootContext();
