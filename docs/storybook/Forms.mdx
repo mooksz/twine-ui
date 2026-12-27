@@ -51,6 +51,8 @@ Don't use FormField's `error` here: the focus stays on the button after the firs
 
 ### With React Hook Form
 
+**`register()` or `Controller`?** `register()` works on the text inputs: Input, EmailInput, PhoneInput, SearchInput and Textarea. It listens to the input's `onChange` event and reads the value from it. The other controls, like Select, have no such event: they pass the new value itself to their own callback, like `onValueChange`. `Controller` connects that callback to React Hook Form.
+
 After a failed submit, two things can move the focus to the first invalid field:
 
 - **React Hook Form** goes by the order the fields are registered in, and needs a `ref` to each control.
@@ -81,9 +83,9 @@ const errors = Object.fromEntries(
 </Form>;
 ```
 
-**2. Let React Hook Form do it.** Pass the messages to FormField's `error`. Use `Controller` for every field if one of them needs it, and give each control its `ref`: `ref` on a text input or DatePicker, `inputRef` on the others. CheckboxGroup and OptionCardGroup don't take a `ref` yet, so React Hook Form skips them.
+**2. Let React Hook Form do it.** Pass the messages to FormField's `error`. If the form has only text inputs, use `register()` for all of them. If one field needs `Controller`, use `Controller` for every field, the text inputs too. Mixing them can move the focus to the wrong field.
 
-`register()` only works on the text inputs: Input, EmailInput, PhoneInput, SearchInput and Textarea. The other controls need `Controller`, because they report their value through their own callback, like `onValueChange`.
+`register()` passes the `ref` for you. With `Controller`, give it to each control yourself: `ref` on a text input or DatePicker, `inputRef` on the others. CheckboxGroup and OptionCardGroup don't take a `ref` yet, so React Hook Form skips them.
 
 While a field still shows an error, a new submit stops at that field and the app's validation doesn't run.
 
