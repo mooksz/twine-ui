@@ -141,7 +141,7 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
         triggerProps,
     } = props;
     const {
-        ref: passedRef,
+        ref,
         className,
         id,
         onFocus,
@@ -152,7 +152,7 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
     } = triggerProps;
     // Typed for the input Field.Control renders by default, but they end up on the trigger.
     const triggerFieldProps = { id, onFocus, onBlur, 'aria-describedby': triggerDescribedBy } as Field.Control.Props;
-    const mergedTriggerRef = useMergeRefs(triggerRef, passedRef);
+    const mergedTriggerRef = useMergeRefs(triggerRef, ref);
     const valueId = useId();
     const readOnlyId = useId();
     const locale = useLocale();
