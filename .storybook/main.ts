@@ -8,6 +8,21 @@ const config: StorybookConfig = {
         '../features/*/components/**/*.stories.tsx',
         '../styles/**/*.stories.tsx',
     ],
+    storySorts: [
+        {
+            order: [
+                'Docs',
+                ['Introduction', 'Tiers', 'Forms', 'Accessibility', 'Writing stories', 'Testing'],
+                'Foundations',
+                ['Colors', 'Typography', 'Spacing & Breakpoints', 'Scrollbar'],
+                'Atoms',
+                'Molecules',
+                'Organisms',
+                'Providers',
+                'Internals',
+            ],
+        },
+    ],
     addons: [
         '@storybook/addon-docs',
         '@storybook/addon-a11y',
@@ -23,6 +38,8 @@ const config: StorybookConfig = {
         ...config,
         NEXT_PUBLIC_SITE_URL: config?.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000',
     }),
+    // The new docgen has no propFilter, so it also lists the props a component doesn't take.
+    features: { docgenServer: false },
     typescript: {
         reactDocgen: 'react-docgen-typescript',
         reactDocgenTypescriptOptions: {
