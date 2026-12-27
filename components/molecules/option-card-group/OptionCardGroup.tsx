@@ -2,7 +2,7 @@ import { CheckboxGroup as BaseCheckboxGroup } from '@base-ui/react/checkbox-grou
 import { Field } from '@base-ui/react/field';
 import { Fieldset } from '@base-ui/react/fieldset';
 import type { ImageProps } from 'next/image';
-import type { ReactNode } from 'react';
+import type { ReactNode, Ref } from 'react';
 import { clsx } from 'clsx';
 import { FieldDescription } from '@/components/atoms/field-description/FieldDescription';
 import { FormFieldErrors } from '@/components/atoms/form-field-errors/FormFieldErrors';
@@ -38,6 +38,8 @@ type OptionCardGroupBaseUIProps = Pick<BaseCheckboxGroup.Props, 'value' | 'defau
     >;
 
 type OptionCardGroupProps = OptionCardGroupBaseUIProps & {
+    // The first enabled option.
+    ref?: Ref<HTMLElement>;
     legend: ReactNode;
     readOnly?: boolean;
     description?: ReactNode;
@@ -48,6 +50,7 @@ type OptionCardGroupProps = OptionCardGroupBaseUIProps & {
 
 export function OptionCardGroup(props: Readonly<OptionCardGroupProps>) {
     const {
+        ref,
         legend,
         readOnly,
         description,
@@ -61,6 +64,7 @@ export function OptionCardGroup(props: Readonly<OptionCardGroupProps>) {
         disabled,
         ...rest
     } = props;
+    const firstEnabledOption = options.find(option => !option.disabled);
 
     return (
         <Field.Root
@@ -93,6 +97,7 @@ export function OptionCardGroup(props: Readonly<OptionCardGroupProps>) {
                         {options.map(option => (
                             <Column key={option.value} spanPhablet={6} spanTablet={4} spanLaptop={3}>
                                 <OptionCard
+                                    ref={option === firstEnabledOption ? ref : undefined}
                                     image={{ src: option.image.src, sizes: ONE_TWO_THREE_FOUR_ACROSS_SIZES }}
                                     label={option.label}
                                     labelSrOnly={option.labelSrOnly}

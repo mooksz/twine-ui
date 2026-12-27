@@ -1,7 +1,7 @@
 import { NumberField } from '@base-ui/react/number-field';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import type { ComponentProps } from 'react';
+import { type ComponentProps, createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { Field } from '@base-ui/react/field';
 import { runAxe } from '@/utils/run-axe';
@@ -259,6 +259,15 @@ describe('NumberInput', () => {
         const input = screen.getByRole('textbox');
 
         expect(input).toHaveAttribute('id', 'own-id');
+    });
+
+    it('points its ref at the input', () => {
+        const ref = createRef<HTMLInputElement>();
+        render(<NumberInput ref={ref} />);
+
+        const input = screen.getByRole('textbox');
+
+        expect(ref.current).toBe(input);
     });
 
     it('calls its own onFocus and onBlur', async () => {

@@ -1,6 +1,7 @@
 import { Field } from '@base-ui/react/field';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { runAxe } from '@/utils/run-axe';
 import { CheckboxGroup } from './CheckboxGroup';
@@ -224,6 +225,27 @@ describe('CheckboxGroup', () => {
         rerender(<CheckboxGroup legend={LEGEND} options={OPTIONS} error={ERROR} className={pickInvalidClassName} />);
 
         expect(root).toHaveClass(css['checkbox-group'], 'invalid-group');
+    });
+
+    it('points its ref at the first option', () => {
+        const ref = createRef<HTMLElement>();
+        render(<CheckboxGroup ref={ref} legend={LEGEND} options={OPTIONS} />);
+
+        const [firstCheckbox] = screen.getAllByRole('checkbox');
+
+        expect(ref.current).toBe(firstCheckbox);
+    });
+
+    it('skips a disabled option for its ref', () => {
+        const ref = createRef<HTMLElement>();
+        const [firstOption, ...otherOptions] = OPTIONS;
+        render(
+            <CheckboxGroup ref={ref} legend={LEGEND} options={[{ ...firstOption, disabled: true }, ...otherOptions]} />,
+        );
+
+        const [, secondCheckbox] = screen.getAllByRole('checkbox');
+
+        expect(ref.current).toBe(secondCheckbox);
     });
 
     it('has no accessibility violations', async () => {

@@ -1,5 +1,5 @@
 import { Field } from '@base-ui/react/field';
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import { createRef } from 'react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
@@ -194,12 +194,27 @@ describe('RadioGroup', () => {
         expect(expressRadio).not.toBeChecked();
     });
 
-    it("points inputRef at the chosen option's input", () => {
-        const inputRef = createRef<HTMLInputElement>();
-        render(<RadioGroup legend={LEGEND} required options={OPTIONS} defaultValue="express" inputRef={inputRef} />);
+    it('focuses the chosen option through its ref', () => {
+        const ref = createRef<HTMLInputElement>();
+        render(<RadioGroup ref={ref} legend={LEGEND} options={OPTIONS} defaultValue="express" />);
 
-        expect(inputRef.current).toBeChecked();
-        expect(inputRef.current).toHaveAttribute('value', 'express');
+        const expressRadio = screen.getByRole('radio', { name: 'Express' });
+        act(() => ref.current?.focus());
+
+        expect(expressRadio).toHaveFocus();
+    });
+
+    it('focuses the first enabled option through its ref with no option chosen', () => {
+        const ref = createRef<HTMLInputElement>();
+        const [standardOption, ...otherOptions] = OPTIONS;
+        render(
+            <RadioGroup ref={ref} legend={LEGEND} options={[{ ...standardOption, disabled: true }, ...otherOptions]} />,
+        );
+
+        const expressRadio = screen.getByRole('radio', { name: 'Express' });
+        act(() => ref.current?.focus());
+
+        expect(expressRadio).toHaveFocus();
     });
 
     it('reports the chosen value to onValueChange', async () => {

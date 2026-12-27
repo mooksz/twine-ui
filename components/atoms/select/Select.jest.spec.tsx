@@ -1,6 +1,7 @@
 // Generated from Select.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { createRef } from 'react';
 import { Field } from '@base-ui/react/field';
 import { runAxe } from '@/utils/run-axe';
 import { t } from '@/dictionary/dictionary';
@@ -664,6 +665,15 @@ describe('Select', () => {
         expect(onBlur).toHaveBeenCalledTimes(1);
     });
 
+    it('points its ref at the trigger', () => {
+        const ref = createRef<HTMLButtonElement>();
+        render(<Select ref={ref} options={OPTIONS} />);
+
+        const trigger = screen.getByRole('combobox');
+
+        expect(ref.current).toBe(trigger);
+    });
+
     it('shows the dictionary placeholder without one of its own', () => {
         render(<Select options={OPTIONS} />);
 
@@ -735,6 +745,17 @@ describe('Select', () => {
         it('focuses the trigger when clicked', async () => {
             const user = userEvent.setup();
             render(<Select options={OPTIONS} defaultValue="apple" />);
+
+            const clearButton = screen.getByRole('button', { name: t('clearButton.label') });
+            await user.click(clearButton);
+            const trigger = screen.getByRole('combobox');
+
+            expect(trigger).toHaveFocus();
+        });
+
+        it('focuses the trigger when clicked, with a ref of its own', async () => {
+            const user = userEvent.setup();
+            render(<Select ref={createRef<HTMLButtonElement>()} options={OPTIONS} defaultValue="apple" />);
 
             const clearButton = screen.getByRole('button', { name: t('clearButton.label') });
             await user.click(clearButton);

@@ -27,11 +27,11 @@ type SelectValue<Value, Multiple extends boolean | undefined> = Multiple extends
  */
 type SelectBaseUIProps<Value, Multiple extends boolean | undefined = false> = OmitStrict<
     Omit<BaseSelect.Root.Props<Value, Multiple>, 'onValueChange'>,
-    'children' | 'items'
+    'children' | 'inputRef' | 'items'
 > &
     OmitStrict<
         Omit<BaseSelect.Trigger.Props, keyof BaseSelect.Root.Props<Value>>,
-        'nativeButton' | 'ref' | 'render' | 'role' | 'tabIndex' | 'type'
+        'nativeButton' | 'render' | 'role' | 'tabIndex' | 'type'
     >;
 
 type SelectProps<TOption extends Option, Value, Multiple extends boolean | undefined = false> = SelectBaseUIProps<
@@ -83,7 +83,6 @@ export function Select<TOption extends Option, Value, Multiple extends boolean |
         form,
         highlightItemOnHover,
         id,
-        inputRef,
         isItemEqualToValue,
         itemToStringLabel,
         itemToStringValue,
@@ -205,7 +204,6 @@ export function Select<TOption extends Option, Value, Multiple extends boolean |
             form={form}
             highlightItemOnHover={highlightItemOnHover}
             id={id}
-            inputRef={inputRef}
             isItemEqualToValue={isItemEqualToValue}
             itemToStringLabel={itemToStringLabel}
             itemToStringValue={itemToStringValue}
@@ -215,7 +213,8 @@ export function Select<TOption extends Option, Value, Multiple extends boolean |
         >
             <div ref={controlRef} className={css.control}>
                 <BaseSelect.Trigger
-                    ref={triggerRef}
+                    // Base UI merges this ref with one passed to the Select, which is in rest.
+                    render={<button ref={triggerRef} />}
                     onBlur={event => {
                         // Focus moving into the popup isn't leaving the Select.
                         if (!popupRef.current?.contains(event.relatedTarget)) onBlur?.(event);

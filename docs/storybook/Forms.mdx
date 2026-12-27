@@ -51,7 +51,7 @@ Don't use FormField's `error` here: the focus stays on the button after the firs
 
 ### With React Hook Form
 
-**`register()` or `Controller`?** `register()` works on the text inputs: Input, EmailInput, PhoneInput, SearchInput and Textarea. Those hold their own value, and React Hook Form reads and sets it through the `ref` and the `onChange` event. The other controls, like Select, get their value from React, so they need `Controller`: it passes the `value` as a prop, and you pass its `onChange` to the control's own callback, like `onValueChange`.
+**`register()` or `Controller`?** `register()` works on the text inputs: Input, EmailInput, PhoneInput, SearchInput and Textarea. Those hold their own value, and React Hook Form reads and sets it through the `ref` and the `onChange` event. The other controls, like Select, get their value from React, so they need `Controller`: it passes the `value` as a prop, and you pass its `onChange` to the control's own callback, like `onValueChange`: `<Select {...field} onValueChange={onChange} />`. A Checkbox takes `checked` and `onCheckedChange` instead of `value` and `onValueChange`.
 
 After a failed submit, two things can move the focus to the first invalid field:
 
@@ -75,7 +75,7 @@ const errors = Object.fromEntries(
     <Controller
         name="topic"
         control={control}
-        render={({ field: { ref, onChange, ...field } }) => (
+        render={({ field: { onChange, ...field } }) => (
             <FormField label="Topic" control={<Select {...field} onValueChange={onChange} options={options} />} />
         )}
     />
@@ -85,7 +85,7 @@ const errors = Object.fromEntries(
 
 **2. Let React Hook Form do it.** Pass the messages to FormField's `error`. If the form has only text inputs, use `register()` for all of them. If one field needs `Controller`, use `Controller` for every field, the text inputs too. Mixing them can move the focus to the wrong field.
 
-`register()` passes the `ref` for you. With `Controller`, give it to each control yourself: `ref` on a text input or DatePicker, `inputRef` on the others. CheckboxGroup and OptionCardGroup don't take a `ref` yet, so React Hook Form skips them.
+Every control takes the `ref` React Hook Form needs: it's in what `register()` returns and in `Controller`'s `field`, so spreading those passes it on.
 
 While a field still shows an error, a new submit stops at that field and the app's validation doesn't run.
 
