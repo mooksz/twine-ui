@@ -39,7 +39,7 @@ If a field has more than one error, they all show, in this order: FormField's `e
 
 ## Validation
 
-**The app validates and gives the messages**, in `onSubmit` or with React Hook Form. Its fields don't use `required`.
+**The app validates and gives the messages**, in `onSubmit` or with React Hook Form. Don't use native checks on its fields, like `required`, `type="email"` or `minLength`: a failed one blocks the submit before the app's validation runs, and no message shows.
 
 ### In `onSubmit`
 
