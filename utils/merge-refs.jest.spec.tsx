@@ -50,16 +50,20 @@ describe('mergeRefs', () => {
         expect(callbackRef).toHaveBeenLastCalledWith(null);
     });
 
-    it('calls the cleanup function of a callback ref on unmount, instead of the ref with null', () => {
+    it('calls the cleanup function of a callback ref on unmount, and gives the other refs null', () => {
         const cleanup = jest.fn();
-        const callbackRef = jest.fn(() => cleanup);
-        const { unmount } = renderBox(callbackRef);
+        const callbackRefWithCleanup = jest.fn(() => cleanup);
+        const callbackRef = jest.fn();
+        const ref = createRef<HTMLDivElement>();
+        const { unmount } = renderBox(callbackRefWithCleanup, callbackRef, ref);
 
         expect(cleanup).not.toHaveBeenCalled();
 
         unmount();
 
         expect(cleanup).toHaveBeenCalledTimes(1);
-        expect(callbackRef).toHaveBeenCalledTimes(1);
+        expect(callbackRefWithCleanup).toHaveBeenCalledTimes(1);
+        expect(callbackRef).toHaveBeenLastCalledWith(null);
+        expect(ref.current).toBeNull();
     });
 });

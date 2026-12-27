@@ -1,13 +1,14 @@
 import type { Ref, RefCallback } from 'react';
+import { isFunc } from './is-func';
 
 type PossibleRef<TElement> = Ref<TElement> | undefined;
 
 // Returns what detaches the ref again.
 function attachRef<TElement>(ref: PossibleRef<TElement>, element: TElement | null) {
-    if (typeof ref === 'function') {
+    if (isFunc(ref)) {
         const cleanup = ref(element);
 
-        return typeof cleanup === 'function' ? cleanup : () => ref(null);
+        return isFunc(cleanup) ? cleanup : () => ref(null);
     }
 
     if (ref) ref.current = element;
