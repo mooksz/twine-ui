@@ -25,7 +25,7 @@ const meta = {
     args: {
         label: 'Name',
         description: 'We use this to address you.',
-        control: <Input required placeholder="First and last name" />,
+        control: <Input placeholder="First and last name" />,
     },
     argTypes: {
         control: { control: false },
@@ -45,7 +45,6 @@ type FieldStatesProps = {
     label: string;
     description: string;
     error: string;
-    hideOptionalMarker?: boolean;
     emptyControl: ReactElement;
     focusedControl: ReactElement;
     filledControl: ReactElement;
@@ -55,69 +54,38 @@ type FieldStatesProps = {
 
 // The six states of a field, for one kind of control.
 function FieldStates(props: Readonly<FieldStatesProps>) {
-    const {
-        label,
-        description,
-        error,
-        hideOptionalMarker,
-        emptyControl,
-        focusedControl,
-        filledControl,
-        readOnlyControl,
-        invalidControl,
-    } = props;
+    const { label, description, error, emptyControl, focusedControl, filledControl, readOnlyControl, invalidControl } =
+        props;
 
     return (
         <ExampleGroup>
             <LabeledExample label="default" formControl>
-                <FormField
-                    label={label}
-                    description={description}
-                    control={emptyControl}
-                    hideOptionalMarker={hideOptionalMarker}
-                />
+                <FormField label={label} description={description} control={emptyControl} />
             </LabeledExample>
             <LabeledExample label="focus" formControl>
                 <FormField
                     label={label}
                     description={description}
                     control={focusedControl}
-                    hideOptionalMarker={hideOptionalMarker}
                     wrapControl={control => <ForcedStateWrapper state="focus">{control}</ForcedStateWrapper>}
                 />
             </LabeledExample>
             <LabeledExample label="filled" formControl>
-                <FormField
-                    label={label}
-                    description={description}
-                    control={filledControl}
-                    hideOptionalMarker={hideOptionalMarker}
-                />
+                <FormField label={label} description={description} control={filledControl} />
             </LabeledExample>
             <LabeledExample label="disabled" formControl>
                 <FormField
                     label={label}
                     description="This field can't be changed right now."
                     control={filledControl}
-                    hideOptionalMarker={hideOptionalMarker}
                     disabled
                 />
             </LabeledExample>
             <LabeledExample label="read-only" formControl>
-                <FormField
-                    label={label}
-                    description="This field can't be changed."
-                    control={readOnlyControl}
-                    hideOptionalMarker={hideOptionalMarker}
-                />
+                <FormField label={label} description="This field can't be changed." control={readOnlyControl} />
             </LabeledExample>
             <LabeledExample label="invalid" formControl>
-                <FormField
-                    label={label}
-                    error={error}
-                    control={invalidControl}
-                    hideOptionalMarker={hideOptionalMarker}
-                />
+                <FormField label={label} error={error} control={invalidControl} />
             </LabeledExample>
         </ExampleGroup>
     );
@@ -142,11 +110,11 @@ export const WithInput: Story = {
             label="Name"
             description="We use this to address you."
             error="Enter your name."
-            emptyControl={<Input required placeholder="First and last name" />}
-            focusedControl={<Input required placeholder="First and last name" />}
-            filledControl={<Input required defaultValue="John Smith" />}
-            readOnlyControl={<Input required defaultValue="John Smith" readOnly />}
-            invalidControl={<Input required defaultValue="J" />}
+            emptyControl={<Input placeholder="First and last name" />}
+            focusedControl={<Input placeholder="First and last name" />}
+            filledControl={<Input defaultValue="John Smith" />}
+            readOnlyControl={<Input defaultValue="John Smith" readOnly />}
+            invalidControl={<Input defaultValue="J" />}
         />
     ),
 };
@@ -158,11 +126,11 @@ export const WithEmailInput: Story = {
             label="Email address"
             description="We only use this for your confirmation."
             error="Enter a valid email address."
-            emptyControl={<EmailInput required placeholder="name@example.com" />}
-            focusedControl={<EmailInput required placeholder="name@example.com" />}
-            filledControl={<EmailInput required defaultValue="john@example.com" />}
-            readOnlyControl={<EmailInput required defaultValue="john@example.com" readOnly />}
-            invalidControl={<EmailInput required defaultValue="john@example" />}
+            emptyControl={<EmailInput placeholder="name@example.com" />}
+            focusedControl={<EmailInput placeholder="name@example.com" />}
+            filledControl={<EmailInput defaultValue="john@example.com" />}
+            readOnlyControl={<EmailInput defaultValue="john@example.com" readOnly />}
+            invalidControl={<EmailInput defaultValue="john@example" />}
         />
     ),
 };
@@ -174,11 +142,11 @@ export const WithPhoneInput: Story = {
             label="Phone number"
             description="We only call you about your order."
             error="Enter a valid phone number."
-            emptyControl={<PhoneInput required placeholder="(555) 123-4567" />}
-            focusedControl={<PhoneInput required placeholder="(555) 123-4567" />}
-            filledControl={<PhoneInput required defaultValue="(555) 987-6543" />}
-            readOnlyControl={<PhoneInput required defaultValue="(555) 987-6543" readOnly />}
-            invalidControl={<PhoneInput required defaultValue="555" />}
+            emptyControl={<PhoneInput placeholder="(555) 123-4567" />}
+            focusedControl={<PhoneInput placeholder="(555) 123-4567" />}
+            filledControl={<PhoneInput defaultValue="(555) 987-6543" />}
+            readOnlyControl={<PhoneInput defaultValue="(555) 987-6543" readOnly />}
+            invalidControl={<PhoneInput defaultValue="555" />}
         />
     ),
 };
@@ -195,7 +163,6 @@ export const WithSearchInput: Story = {
             filledControl={<SearchInput defaultValue="running shoes" />}
             readOnlyControl={<SearchInput defaultValue="running shoes" readOnly />}
             invalidControl={<SearchInput defaultValue="r" />}
-            hideOptionalMarker
         />
     ),
 };
@@ -207,11 +174,11 @@ export const WithNumberInput: Story = {
             label="Quantity"
             description="How many you'd like to order."
             error="Order at least one."
-            emptyControl={<NumberInput required min={1} defaultValue={1} />}
-            focusedControl={<NumberInput required min={1} defaultValue={1} />}
-            filledControl={<NumberInput required min={1} defaultValue={4} />}
-            readOnlyControl={<NumberInput required min={1} defaultValue={4} readOnly />}
-            invalidControl={<NumberInput required defaultValue={0} />}
+            emptyControl={<NumberInput min={1} defaultValue={1} />}
+            focusedControl={<NumberInput min={1} defaultValue={1} />}
+            filledControl={<NumberInput min={1} defaultValue={4} />}
+            readOnlyControl={<NumberInput min={1} defaultValue={4} readOnly />}
+            invalidControl={<NumberInput defaultValue={0} />}
         />
     ),
 };
@@ -223,11 +190,11 @@ export const WithTextarea: Story = {
             label="Message"
             description="Tell us as clearly as you can what your question is about."
             error="Tell us a bit more about your question."
-            emptyControl={<Textarea required placeholder="Type your message" />}
-            focusedControl={<Textarea required placeholder="Type your message" />}
-            filledControl={<Textarea required defaultValue="I have a question about my order." />}
-            readOnlyControl={<Textarea required defaultValue="I have a question about my order." readOnly />}
-            invalidControl={<Textarea required defaultValue="Hi" />}
+            emptyControl={<Textarea placeholder="Type your message" />}
+            focusedControl={<Textarea placeholder="Type your message" />}
+            filledControl={<Textarea defaultValue="I have a question about my order." />}
+            readOnlyControl={<Textarea defaultValue="I have a question about my order." readOnly />}
+            invalidControl={<Textarea defaultValue="Hi" />}
         />
     ),
 };
@@ -239,13 +206,11 @@ export const WithSelect: Story = {
             label="Topic"
             description="This helps your message reach the right person."
             error="Choose a topic."
-            emptyControl={<Select required options={SELECT_TOPIC_OPTIONS} placeholder="Choose a topic" />}
-            focusedControl={<Select required options={SELECT_TOPIC_OPTIONS} placeholder="Choose a topic" />}
-            filledControl={<Select required options={SELECT_TOPIC_OPTIONS} defaultValue="general-question" />}
-            readOnlyControl={
-                <Select required options={SELECT_TOPIC_OPTIONS} defaultValue="general-question" readOnly />
-            }
-            invalidControl={<Select required options={SELECT_TOPIC_OPTIONS} placeholder="Choose a topic" />}
+            emptyControl={<Select options={SELECT_TOPIC_OPTIONS} placeholder="Choose a topic" />}
+            focusedControl={<Select options={SELECT_TOPIC_OPTIONS} placeholder="Choose a topic" />}
+            filledControl={<Select options={SELECT_TOPIC_OPTIONS} defaultValue="general-question" />}
+            readOnlyControl={<Select options={SELECT_TOPIC_OPTIONS} defaultValue="general-question" readOnly />}
+            invalidControl={<Select options={SELECT_TOPIC_OPTIONS} placeholder="Choose a topic" />}
         />
     ),
 };
@@ -257,11 +222,11 @@ export const WithDatePicker: Story = {
             label="Date"
             description="The day you'd like us to come by."
             error="Choose a date."
-            emptyControl={<DatePicker required placeholder="Choose a date" />}
-            focusedControl={<DatePicker required placeholder="Choose a date" />}
-            filledControl={<DatePicker required defaultValue={new Date(2030, 5, 15)} />}
-            readOnlyControl={<DatePicker required defaultValue={new Date(2030, 5, 15)} readOnly />}
-            invalidControl={<DatePicker required placeholder="Choose a date" />}
+            emptyControl={<DatePicker placeholder="Choose a date" />}
+            focusedControl={<DatePicker placeholder="Choose a date" />}
+            filledControl={<DatePicker defaultValue={new Date(2030, 5, 15)} />}
+            readOnlyControl={<DatePicker defaultValue={new Date(2030, 5, 15)} readOnly />}
+            invalidControl={<DatePicker placeholder="Choose a date" />}
         />
     ),
 };
@@ -278,13 +243,7 @@ export const WithCheckboxBesideControl: Story = {
             <FormControlWrapper>
                 <FormField
                     label="End date"
-                    control={
-                        <DatePicker
-                            required
-                            defaultValue={new Date(2030, 5, 15)}
-                            disabledDays={new Date(2030, 5, 15)}
-                        />
-                    }
+                    control={<DatePicker defaultValue={new Date(2030, 5, 15)} disabledDays={new Date(2030, 5, 15)} />}
                     wrapControl={control => (
                         <>
                             {control}
@@ -304,52 +263,13 @@ export const WithTimeInput: Story = {
             label="Time"
             description="The time you'd like us to come by."
             error="Choose a time."
-            emptyControl={<TimeInput required placeholder="Choose a time" />}
-            focusedControl={<TimeInput required placeholder="Choose a time" />}
-            filledControl={<TimeInput required defaultValue="14:30" />}
-            readOnlyControl={<TimeInput required defaultValue="14:30" readOnly />}
-            invalidControl={<TimeInput required placeholder="Choose a time" />}
+            emptyControl={<TimeInput placeholder="Choose a time" />}
+            focusedControl={<TimeInput placeholder="Choose a time" />}
+            filledControl={<TimeInput defaultValue="14:30" />}
+            readOnlyControl={<TimeInput defaultValue="14:30" readOnly />}
+            invalidControl={<TimeInput placeholder="Choose a time" />}
         />
     ),
-};
-
-export const Optional: Story = {
-    render: () => (
-        <>
-            <StoryExplanation>
-                Fields are required by default, so a required field says nothing. A field whose control has no required
-                adds the optional marker after its label.
-            </StoryExplanation>
-            <ExampleGroup>
-                <LabeledExample label="required" formControl>
-                    <FormField label="Email address" control={<EmailInput required placeholder="name@example.com" />} />
-                </LabeledExample>
-                <LabeledExample label="optional" formControl>
-                    <FormField label="Phone number" control={<PhoneInput placeholder="(555) 123-4567" />} />
-                </LabeledExample>
-            </ExampleGroup>
-        </>
-    ),
-};
-
-export const HideOptionalMarker: Story = {
-    render: args => (
-        <>
-            <StoryExplanation>
-                hideOptionalMarker leaves the optional marker out, for a field that isn&apos;t a question in a form,
-                like a search field. It doesn&apos;t need a required it shouldn&apos;t have.
-            </StoryExplanation>
-            <FormControlWrapper>
-                <FormField {...args} />
-            </FormControlWrapper>
-        </>
-    ),
-    args: {
-        label: 'Search',
-        hideOptionalMarker: true,
-        description: undefined,
-        control: <SearchInput placeholder="Search products" />,
-    },
 };
 
 export const HiddenLabel: Story = {
@@ -368,7 +288,6 @@ export const HiddenLabel: Story = {
     args: {
         label: 'Search',
         labelSrOnly: true,
-        hideOptionalMarker: true,
         description: undefined,
         control: <Input type="search" placeholder="Search the site" />,
     },

@@ -30,14 +30,6 @@ describe('CheckboxGroup', () => {
         expect(group).toHaveAccessibleDescription(DESCRIPTION);
     });
 
-    it('never ends its name with the optional marker', () => {
-        render(<CheckboxGroup legend={LEGEND} options={OPTIONS} />);
-
-        const group = screen.getByRole('group');
-
-        expect(group).toHaveAccessibleName(LEGEND);
-    });
-
     it('submits its Form with no option checked', async () => {
         const user = userEvent.setup();
         const onFormSubmit = vi.fn();

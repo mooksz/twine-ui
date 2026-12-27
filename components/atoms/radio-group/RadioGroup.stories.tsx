@@ -22,7 +22,6 @@ const meta = {
     component: RadioGroup,
     args: {
         legend: 'Delivery',
-        required: true,
         description: 'Choose how we send your order.',
         options: OPTIONS,
         defaultValue: 'express',
@@ -89,25 +88,6 @@ export const Horizontal: Story = {
     args: {
         orientation: 'horizontal',
     },
-};
-
-export const Optional: Story = {
-    render: args => (
-        <>
-            <StoryExplanation>
-                Without required, the legend ends with the optional marker. With it, the browser also blocks a submit
-                with no option chosen and marks the group invalid; the app&apos;s own validation gives the message.
-            </StoryExplanation>
-            <ExampleGroup>
-                <LabeledExample label="required" formControl>
-                    <RadioGroup {...args} />
-                </LabeledExample>
-                <LabeledExample label="optional" formControl>
-                    <RadioGroup {...args} required={false} />
-                </LabeledExample>
-            </ExampleGroup>
-        </>
-    ),
 };
 
 export const LongLabel: Story = {

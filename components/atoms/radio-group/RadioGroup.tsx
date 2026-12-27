@@ -86,7 +86,7 @@ export function RadioGroup(props: Readonly<RadioGroupProps>) {
             >
                 <Fieldset.Legend
                     render={
-                        <Label asFieldsetLabel className={css.legend} required={required} readOnly={readOnly}>
+                        <Label asFieldsetLabel className={css.legend} readOnly={readOnly}>
                             {legend}
                         </Label>
                     }

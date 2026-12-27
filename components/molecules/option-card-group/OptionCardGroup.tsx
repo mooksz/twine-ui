@@ -76,7 +76,7 @@ export function OptionCardGroup(props: Readonly<OptionCardGroupProps>) {
             >
                 <Fieldset.Legend
                     render={
-                        <Label asFieldsetLabel className={css.legend} hideOptionalMarker readOnly={readOnly}>
+                        <Label asFieldsetLabel className={css.legend} readOnly={readOnly}>
                             {legend}
                         </Label>
                     }

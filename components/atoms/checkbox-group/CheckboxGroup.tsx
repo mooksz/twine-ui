@@ -72,7 +72,7 @@ export function CheckboxGroup(props: Readonly<CheckboxGroupProps>) {
             >
                 <Fieldset.Legend
                     render={
-                        <Label asFieldsetLabel className={css.legend} hideOptionalMarker readOnly={readOnly}>
+                        <Label asFieldsetLabel className={css.legend} readOnly={readOnly}>
                             {legend}
                         </Label>
                     }

@@ -60,7 +60,6 @@ export function SortSelect<K extends string>(props: Readonly<SortSelectProps<K>>
     return (
         <FormField
             label={label}
-            hideOptionalMarker
             control={
                 <Select
                     options={options}
