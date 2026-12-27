@@ -51,7 +51,7 @@ Don't use FormField's `error` here: the focus stays on the button after the firs
 
 ### With React Hook Form
 
-**`register()` or `Controller`?** `register()` works on the text inputs: Input, EmailInput, PhoneInput, SearchInput and Textarea. It listens to the input's `onChange` event and reads the value from it. The other controls, like Select, have no such event: they pass the new value itself to their own callback, like `onValueChange`. `Controller` connects that callback to React Hook Form.
+**`register()` or `Controller`?** `register()` works on the text inputs: Input, EmailInput, PhoneInput, SearchInput and Textarea. Those hold their own value, and React Hook Form reads and sets it through the `ref` and the `onChange` event. The other controls, like Select, get their value from React, so they need `Controller`: it passes the `value` as a prop, and you pass its `onChange` to the control's own callback, like `onValueChange`.
 
 After a failed submit, two things can move the focus to the first invalid field:
 
