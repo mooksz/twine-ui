@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { createRef } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Field } from '@base-ui/react/field';
 import { runAxe } from '@/utils/run-axe';
@@ -293,6 +294,15 @@ describe('TimeInput', () => {
 
         expect(trigger).toHaveAttribute('id', 'own-id');
         expect(trigger).toBeDisabled();
+    });
+
+    it('points its ref at the trigger', () => {
+        const ref = createRef<HTMLButtonElement>();
+        render(<TimeInput ref={ref} />);
+
+        const trigger = screen.getByRole('combobox');
+
+        expect(ref.current).toBe(trigger);
     });
 
     it('passes its data attributes on to the trigger', () => {

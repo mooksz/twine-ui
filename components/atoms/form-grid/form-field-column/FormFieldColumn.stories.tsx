@@ -32,7 +32,7 @@ const meta = {
         span: 12,
         spanTablet: 6,
         spanLaptop: 4,
-        children: <FormField label="Name" control={<Input required placeholder="First and last name" />} />,
+        children: <FormField label="Name" control={<Input placeholder="First and last name" />} />,
     },
     argTypes: {
         children: { control: false },
@@ -65,25 +65,25 @@ export const Responsive: Story = {
             </StoryExplanation>
             <FormFieldRow>
                 <FormFieldColumn spanTablet={6} spanLaptop={4}>
-                    <FormField label="Name" control={<Input required placeholder="First and last name" />} />
+                    <FormField label="Name" control={<Input placeholder="First and last name" />} />
                 </FormFieldColumn>
                 <FormFieldColumn spanTablet={6} spanLaptop={4}>
-                    <FormField label="Email address" control={<EmailInput required placeholder="name@example.com" />} />
+                    <FormField label="Email address" control={<EmailInput placeholder="name@example.com" />} />
                 </FormFieldColumn>
                 <FormFieldColumn spanTablet={6} spanLaptop={4}>
-                    <FormField label="Phone number" control={<PhoneInput required placeholder="(555) 123-4567" />} />
+                    <FormField label="Phone number" control={<PhoneInput placeholder="(555) 123-4567" />} />
                 </FormFieldColumn>
                 <FormFieldColumn spanTablet={6} spanLaptop={4}>
                     <FormField
                         label="Topic"
-                        control={<Select required options={SELECT_TOPIC_OPTIONS} placeholder="Choose a topic" />}
+                        control={<Select options={SELECT_TOPIC_OPTIONS} placeholder="Choose a topic" />}
                     />
                 </FormFieldColumn>
                 <FormFieldColumn spanTablet={6} spanLaptop={4}>
-                    <FormField label="Date" control={<DatePicker required placeholder="Choose a date" />} />
+                    <FormField label="Date" control={<DatePicker placeholder="Choose a date" />} />
                 </FormFieldColumn>
                 <FormFieldColumn spanTablet={6} spanLaptop={4}>
-                    <FormField label="Time" control={<TimeInput required placeholder="Choose a time" />} />
+                    <FormField label="Time" control={<TimeInput placeholder="Choose a time" />} />
                 </FormFieldColumn>
                 <FormFieldColumn spanTablet={6} spanLaptop={4}>
                     <CheckboxGroup
@@ -94,12 +94,7 @@ export const Responsive: Story = {
                     />
                 </FormFieldColumn>
                 <FormFieldColumn spanTablet={6} spanLaptop={4}>
-                    <RadioGroup
-                        legend="When can we call you?"
-                        required
-                        options={CALL_TIME_OPTIONS}
-                        orientation="horizontal"
-                    />
+                    <RadioGroup legend="When can we call you?" options={CALL_TIME_OPTIONS} orientation="horizontal" />
                 </FormFieldColumn>
                 <FormFieldColumn spanTablet={6} spanLaptop={4}>
                     <Checkbox label="Send me a copy of my order" />

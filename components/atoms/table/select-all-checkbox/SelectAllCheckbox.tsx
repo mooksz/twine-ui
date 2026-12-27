@@ -36,7 +36,6 @@ export function SelectAllCheckbox<R extends Row>(props: Readonly<SelectAllCheckb
         id,
         name,
         ref,
-        inputRef,
         actionsRef,
         disabled: isCheckboxDisabled,
         className,
@@ -49,7 +48,7 @@ export function SelectAllCheckbox<R extends Row>(props: Readonly<SelectAllCheckb
      * - The bottom one does when it's the only one (`'bottom'`), or when a callback gives it its own.
      * - The one above stacked rows never does: it's in the HTML together with the header's, with the same attributes.
      */
-    const uniqueAttributes = { id, name, ref, inputRef, actionsRef };
+    const uniqueAttributes = { id, name, ref, actionsRef };
     const hasUniqueAttributes =
         isInHeader || (location === 'bottom' && (selectAllPosition === 'bottom' || isFunc(checkAllCheckboxAttributes)));
 

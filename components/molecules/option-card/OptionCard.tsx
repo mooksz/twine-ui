@@ -9,7 +9,7 @@ import { Surface } from '@/components/atoms/surface/Surface';
 import css from './OptionCard.module.scss';
 import type { OmitStrict } from '@/types/omit-strict';
 
-type OptionCardBaseUIProps = OmitStrict<Omit<BaseCheckbox.Root.Props, 'className'>, 'render' | 'children'>;
+type OptionCardBaseUIProps = OmitStrict<Omit<BaseCheckbox.Root.Props, 'className'>, 'inputRef' | 'render' | 'children'>;
 
 type OptionCardProps = OptionCardBaseUIProps & {
     image: Pick<ImageProps, 'src' | 'sizes'>;

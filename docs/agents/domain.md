@@ -18,7 +18,7 @@ A single-context repo:
 ├── CONTEXT.md
 ├── docs/adr/
 │   ├── 0001-field-messages-are-controlled.md
-│   └── 0002-fields-are-required-by-default.md
+│   └── 0003-mobile-navigation-is-a-modal-disclosure.md
 └── components/
 ```
 
@@ -32,4 +32,4 @@ If the concept you need isn't in the glossary yet, that's a signal: either you'r
 
 If your output contradicts an existing ADR, surface it explicitly rather than silently overriding:
 
-> _Contradicts ADR-0002 (fields are required by default), but worth reopening because…_
+> _Contradicts ADR-0003 (the mobile navigation is a modal disclosure), but worth reopening because…_

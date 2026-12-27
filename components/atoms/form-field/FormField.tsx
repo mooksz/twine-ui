@@ -26,7 +26,6 @@ type FormFieldBaseUIProps = Pick<
 type FormFieldProps = FormFieldBaseUIProps & {
     label: ReactNode;
     labelSrOnly?: boolean;
-    hideOptionalMarker?: boolean;
     control: ReactElement;
     wrapControl?: (control: ReactElement) => ReactElement;
     // One field's message or messages: the same value as Form's errors[name].
@@ -77,10 +76,6 @@ function isBaseUIControl(control: ReactElement) {
     return BASE_UI_CONTROLS.includes(control.type);
 }
 
-function isRequired(control: ReactElement) {
-    return isObject(control.props) && control.props.required === true;
-}
-
 function isDisabled(control: ReactElement) {
     return isObject(control.props) && control.props.disabled === true;
 }
@@ -95,7 +90,6 @@ export function FormField(props: Readonly<FormFieldProps>) {
         control,
         label,
         labelSrOnly,
-        hideOptionalMarker,
         error,
         description,
         alignDescription,
@@ -119,12 +113,7 @@ export function FormField(props: Readonly<FormFieldProps>) {
         >
             <Field.Label
                 render={
-                    <Label
-                        className={clsx(css.label, labelSrOnly && 'sr-only')}
-                        required={isRequired(control)}
-                        hideOptionalMarker={hideOptionalMarker}
-                        readOnly={isReadOnly(control)}
-                    >
+                    <Label className={clsx(css.label, labelSrOnly && 'sr-only')} readOnly={isReadOnly(control)}>
                         {label}
                     </Label>
                 }

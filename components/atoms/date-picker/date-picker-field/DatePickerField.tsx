@@ -211,7 +211,8 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
                                 <>
                                     <Popover.Trigger
                                         {...restFieldProps}
-                                        ref={triggerRef}
+                                        // Base UI merges this ref with one passed to the DatePicker, which is in restTriggerProps.
+                                        render={<button ref={triggerRef} />} // axe-linter-disable-line button-name
                                         data-readonly={readOnly || undefined}
                                         // An aria-labelledby of the DatePicker's own wins over FormField's label.
                                         aria-labelledby={labelledByWithText(triggerLabelledBy ?? fieldLabelledBy)}

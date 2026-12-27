@@ -70,17 +70,13 @@ export const AroundAForm: Story = {
                     <FormFieldColumn spanTablet={6}>
                         <FormField
                             label="Name"
-                            control={
-                                <Input name="name" required autoComplete="name" placeholder="First and last name" />
-                            }
+                            control={<Input name="name" autoComplete="name" placeholder="First and last name" />}
                         />
                     </FormFieldColumn>
                     <FormFieldColumn spanTablet={6}>
                         <FormField
                             label="Email address"
-                            control={
-                                <EmailInput name="email" required autoComplete="email" placeholder="name@example.com" />
-                            }
+                            control={<EmailInput name="email" autoComplete="email" placeholder="name@example.com" />}
                         />
                     </FormFieldColumn>
                 </FormFieldRow>
@@ -88,7 +84,7 @@ export const AroundAForm: Story = {
                     <FormFieldColumn>
                         <FormField
                             label="Message"
-                            control={<Textarea name="message" required placeholder="How can we help?" />}
+                            control={<Textarea name="message" placeholder="How can we help?" />}
                         />
                     </FormFieldColumn>
                 </FormFieldRow>

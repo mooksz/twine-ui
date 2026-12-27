@@ -4,7 +4,7 @@ import { Field } from '@base-ui/react/field';
 import { Fieldset } from '@base-ui/react/fieldset';
 import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group';
 import css from './RadioGroup.module.scss';
-import type { ReactNode } from 'react';
+import type { ReactNode, Ref } from 'react';
 import { clsx } from 'clsx';
 import { FieldDescription } from '../field-description/FieldDescription';
 import { FormFieldErrors } from '../form-field-errors/FormFieldErrors';
@@ -20,7 +20,7 @@ type RadioGroupOption = {
 
 type RadioGroupBaseUIProps = Pick<
     BaseRadioGroup.Props<string>,
-    'value' | 'defaultValue' | 'onValueChange' | 'readOnly' | 'inputRef'
+    'value' | 'defaultValue' | 'onValueChange' | 'readOnly'
 > &
     Pick<
         Field.Root.Props,
@@ -36,6 +36,8 @@ type RadioGroupBaseUIProps = Pick<
     >;
 
 type RadioGroupProps = RadioGroupBaseUIProps & {
+    // The chosen option, or the first enabled one.
+    ref?: Ref<HTMLInputElement>;
     legend: ReactNode;
     required?: boolean;
     description?: ReactNode;
@@ -46,6 +48,7 @@ type RadioGroupProps = RadioGroupBaseUIProps & {
 
 export function RadioGroup(props: Readonly<RadioGroupProps>) {
     const {
+        ref,
         legend,
         required,
         description,
@@ -57,7 +60,6 @@ export function RadioGroup(props: Readonly<RadioGroupProps>) {
         defaultValue,
         onValueChange,
         readOnly,
-        inputRef,
         invalid,
         disabled,
         ...rest
@@ -80,13 +82,13 @@ export function RadioGroup(props: Readonly<RadioGroupProps>) {
                         onValueChange={onValueChange}
                         required={required}
                         readOnly={readOnly}
-                        inputRef={inputRef}
+                        inputRef={ref}
                     />
                 }
             >
                 <Fieldset.Legend
                     render={
-                        <Label asFieldsetLabel className={css.legend} required={required} readOnly={readOnly}>
+                        <Label asFieldsetLabel className={css.legend} readOnly={readOnly}>
                             {legend}
                         </Label>
                     }

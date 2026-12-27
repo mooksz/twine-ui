@@ -7,7 +7,6 @@ import { DIALOG } from './dialog';
 import { DRAWER } from './drawer';
 import { ERRORS } from './errors';
 import { FILTER_PILL } from './filter-pill';
-import { LABEL } from './label';
 import { LINK } from './link';
 import { MOBILE_NAVIGATION } from './mobile-navigation';
 import { NUMBER_INPUT } from './number-input';
@@ -32,7 +31,6 @@ export const MESSAGES = {
     drawer: DRAWER,
     errors: ERRORS,
     filterPill: FILTER_PILL,
-    label: LABEL,
     link: LINK,
     mainNavigation: MAIN_NAVIGATION,
     mobileNavigation: MOBILE_NAVIGATION,

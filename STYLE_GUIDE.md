@@ -189,8 +189,7 @@ expect(emailInput).toHaveAttribute('data-disabled');
 
 ## 📋 Forms
 
-- **Show the app's own error messages, never the browser's.** Use `required`, `type="email"`, `minLength` etc. only where the schema checks the same thing (see [ADR 0001](docs/adr/0001-field-messages-are-controlled.md)).
-- **Fields are required by default, optional ones say so.** Give every field the schema requires `required`. No asterisks (see [ADR 0002](docs/adr/0002-fields-are-required-by-default.md)).
+- **Show the app's own error messages, never the browser's.** The app's fields don't use native checks (`required`, `minLength` etc.), unless the form chooses native validation with `noValidate={false}` (see [ADR 0004](docs/adr/0004-the-app-validates.md)).
 - **General error messages** (a required field, an invalid e-mail address, a failed submit) live in `dictionary/errors.ts`. Reuse one before writing a new message.
 
 ## 📦 Exporting

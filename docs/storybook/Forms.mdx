@@ -23,13 +23,13 @@ Checkbox, CheckboxGroup and RadioGroup are the exception: they're already a fiel
 
 A field shows a message from three sources, all set by the app or by the control itself:
 
-1. **Form's `errors[name]`**: `<Form errors={{ email: '…' }}>` reaches the field whose control has `name="email"`. It's cleared as soon as the visitor edits that field, so it suits errors from the server.
-2. **FormField's `error`**: a message, or a list of them, passed straight to the field. It needs no Form and no `name`, and it stays until the app clears it, so it suits validation the app runs itself.
+1. **Form's `errors[name]`**: `<Form errors={{ email: '…' }}>` reaches the field whose control has `name="email"`. It's cleared as soon as the visitor edits that field, so it suits the app's validation on submit and errors from the server.
+2. **FormField's `error`**: a message, or a list of them, passed straight to the field. It needs no Form and no `name`, and it stays until the app clears it, so it suits a field outside a form.
 3. **The control's own error**: a check only the control can make, in the control's own words, like a DatePicker whose chosen day is one of its `disabledDays`. In a FormField the message shows by itself and blocks the submit, until another day is chosen or the date is cleared. Outside a FormField the message doesn't show. The DatePicker does pass it to its `onErrorChange` prop, so you can show it yourself and link it to the control with `aria-describedby`.
 
 Checkbox, CheckboxGroup and RadioGroup are a field of their own: they take `error` and read Form's errors themselves, the same way a FormField does.
 
-When a field has several, all show: the field's `error`, the control's own, then Form's. Duplicates are merged, so the same text shows once.
+If a field has more than one error, they all show, in this order: FormField's `error`, the control's own error, then Form's errors. An error that comes from more than one source shows only once.
 
 <Canvas of={FormStories.WithFormErrors} />
 
@@ -37,22 +37,73 @@ When a field has several, all show: the field's `error`, the control's own, then
 
 <Canvas of={FormStories.WithFieldAndFormError} />
 
+## Validation
+
+**The app validates and gives the messages**, in `onSubmit` or with React Hook Form. Don't use native checks on its fields, like `required`, `type="email"` or `minLength`: a failed one blocks the submit before the app's validation runs, and no message shows.
+
+### In `onSubmit`
+
+Pass the messages to Form's `errors`. After a failed submit our Form focuses the first invalid field, and editing a field clears its message.
+
+Don't use FormField's `error` here: the focus stays on the button after the first failed submit, and the error keeps blocking the submit until the app clears it.
+
+<Canvas of={FormStories.WithAppValidation} />
+
+### With React Hook Form
+
+**`register()` or `Controller`?** `register()` works on the text inputs: Input, EmailInput, PhoneInput, SearchInput and Textarea. Those hold their own value, and React Hook Form reads and sets it through the `ref` and the `onChange` event. The other controls, like Select, get their value from React, so they need `Controller`: it passes the `value` as a prop, and you pass its `onChange` to the control's own callback, like `onValueChange`: `<Select {...field} onValueChange={onChange} />`. A Checkbox takes `checked` and `onCheckedChange` instead of `value` and `onValueChange`.
+
+After a failed submit, two things can move the focus to the first invalid field:
+
+- **React Hook Form** goes by the order the fields are registered in, and needs a `ref` to each control.
+- **Our Form** goes by the order on the page and needs no `ref`, but only sees the messages you pass to its `errors`.
+
+If both do it, React Hook Form wins. Its order can differ from the page: `Controller` registers its field later than the `register()` calls in the same form. With an empty Select (`Controller`) above an empty Input (`register()`), the Input gets the focus.
+
+So there are two ways to get it right.
+
+**1. Let our Form do it (recommended).** Turn off React Hook Form's focus and pass the messages to Form's `errors`. You can mix `register()` and `Controller`, and it works for every control.
+
+```tsx
+const { control, register, handleSubmit, formState } = useForm({ resolver, shouldFocusError: false });
+
+const errors = Object.fromEntries(
+    Object.entries(formState.errors).map(([name, error]) => [name, error?.message ?? '']),
+);
+
+<Form errors={errors} onSubmit={handleSubmit(onSubmitForm)}>
+    <Controller
+        name="topic"
+        control={control}
+        render={({ field: { onChange, ...field } }) => (
+            <FormField label="Topic" control={<Select {...field} onValueChange={onChange} options={options} />} />
+        )}
+    />
+    <FormField label="Name" control={<Input {...register('name')} />} />
+</Form>;
+```
+
+**2. Let React Hook Form do it.** Pass the messages to FormField's `error`. If the form has only text inputs, use `register()` for all of them. If one field needs `Controller`, use `Controller` for every field, the text inputs too. Mixing them can move the focus to the wrong field.
+
+Every control takes the `ref` React Hook Form needs: it's in what `register()` returns and in `Controller`'s `field`, so spreading those passes it on.
+
+While a field still shows an error, a new submit stops at that field and the app's validation doesn't run.
+
 ## Required and optional fields
 
-By design, twine-ui assumes that most fields are required, so only an optional field says so. Every field whose control has no `required` prop shows "(optional)" behind its label. A RadioGroup takes `required` itself, and without it shows "(optional)" behind its legend. `hideOptionalMarker` hides it for a field that isn't a question, like a search input.
+A field doesn't show whether it's required or optional. To show it, add it to the `label` yourself, which takes any React node.
 
-A CheckboxGroup can't be required natively, so it never shows the marker. To check that at least one is selected, you have to validate it yourself. A lone Checkbox shows neither an optional nor a required (asterisk) marker.
+## Native validation
 
-## Native checks
+Native checks are the ones the browser can do itself: `required`, `type="email"`, `minLength`, … To leave the validation to the browser, put `noValidate={false}` on the Form and the checks on its fields. An EmailInput gets its check with `nativeValidation`. The browser then blocks the submit and shows its own popup, in its own words and without our styling.
 
-Native checks are the ones the browser can do itself: `required`, `type="email"`, `minLength`, …
+**Use the two together.** `noValidate` is on by default in our `Form`, but it only turns off the browser's popup, not the check. A `required` field that's empty then still blocks the submit, turns invalid and gets the focus, but no message shows and `onSubmit` doesn't run. The same goes for an incomplete address in an EmailInput with `nativeValidation`, or a value outside a NumberInput's `min` or `max`.
 
-What happens when a check fails on submit depends on the form and `noValidate`:
+A CheckboxGroup can't be required natively. To check that at least one is selected, validate it in the app.
 
-- **In our `Form`, `noValidate` is on by default. It only turns off the browser's messages, not the validation.** An empty `required` field still blocks the submit, turns invalid and gets the focus, but no message shows. So give the message yourself. We do this because the browser's popup doesn't always explain the problem the way we want, and it can't have our styling. `noValidate={false}` brings the popup back. The check itself can't be turned off: if the form should always submit, use a native `<form>` with `noValidate`.
-- **On a native `<form>`, `noValidate` is off by default.** The browser blocks the submit and shows its popup. With `noValidate`, the check on submit is off too and the form is always submitted, so check the values in the submit handler, show your own messages, and move the focus to the first invalid field.
+**On a native `<form>`, `noValidate` is off by default.** With `noValidate`, the check on submit is off too and the form is always submitted, so check the values in the submit handler, show your own messages, and move the focus to the first invalid field.
 
-<Canvas of={FormStories.WithFailedNativeCheck} />
+<Canvas of={FormStories.WithNativeValidation} />
 
 ## Disabled
 

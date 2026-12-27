@@ -4,7 +4,7 @@ import { CheckboxGroup as BaseCheckboxGroup } from '@base-ui/react/checkbox-grou
 import { Field } from '@base-ui/react/field';
 import { Fieldset } from '@base-ui/react/fieldset';
 import css from './CheckboxGroup.module.scss';
-import type { ReactNode } from 'react';
+import type { ReactNode, Ref } from 'react';
 import { clsx } from 'clsx';
 import { CheckboxItem } from '../checkbox-item/CheckboxItem';
 import { FieldDescription } from '../field-description/FieldDescription';
@@ -33,6 +33,8 @@ type CheckboxGroupBaseUIProps = Pick<BaseCheckboxGroup.Props, 'value' | 'default
     >;
 
 type CheckboxGroupProps = CheckboxGroupBaseUIProps & {
+    // The first enabled option.
+    ref?: Ref<HTMLElement>;
     legend: ReactNode;
     readOnly?: boolean;
     description?: ReactNode;
@@ -43,6 +45,7 @@ type CheckboxGroupProps = CheckboxGroupBaseUIProps & {
 
 export function CheckboxGroup(props: Readonly<CheckboxGroupProps>) {
     const {
+        ref,
         legend,
         readOnly,
         description,
@@ -57,6 +60,7 @@ export function CheckboxGroup(props: Readonly<CheckboxGroupProps>) {
         disabled,
         ...rest
     } = props;
+    const firstEnabledOption = options.find(option => !option.disabled);
 
     return (
         <Field.Root
@@ -72,7 +76,7 @@ export function CheckboxGroup(props: Readonly<CheckboxGroupProps>) {
             >
                 <Fieldset.Legend
                     render={
-                        <Label asFieldsetLabel className={css.legend} hideOptionalMarker readOnly={readOnly}>
+                        <Label asFieldsetLabel className={css.legend} readOnly={readOnly}>
                             {legend}
                         </Label>
                     }
@@ -89,6 +93,7 @@ export function CheckboxGroup(props: Readonly<CheckboxGroupProps>) {
                         {options.map(option => (
                             <CheckboxItem
                                 key={option.value}
+                                ref={option === firstEnabledOption ? ref : undefined}
                                 label={option.label}
                                 value={option.value}
                                 disabled={option.disabled}

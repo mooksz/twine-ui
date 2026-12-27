@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { type FormEvent, useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { runAxe } from '@/utils/run-axe';
 import { Form } from './Form';
@@ -14,6 +15,23 @@ const NAME_LABEL = 'Name';
 const NAME_ERROR = 'Enter your name.';
 const EMAIL = 'jane@example.com';
 const SUBMIT = 'Send';
+
+function AppValidatedForm() {
+    const [errors, setErrors] = useState<Record<string, string>>({});
+
+    function onSubmitForm(event: FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        setErrors({ name: NAME_ERROR, email: EMAIL_ERROR });
+    }
+
+    return (
+        <Form errors={errors} onSubmit={onSubmitForm}>
+            <FormField label={NAME_LABEL} control={<Input name="name" />} />
+            <FormField label={EMAIL_LABEL} control={<Input name="email" />} />
+            <Button type="submit">{SUBMIT}</Button>
+        </Form>
+    );
+}
 
 describe('Form', () => {
     it('renders a form with its children', () => {
@@ -86,6 +104,38 @@ describe('Form', () => {
 
         expect(handleFormSubmit).toHaveBeenCalledTimes(1);
         expect(handleFormSubmit).toHaveBeenCalledWith({ email: EMAIL }, expect.anything());
+    });
+
+    it('focuses the first invalid field when the app sets errors on submit', async () => {
+        const user = userEvent.setup();
+        render(<AppValidatedForm />);
+
+        const nameInput = screen.getByLabelText(NAME_LABEL);
+        const submitButton = screen.getByRole('button', { name: SUBMIT });
+
+        await user.click(submitButton);
+
+        expect(nameInput).toHaveFocus();
+        expect(nameInput).toHaveAccessibleDescription(NAME_ERROR);
+    });
+
+    it('leaves the validation to the browser with noValidate={false}', async () => {
+        const user = userEvent.setup();
+        const handleFormSubmit = vi.fn();
+        render(
+            <Form aria-label={FORM_NAME} noValidate={false} onFormSubmit={handleFormSubmit}>
+                <FormField label={EMAIL_LABEL} control={<Input name="email" required />} />
+                <Button type="submit">{SUBMIT}</Button>
+            </Form>,
+        );
+
+        const form = screen.getByRole('form', { name: FORM_NAME });
+        const submitButton = screen.getByRole('button', { name: SUBMIT });
+
+        await user.click(submitButton);
+
+        expect(form).not.toHaveAttribute('novalidate');
+        expect(handleFormSubmit).not.toHaveBeenCalled();
     });
 
     it("doesn't submit while a field is invalid", async () => {

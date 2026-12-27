@@ -1,5 +1,7 @@
 # Fields are required by default, optional ones say so
 
+**Superseded by [ADR 0004](0004-the-app-validates.md).**
+
 Most of a form's fields are required, so a required field doesn't say so. Only an optional field does: FormField adds "(optional)" after its label when its control has no `required`. The marker is in the label's colour and size but in the regular weight: the dictionary's word (`label.optional`) in parentheses that Label adds, and it sits inside the `<label>`, so it's part of the field's accessible name ("Phone number (optional)").
 
 - **`required` is the signal.** Every field the schema requires also gets native `required` ([ADR 0001](0001-field-messages-are-controlled.md)), so FormField reads the marker off its control. It works for every control FormField takes, also through `wrapControl`.

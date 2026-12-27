@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { runAxe } from '@/utils/run-axe';
 import { Form } from '@/components/atoms/form/Form';
@@ -145,6 +146,31 @@ describe('OptionCardGroup', () => {
         const group = screen.getByRole('group', { name: LEGEND });
 
         expect(group.parentElement).toHaveClass('extra');
+    });
+
+    it('points its ref at the first option', () => {
+        const ref = createRef<HTMLElement>();
+        render(<OptionCardGroup ref={ref} legend={LEGEND} options={OPTIONS} />);
+
+        const [firstCheckbox] = screen.getAllByRole('checkbox');
+
+        expect(ref.current).toBe(firstCheckbox);
+    });
+
+    it('skips a disabled option for its ref', () => {
+        const ref = createRef<HTMLElement>();
+        const [firstOption, ...otherOptions] = OPTIONS;
+        render(
+            <OptionCardGroup
+                ref={ref}
+                legend={LEGEND}
+                options={[{ ...firstOption, disabled: true }, ...otherOptions]}
+            />,
+        );
+
+        const [, secondCheckbox] = screen.getAllByRole('checkbox');
+
+        expect(ref.current).toBe(secondCheckbox);
     });
 
     it('has no accessibility violations', async () => {

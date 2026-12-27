@@ -1,6 +1,6 @@
 // Generated from RadioGroup.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { Field } from '@base-ui/react/field';
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import { createRef } from 'react';
 import userEvent from '@testing-library/user-event';
 import { runAxe } from '@/utils/run-axe';
@@ -8,7 +8,6 @@ import { RadioGroup } from './RadioGroup';
 import css from './RadioGroup.module.scss';
 import { Button } from '../button/Button';
 import { Form } from '../form/Form';
-import { t } from '@/dictionary/dictionary';
 import labelCss from '@/components/atoms/label/Label.module.scss';
 
 const LEGEND = 'Delivery';
@@ -20,7 +19,6 @@ const OPTIONS = [
     { value: 'express', label: 'Express' },
     { value: 'pickup', label: 'Pick up in store' },
 ];
-const OPTIONAL_MARKER = `(${t('label.optional')})`;
 
 function pickInvalidClassName(state: Field.Root.State) {
     return state.valid === false ? 'invalid-group' : undefined;
@@ -33,22 +31,6 @@ describe('RadioGroup', () => {
         const group = screen.getByRole('radiogroup', { name: LEGEND });
 
         expect(group).toHaveAccessibleDescription(DESCRIPTION);
-    });
-
-    it('ends the name of an optional radio group with the optional marker', () => {
-        render(<RadioGroup legend={LEGEND} options={OPTIONS} />);
-
-        const group = screen.getByRole('radiogroup');
-
-        expect(group).toHaveAccessibleName(`${LEGEND} ${OPTIONAL_MARKER}`);
-    });
-
-    it('gives a required radio group no optional marker', () => {
-        render(<RadioGroup legend={LEGEND} required options={OPTIONS} />);
-
-        const group = screen.getByRole('radiogroup');
-
-        expect(group).toHaveAccessibleName(LEGEND);
     });
 
     it("doesn't submit a required radio group's Form with no option chosen, and marks it invalid", async () => {
@@ -73,7 +55,7 @@ describe('RadioGroup', () => {
         expect(group).not.toHaveAccessibleDescription();
     });
 
-    it("submits an optional radio group's Form with no option chosen", async () => {
+    it('submits its Form with no option chosen without required', async () => {
         const user = userEvent.setup();
         const onFormSubmit = jest.fn();
         render(
@@ -212,12 +194,27 @@ describe('RadioGroup', () => {
         expect(expressRadio).not.toBeChecked();
     });
 
-    it("points inputRef at the chosen option's input", () => {
-        const inputRef = createRef<HTMLInputElement>();
-        render(<RadioGroup legend={LEGEND} required options={OPTIONS} defaultValue="express" inputRef={inputRef} />);
+    it('focuses the chosen option through its ref', () => {
+        const ref = createRef<HTMLInputElement>();
+        render(<RadioGroup ref={ref} legend={LEGEND} options={OPTIONS} defaultValue="express" />);
 
-        expect(inputRef.current).toBeChecked();
-        expect(inputRef.current).toHaveAttribute('value', 'express');
+        const expressRadio = screen.getByRole('radio', { name: 'Express' });
+        act(() => ref.current?.focus());
+
+        expect(expressRadio).toHaveFocus();
+    });
+
+    it('focuses the first enabled option through its ref with no option chosen', () => {
+        const ref = createRef<HTMLInputElement>();
+        const [standardOption, ...otherOptions] = OPTIONS;
+        render(
+            <RadioGroup ref={ref} legend={LEGEND} options={[{ ...standardOption, disabled: true }, ...otherOptions]} />,
+        );
+
+        const expressRadio = screen.getByRole('radio', { name: 'Express' });
+        act(() => ref.current?.focus());
+
+        expect(expressRadio).toHaveFocus();
     });
 
     it('reports the chosen value to onValueChange', async () => {

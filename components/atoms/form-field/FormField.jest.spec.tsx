@@ -30,99 +30,84 @@ const NEIGHBOUR_LABEL = 'No end date';
 const NEIGHBOUR_OPTIONS = [{ value: 'no-end-date', label: NEIGHBOUR_LABEL }];
 const FORM_ERROR = 'This email address is already in use.';
 
-const OPTIONAL_MARKER = `(${t('label.optional')})`;
-const OPTIONAL_LABEL = `${LABEL} ${OPTIONAL_MARKER}`;
-
 type ControlProps = Pick<
     ComponentProps<'input'>,
-    'id' | 'name' | 'aria-labelledby' | 'aria-describedby' | 'onFocus' | 'onBlur' | 'disabled'
+    'id' | 'name' | 'aria-labelledby' | 'aria-describedby' | 'onFocus' | 'onBlur' | 'disabled' | 'required'
 > & { defaultValue?: unknown };
 
 type ControlCase = {
     name: string;
     control: ReactElement<ControlProps>;
-    optionalControl: ReactElement;
     value: unknown;
     role: 'textbox' | 'searchbox' | 'combobox' | 'button';
 };
 
 const CONTROLS: ControlCase[] = [
-    { name: 'Input', control: <Input required />, optionalControl: <Input />, value: 'Jane', role: 'textbox' },
+    { name: 'Input', control: <Input required />, value: 'Jane', role: 'textbox' },
     {
         name: 'Textarea',
         control: <Textarea required />,
-        optionalControl: <Textarea />,
         value: 'Hello',
         role: 'textbox',
     },
     {
         name: 'NumberInput',
         control: <NumberInput required />,
-        optionalControl: <NumberInput />,
         value: 3,
         role: 'textbox',
     },
     {
         name: 'EmailInput',
         control: <EmailInput required />,
-        optionalControl: <EmailInput />,
         value: 'jane@example.com',
         role: 'textbox',
     },
     {
         name: 'SearchInput',
         control: <SearchInput required />,
-        optionalControl: <SearchInput />,
         value: 'apple',
         role: 'searchbox',
     },
     {
         name: 'PhoneInput',
         control: <PhoneInput required />,
-        optionalControl: <PhoneInput />,
         value: '0612345678',
         role: 'textbox',
     },
     {
         name: 'Select',
         control: <Select options={[{ label: 'General', value: 'general' }]} placeholder="Choose an option" required />,
-        optionalControl: <Select options={[{ label: 'General', value: 'general' }]} placeholder="Choose an option" />,
         value: 'general',
         role: 'combobox',
     },
     {
         name: 'DatePicker',
         control: <DatePicker placeholder="Choose a date" required />,
-        optionalControl: <DatePicker placeholder="Choose a date" />,
         value: new Date(2030, 5, 10),
         role: 'button',
     },
     {
         name: 'multiple DatePicker',
         control: <DatePicker mode="multiple" placeholder="Choose dates" required />,
-        optionalControl: <DatePicker mode="multiple" placeholder="Choose dates" />,
         value: [new Date(2030, 5, 10)],
         role: 'button',
     },
     {
         name: 'range DatePicker',
         control: <DatePicker mode="range" placeholder="Choose a period" required />,
-        optionalControl: <DatePicker mode="range" placeholder="Choose a period" />,
         value: { from: new Date(2030, 5, 10), to: new Date(2030, 5, 20) },
         role: 'button',
     },
     {
         name: 'TimeInput',
         control: <TimeInput placeholder="Choose a time" required />,
-        optionalControl: <TimeInput placeholder="Choose a time" />,
         value: '10:00',
         role: 'combobox',
     },
-    { name: 'native input', control: <input required />, optionalControl: <input />, value: 'Jane', role: 'textbox' },
+    { name: 'native input', control: <input required />, value: 'Jane', role: 'textbox' },
     {
         name: 'native textarea',
         control: <textarea required />,
-        optionalControl: <textarea />,
         value: 'Hello',
         role: 'textbox',
     },
@@ -130,12 +115,6 @@ const CONTROLS: ControlCase[] = [
         name: 'native select',
         control: (
             <select required>
-                <option value="">Choose an option</option>
-                <option value="general">General</option>
-            </select>
-        ),
-        optionalControl: (
-            <select>
                 <option value="">Choose an option</option>
                 <option value="general">General</option>
             </select>
@@ -162,52 +141,7 @@ describe('FormField', () => {
         jest.restoreAllMocks();
     });
 
-    describe.each(CONTROLS)('with a $name', ({ control, optionalControl, value, role }) => {
-        it('adds the optional marker to the name of an optional control', () => {
-            render(<FormField label={LABEL} control={optionalControl} />);
-
-            const labelledControl = screen.getByLabelText(OPTIONAL_LABEL);
-            const controlByRole = screen.getByRole(role, { name: OPTIONAL_LABEL });
-
-            expect(labelledControl).toBe(controlByRole);
-        });
-
-        it('gives a required control no optional marker', () => {
-            render(<FormField label={LABEL} control={control} />);
-
-            const controlByRole = screen.getByRole(role);
-
-            expect(controlByRole).toHaveAccessibleName(LABEL);
-        });
-
-        it('adds the optional marker to the name of a wrapped optional control', () => {
-            render(
-                <FormField
-                    label={LABEL}
-                    control={optionalControl}
-                    wrapControl={wrappedControl => <div>{wrappedControl}</div>}
-                />,
-            );
-
-            const controlByRole = screen.getByRole(role);
-
-            expect(controlByRole).toHaveAccessibleName(OPTIONAL_LABEL);
-        });
-
-        it('gives a wrapped required control no optional marker', () => {
-            render(
-                <FormField
-                    label={LABEL}
-                    control={control}
-                    wrapControl={wrappedControl => <div>{wrappedControl}</div>}
-                />,
-            );
-
-            const controlByRole = screen.getByRole(role);
-
-            expect(controlByRole).toHaveAccessibleName(LABEL);
-        });
-
+    describe.each(CONTROLS)('with a $name', ({ control, value, role }) => {
         it('labels the control', () => {
             render(<FormField label={LABEL} control={control} />);
 
@@ -309,6 +243,24 @@ describe('FormField', () => {
 
             expect(onSubmit).not.toHaveBeenCalled();
             expect(labelledControl).toHaveAttribute('aria-invalid', 'true');
+        });
+
+        it("doesn't block the submit while empty without required", async () => {
+            const user = userEvent.setup();
+            const onSubmit = jest.fn((event: FormEvent) => event.preventDefault());
+            render(
+                <Form onSubmit={onSubmit}>
+                    <FormField label={LABEL} control={cloneElement(control, { required: false })} />
+                    <button type="submit">Submit</button>
+                </Form>,
+            );
+
+            const labelledControl = screen.getByLabelText(LABEL);
+            const submitButton = screen.getByRole('button', { name: 'Submit' });
+            await user.click(submitButton);
+
+            expect(onSubmit).toHaveBeenCalledTimes(1);
+            expect(labelledControl).not.toHaveAttribute('aria-invalid');
         });
 
         it("doesn't block the submit while required and empty in a disabled field", async () => {
@@ -419,26 +371,6 @@ describe('FormField', () => {
         const label = screen.getByText(LABEL);
 
         expect(label).toHaveClass(labelCss['read-only']);
-    });
-
-    it('leaves the optional marker out with hideOptionalMarker', () => {
-        render(<FormField label={LABEL} hideOptionalMarker control={<Input />} />);
-
-        const input = screen.getByRole('textbox');
-
-        expect(input).toHaveAccessibleName(LABEL);
-    });
-
-    it('keeps the optional marker of a visually hidden label in the accessible name', () => {
-        render(<FormField label={LABEL} labelSrOnly control={<Input />} />);
-
-        const input = screen.getByRole('textbox');
-        const label = screen.getByText(LABEL);
-        const optionalMarker = screen.getByText(OPTIONAL_MARKER);
-
-        expect(label).toHaveClass('sr-only');
-        expect(label).toContainElement(optionalMarker);
-        expect(input).toHaveAccessibleName(OPTIONAL_LABEL);
     });
 
     it.each([
@@ -947,7 +879,7 @@ describe('FormField', () => {
             const { rerender } = render(<FormField label={LABEL} control={unavailableDatePicker} />);
 
             rerender(<FormField label={LABEL} control={<Input />} />);
-            const labelledControl = screen.getByLabelText(OPTIONAL_LABEL);
+            const labelledControl = screen.getByLabelText(LABEL);
             const message = screen.queryByText(UNAVAILABLE_DATE);
 
             expect(labelledControl).not.toHaveAttribute('aria-invalid');

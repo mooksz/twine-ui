@@ -69,7 +69,7 @@ function FiltersDrawerExample(props: Readonly<FiltersDrawerExampleProps>) {
             {explanation}
             <ExampleGroup layout="full-width">
                 <CheckboxGroup legend="Category" options={CATEGORY_OPTIONS} defaultValue={['shoes']} />
-                <RadioGroup legend="Sort by" required options={SORT_OPTIONS} defaultValue="newest" />
+                <RadioGroup legend="Sort by" options={SORT_OPTIONS} defaultValue="newest" />
                 <Button onClick={() => setOpen(false)}>Apply</Button>
             </ExampleGroup>
         </Drawer>

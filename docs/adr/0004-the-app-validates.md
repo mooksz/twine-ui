@@ -1,0 +1,22 @@
+# The app validates, and a field shows no required or optional marker
+
+Replaces [ADR 0002](0002-fields-are-required-by-default.md), where every required field got `required` and a field without it showed "(optional)".
+
+- **The app validates and gives the messages**, in `onSubmit` or with a `useForm` resolver (React Hook Form). Its fields don't use `required` or another native check.
+- **The library shows no marker.** An app that wants one adds it itself, for instance in the `label`, which takes any React node.
+- **Native validation is a choice per form**: `noValidate={false}` on the Form, together with `required` or another native check on its fields. The browser then shows its own popup.
+
+## Why
+
+`required` did two things: it left out the "(optional)" marker, and it was a native check. Our Form runs the native checks before `onSubmit` and `onFormSubmit`, and stops at a failed one. So an empty required field blocked the submit before the app's validation could run, and turned red without a message ([ADR 0001](0001-field-messages-are-controlled.md)).
+
+## Turned down
+
+- **Keeping the marker behind its own prop.** Which fields to mark, and how, differs per app, and the `label` already takes whatever the app wants to show.
+
+## Consequences
+
+- `required` without `noValidate={false}` blocks the submit without a message, so use the two together.
+- A CheckboxGroup has no `required`: natively, "at least one checked" can't be required, so the app checks it.
+- `EmailInput` is a text input with the email keyboard and autofill, because `type="email"` is a native check. Its `nativeValidation` prop makes it a `type="email"` again, for a form with native validation.
+- A NumberInput's `min` and `max` are native checks too. A value outside them blocks the submit without a message.

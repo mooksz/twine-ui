@@ -5,19 +5,15 @@ import { describe, expect, it } from 'vitest';
 import { runAxe } from '@/utils/run-axe';
 import { Label } from './Label';
 import css from './Label.module.scss';
-import { t } from '@/dictionary/dictionary';
 
 const EMAIL_ADDRESS = 'Email address';
 const EXTRAS = 'Extras';
-const OPTIONAL_MARKER = `(${t('label.optional')})`;
 
 describe('Label', () => {
     it('renders a label with its children that names the control it points to', () => {
         render(
             <>
-                <Label htmlFor="email" required>
-                    {EMAIL_ADDRESS}
-                </Label>
+                <Label htmlFor="email">{EMAIL_ADDRESS}</Label>
                 <input id="email" />
             </>,
         );
@@ -30,47 +26,10 @@ describe('Label', () => {
         expect(emailInput).toHaveAccessibleName(EMAIL_ADDRESS);
     });
 
-    it('ends the name of the control it points to with the optional marker when not required', () => {
-        render(
-            <>
-                <Label htmlFor="email">{EMAIL_ADDRESS}</Label>
-                <input id="email" />
-            </>,
-        );
-
-        const emailInput = screen.getByRole('textbox');
-        const optionalMarker = screen.getByText(OPTIONAL_MARKER);
-
-        expect(emailInput).toHaveAccessibleName(`${EMAIL_ADDRESS} ${OPTIONAL_MARKER}`);
-        expect(optionalMarker).toHaveClass(css['optional-marker']);
-    });
-
-    it('has no optional marker when required', () => {
-        render(<Label required>{EMAIL_ADDRESS}</Label>);
-
-        const optionalMarker = screen.queryByText(OPTIONAL_MARKER);
-
-        expect(optionalMarker).not.toBeInTheDocument();
-    });
-
-    it('has no optional marker with hideOptionalMarker, also when not required', () => {
-        render(<Label hideOptionalMarker>{EMAIL_ADDRESS}</Label>);
-
-        const optionalMarker = screen.queryByText(OPTIONAL_MARKER);
-
-        expect(optionalMarker).not.toBeInTheDocument();
-    });
-
     it('renders a div that names its fieldset as a fieldset label', () => {
         render(
             <Fieldset.Root>
-                <Fieldset.Legend
-                    render={
-                        <Label asFieldsetLabel required>
-                            {EXTRAS}
-                        </Label>
-                    }
-                />
+                <Fieldset.Legend render={<Label asFieldsetLabel>{EXTRAS}</Label>} />
             </Fieldset.Root>,
         );
 

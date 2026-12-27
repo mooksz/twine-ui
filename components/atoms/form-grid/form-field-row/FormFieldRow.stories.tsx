@@ -36,13 +36,13 @@ const meta = {
         children: (
             <>
                 <FormFieldColumn spanTablet={6}>
-                    <FormField label="Name" control={<Input required placeholder="First and last name" />} />
+                    <FormField label="Name" control={<Input placeholder="First and last name" />} />
                 </FormFieldColumn>
                 <FormFieldColumn spanTablet={6}>
                     <FormField
                         label="Email address"
                         description="We only use this for your confirmation."
-                        control={<EmailInput required placeholder="name@example.com" />}
+                        control={<EmailInput placeholder="name@example.com" />}
                     />
                 </FormFieldColumn>
             </>
@@ -78,33 +78,33 @@ export const Alignment: Story = {
             </StoryExplanation>
             <FormFieldRow>
                 <FormFieldColumn {...FIELD_COLUMN}>
-                    <FormField label="Name" control={<Input required placeholder="First and last name" />} />
+                    <FormField label="Name" control={<Input placeholder="First and last name" />} />
                 </FormFieldColumn>
                 <FormFieldColumn {...FIELD_COLUMN}>
                     <FormField
                         label="Email address"
                         description="We only use this for your confirmation."
-                        control={<EmailInput required placeholder="name@example.com" />}
+                        control={<EmailInput placeholder="name@example.com" />}
                     />
                 </FormFieldColumn>
                 <FormFieldColumn {...FIELD_COLUMN}>
                     <FormField
                         label="Phone number"
                         description="We only call you about your order, never to sell you anything, and only on working days between nine and five."
-                        control={<PhoneInput required placeholder="(555) 123-4567" />}
+                        control={<PhoneInput placeholder="(555) 123-4567" />}
                     />
                 </FormFieldColumn>
                 <FormFieldColumn {...FIELD_COLUMN}>
                     <FormField
                         label="Company name and department, if you're ordering for your work"
-                        control={<Input required placeholder="Company name" />}
+                        control={<Input placeholder="Company name" />}
                     />
                 </FormFieldColumn>
                 <FormFieldColumn {...FIELD_COLUMN}>
                     <FormField
                         label="Postal code"
                         error="Enter a valid postal code."
-                        control={<Input required defaultValue="1234" />}
+                        control={<Input defaultValue="1234" />}
                     />
                 </FormFieldColumn>
                 <FormFieldColumn {...FIELD_COLUMN}>
@@ -113,26 +113,25 @@ export const Alignment: Story = {
                 <FormFieldColumn {...FIELD_COLUMN}>
                     <FormField
                         label="Topic"
-                        control={<Select required options={SELECT_TOPIC_OPTIONS} placeholder="Choose a topic" />}
+                        control={<Select options={SELECT_TOPIC_OPTIONS} placeholder="Choose a topic" />}
                     />
                 </FormFieldColumn>
                 <FormFieldColumn {...FIELD_COLUMN}>
-                    <FormField label="Date" control={<DatePicker required placeholder="Choose a date" />} />
+                    <FormField label="Date" control={<DatePicker placeholder="Choose a date" />} />
                 </FormFieldColumn>
                 <FormFieldColumn {...FIELD_COLUMN}>
-                    <FormField label="Time" control={<TimeInput required placeholder="Choose a time" />} />
+                    <FormField label="Time" control={<TimeInput placeholder="Choose a time" />} />
                 </FormFieldColumn>
                 <FormFieldColumn {...FIELD_COLUMN}>
                     <RadioGroup
                         legend="When can we call you?"
                         description="We call you back within two working days."
-                        required
                         options={CALL_TIME_OPTIONS}
                         orientation="horizontal"
                     />
                 </FormFieldColumn>
                 <FormFieldColumn {...FIELD_COLUMN}>
-                    <FormField label="City" control={<Input required placeholder="City" />} />
+                    <FormField label="City" control={<Input placeholder="City" />} />
                 </FormFieldColumn>
             </FormFieldRow>
             <StoryExplanation>
@@ -144,11 +143,11 @@ export const Alignment: Story = {
                     <FormField
                         label="Postal code"
                         error="Enter a valid postal code."
-                        control={<Input required defaultValue="1234" />}
+                        control={<Input defaultValue="1234" />}
                     />
                 </FormFieldColumn>
                 <FormFieldColumn {...FIELD_COLUMN}>
-                    <FormField label="Message" error="Write a message." control={<Textarea required rows={6} />} />
+                    <FormField label="Message" error="Write a message." control={<Textarea rows={6} />} />
                 </FormFieldColumn>
                 <FormFieldColumn {...FIELD_COLUMN}>
                     <Checkbox label="I accept the terms" error="Accept the terms to continue." />
@@ -168,15 +167,15 @@ export const FollowedByARow: Story = {
             </StoryExplanation>
             <FormFieldRow>
                 <FormFieldColumn {...FIELD_COLUMN}>
-                    <FormField label="Street" control={<Input required placeholder="Street and house number" />} />
+                    <FormField label="Street" control={<Input placeholder="Street and house number" />} />
                 </FormFieldColumn>
                 <FormFieldColumn {...FIELD_COLUMN}>
-                    <FormField label="City" control={<Input required placeholder="City" />} />
+                    <FormField label="City" control={<Input placeholder="City" />} />
                 </FormFieldColumn>
                 <FormFieldColumn {...FIELD_COLUMN}>
                     <FormField
                         label="Topic"
-                        control={<Select required options={SELECT_TOPIC_OPTIONS} placeholder="Choose a topic" />}
+                        control={<Select options={SELECT_TOPIC_OPTIONS} placeholder="Choose a topic" />}
                     />
                 </FormFieldColumn>
                 <FormFieldColumn {...FIELD_COLUMN}>
@@ -188,7 +187,7 @@ export const FollowedByARow: Story = {
                     />
                 </FormFieldColumn>
                 <FormFieldColumn {...FIELD_COLUMN}>
-                    <RadioGroup legend="When can we call you?" required options={CALL_TIME_OPTIONS} />
+                    <RadioGroup legend="When can we call you?" options={CALL_TIME_OPTIONS} />
                 </FormFieldColumn>
                 <FormFieldColumn {...FIELD_COLUMN}>
                     <Checkbox label="Send me a copy of my order" />

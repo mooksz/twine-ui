@@ -85,7 +85,7 @@ export const InFormField: Story = {
         <FormField
             label="Quantity"
             description="How many you need."
-            control={<NumberInput required defaultValue={2} min={1} max={10} />}
+            control={<NumberInput defaultValue={2} min={1} max={10} />}
         />
     ),
 };

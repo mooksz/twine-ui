@@ -151,11 +151,7 @@ export const UnavailableDate: Story = {
                     <FormField
                         label="Date"
                         control={
-                            <DatePicker
-                                defaultValue={new Date(2030, 5, 15)}
-                                disabledDays={{ dayOfWeek: [0, 6] }}
-                                required
-                            />
+                            <DatePicker defaultValue={new Date(2030, 5, 15)} disabledDays={{ dayOfWeek: [0, 6] }} />
                         }
                     />
                 </FormFieldColumn>
@@ -180,7 +176,6 @@ export const Messages: Story = {
                                 defaultValue={new Date(2030, 5, 15)}
                                 disabledDays={new Date(2030, 5, 15)}
                                 messages={{ unavailableDate: 'This day is fully booked.' }}
-                                required
                             />
                         }
                     />
@@ -468,12 +463,12 @@ export const WithTimeInput: Story = {
             </StoryExplanation>
             <FormFieldRow>
                 <FormFieldColumn spanTablet={6}>
-                    <FormField label="Date" control={<DatePicker placeholder="Choose a date" required />} />
+                    <FormField label="Date" control={<DatePicker placeholder="Choose a date" />} />
                 </FormFieldColumn>
                 <FormFieldColumn spanTablet={6}>
                     <FormField
                         label="Start time"
-                        control={<TimeInput placeholder="Choose a time" min="09:00" max="23:00" step={30} required />}
+                        control={<TimeInput placeholder="Choose a time" min="09:00" max="23:00" step={30} />}
                     />
                 </FormFieldColumn>
             </FormFieldRow>
