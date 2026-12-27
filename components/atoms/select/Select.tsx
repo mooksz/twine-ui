@@ -110,7 +110,10 @@ export function Select<TOption extends Option, Value, Multiple extends boolean |
     const triggerRef = useRef<HTMLButtonElement>(null);
     const mergedTriggerRef = useMergeRefs(triggerRef, ref);
     const popupRef = useRef<HTMLDivElement>(null);
-    // A click on the disabled trigger lands on the element around it: this keeps it from a clickable parent, like a card.
+    /**
+     * The disabled trigger has pointer-events: none, so a click goes through it to the element around it. Without this,
+     * a clickable parent, like a card, would react to a click on a disabled control.
+     */
     const controlRef = useStopOwnPress<HTMLDivElement>();
     const { disabled: fieldDisabled } = useFieldRootContext();
     const isEditable = !disabled && !fieldDisabled && !readOnly;
