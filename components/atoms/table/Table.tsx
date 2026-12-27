@@ -79,7 +79,8 @@ export type TableProps<R extends Row, K extends string = string, H extends strin
      * a `<th>`: on the cell "€84.50", a screen reader can then say "#1042, €84.50".
      * Several columns name the row together, in the order they have in the table.
      *
-     * Takes the column's `header`. With `columns` written inline, TypeScript only allows the headers in it.
+     * Takes the column's `header`. TypeScript only allows the headers in `columns` when those are written inline
+     * and the Table has no type arguments: `<Table<Order>>` takes any string.
      *
      * By default, all cells together name the row, except those of columns with `omitFromRowName`.
      */
