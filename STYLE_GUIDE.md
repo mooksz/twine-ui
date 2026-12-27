@@ -171,7 +171,7 @@ expect(emailInput).toHaveAttribute('data-disabled');
 - Stories are colocated: `MyAtom.stories.tsx` next to `MyAtom.tsx`.
 - **A story's title is `<Tier>/<Name>`** (`Atoms/MyAtom`), without groups or subfolders, except the settings below. A part of a component sits alongside the rest: `Atoms/MyAtomPart`, not `Atoms/MyAtom/MyAtomPart`.
 - **A component with many settings** gets a stories file per setting, in `my-atom/stories/`: `MyAtomSortable.stories.tsx`, titled `Atoms/MyAtom/Sortable`. Its basics stay in `MyAtom.stories.tsx`, next to the component. The example data and components they share go in `my-atom/stories/story-examples/`.
-- **Docs pages** are MDX files in `docs/storybook/`, titled `Docs/<Name>`, `Foundations/<Name>` for a page about design tokens, `Providers/<Name>` for a provider, or `<Tier>/<Name>` for a component with nothing to see. Give each its place in `storySort` in `.storybook/preview.tsx`.
+- **Docs pages** are MDX files in `docs/storybook/`, titled `Docs/<Name>`, `Foundations/<Name>` for a page about design tokens, `Providers/<Name>` for a provider, or `<Tier>/<Name>` for a component with nothing to see. Give each its place in `storySorts` in `.storybook/main.ts`.
 - Stories and docs pages are project-agnostic: English, no project copy.
 - **The first story is `Default`**: it takes its props from `args` and is tagged `'!dev'`. The other stories are fixed examples. Only `MyAtom.stories.tsx` has a `Default`; the files in `my-atom/stories/` don't.
 - An arg that holds a React element (`children`, a `control`) gets `argTypes: { children: { control: false } }`.

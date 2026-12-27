@@ -15,21 +15,6 @@ const preview: Preview = {
     decorators: [withSitePageStyles],
     parameters: {
         layout: 'padded',
-        options: {
-            storySort: {
-                order: [
-                    'Docs',
-                    ['Introduction', 'Tiers', 'Forms', 'Accessibility', 'Writing stories', 'Testing'],
-                    'Foundations',
-                    ['Colors', 'Typography', 'Spacing & Breakpoints', 'Scrollbar'],
-                    'Atoms',
-                    'Molecules',
-                    'Organisms',
-                    'Providers',
-                    'Internals',
-                ],
-            },
-        },
         /**
          * The toolbar's viewports: one per breakpoint in styles/_breakpoints.scss,
          * plus a phone, to check a story at each layout.
