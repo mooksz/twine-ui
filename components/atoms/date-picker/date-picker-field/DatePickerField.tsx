@@ -156,6 +156,7 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
     const valueId = useId();
     const readOnlyId = useId();
     const locale = useLocale();
+    // A click on the disabled trigger lands on the element around it: this keeps it from a clickable parent, like a card.
     const controlRef = useStopOwnPress<HTMLDivElement>();
     const fieldRootWithFormValue = useFieldRootWithFormValue(formValue);
 
