@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import type { ReactNode } from 'react';
+import { createRef, type ReactNode, type Ref } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { runAxe } from '@/utils/run-axe';
 import type { DialogSize } from '@/types/dialog';
@@ -14,6 +14,7 @@ const CONFIRM = 'Delete';
 const CONFIRM_LOADING = 'Deleting…';
 
 type OpenAlertDialogOptions = {
+    ref?: Ref<HTMLDivElement>;
     size?: DialogSize;
     description?: ReactNode;
     children?: ReactNode;
@@ -25,6 +26,7 @@ type OpenAlertDialogOptions = {
 
 async function openAlertDialog(options: OpenAlertDialogOptions = {}) {
     const {
+        ref,
         size,
         description,
         children,
@@ -36,6 +38,7 @@ async function openAlertDialog(options: OpenAlertDialogOptions = {}) {
     const user = userEvent.setup();
     render(
         <AlertDialog
+            ref={ref}
             size={size}
             trigger={<button type="button">{TRIGGER}</button>}
             type="error"
@@ -406,6 +409,53 @@ describe('AlertDialog', () => {
 
         expect(alertDialog).toHaveAttribute('id', 'own-id');
         expect(alertDialog).toHaveAttribute('data-track', 'order');
+    });
+
+    it('points its ref at its popup', async () => {
+        const ref = createRef<HTMLDivElement>();
+        await openAlertDialog({ ref });
+
+        const alertDialog = screen.getByRole('alertdialog', { name: TITLE });
+
+        expect(ref.current).toBe(alertDialog);
+    });
+
+    it('starts with focus on itself when its content is taller than the popup, with a ref of its own', async () => {
+        fakeOverflowingContent();
+        await openAlertDialog({ ref: createRef<HTMLDivElement>() });
+
+        const alertDialog = screen.getByRole('alertdialog', { name: TITLE });
+
+        await waitFor(() => expect(alertDialog).toHaveFocus());
+    });
+
+    it("doesn't call a callback ref again when it renders again", () => {
+        const ref = vi.fn();
+        const { rerender } = render(
+            <AlertDialog
+                ref={ref}
+                defaultOpen
+                type="error"
+                title="Before"
+                cancelLabel={CANCEL}
+                confirmLabel={CONFIRM}
+                onConfirm={vi.fn()}
+            />,
+        );
+
+        rerender(
+            <AlertDialog
+                ref={ref}
+                defaultOpen
+                type="error"
+                title="After"
+                cancelLabel={CANCEL}
+                confirmLabel={CONFIRM}
+                onConfirm={vi.fn()}
+            />,
+        );
+
+        expect(ref).toHaveBeenCalledTimes(1);
     });
 
     it('has no accessibility violations', async () => {

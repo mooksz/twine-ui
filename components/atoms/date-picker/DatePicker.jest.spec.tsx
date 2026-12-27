@@ -106,6 +106,15 @@ describe('DatePicker', () => {
         });
     });
 
+    it("doesn't call a callback ref again when it renders again", () => {
+        const ref = jest.fn();
+        const { rerender } = render(<DatePicker ref={ref} placeholder="Before" />);
+
+        rerender(<DatePicker ref={ref} placeholder="After" />);
+
+        expect(ref).toHaveBeenCalledTimes(1);
+    });
+
     it('shows the placeholder in the trigger', () => {
         render(<DatePicker aria-label={LABEL} placeholder={PLACEHOLDER} />);
 

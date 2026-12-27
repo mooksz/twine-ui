@@ -10,6 +10,7 @@ import { ClearButton } from '../clear-button/ClearButton';
 import { t } from '@/dictionary/dictionary';
 import type { CountLabel } from '@/types/count-label';
 import { useLocale } from '@/hooks/use-locale/use-locale';
+import { useMergeRefs } from '@/hooks/use-merge-refs/use-merge-refs';
 import { useStopOwnPress } from '@/hooks/use-stop-own-press/use-stop-own-press';
 import { listFormatter } from '@/utils/list-formatter';
 import { resolveStateClassName } from '@/utils/resolve-state-class-name';
@@ -59,6 +60,7 @@ export function Select<TOption extends Option, Value, Multiple extends boolean |
     props: Readonly<SelectProps<TOption, Value, Multiple>>,
 ) {
     const {
+        ref,
         placeholder = t('select.placeholder'),
         options,
         className,
@@ -106,7 +108,12 @@ export function Select<TOption extends Option, Value, Multiple extends boolean |
     const hasValue = Array.isArray(selectedValue) ? selectedValue.length > 0 : selectedValue != null;
     const noOptionsTextId = useId();
     const triggerRef = useRef<HTMLButtonElement>(null);
+    const mergedTriggerRef = useMergeRefs(triggerRef, ref);
     const popupRef = useRef<HTMLDivElement>(null);
+    /**
+     * The disabled trigger has pointer-events: none, so its text can still be selected and copied. But a click then goes
+     * through it to the element around it, and a clickable parent, like a card, would react. This stops that click.
+     */
     const controlRef = useStopOwnPress<HTMLDivElement>();
     const { disabled: fieldDisabled } = useFieldRootContext();
     const isEditable = !disabled && !fieldDisabled && !readOnly;
@@ -213,8 +220,7 @@ export function Select<TOption extends Option, Value, Multiple extends boolean |
         >
             <div ref={controlRef} className={css.control}>
                 <BaseSelect.Trigger
-                    // Base UI merges this ref with one passed to the Select, which is in rest.
-                    render={<button ref={triggerRef} />} // axe-linter-disable-line button-name
+                    ref={mergedTriggerRef}
                     onBlur={event => {
                         // Focus moving into the popup isn't leaving the Select.
                         if (!popupRef.current?.contains(event.relatedTarget)) onBlur?.(event);

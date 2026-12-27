@@ -1,6 +1,7 @@
 // Generated from Drawer.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { createRef } from 'react';
 import { runAxe } from '@/utils/run-axe';
 import { t } from '@/dictionary/dictionary';
 import { Drawer } from './Drawer';
@@ -177,6 +178,15 @@ describe('Drawer', () => {
 
         expect(drawer).toHaveAttribute('id', 'own-id');
         expect(drawer).toHaveAttribute('data-track', 'order');
+    });
+
+    it('points its ref at its popup', () => {
+        const ref = createRef<HTMLDivElement>();
+        render(<Drawer ref={ref} title={TITLE} defaultOpen />);
+
+        const drawer = screen.getByRole('dialog', { name: TITLE });
+
+        expect(ref.current).toBe(drawer);
     });
 
     it('has no accessibility violations', async () => {

@@ -1,6 +1,7 @@
 // Generated from Dialog.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { createRef } from 'react';
 import { runAxe } from '@/utils/run-axe';
 import { t } from '@/dictionary/dictionary';
 import headingCss from '../heading/Heading.module.scss';
@@ -262,6 +263,40 @@ describe('Dialog', () => {
 
         expect(dialog).toHaveAttribute('id', 'own-id');
         expect(dialog).toHaveAttribute('data-track', 'order');
+    });
+
+    it('points its ref at its popup', () => {
+        const ref = createRef<HTMLDivElement>();
+        render(<Dialog ref={ref} title={TITLE} defaultOpen />);
+
+        const dialog = screen.getByRole('dialog', { name: TITLE });
+
+        expect(ref.current).toBe(dialog);
+    });
+
+    it('starts with focus on itself when its content is taller than the popup, with a ref of its own', async () => {
+        fakeOverflowingContent();
+        render(
+            <Dialog
+                ref={createRef<HTMLDivElement>()}
+                title={TITLE}
+                defaultOpen
+                actions={<button type="button">{CONFIRM}</button>}
+            />,
+        );
+
+        const dialog = screen.getByRole('dialog', { name: TITLE });
+
+        await waitFor(() => expect(dialog).toHaveFocus());
+    });
+
+    it("doesn't call a callback ref again when it renders again", () => {
+        const ref = jest.fn();
+        const { rerender } = render(<Dialog ref={ref} title="Before" defaultOpen />);
+
+        rerender(<Dialog ref={ref} title="After" defaultOpen />);
+
+        expect(ref).toHaveBeenCalledTimes(1);
     });
 
     it('has no accessibility violations', async () => {

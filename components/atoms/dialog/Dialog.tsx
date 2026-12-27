@@ -5,6 +5,7 @@ import css from './Dialog.module.scss';
 import { useRef, type ReactElement, type ReactNode } from 'react';
 import { clsx } from 'clsx';
 import type { DialogPopupProps, DialogSize } from '@/types/dialog';
+import { useMergeRefs } from '@/hooks/use-merge-refs/use-merge-refs';
 import { t } from '@/dictionary/dictionary';
 import { CloseButton } from '../close-button/CloseButton';
 import { Heading } from '../heading/Heading';
@@ -26,6 +27,7 @@ type DialogProps = DialogBaseUIProps &
 
 export function Dialog(props: Readonly<DialogProps>) {
     const {
+        ref,
         open,
         defaultOpen,
         onOpenChange,
@@ -42,6 +44,7 @@ export function Dialog(props: Readonly<DialogProps>) {
     } = props;
 
     const popupRef = useRef<HTMLDivElement>(null);
+    const mergedPopupRef = useMergeRefs(popupRef, ref);
 
     function focusPopupWhenItOverflows() {
         const popup = popupRef.current;
@@ -63,7 +66,7 @@ export function Dialog(props: Readonly<DialogProps>) {
             <BaseDialog.Portal>
                 <BaseDialog.Backdrop className={css.backdrop} />
                 <BaseDialog.Popup
-                    ref={popupRef}
+                    ref={mergedPopupRef}
                     className={clsx(css.popup, css[`size-${size}`], className)}
                     initialFocus={focusPopupWhenItOverflows}
                     {...rest}

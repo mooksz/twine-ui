@@ -1,0 +1,15 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Hooks/useMergeRefs" />
+
+# useMergeRefs
+
+Puts two refs on one element. An element takes only one `ref`, so use this when two things need the same element.
+
+```tsx
+const mergedRef = useMergeRefs(firstRef, secondRef);
+
+<Input ref={mergedRef} />;
+```
+
+It takes ref objects, callback refs and `undefined`.

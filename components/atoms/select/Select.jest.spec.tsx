@@ -674,6 +674,15 @@ describe('Select', () => {
         expect(ref.current).toBe(trigger);
     });
 
+    it("doesn't call a callback ref again when it renders again", () => {
+        const ref = jest.fn();
+        const { rerender } = render(<Select ref={ref} options={OPTIONS} placeholder="Before" />);
+
+        rerender(<Select ref={ref} options={OPTIONS} placeholder="After" />);
+
+        expect(ref).toHaveBeenCalledTimes(1);
+    });
+
     it('shows the dictionary placeholder without one of its own', () => {
         render(<Select options={OPTIONS} />);
 

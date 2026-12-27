@@ -18,6 +18,7 @@ import {
 import { clsx } from 'clsx';
 import { Calendar } from 'lucide-react';
 import { useLocale } from '@/hooks/use-locale/use-locale';
+import { useMergeRefs } from '@/hooks/use-merge-refs/use-merge-refs';
 import { useStopOwnPress } from '@/hooks/use-stop-own-press/use-stop-own-press';
 import { t } from '@/dictionary/dictionary';
 import { Chevron } from '../../chevron/Chevron';
@@ -140,6 +141,7 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
         triggerProps,
     } = props;
     const {
+        ref,
         className,
         id,
         onFocus,
@@ -150,9 +152,14 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
     } = triggerProps;
     // Typed for the input Field.Control renders by default, but they end up on the trigger.
     const triggerFieldProps = { id, onFocus, onBlur, 'aria-describedby': triggerDescribedBy } as Field.Control.Props;
+    const mergedTriggerRef = useMergeRefs(triggerRef, ref);
     const valueId = useId();
     const readOnlyId = useId();
     const locale = useLocale();
+    /**
+     * The disabled trigger has pointer-events: none, so its text can still be selected and copied. But a click then goes
+     * through it to the element around it, and a clickable parent, like a card, would react. This stops that click.
+     */
     const controlRef = useStopOwnPress<HTMLDivElement>();
     const fieldRootWithFormValue = useFieldRootWithFormValue(formValue);
 
@@ -211,8 +218,7 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
                                 <>
                                     <Popover.Trigger
                                         {...restFieldProps}
-                                        // Base UI merges this ref with one passed to the DatePicker, which is in restTriggerProps.
-                                        render={<button ref={triggerRef} />} // axe-linter-disable-line button-name
+                                        ref={mergedTriggerRef}
                                         data-readonly={readOnly || undefined}
                                         // An aria-labelledby of the DatePicker's own wins over FormField's label.
                                         aria-labelledby={labelledByWithText(triggerLabelledBy ?? fieldLabelledBy)}
