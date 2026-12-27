@@ -1,3 +1,4 @@
+import { RadioGroup } from '@base-ui/react/radio-group';
 import type { Meta, StoryObj } from '@storybook/nextjs';
 import { ExampleGroup } from '@/.storybook/components/example-group/ExampleGroup';
 import { InvalidField } from '@/.storybook/components/invalid-field/InvalidField';
@@ -9,18 +10,44 @@ import { withFormControlWrapper } from '@/.storybook/decorators/with-form-contro
 import { OptionCard } from './OptionCard';
 import css from './OptionCard.module.scss';
 
+const GIFT_WRAP = {
+    image: {
+        src: 'https://images.pexels.com/photos/1303080/pexels-photo-1303080.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    },
+    label: 'Gift wrap',
+    price: '€5',
+};
+
+type RadioCardProps = {
+    isChosen?: boolean;
+    readOnly?: boolean;
+    disabled?: boolean;
+    'data-state'?: 'hover' | 'focus';
+};
+
+function RadioCard(props: Readonly<RadioCardProps>) {
+    const { isChosen, readOnly, ...rest } = props;
+
+    return (
+        <RadioGroup
+            aria-label="Wrapping"
+            defaultValue={isChosen ? 'gift-wrap' : undefined}
+            readOnly={readOnly}
+            data-story-helper="unwrap"
+        >
+            <OptionCard type="radio" value="gift-wrap" {...GIFT_WRAP} {...rest} />
+        </RadioGroup>
+    );
+}
+
 const meta = {
     title: 'Molecules/OptionCard',
     component: OptionCard,
-    args: {
-        image: {
-            src: 'https://images.pexels.com/photos/1303080/pexels-photo-1303080.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-        },
-        label: 'Gift wrap',
-        price: '€5',
-    },
+    args: GIFT_WRAP,
     argTypes: {
         image: { control: false },
+        // A radio only works inside a group, see RadioStates.
+        type: { control: false },
     },
 } satisfies Meta<typeof OptionCard>;
 
@@ -33,15 +60,18 @@ export const Default: Story = {
     decorators: [withFormControlWrapper, withField],
 };
 
-export const States: Story = {
-    parameters: {
-        pseudo: {
-            ...PSEUDO_STATE_PARAMETERS.pseudo,
-            hover: `.${css['option-card']}:has([data-state="hover"]), .${css.box}:has([data-state="hover"])`,
-        },
+/** The hover styles are on the card and its label, not on the control that has the `data-state`. */
+const CARD_PSEUDO_STATE_PARAMETERS = {
+    pseudo: {
+        ...PSEUDO_STATE_PARAMETERS.pseudo,
+        hover: `.${css['option-card']}:has([data-state="hover"]), .${css.box}:has([data-state="hover"])`,
     },
+};
+
+export const States: Story = {
+    parameters: CARD_PSEUDO_STATE_PARAMETERS,
     decorators: [withField],
-    render: args => (
+    render: () => (
         <>
             <StoryExplanation>
                 The card has no field of its own: it takes its invalid and disabled state from the field around it, so
@@ -50,42 +80,87 @@ export const States: Story = {
             </StoryExplanation>
             <ExampleGroup>
                 <LabeledExample label="unchecked" formControl>
-                    <OptionCard {...args} />
+                    <OptionCard {...GIFT_WRAP} />
                 </LabeledExample>
                 <LabeledExample label="checked" formControl>
-                    <OptionCard {...args} defaultChecked />
+                    <OptionCard {...GIFT_WRAP} defaultChecked />
                 </LabeledExample>
                 <LabeledExample label="hover" formControl>
-                    <OptionCard {...args} data-state="hover" />
+                    <OptionCard {...GIFT_WRAP} data-state="hover" />
                 </LabeledExample>
                 <LabeledExample label="focus" formControl>
-                    <OptionCard {...args} data-state="focus" />
+                    <OptionCard {...GIFT_WRAP} data-state="focus" />
                 </LabeledExample>
                 <LabeledExample label="disabled" formControl>
-                    <OptionCard {...args} disabled />
+                    <OptionCard {...GIFT_WRAP} disabled />
                 </LabeledExample>
                 <LabeledExample label="disabled checked" formControl>
-                    <OptionCard {...args} defaultChecked disabled />
+                    <OptionCard {...GIFT_WRAP} defaultChecked disabled />
                 </LabeledExample>
                 <LabeledExample label="read-only" formControl>
-                    <OptionCard {...args} readOnly />
+                    <OptionCard {...GIFT_WRAP} readOnly />
                 </LabeledExample>
                 <LabeledExample label="read-only checked" formControl>
-                    <OptionCard {...args} defaultChecked readOnly />
+                    <OptionCard {...GIFT_WRAP} defaultChecked readOnly />
                 </LabeledExample>
                 <LabeledExample label="invalid" formControl>
                     <InvalidField>
-                        <OptionCard {...args} />
+                        <OptionCard {...GIFT_WRAP} />
                     </InvalidField>
                 </LabeledExample>
                 <LabeledExample label="without price" formControl>
-                    <OptionCard {...args} price={undefined} />
+                    <OptionCard {...GIFT_WRAP} price={undefined} />
                 </LabeledExample>
                 <LabeledExample label="label hidden" formControl>
-                    <OptionCard {...args} labelSrOnly />
+                    <OptionCard {...GIFT_WRAP} labelSrOnly />
                 </LabeledExample>
                 <LabeledExample label="label hidden, without price" formControl>
-                    <OptionCard {...args} labelSrOnly price={undefined} />
+                    <OptionCard {...GIFT_WRAP} labelSrOnly price={undefined} />
+                </LabeledExample>
+            </ExampleGroup>
+        </>
+    ),
+};
+
+export const RadioStates: Story = {
+    parameters: CARD_PSEUDO_STATE_PARAMETERS,
+    decorators: [withField],
+    render: () => (
+        <>
+            <StoryExplanation>
+                With type=&quot;radio&quot; the card is a radio, for a group in which only one card can be chosen. It
+                always sits in a radio group, usually an OptionCardGroup with the same type. The group decides which
+                card is chosen and whether they&apos;re read-only.
+            </StoryExplanation>
+            <ExampleGroup>
+                <LabeledExample label="unchecked" formControl>
+                    <RadioCard />
+                </LabeledExample>
+                <LabeledExample label="checked" formControl>
+                    <RadioCard isChosen />
+                </LabeledExample>
+                <LabeledExample label="hover" formControl>
+                    <RadioCard data-state="hover" />
+                </LabeledExample>
+                <LabeledExample label="focus" formControl>
+                    <RadioCard data-state="focus" />
+                </LabeledExample>
+                <LabeledExample label="disabled" formControl>
+                    <RadioCard disabled />
+                </LabeledExample>
+                <LabeledExample label="disabled checked" formControl>
+                    <RadioCard isChosen disabled />
+                </LabeledExample>
+                <LabeledExample label="read-only" formControl>
+                    <RadioCard readOnly />
+                </LabeledExample>
+                <LabeledExample label="read-only checked" formControl>
+                    <RadioCard isChosen readOnly />
+                </LabeledExample>
+                <LabeledExample label="invalid" formControl>
+                    <InvalidField>
+                        <RadioCard />
+                    </InvalidField>
                 </LabeledExample>
             </ExampleGroup>
         </>

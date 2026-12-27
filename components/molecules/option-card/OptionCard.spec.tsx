@@ -1,4 +1,5 @@
 import { Field } from '@base-ui/react/field';
+import { RadioGroup } from '@base-ui/react/radio-group';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
@@ -177,6 +178,58 @@ describe('OptionCard', () => {
         expect(card).toHaveClass('custom-card');
     });
 
+    it('is a radio with type "radio", chosen by clicking anywhere on the card', async () => {
+        const user = userEvent.setup();
+        render(
+            <Field.Root>
+                <RadioGroup>
+                    <OptionCard type="radio" value="gift-wrap" image={{ src: IMAGE }} label={LABEL} price={PRICE} />
+                </RadioGroup>
+            </Field.Root>,
+        );
+
+        const radio = screen.getByRole('radio', { name: `${LABEL} ${PRICE}` });
+        const image = screen.getByRole('presentation');
+
+        await user.click(image);
+
+        expect(radio).toBeChecked();
+    });
+
+    it('can\'t be chosen while disabled with type "radio"', async () => {
+        const user = userEvent.setup();
+        render(
+            <Field.Root>
+                <RadioGroup>
+                    <OptionCard type="radio" value="gift-wrap" image={{ src: IMAGE }} label={LABEL} disabled />
+                </RadioGroup>
+            </Field.Root>,
+        );
+
+        const radio = screen.getByRole('radio', { name: LABEL });
+        const image = screen.getByRole('presentation');
+
+        await user.click(image);
+
+        expect(radio).toHaveAttribute('aria-disabled', 'true');
+        expect(radio).not.toBeChecked();
+    });
+
+    it('only types the props that go with its type', () => {
+        const cards = [
+            // @ts-expect-error: a radio needs a value
+            <OptionCard key="value" type="radio" image={{ src: IMAGE }} label={LABEL} />,
+            // @ts-expect-error: the group decides which radio is checked
+            <OptionCard key="checked" type="radio" value="card" defaultChecked image={{ src: IMAGE }} label={LABEL} />,
+            // @ts-expect-error: the group is read-only, not a radio
+            <OptionCard key="read-only" type="radio" value="card" readOnly image={{ src: IMAGE }} label={LABEL} />,
+            // @ts-expect-error: the group is required, not a radio
+            <OptionCard key="required" type="radio" value="card" required image={{ src: IMAGE }} label={LABEL} />,
+        ];
+
+        expect(cards).toBeDefined();
+    });
+
     it('has no accessibility violations', async () => {
         render(
             <>
@@ -189,6 +242,13 @@ describe('OptionCard', () => {
                 <Field.Root invalid>
                     <OptionCard image={{ src: IMAGE }} label={LABEL} />
                 </Field.Root>
+                {[{}, { disabled: true }, { invalid: true }].map((fieldProps, index) => (
+                    <Field.Root key={index} {...fieldProps}>
+                        <RadioGroup aria-label="Wrapping">
+                            <OptionCard type="radio" value="gift-wrap" image={{ src: IMAGE }} label={LABEL} />
+                        </RadioGroup>
+                    </Field.Root>
+                ))}
             </>,
         );
 

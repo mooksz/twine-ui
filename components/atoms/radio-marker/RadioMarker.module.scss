@@ -1,0 +1,53 @@
+@use '../../../styles/checkable-option';
+
+@layer atoms {
+    .marker {
+        display: inline-flex;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        width: 1.25rem;
+        height: 1.25rem;
+        border: var(--border-width) solid var(--clr-control-border);
+        border-radius: var(--radius-full);
+        transition: border-color var(--duration-fast);
+
+        &:focus-visible {
+            @include checkable-option.control-focus;
+        }
+    }
+
+    .marker:hover,
+    :hover > .marker {
+        border-color: var(--clr-primary);
+    }
+
+    .marker[data-invalid] {
+        @include checkable-option.control-invalid;
+    }
+
+    .marker[data-checked] {
+        border-color: var(--clr-primary);
+    }
+
+    .marker[data-readonly],
+    .marker[data-disabled] {
+        border-color: var(--clr-disabled-control-border);
+        background-color: var(--clr-background);
+    }
+
+    .dot {
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: var(--radius-full);
+    }
+
+    .marker[data-checked] .dot {
+        background-color: var(--clr-primary);
+    }
+
+    .marker[data-readonly][data-checked] .dot,
+    .marker[data-disabled][data-checked] .dot {
+        background-color: var(--clr-disabled);
+    }
+}

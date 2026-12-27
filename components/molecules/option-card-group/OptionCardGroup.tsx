@@ -1,6 +1,7 @@
 import { CheckboxGroup as BaseCheckboxGroup } from '@base-ui/react/checkbox-group';
 import { Field } from '@base-ui/react/field';
 import { Fieldset } from '@base-ui/react/fieldset';
+import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group';
 import type { ImageProps } from 'next/image';
 import type { ReactNode, Ref } from 'react';
 import { clsx } from 'clsx';
@@ -24,33 +25,45 @@ type OptionCardGroupOption = {
     disabled?: boolean;
 };
 
-type OptionCardGroupBaseUIProps = Pick<BaseCheckboxGroup.Props, 'value' | 'defaultValue' | 'onValueChange'> &
-    Pick<
-        Field.Root.Props,
-        | 'name'
-        | 'validationMode'
-        | 'validationDebounceTime'
-        | 'invalid'
-        | 'disabled'
-        | 'dirty'
-        | 'touched'
-        | 'actionsRef'
-    >;
+type OptionCardGroupBaseUIProps = Pick<
+    Field.Root.Props,
+    'name' | 'validationMode' | 'validationDebounceTime' | 'invalid' | 'disabled' | 'dirty' | 'touched' | 'actionsRef'
+>;
 
-type OptionCardGroupProps = OptionCardGroupBaseUIProps & {
+type OptionCardGroupCheckboxBaseUIProps = Pick<BaseCheckboxGroup.Props, 'value' | 'defaultValue' | 'onValueChange'>;
+type OptionCardGroupRadioBaseUIProps = Pick<
+    BaseRadioGroup.Props<string>,
+    'value' | 'defaultValue' | 'onValueChange' | 'required'
+>;
+
+type OptionCardGroupCheckboxProps = OptionCardGroupCheckboxBaseUIProps & {
+    type?: 'checkbox';
     // The first enabled option.
     ref?: Ref<HTMLElement>;
-    legend: ReactNode;
-    readOnly?: boolean;
-    description?: ReactNode;
-    options: OptionCardGroupOption[];
-    error?: string | string[];
-    className?: string;
+    required?: never;
 };
+type OptionCardGroupRadioProps = OptionCardGroupRadioBaseUIProps & {
+    type: 'radio';
+    // The chosen option, or the first enabled one.
+    ref?: Ref<HTMLInputElement>;
+};
+type OptionCardGroupTypeProps = OptionCardGroupCheckboxProps | OptionCardGroupRadioProps;
+
+type OptionCardGroupProps = OptionCardGroupBaseUIProps &
+    OptionCardGroupTypeProps & {
+        legend: ReactNode;
+        readOnly?: boolean;
+        description?: ReactNode;
+        options: OptionCardGroupOption[];
+        error?: string | string[];
+        className?: string;
+    };
 
 export function OptionCardGroup(props: Readonly<OptionCardGroupProps>) {
     const {
+        type,
         ref,
+        required,
         legend,
         readOnly,
         description,
@@ -76,7 +89,20 @@ export function OptionCardGroup(props: Readonly<OptionCardGroupProps>) {
             <Fieldset.Root
                 className={css.group}
                 disabled={disabled}
-                render={<BaseCheckboxGroup value={value} defaultValue={defaultValue} onValueChange={onValueChange} />}
+                render={
+                    type === 'radio' ? (
+                        <BaseRadioGroup
+                            value={value}
+                            defaultValue={defaultValue}
+                            onValueChange={onValueChange}
+                            required={required}
+                            readOnly={readOnly}
+                            inputRef={ref}
+                        />
+                    ) : (
+                        <BaseCheckboxGroup value={value} defaultValue={defaultValue} onValueChange={onValueChange} />
+                    )
+                }
             >
                 <Fieldset.Legend
                     render={
@@ -94,20 +120,30 @@ export function OptionCardGroup(props: Readonly<OptionCardGroupProps>) {
 
                 <div className={css['options-and-errors']}>
                     <Row>
-                        {options.map(option => (
-                            <Column key={option.value} spanPhablet={6} spanTablet={4} spanLaptop={3}>
-                                <OptionCard
-                                    ref={option === firstEnabledOption ? ref : undefined}
-                                    image={{ src: option.image.src, sizes: ONE_TWO_THREE_FOUR_ACROSS_SIZES }}
-                                    label={option.label}
-                                    labelSrOnly={option.labelSrOnly}
-                                    price={option.price}
-                                    value={option.value}
-                                    disabled={option.disabled}
-                                    readOnly={readOnly}
-                                />
-                            </Column>
-                        ))}
+                        {options.map(option => {
+                            const cardProps = {
+                                image: { src: option.image.src, sizes: ONE_TWO_THREE_FOUR_ACROSS_SIZES },
+                                label: option.label,
+                                labelSrOnly: option.labelSrOnly,
+                                price: option.price,
+                                value: option.value,
+                                disabled: option.disabled,
+                            };
+
+                            return (
+                                <Column key={option.value} spanPhablet={6} spanTablet={4} spanLaptop={3}>
+                                    {type === 'radio' ? (
+                                        <OptionCard type="radio" {...cardProps} />
+                                    ) : (
+                                        <OptionCard
+                                            ref={option === firstEnabledOption ? ref : undefined}
+                                            readOnly={readOnly}
+                                            {...cardProps}
+                                        />
+                                    )}
+                                </Column>
+                            );
+                        })}
                     </Row>
 
                     <FormFieldErrors error={error} />
