@@ -291,7 +291,7 @@ export const WithFieldAndFormError: Story = {
         <>
             <StoryExplanation>
                 A field can get both: its own error prop and Form&apos;s error for its name. Both show, the error prop
-                first. Editing the field clears only Form&apos;s. Duplicates are merged, so the same text shows once.
+                first. Editing the field clears only Form&apos;s. The same error shows only once.
             </StoryExplanation>
             <Form {...args} />
         </>

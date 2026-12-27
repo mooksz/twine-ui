@@ -29,7 +29,7 @@ A field shows a message from three sources, all set by the app or by the control
 
 Checkbox, CheckboxGroup and RadioGroup are a field of their own: they take `error` and read Form's errors themselves, the same way a FormField does.
 
-When a field has several, all show: the field's `error`, the control's own, then Form's. Duplicates are merged, so the same text shows once.
+If a field has more than one error, they all show, in this order: FormField's `error`, the control's own error, then Form's errors. An error that comes from more than one source shows only once.
 
 <Canvas of={FormStories.WithFormErrors} />
 
