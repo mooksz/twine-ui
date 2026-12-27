@@ -23,8 +23,8 @@ Checkbox, CheckboxGroup and RadioGroup are the exception: they're already a fiel
 
 A field shows a message from three sources, all set by the app or by the control itself:
 
-1. **Form's `errors[name]`**: `<Form errors={{ email: '…' }}>` reaches the field whose control has `name="email"`. It's cleared as soon as the visitor edits that field, so it suits validation in `onSubmit` and errors from the server.
-2. **FormField's `error`**: a message, or a list of them, passed straight to the field. It needs no Form and no `name`, and it stays until the app clears it, so it suits a form with React Hook Form, or a field outside a form.
+1. **Form's `errors[name]`**: `<Form errors={{ email: '…' }}>` reaches the field whose control has `name="email"`. It's cleared as soon as the visitor edits that field, so it suits the app's validation on submit and errors from the server.
+2. **FormField's `error`**: a message, or a list of them, passed straight to the field. It needs no Form and no `name`, and it stays until the app clears it, so it suits a field outside a form.
 3. **The control's own error**: a check only the control can make, in the control's own words, like a DatePicker whose chosen day is one of its `disabledDays`. In a FormField the message shows by itself and blocks the submit, until another day is chosen or the date is cleared. Outside a FormField the message doesn't show. The DatePicker does pass it to its `onErrorChange` prop, so you can show it yourself and link it to the control with `aria-describedby`.
 
 Checkbox, CheckboxGroup and RadioGroup are a field of their own: they take `error` and read Form's errors themselves, the same way a FormField does.
@@ -39,38 +39,53 @@ When a field has several, all show: the field's `error`, the control's own, then
 
 ## Validation
 
-**The app validates and gives the messages**, in `onSubmit` or with a `useForm` resolver from React Hook Form. Its fields don't use `required`. How you pass the messages depends on which one you use:
+**The app validates and gives the messages**, in `onSubmit` or with React Hook Form. Its fields don't use `required`.
 
-<Table
-    headers={['The app validates', 'Pass the messages to', 'On a failed submit']}
-    rows={[
-        [
-            <>
-                In <code>onSubmit</code>
-            </>,
-            <>
-                Form's <code>errors</code>
-            </>,
-            'The first invalid field gets the focus. Editing a field clears its message.',
-        ],
-        [
-            <>
-                With <code>useForm</code>
-            </>,
-            <>
-                FormField's <code>error</code>, or Form's <code>errors</code>
-            </>,
-            'The first invalid field gets the focus. React Hook Form clears a message once its field is valid.',
-        ],
-    ]}
-/>
+### In `onSubmit`
 
-- **In `onSubmit`, don't use FormField's `error`.** The focus stays on the button after the first failed submit, and the error keeps blocking the submit until the app clears it.
-- **With `useForm` and FormField's `error`, pass React Hook Form's `ref` to every control**, because it moves the focus through it: `ref` on an Input or DatePicker, `inputRef` on a Select or RadioGroup.
+Pass the messages to Form's `errors`. After a failed submit our Form focuses the first invalid field, and editing a field clears its message.
 
-While a field still shows an error, a new submit stops at that field and the app's validation doesn't run.
+Don't use FormField's `error` here: the focus stays on the button after the first failed submit, and the error keeps blocking the submit until the app clears it.
 
 <Canvas of={FormStories.WithAppValidation} />
+
+### With React Hook Form
+
+After a failed submit, two things can move the focus to the first invalid field:
+
+- **React Hook Form** goes by the order the fields are registered in, and needs a `ref` to each control.
+- **Our Form** goes by the order on the page and needs no `ref`, but only sees the messages you pass to its `errors`.
+
+If both do it, React Hook Form wins. Its order can differ from the page: `Controller` registers its field later than the `register()` calls in the same form. With an empty Select (`Controller`) above an empty Input (`register()`), the Input gets the focus.
+
+So there are two ways to get it right.
+
+**1. Let our Form do it (recommended).** Turn off React Hook Form's focus and pass the messages to Form's `errors`. You can mix `register()` and `Controller`, and it works for every control.
+
+```tsx
+const { control, register, handleSubmit, formState } = useForm({ resolver, shouldFocusError: false });
+
+const errors = Object.fromEntries(
+    Object.entries(formState.errors).map(([name, error]) => [name, error?.message ?? '']),
+);
+
+<Form errors={errors} onSubmit={handleSubmit(onSubmitForm)}>
+    <Controller
+        name="topic"
+        control={control}
+        render={({ field: { ref, onChange, ...field } }) => (
+            <FormField label="Topic" control={<Select {...field} onValueChange={onChange} options={options} />} />
+        )}
+    />
+    <FormField label="Name" control={<Input {...register('name')} />} />
+</Form>;
+```
+
+**2. Let React Hook Form do it.** Pass the messages to FormField's `error`. Use `Controller` for every field if one of them needs it, and give each control its `ref`: `ref` on a text input or DatePicker, `inputRef` on the others. CheckboxGroup and OptionCardGroup don't take a `ref` yet, so React Hook Form skips them.
+
+`register()` only works on the text inputs: Input, EmailInput, PhoneInput, SearchInput and Textarea. The other controls need `Controller`, because they report their value through their own callback, like `onValueChange`.
+
+While a field still shows an error, a new submit stops at that field and the app's validation doesn't run.
 
 ## Required and optional fields
 

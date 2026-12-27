@@ -22,11 +22,8 @@ import { Textarea } from '../textarea/Textarea';
 import { TimeInput } from '../time-input/TimeInput';
 import { Form } from './Form';
 
-type ContactFieldName =
-    'name' | 'email' | 'topic' | 'date' | 'time' | 'quantity' | 'message' | 'contactBy' | 'callTime' | 'terms';
-
-type ContactFormFieldsProps = {
-    fieldErrors?: Partial<Record<ContactFieldName, string>>;
+type ErrorExampleFieldsProps = {
+    fieldErrors?: Partial<Record<'name' | 'email' | 'terms', string>>;
 };
 
 const CONTACT_BY_OPTIONS = [
@@ -48,16 +45,13 @@ const FIELD_COLUMN = { spanTablet: 6, spanLaptop: 4 } as const;
  * Laid out like a typical contact form: the contact
  * details three across on a laptop, two on a tablet, stacked on a phone and phablet.
  */
-function ContactFormFields(props: Readonly<ContactFormFieldsProps>) {
-    const { fieldErrors = {} } = props;
-
+function ContactFormFields() {
     return (
         <>
             <FormFieldRow>
                 <FormFieldColumn {...FIELD_COLUMN}>
                     <FormField
                         label="Name"
-                        error={fieldErrors.name}
                         control={
                             <Input
                                 name="name"
@@ -71,7 +65,6 @@ function ContactFormFields(props: Readonly<ContactFormFieldsProps>) {
                 <FormFieldColumn {...FIELD_COLUMN}>
                     <FormField
                         label="Email address"
-                        error={fieldErrors.email}
                         control={
                             <EmailInput
                                 name="email"
@@ -89,37 +82,23 @@ function ContactFormFields(props: Readonly<ContactFormFieldsProps>) {
                     />
                 </FormFieldColumn>
                 <FormFieldColumn>
-                    <FormField
-                        label="Quantity"
-                        error={fieldErrors.quantity}
-                        control={<NumberInput name="quantity" defaultValue={0} />}
-                    />
+                    <FormField label="Quantity" control={<NumberInput name="quantity" defaultValue={0} />} />
                 </FormFieldColumn>
                 <FormFieldColumn>
                     <FormField
                         label="Topic"
-                        error={fieldErrors.topic}
                         control={<Select name="topic" options={SELECT_TOPIC_OPTIONS} placeholder="Choose a topic" />}
                     />
                 </FormFieldColumn>
                 <FormFieldColumn spanTablet={6}>
-                    <FormField
-                        label="Date"
-                        error={fieldErrors.date}
-                        control={<DatePicker name="date" placeholder="Choose a date" />}
-                    />
+                    <FormField label="Date" control={<DatePicker name="date" placeholder="Choose a date" />} />
                 </FormFieldColumn>
                 <FormFieldColumn spanTablet={6}>
-                    <FormField
-                        label="Time"
-                        error={fieldErrors.time}
-                        control={<TimeInput name="time" placeholder="Choose a time" />}
-                    />
+                    <FormField label="Time" control={<TimeInput name="time" placeholder="Choose a time" />} />
                 </FormFieldColumn>
                 <FormFieldColumn>
                     <FormField
                         label="Message"
-                        error={fieldErrors.message}
                         control={<Textarea name="message" maxLength={500} placeholder="Type your message" />}
                     />
                 </FormFieldColumn>
@@ -130,7 +109,6 @@ function ContactFormFields(props: Readonly<ContactFormFieldsProps>) {
                         options={CONTACT_BY_OPTIONS}
                         orientation="horizontal"
                         defaultValue={['email']}
-                        error={fieldErrors.contactBy}
                     />
                 </FormFieldColumn>
                 <FormFieldColumn>
@@ -139,7 +117,6 @@ function ContactFormFields(props: Readonly<ContactFormFieldsProps>) {
                         name="callTime"
                         options={CALL_TIME_OPTIONS}
                         orientation="horizontal"
-                        error={fieldErrors.callTime}
                     />
                 </FormFieldColumn>
                 <FormFieldColumn>
@@ -153,7 +130,6 @@ function ContactFormFields(props: Readonly<ContactFormFieldsProps>) {
                             </>
                         }
                         name="terms"
-                        error={fieldErrors.terms}
                     />
                 </FormFieldColumn>
             </FormFieldRow>
@@ -165,6 +141,33 @@ function ContactFormFields(props: Readonly<ContactFormFieldsProps>) {
                 </Column>
             </Row>
         </>
+    );
+}
+
+/** The few fields the error stories show: two FormFields, and a Checkbox that is a field of its own. */
+function ErrorExampleFields(props: Readonly<ErrorExampleFieldsProps>) {
+    const { fieldErrors = {} } = props;
+
+    return (
+        <FormFieldRow>
+            <FormFieldColumn {...FIELD_COLUMN}>
+                <FormField
+                    label="Name"
+                    error={fieldErrors.name}
+                    control={<Input name="name" placeholder="First and last name" />}
+                />
+            </FormFieldColumn>
+            <FormFieldColumn {...FIELD_COLUMN}>
+                <FormField
+                    label="Email address"
+                    error={fieldErrors.email}
+                    control={<EmailInput name="email" defaultValue="john@" />}
+                />
+            </FormFieldColumn>
+            <FormFieldColumn>
+                <Checkbox label="I accept the terms" name="terms" error={fieldErrors.terms} />
+            </FormFieldColumn>
+        </FormFieldRow>
     );
 }
 
@@ -226,6 +229,16 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
     tags: ['!dev'],
+    render: args => (
+        <>
+            <StoryExplanation>
+                Test the layout with the viewport menu in the toolbar (the one that lists Phone, Phablet, Tablet, Laptop
+                and Desktop): Phone and Phablet stack the fields, Tablet puts Name and Email address side by side,
+                Laptop and Desktop put Phone number next to them.
+            </StoryExplanation>
+            <Form {...args} />
+        </>
+    ),
 };
 
 export const WithFormErrors: Story = {
@@ -233,24 +246,16 @@ export const WithFormErrors: Story = {
         <>
             <StoryExplanation>
                 Form&apos;s errors prop: messages keyed by control name. Each shows under the field whose control has
-                that name. Editing a field clears its message. Test the layout with the viewport menu in the toolbar
-                (the one that lists Phone, Phablet, Tablet, Laptop and Desktop): Phone and Phablet stack the fields,
-                Tablet puts Name and Email address side by side, Laptop and Desktop put Phone number next to them.
+                that name. Editing a field clears its message.
             </StoryExplanation>
             <Form {...args} />
         </>
     ),
     args: {
+        children: <ErrorExampleFields />,
         errors: {
             name: 'Enter your name.',
             email: 'Enter a valid email address.',
-            topic: 'Choose a topic.',
-            date: 'Choose a date.',
-            time: 'Choose a time.',
-            quantity: 'Order at least one.',
-            message: 'Tell us a bit more about your question.',
-            contactBy: 'Choose at least one way to reach you.',
-            callTime: 'Choose a time.',
             terms: 'Accept the terms to continue.',
         },
     },
@@ -261,29 +266,19 @@ export const WithFieldErrors: Story = {
         <>
             <StoryExplanation>
                 Each field&apos;s own error prop: a message passed straight to the field. It needs no Form or name, so
-                it also works for a controlled input outside a form. It stays until the app clears it. Most fields here
-                are a FormField, which takes the error. The CheckboxGroup, RadioGroup and Checkbox at the bottom are a
-                field of their own, without a FormField, so they take the error themselves. Test the layout with the
-                viewport menu in the toolbar (the one that lists Phone, Phablet, Tablet, Laptop and Desktop): Phone and
-                Phablet stack the fields, Tablet puts Name and Email address side by side, Laptop and Desktop put Phone
-                number next to them.
+                it also works for a controlled input outside a form. It stays until the app clears it. The Checkbox is a
+                field of its own, without a FormField, so it takes the error itself. CheckboxGroup and RadioGroup do
+                too.
             </StoryExplanation>
             <Form {...args} />
         </>
     ),
     args: {
         children: (
-            <ContactFormFields
+            <ErrorExampleFields
                 fieldErrors={{
                     name: 'Enter your name.',
                     email: 'Enter a valid email address.',
-                    topic: 'Choose a topic.',
-                    date: 'Choose a date.',
-                    time: 'Choose a time.',
-                    quantity: 'Order at least one.',
-                    message: 'Tell us a bit more about your question.',
-                    contactBy: 'Choose at least one way to reach you.',
-                    callTime: 'Choose a time.',
                     terms: 'Accept the terms to continue.',
                 }}
             />
