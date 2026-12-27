@@ -2,9 +2,10 @@
 
 import { AlertDialog as BaseAlertDialog } from '@base-ui/react/alert-dialog';
 import css from './AlertDialog.module.scss';
-import { useRef, useState, type ReactElement, type ReactNode } from 'react';
+import { useMemo, useRef, useState, type ReactElement, type ReactNode } from 'react';
 import { clsx } from 'clsx';
 import type { DialogPopupProps, DialogSize } from '@/types/dialog';
+import { mergeRefs } from '@/utils/merge-refs';
 import { Button } from '../button/Button';
 import { Heading } from '../heading/Heading';
 import { Text } from '../text/Text';
@@ -38,6 +39,7 @@ const CONFIRM_VARIANTS = {
 
 export function AlertDialog(props: Readonly<AlertDialogProps>) {
     const {
+        ref,
         open,
         defaultOpen,
         onOpenChange,
@@ -59,6 +61,7 @@ export function AlertDialog(props: Readonly<AlertDialogProps>) {
     } = props;
     const cancelButtonRef = useRef<HTMLButtonElement>(null);
     const popupRef = useRef<HTMLDivElement>(null);
+    const mergedPopupRef = useMemo(() => mergeRefs(popupRef, ref), [ref]);
     const actionsRef = useRef<BaseAlertDialog.Root.Actions>(null);
     const [confirmPending, setConfirmPending] = useState(false);
     const loading = confirmPending || confirmLoading;
@@ -109,7 +112,7 @@ export function AlertDialog(props: Readonly<AlertDialogProps>) {
             <BaseAlertDialog.Portal>
                 <BaseAlertDialog.Backdrop className={css.backdrop} />
                 <BaseAlertDialog.Popup
-                    ref={popupRef}
+                    ref={mergedPopupRef}
                     className={clsx(css.popup, css[`size-${size}`], className)}
                     initialFocus={focusPopupWhenItOverflows}
                     {...rest}

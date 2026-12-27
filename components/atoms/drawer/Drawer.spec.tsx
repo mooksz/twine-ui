@@ -1,5 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { runAxe } from '@/utils/run-axe';
 import { t } from '@/dictionary/dictionary';
@@ -177,6 +178,15 @@ describe('Drawer', () => {
 
         expect(drawer).toHaveAttribute('id', 'own-id');
         expect(drawer).toHaveAttribute('data-track', 'order');
+    });
+
+    it('points its ref at its popup', () => {
+        const ref = createRef<HTMLDivElement>();
+        render(<Drawer ref={ref} title={TITLE} defaultOpen />);
+
+        const drawer = screen.getByRole('dialog', { name: TITLE });
+
+        expect(ref.current).toBe(drawer);
     });
 
     it('has no accessibility violations', async () => {

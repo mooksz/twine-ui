@@ -3,7 +3,7 @@
 import { useFieldRootContext } from '@base-ui/react/internals/field-root-context';
 import { Select as BaseSelect } from '@base-ui/react/select';
 import css from './Select.module.scss';
-import { type ReactElement, type ReactNode, useId, useRef, useState } from 'react';
+import { type ReactElement, type ReactNode, useId, useMemo, useRef, useState } from 'react';
 import { clsx } from 'clsx';
 import { Chevron } from '../chevron/Chevron';
 import { ClearButton } from '../clear-button/ClearButton';
@@ -12,6 +12,7 @@ import type { CountLabel } from '@/types/count-label';
 import { useLocale } from '@/hooks/use-locale/use-locale';
 import { useStopOwnPress } from '@/hooks/use-stop-own-press/use-stop-own-press';
 import { listFormatter } from '@/utils/list-formatter';
+import { mergeRefs } from '@/utils/merge-refs';
 import { resolveStateClassName } from '@/utils/resolve-state-class-name';
 import { GroupedOptions } from './grouped-options/GroupedOptions';
 import { Options } from './options/Options';
@@ -59,6 +60,7 @@ export function Select<TOption extends Option, Value, Multiple extends boolean |
     props: Readonly<SelectProps<TOption, Value, Multiple>>,
 ) {
     const {
+        ref,
         placeholder = t('select.placeholder'),
         options,
         className,
@@ -106,6 +108,7 @@ export function Select<TOption extends Option, Value, Multiple extends boolean |
     const hasValue = Array.isArray(selectedValue) ? selectedValue.length > 0 : selectedValue != null;
     const noOptionsTextId = useId();
     const triggerRef = useRef<HTMLButtonElement>(null);
+    const mergedTriggerRef = useMemo(() => mergeRefs(triggerRef, ref), [ref]);
     const popupRef = useRef<HTMLDivElement>(null);
     const controlRef = useStopOwnPress<HTMLDivElement>();
     const { disabled: fieldDisabled } = useFieldRootContext();
@@ -213,8 +216,7 @@ export function Select<TOption extends Option, Value, Multiple extends boolean |
         >
             <div ref={controlRef} className={css.control}>
                 <BaseSelect.Trigger
-                    // Base UI merges this ref with one passed to the Select, which is in rest.
-                    render={<button ref={triggerRef} />} // axe-linter-disable-line button-name
+                    ref={mergedTriggerRef}
                     onBlur={event => {
                         // Focus moving into the popup isn't leaving the Select.
                         if (!popupRef.current?.contains(event.relatedTarget)) onBlur?.(event);

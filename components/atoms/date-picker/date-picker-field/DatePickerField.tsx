@@ -3,7 +3,7 @@
 import { Field } from '@base-ui/react/field';
 import { FieldRootContext } from '@base-ui/react/internals/field-root-context';
 import { Popover } from '@base-ui/react/popover';
-import { type ChangeEventHandler, type ComponentProps, type Ref, type RefObject, useId } from 'react';
+import { type ChangeEventHandler, type ComponentProps, type Ref, type RefObject, useId, useMemo } from 'react';
 import {
     type ClassNames,
     DayPicker,
@@ -20,6 +20,7 @@ import { Calendar } from 'lucide-react';
 import { useLocale } from '@/hooks/use-locale/use-locale';
 import { useStopOwnPress } from '@/hooks/use-stop-own-press/use-stop-own-press';
 import { t } from '@/dictionary/dictionary';
+import { mergeRefs } from '@/utils/merge-refs';
 import { Chevron } from '../../chevron/Chevron';
 import { ClearButton } from '../../clear-button/ClearButton';
 import { DAY_PICKER_LOCALES } from '../consts/day-picker-locales';
@@ -140,6 +141,7 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
         triggerProps,
     } = props;
     const {
+        ref: passedRef,
         className,
         id,
         onFocus,
@@ -150,6 +152,7 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
     } = triggerProps;
     // Typed for the input Field.Control renders by default, but they end up on the trigger.
     const triggerFieldProps = { id, onFocus, onBlur, 'aria-describedby': triggerDescribedBy } as Field.Control.Props;
+    const mergedTriggerRef = useMemo(() => mergeRefs(triggerRef, passedRef), [triggerRef, passedRef]);
     const valueId = useId();
     const readOnlyId = useId();
     const locale = useLocale();
@@ -211,8 +214,7 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
                                 <>
                                     <Popover.Trigger
                                         {...restFieldProps}
-                                        // Base UI merges this ref with one passed to the DatePicker, which is in restTriggerProps.
-                                        render={<button ref={triggerRef} />} // axe-linter-disable-line button-name
+                                        ref={mergedTriggerRef}
                                         data-readonly={readOnly || undefined}
                                         // An aria-labelledby of the DatePicker's own wins over FormField's label.
                                         aria-labelledby={labelledByWithText(triggerLabelledBy ?? fieldLabelledBy)}

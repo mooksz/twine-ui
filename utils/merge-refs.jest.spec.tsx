@@ -1,0 +1,65 @@
+// Generated from merge-refs.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
+import { render, screen } from '@testing-library/react';
+import { createRef, type Ref } from 'react';
+import { mergeRefs } from './merge-refs';
+
+function renderBox(...refs: (Ref<HTMLDivElement> | undefined)[]) {
+    return render(<div ref={mergeRefs(...refs)} role="group" />);
+}
+
+describe('mergeRefs', () => {
+    it('points every ref object at the element', () => {
+        const firstRef = createRef<HTMLDivElement>();
+        const secondRef = createRef<HTMLDivElement>();
+        renderBox(firstRef, secondRef);
+
+        const box = screen.getByRole('group');
+
+        expect(firstRef.current).toBe(box);
+        expect(secondRef.current).toBe(box);
+    });
+
+    it('calls a callback ref with the element', () => {
+        const callbackRef = jest.fn();
+        renderBox(callbackRef);
+
+        const box = screen.getByRole('group');
+
+        expect(callbackRef).toHaveBeenCalledTimes(1);
+        expect(callbackRef).toHaveBeenCalledWith(box);
+    });
+
+    it('skips a ref that is undefined or null', () => {
+        const ref = createRef<HTMLDivElement>();
+        renderBox(undefined, null, ref);
+
+        const box = screen.getByRole('group');
+
+        expect(ref.current).toBe(box);
+    });
+
+    it('empties a ref object and calls a callback ref with null on unmount', () => {
+        const ref = createRef<HTMLDivElement>();
+        const callbackRef = jest.fn();
+        const { unmount } = renderBox(ref, callbackRef);
+
+        unmount();
+
+        expect(ref.current).toBeNull();
+        expect(callbackRef).toHaveBeenCalledTimes(2);
+        expect(callbackRef).toHaveBeenLastCalledWith(null);
+    });
+
+    it('calls the cleanup function of a callback ref on unmount, instead of the ref with null', () => {
+        const cleanup = jest.fn();
+        const callbackRef = jest.fn(() => cleanup);
+        const { unmount } = renderBox(callbackRef);
+
+        expect(cleanup).not.toHaveBeenCalled();
+
+        unmount();
+
+        expect(cleanup).toHaveBeenCalledTimes(1);
+        expect(callbackRef).toHaveBeenCalledTimes(1);
+    });
+});
