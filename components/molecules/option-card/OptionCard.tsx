@@ -4,8 +4,9 @@ import type { ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { Badge } from '@/components/atoms/badge/Badge';
 import { Surface } from '@/components/atoms/surface/Surface';
-import { OptionCardControl, type OptionCardTypeProps } from './option-card-control/OptionCardControl';
+import { OptionCardControl } from './option-card-control/OptionCardControl';
 import css from './OptionCard.module.scss';
+import type { OptionCardTypeProps } from './types/option-card-type-props';
 
 type OptionCardProps = OptionCardTypeProps & {
     image: Pick<ImageProps, 'src' | 'sizes'>;

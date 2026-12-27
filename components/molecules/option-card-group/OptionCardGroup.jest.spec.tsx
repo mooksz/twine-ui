@@ -337,6 +337,7 @@ describe('OptionCardGroup', () => {
                 <OptionCardGroup legend={LEGEND} options={OPTIONS} error="Pick at least one." />
                 <OptionCardGroup type="radio" legend={LEGEND} options={OPTIONS} defaultValue="card" />
                 <OptionCardGroup type="radio" legend={LEGEND} options={OPTIONS} disabled />
+                <OptionCardGroup type="radio" legend={LEGEND} options={OPTIONS} defaultValue="card" readOnly />
                 <OptionCardGroup type="radio" legend={LEGEND} options={OPTIONS} error="Pick one." />
             </>,
         );

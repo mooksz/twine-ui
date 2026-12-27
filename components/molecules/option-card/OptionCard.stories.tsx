@@ -60,7 +60,7 @@ export const Default: Story = {
     decorators: [withFormControlWrapper, withField],
 };
 
-/** The hover styles are on the card and its label, not on the control that has the `data-state`. */
+// The hover styles are on the card and its label, not on the control that has the `data-state`.
 const CARD_PSEUDO_STATE_PARAMETERS = {
     pseudo: {
         ...PSEUDO_STATE_PARAMETERS.pseudo,
