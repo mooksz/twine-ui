@@ -19,6 +19,7 @@ const config: StorybookConfig = {
                 'Molecules',
                 'Organisms',
                 'Providers',
+                'Hooks',
                 'Internals',
             ],
         },

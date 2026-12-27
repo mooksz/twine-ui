@@ -1,0 +1,47 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Hooks/useMergeRefs" />
+
+# useMergeRefs
+
+Puts two refs on one element. An element takes only one `ref`, so use this when two things need the same element.
+
+```tsx
+const mergedRef = useMergeRefs(firstRef, secondRef);
+
+<Input ref={mergedRef} />;
+```
+
+It takes ref objects, callback refs and `undefined`.
+
+## In your own component
+
+A component that uses a `ref` itself can still take one from outside:
+
+```tsx
+function SearchField(props: Readonly<SearchFieldProps>) {
+    const { ref, ...rest } = props;
+    const inputRef = useRef<HTMLInputElement>(null);
+    const mergedRef = useMergeRefs(inputRef, ref);
+
+    return <Input ref={mergedRef} {...rest} />;
+}
+```
+
+Our own components already do this, so you can pass them a `ref` as it is.
+
+## With React Hook Form
+
+`register()` already uses the control's `ref`. Merge it with your own when something else needs the input too, like a library that adds address suggestions:
+
+```tsx
+const { ref, ...address } = register('address');
+const addressRef = useRef<HTMLInputElement>(null);
+const mergedAddressRef = useMergeRefs(ref, addressRef);
+
+useEffect(() => addAddressSuggestions(addressRef.current), []);
+
+<Input {...address} ref={mergedAddressRef} />;
+```
+
+To only move the focus you don't need this: use React Hook Form's `setFocus('address')`.
