@@ -18,4 +18,4 @@ Replaces [ADR 0002](0002-fields-are-required-by-default.md), where every require
 
 - `required` without `noValidate={false}` blocks the submit without a message, so use the two together.
 - A CheckboxGroup has no `required`: natively, "at least one checked" can't be required, so the app checks it.
-- `EmailInput` always has a native check, its `type="email"`, and so does a control with a `min` or `max`. A filled-in value that fails it blocks the submit without a message too.
+- `EmailInput` always has a native check, its `type="email"`, and so does a NumberInput with a `min` or `max`. A filled-in value that fails it blocks the submit without a message too.
