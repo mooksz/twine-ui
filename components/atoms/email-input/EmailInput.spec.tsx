@@ -1,19 +1,74 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import userEvent from '@testing-library/user-event';
+import { type FormEvent } from 'react';
+import { describe, expect, it, vi } from 'vitest';
 import { Field } from '@base-ui/react/field';
 import { runAxe } from '@/utils/run-axe';
 import { EmailInput } from './EmailInput';
+import { Form } from '../form/Form';
+import { FormField } from '../form-field/FormField';
 import inputCss from '../input/Input.module.scss';
 
 const LABEL = 'Email address';
+const SUBMIT = 'Send';
+const INCOMPLETE_EMAIL = 'jane@';
 
 describe('EmailInput', () => {
-    it('renders an email textbox', () => {
+    it('is a text input with the email keyboard and autofill', () => {
         render(<EmailInput aria-label={LABEL} />);
 
         const input = screen.getByRole('textbox', { name: LABEL });
 
+        expect(input).toHaveAttribute('type', 'text');
+        expect(input).toHaveAttribute('inputmode', 'email');
+        expect(input).toHaveAttribute('autocomplete', 'email');
+        expect(input).toHaveAttribute('autocapitalize', 'none');
+        expect(input).toHaveAttribute('spellcheck', 'false');
+    });
+
+    it('is an email input with nativeValidation', () => {
+        render(<EmailInput aria-label={LABEL} nativeValidation />);
+
+        const input = screen.getByRole('textbox', { name: LABEL });
+
         expect(input).toHaveAttribute('type', 'email');
+    });
+
+    it('leaves checking the email address to the app', async () => {
+        const user = userEvent.setup();
+        const onSubmit = vi.fn((event: FormEvent) => event.preventDefault());
+        render(
+            <Form onSubmit={onSubmit}>
+                <FormField label={LABEL} control={<EmailInput name="email" defaultValue={INCOMPLETE_EMAIL} />} />
+                <button type="submit">{SUBMIT}</button>
+            </Form>,
+        );
+
+        const submitButton = screen.getByRole('button', { name: SUBMIT });
+
+        await user.click(submitButton);
+
+        expect(onSubmit).toHaveBeenCalledTimes(1);
+    });
+
+    it('blocks the submit on an incomplete email address with nativeValidation', async () => {
+        const user = userEvent.setup();
+        const onSubmit = vi.fn((event: FormEvent) => event.preventDefault());
+        render(
+            <Form onSubmit={onSubmit}>
+                <FormField
+                    label={LABEL}
+                    control={<EmailInput name="email" defaultValue={INCOMPLETE_EMAIL} nativeValidation />}
+                />
+                <button type="submit">{SUBMIT}</button>
+            </Form>,
+        );
+
+        const submitButton = screen.getByRole('button', { name: SUBMIT });
+
+        await user.click(submitButton);
+
+        expect(onSubmit).not.toHaveBeenCalled();
     });
 
     it('shows its icon at the start', () => {

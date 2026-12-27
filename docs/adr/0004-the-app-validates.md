@@ -18,4 +18,5 @@ Replaces [ADR 0002](0002-fields-are-required-by-default.md), where every require
 
 - `required` without `noValidate={false}` blocks the submit without a message, so use the two together.
 - A CheckboxGroup has no `required`: natively, "at least one checked" can't be required, so the app checks it.
-- `EmailInput` always has a native check, its `type="email"`, and so does a NumberInput with a `min` or `max`. A filled-in value that fails it blocks the submit without a message too.
+- `EmailInput` is a text input with the email keyboard and autofill, because `type="email"` is a native check. Its `nativeValidation` prop makes it a `type="email"` again, for a form with native validation.
+- A NumberInput's `min` and `max` are native checks too. A value outside them blocks the submit without a message.
