@@ -78,7 +78,7 @@
         "sass": "^1.109.0",
         "storybook": "^11.1.0",
         "storybook-addon-pseudo-states": "^11.1.0",
-        "stylelint": "^17.16.0",
+        "stylelint": "^18.3.0",
         "stylelint-scss": "^7.5.0",
         "typescript": "^6.0.3",
         "vitest": "^5.1.2",
