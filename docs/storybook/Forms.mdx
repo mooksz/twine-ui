@@ -66,7 +66,7 @@ When a field has several, all show: the field's `error`, the control's own, then
 />
 
 - **In `onSubmit`, don't use FormField's `error`.** The focus stays on the button after the first failed submit, and the error keeps blocking the submit until the app clears it.
-- **With `useForm` and FormField's `error`, pass React Hook Form's `ref` to every control**, because it moves the focus through it: `ref` on an Input or DatePicker, `inputRef` on a Select or RadioGroup. One exception for now: when a DatePicker with a `ref` is the first invalid field, submitting again without changes moves the focus to its hidden input instead of its button.
+- **With `useForm` and FormField's `error`, pass React Hook Form's `ref` to every control**, because it moves the focus through it: `ref` on an Input or DatePicker, `inputRef` on a Select or RadioGroup.
 
 While a field still shows an error, a new submit stops at that field and the app's validation doesn't run.
 

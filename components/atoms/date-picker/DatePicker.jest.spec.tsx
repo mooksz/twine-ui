@@ -1,6 +1,7 @@
 // Generated from DatePicker.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { createRef, type RefObject } from 'react';
 import { Field } from '@base-ui/react/field';
 import { runAxe } from '@/utils/run-axe';
 import { t } from '@/dictionary/dictionary';
@@ -43,7 +44,68 @@ const CALENDAR_OPTION_MODES = [
     },
 ];
 
+const REF_MODES = [
+    {
+        mode: 'single',
+        renderDatePicker: (ref: RefObject<HTMLButtonElement | null>) => (
+            <DatePicker ref={ref} name="date" defaultValue={JUNE_15_2030} required />
+        ),
+    },
+    {
+        mode: 'multiple',
+        renderDatePicker: (ref: RefObject<HTMLButtonElement | null>) => (
+            <DatePicker mode="multiple" ref={ref} name="date" defaultValue={[JUNE_15_2030]} required />
+        ),
+    },
+    {
+        mode: 'range',
+        renderDatePicker: (ref: RefObject<HTMLButtonElement | null>) => (
+            <DatePicker
+                mode="range"
+                ref={ref}
+                name="date"
+                defaultValue={{ from: JUNE_10_2030, to: JUNE_15_2030 }}
+                required
+            />
+        ),
+    },
+];
+
 describe('DatePicker', () => {
+    describe.each(REF_MODES)('with a ref in $mode mode', ({ renderDatePicker }) => {
+        it('points the ref at its trigger', () => {
+            const ref = createRef<HTMLButtonElement>();
+            render(<FormField label={LABEL} control={renderDatePicker(ref)} />);
+
+            const trigger = screen.getByLabelText(new RegExp(LABEL));
+
+            expect(ref.current).toBe(trigger);
+        });
+
+        it('still focuses its trigger when cleared, and when its form is submitted while empty', async () => {
+            const user = userEvent.setup();
+            const ref = createRef<HTMLButtonElement>();
+            render(
+                <Form>
+                    <FormField label={LABEL} control={renderDatePicker(ref)} />
+                    <button type="submit">Submit</button>
+                </Form>,
+            );
+
+            const trigger = screen.getByLabelText(new RegExp(LABEL));
+            const clearButton = screen.getByRole('button', { name: t('clearButton.label') });
+            const submitButton = screen.getByRole('button', { name: 'Submit' });
+
+            await user.click(clearButton);
+
+            expect(trigger).toHaveFocus();
+
+            await user.click(submitButton);
+
+            expect(trigger).toHaveFocus();
+        });
+    });
+
     it('shows the placeholder in the trigger', () => {
         render(<DatePicker aria-label={LABEL} placeholder={PLACEHOLDER} />);
 
