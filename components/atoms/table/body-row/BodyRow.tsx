@@ -21,7 +21,7 @@ type BodyRowProps<R extends Row> = {
     rowIndex: number;
     /** Identifies the row, to keep it open when the rows are sorted. */
     rowKey: string;
-    columns: TableColumn<R>[];
+    columns: readonly TableColumn<R>[];
     /** The `header` of each column that names the row. Empty: all cells name it. */
     rowNameHeaders: string[];
     rowAttributes?: TableRowAttributes<R> | ((state: TableRowState<R>) => TableRowAttributes<R>);
