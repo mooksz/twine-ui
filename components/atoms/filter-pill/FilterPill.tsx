@@ -4,7 +4,7 @@ import { type ComponentProps, use } from 'react';
 import css from './FilterPill.module.scss';
 import { clsx } from 'clsx';
 import {
-    type CountLabel,
+    type FilterPillCountLabel,
     FilterPillGroupContext,
 } from '@/components/atoms/filter-pill-group/filter-pill-group-context';
 import { Pill } from '@/components/atoms/pill/Pill';
@@ -13,10 +13,10 @@ import { isFunc } from '@/utils/is-func';
 
 type FilterPillProps = ComponentProps<typeof Pill> & {
     count?: number;
-    countLabel?: CountLabel;
+    countLabel?: FilterPillCountLabel;
 };
 
-function getCountText(count: number, countLabel: CountLabel | undefined) {
+function getCountText(count: number, countLabel: FilterPillCountLabel | undefined) {
     if (isFunc(countLabel)) return countLabel(count);
     if (countLabel !== undefined) return countLabel;
 
