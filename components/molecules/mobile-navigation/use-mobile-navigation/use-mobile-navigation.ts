@@ -28,16 +28,6 @@ export function useMobileNavigation(options: UseMobileNavigationOptions) {
         if (open) setOpen(false);
     });
 
-    const reportMounted = useEffectEvent((mounted: boolean) => {
-        if (open) onOpenChange?.(mounted);
-    });
-
-    useEffect(() => {
-        reportMounted(true);
-
-        return () => reportMounted(false);
-    }, []);
-
     useLayoutEffect(() => {
         if (pathname === previousPathnameRef.current) return;
 
@@ -68,14 +58,23 @@ export function useMobileNavigation(options: UseMobileNavigationOptions) {
             triggerRef.current?.focus();
         }
 
+        function onResizeWindow() {
+            // An element hidden with display: none, here by the parent's media query, has no client rects.
+            const isHidden = triggerRef.current?.getClientRects().length === 0;
+
+            if (isHidden) close();
+        }
+
         document.addEventListener('pointerdown', onPointerDownOrFocusInDocument);
         document.addEventListener('focusin', onPointerDownOrFocusInDocument);
         document.addEventListener('keydown', onKeyDownDocument);
+        window.addEventListener('resize', onResizeWindow);
 
         return () => {
             document.removeEventListener('pointerdown', onPointerDownOrFocusInDocument);
             document.removeEventListener('focusin', onPointerDownOrFocusInDocument);
             document.removeEventListener('keydown', onKeyDownDocument);
+            window.removeEventListener('resize', onResizeWindow);
         };
     }, [open, containerRef]);
 

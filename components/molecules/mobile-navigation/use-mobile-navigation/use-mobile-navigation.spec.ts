@@ -177,20 +177,30 @@ describe('useMobileNavigation', () => {
         expect(onOpenChange).not.toHaveBeenCalled();
     });
 
-    it('reports true to onOpenChange when mounted open', () => {
-        const onOpenChange = vi.fn();
-        renderHook(() => useMobileNavigation({ open: true, onOpenChange }));
+    it('closes on a resize that hides its trigger', () => {
+        const { result, trigger } = renderOpenMobileNavigation();
+        vi.spyOn(trigger, 'getClientRects').mockReturnValue([] as unknown as DOMRectList);
 
-        expect(onOpenChange).toHaveBeenCalledTimes(1);
-        expect(onOpenChange).toHaveBeenCalledWith(true);
+        act(() => window.dispatchEvent(new Event('resize')));
+
+        expect(result.current.open).toBe(false);
     });
 
-    it('reports false to onOpenChange when removed while open', () => {
+    it('stays open on a resize that keeps its trigger visible', () => {
+        const { result, trigger } = renderOpenMobileNavigation();
+        vi.spyOn(trigger, 'getClientRects').mockReturnValue([new DOMRect()] as unknown as DOMRectList);
+
+        act(() => window.dispatchEvent(new Event('resize')));
+
+        expect(result.current.open).toBe(true);
+    });
+
+    it("doesn't report to onOpenChange when mounted or removed while open", () => {
         const onOpenChange = vi.fn();
         const { unmount } = renderHook(() => useMobileNavigation({ open: true, onOpenChange }));
 
         unmount();
 
-        expect(onOpenChange).toHaveBeenLastCalledWith(false);
+        expect(onOpenChange).not.toHaveBeenCalled();
     });
 });

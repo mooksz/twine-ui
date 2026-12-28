@@ -3,7 +3,7 @@
 import { Collapsible } from '@base-ui/react/collapsible';
 import { Menu, X } from 'lucide-react';
 import { usePathname } from 'next/navigation';
-import type { ComponentProps, RefObject } from 'react';
+import { type ComponentProps, type RefObject, useEffect } from 'react';
 import { Button } from '@/components/atoms/button/Button';
 import { Link } from '@/components/atoms/link/Link';
 import { Separator } from '@/components/atoms/separator/Separator';
@@ -46,11 +46,17 @@ export function MobileNavigation(props: Readonly<MobileNavigationProps>) {
         containerRef,
         open: controlledOpen,
         defaultOpen,
-        onOpenChange: nextOpen => {
-            setMobileNavigationOpen(nextOpen);
-            onOpenChange?.(nextOpen);
-        },
+        onOpenChange,
     });
+
+    // From open itself, not from onOpenChange: a parent that controls open can change it, or not follow a click.
+    useEffect(() => {
+        if (!open) return;
+
+        setMobileNavigationOpen(true);
+
+        return () => setMobileNavigationOpen(false);
+    }, [open, setMobileNavigationOpen]);
 
     const links = items.flatMap(item => ('items' in item ? item.items : [item]));
 
