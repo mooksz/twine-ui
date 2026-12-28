@@ -28,6 +28,7 @@ describe('Link', () => {
 
     afterEach(() => {
         jest.restoreAllMocks();
+        jest.restoreAllMocks();
     });
 
     describe('internal', () => {
@@ -213,8 +214,6 @@ describe('Link', () => {
             expect(link).toHaveAttribute('id', 'contact');
             // React logs an error for a boolean on an attribute it doesn't know.
             expect(consoleError).not.toHaveBeenCalled();
-
-            consoleError.mockRestore();
         });
     });
 
