@@ -42,6 +42,12 @@ type ControlCase = {
     role: 'textbox' | 'searchbox' | 'combobox' | 'button';
 };
 
+function CustomInput(props: Readonly<ControlProps>) {
+    const { defaultValue, ...rest } = props;
+
+    return <Input defaultValue={defaultValue as string} {...rest} />;
+}
+
 const CONTROLS: ControlCase[] = [
     { name: 'Input', control: <Input required />, value: 'Jane', role: 'textbox' },
     {
@@ -104,6 +110,7 @@ const CONTROLS: ControlCase[] = [
         value: '10:00',
         role: 'combobox',
     },
+    { name: 'custom component around an Input', control: <CustomInput required />, value: 'Jane', role: 'textbox' },
     { name: 'native input', control: <input required />, value: 'Jane', role: 'textbox' },
     {
         name: 'native textarea',
@@ -128,10 +135,6 @@ const OPTIONS = [
     { label: 'Question', value: 'question' },
     { label: 'Feedback', value: 'feedback' },
 ];
-
-function TestInput() {
-    return <input />;
-}
 
 const UNAVAILABLE_DATE = t('datePicker.unavailableDate');
 const JUNE_15_2030 = new Date(2030, 5, 15);
@@ -371,29 +374,6 @@ describe('FormField', () => {
         const label = screen.getByText(LABEL);
 
         expect(label).toHaveClass(labelCss['read-only']);
-    });
-
-    it.each([
-        { name: 'a div', control: <div /> },
-        { name: 'a custom component', control: <TestInput /> },
-    ])('throws for $name as the control', ({ control }) => {
-        // React logs the error it rethrows; keep the test output clean.
-        vi.spyOn(console, 'error').mockImplementation(() => {});
-
-        const renderField = () => render(<FormField label={LABEL} control={control} />);
-
-        expect(renderField).toThrow(
-            'The control prop only supports Select, Input, EmailInput, SearchInput, PhoneInput, DatePicker, TimeInput, Textarea, NumberInput or their native equivalents. If you need to wrap the control use the wrapControl property.',
-        );
-    });
-
-    it('throws for a Checkbox as the control', () => {
-        // React logs the error it rethrows; keep the test output clean.
-        vi.spyOn(console, 'error').mockImplementation(() => {});
-
-        const renderField = () => render(<FormField label={LABEL} control={<Checkbox label={LABEL} />} />);
-
-        expect(renderField).toThrow('A Checkbox renders its own field and label, so render it without FormField.');
     });
 
     it('shows each of several errors', () => {

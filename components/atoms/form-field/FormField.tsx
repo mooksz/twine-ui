@@ -3,16 +3,6 @@ import css from './FormField.module.scss';
 import { Label } from '../label/Label';
 import { FieldDescription } from '../field-description/FieldDescription';
 import { Field } from '@base-ui/react/field';
-import { Select } from '../select/Select';
-import { Textarea } from '../textarea/Textarea';
-import { Input } from '../input/Input';
-import { EmailInput } from '../email-input/EmailInput';
-import { NumberInput } from '../number-input/NumberInput';
-import { PhoneInput } from '../phone-input/PhoneInput';
-import { SearchInput } from '../search-input/SearchInput';
-import { Checkbox } from '../checkbox/Checkbox';
-import { DatePicker } from '../date-picker/DatePicker';
-import { TimeInput } from '../time-input/TimeInput';
 import { clsx } from 'clsx';
 import { FormFieldRoot } from './form-field-root/FormFieldRoot';
 import { FormFieldRootErrors } from './form-field-root-errors/FormFieldRootErrors';
@@ -26,6 +16,11 @@ type FormFieldBaseUIProps = Pick<
 type FormFieldProps = FormFieldBaseUIProps & {
     label: ReactNode;
     labelSrOnly?: boolean;
+    /**
+     * One of our controls (Input, Select, DatePicker, …), a native `<input>`, `<textarea>` or `<select>`, or your own
+     * component. Your own has to render one of our controls or a Base UI `Field.Control`: that links it to the label,
+     * the description and the errors. A Checkbox has a field and label of its own, so it doesn't go in here.
+     */
     control: ReactElement;
     wrapControl?: (control: ReactElement) => ReactElement;
     // One field's message or messages: the same value as Form's errors[name].
@@ -34,47 +29,6 @@ type FormFieldProps = FormFieldBaseUIProps & {
     alignDescription?: 'start' | 'center' | 'end';
     className?: string;
 };
-
-/**
- * Base UI's Input, Select and NumberField already are Field controls (EmailInput,
- * SearchInput and PhoneInput are Inputs, Textarea is Base UI's Input rendered as
- * a textarea, TimeInput is a Select, DatePicker renders a Field.Control): they
- * register with Field.Root themselves, so they're rendered as they are. Wrapping
- * them in Field.Control would register them twice.
- */
-const BASE_UI_CONTROLS: ReactElement['type'][] = [
-    Input,
-    EmailInput,
-    SearchInput,
-    PhoneInput,
-    Textarea,
-    Select,
-    NumberInput,
-    DatePicker,
-    TimeInput,
-];
-
-/**
- * The native elements need Field.Control to get their id and aria links. It gets the element's own props, so it
- * combines them with the field's, like it does for Input.
- */
-const FIELD_CONTROL_WRAPPED_CONTROLS: ReactElement['type'][] = ['input', 'textarea', 'select'];
-
-function isAllowedControl(control: ReactElement) {
-    if (control.type === Checkbox)
-        throw new Error('A Checkbox renders its own field and label, so render it without FormField.');
-
-    const isAllowed = [...BASE_UI_CONTROLS, ...FIELD_CONTROL_WRAPPED_CONTROLS].includes(control.type);
-
-    if (!isAllowed)
-        throw new Error(
-            'The control prop only supports Select, Input, EmailInput, SearchInput, PhoneInput, DatePicker, TimeInput, Textarea, NumberInput or their native equivalents. If you need to wrap the control use the wrapControl property.',
-        );
-}
-
-function isBaseUIControl(control: ReactElement) {
-    return BASE_UI_CONTROLS.includes(control.type);
-}
 
 function isDisabled(control: ReactElement) {
     return isObject(control.props) && control.props.disabled === true;
@@ -99,9 +53,12 @@ export function FormField(props: Readonly<FormFieldProps>) {
         ...rest
     } = props;
 
-    isAllowedControl(control);
-
-    const renderWithoutFieldControl = isBaseUIControl(control);
+    /**
+     * A native element needs Field.Control to get its id and aria links. It gets the element's own props, so it
+     * combines them with the field's. A component registers with Field.Root itself: in a Field.Control it would
+     * register twice.
+     */
+    const needsFieldControl = typeof control.type === 'string';
     const hasError = [error ?? []].flat().length > 0;
 
     return (
@@ -131,8 +88,8 @@ export function FormField(props: Readonly<FormFieldProps>) {
 
             <div className={css['control-and-errors']}>
                 <div className={css.control}>
-                    {renderWithoutFieldControl && wrapControl(control)}
-                    {!renderWithoutFieldControl &&
+                    {!needsFieldControl && wrapControl(control)}
+                    {needsFieldControl &&
                         wrapControl(
                             <Field.Control
                                 render={createElement(control.type)}
