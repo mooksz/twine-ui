@@ -10,7 +10,7 @@ import { SelectAllCell } from './select-all-cell/SelectAllCell';
 import { SrOnlyHeadCell } from './sr-only-head-cell/SrOnlyHeadCell';
 
 type HeadRowProps<R extends Row, K extends string> = {
-    columns: TableColumn<R, K>[];
+    columns: readonly TableColumn<R, K>[];
     rows: R[];
     sortable?: TableSortConfig<R, K>;
     selectableConfig?: TableSelectableConfig<R>;
