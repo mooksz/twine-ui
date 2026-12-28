@@ -23,7 +23,7 @@ function ShowToastButton(props: Readonly<{ toast: ShowToastOptions }>) {
 }
 
 describe('ToastProvider', () => {
-    it.each(['info', 'warning', 'success', 'error'] as const)(
+    it.each(['info', 'warning', 'success'] as const)(
         'shows a %s toast titled with a heading and described by its description',
         async type => {
             const user = userEvent.setup();
@@ -45,6 +45,28 @@ describe('ToastProvider', () => {
             expect(toast).toContainElement(heading);
         },
     );
+
+    it('shows an error toast titled with a heading and described by its description', async () => {
+        const user = userEvent.setup();
+        render(
+            <ToastProvider>
+                <ShowToastButton toast={{ type: 'error', title: TITLE, description: DESCRIPTION }} />
+            </ToastProvider>,
+        );
+
+        const showButton = screen.getByRole('button', { name: SHOW });
+
+        await user.click(showButton);
+        // Screen readers get an announced copy of an error toast, and the toast itself once the focus is on the toasts.
+        await user.keyboard('{F6}');
+
+        const toast = screen.getByRole('alertdialog', { name: TITLE });
+        const heading = screen.getByRole('heading', { level: 2, name: TITLE });
+
+        expect(toast).toHaveClass(toastCss.error);
+        expect(toast).toHaveAccessibleDescription(DESCRIPTION);
+        expect(toast).toContainElement(heading);
+    });
 
     it('announces its toasts to screen readers in a named live region', async () => {
         const user = userEvent.setup();
@@ -142,11 +164,11 @@ describe('ToastProvider', () => {
         expect(onClose).toHaveBeenCalledTimes(1);
     });
 
-    it('has no accessibility violations', async () => {
+    it.each(['success', 'error'] as const)('has no accessibility violations with a %s toast', async type => {
         const user = userEvent.setup();
         render(
             <ToastProvider>
-                <ShowToastButton toast={{ type: 'success', title: TITLE, description: DESCRIPTION }} />
+                <ShowToastButton toast={{ type, title: TITLE, description: DESCRIPTION }} />
             </ToastProvider>,
         );
 
