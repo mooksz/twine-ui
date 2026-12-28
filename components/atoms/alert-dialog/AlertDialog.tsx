@@ -100,7 +100,9 @@ export function AlertDialog(props: Readonly<AlertDialogProps>) {
         setConfirmPending(true);
 
         try {
-            if ((await result) !== false) actionsRef.current?.close();
+            const success = await result;
+
+            if (success !== false) actionsRef.current?.close();
         } finally {
             // Also after an error, which skips the close above and goes on to the console.
             setConfirmPending(false);
