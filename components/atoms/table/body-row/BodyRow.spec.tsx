@@ -23,7 +23,7 @@ describe('BodyRow', () => {
                         rowIndex={0}
                         rowKey="1"
                         columnCount={1}
-                        rowNameKeys={[]}
+                        rowNameHeaders={[]}
                         columns={[
                             { header: 'Name', renderer: ({ row }) => row.name },
                             { header: 'Age', renderer: ({ row }) => row.age },
@@ -47,7 +47,7 @@ describe('BodyRow', () => {
                         rowIndex={0}
                         rowKey="1"
                         columnCount={1}
-                        rowNameKeys={[]}
+                        rowNameHeaders={[]}
                         rowAttributes={{ 'aria-describedby': 'people-help' }}
                         columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
                     />
@@ -69,7 +69,7 @@ describe('BodyRow', () => {
                         rowIndex={1}
                         rowKey="1"
                         columnCount={1}
-                        rowNameKeys={[]}
+                        rowNameHeaders={[]}
                         rowAttributes={({ row, rowIndex }) => ({ id: `person-${row.id}-${rowIndex}` })}
                         columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
                     />
@@ -91,7 +91,7 @@ describe('BodyRow', () => {
                         rowIndex={0}
                         rowKey="1"
                         columnCount={1}
-                        rowNameKeys={[]}
+                        rowNameHeaders={[]}
                         rowAttributes={{ className: 'highlighted' }}
                         columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
                     />
@@ -113,7 +113,7 @@ describe('BodyRow', () => {
                         rowIndex={0}
                         rowKey="1"
                         columnCount={1}
-                        rowNameKeys={[]}
+                        rowNameHeaders={[]}
                         rowAttributes={{ className: ({ row }) => (row.age > 30 ? 'senior' : undefined) }}
                         columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
                     />
@@ -135,7 +135,7 @@ describe('BodyRow', () => {
                         rowIndex={1}
                         rowKey="1"
                         columnCount={1}
-                        rowNameKeys={[]}
+                        rowNameHeaders={[]}
                         rowAttributes={({ row }) => ({ className: row.age > 30 ? 'senior' : 'junior' })}
                         columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
                     />
@@ -148,7 +148,7 @@ describe('BodyRow', () => {
         expect(row).toHaveClass(css.row, 'junior');
     });
 
-    it("is named by the rowNameKeys column's cell, which heads the row", () => {
+    it("is named by the rowNameHeaders column's cell, which heads the row", () => {
         render(
             <table>
                 <tbody>
@@ -157,7 +157,7 @@ describe('BodyRow', () => {
                         rowIndex={0}
                         rowKey="1"
                         columnCount={1}
-                        rowNameKeys={['Name']}
+                        rowNameHeaders={['Name']}
                         columns={[
                             { header: 'Name', renderer: ({ row }) => row.name },
                             { header: 'Age', renderer: ({ row }) => row.age },
@@ -176,7 +176,7 @@ describe('BodyRow', () => {
         expect(ageCell).toBeInTheDocument();
     });
 
-    it('is named by its cells without the omitFromRowName columns when there are no rowNameKeys', () => {
+    it('is named by its cells without the omitFromRowName columns when there are no rowNameHeaders', () => {
         render(
             <table>
                 <tbody>
@@ -185,7 +185,7 @@ describe('BodyRow', () => {
                         rowIndex={0}
                         rowKey="1"
                         columnCount={1}
-                        rowNameKeys={[]}
+                        rowNameHeaders={[]}
                         columns={[
                             { header: 'Name', renderer: ({ row }) => row.name },
                             { header: 'Age', renderer: ({ row }) => row.age },
@@ -214,7 +214,7 @@ describe('BodyRow', () => {
                         rowIndex={0}
                         rowKey="1"
                         columnCount={1}
-                        rowNameKeys={['Name']}
+                        rowNameHeaders={['Name']}
                         columns={[
                             {
                                 header: 'Name',
@@ -244,7 +244,7 @@ describe('BodyRow', () => {
                         rowIndex={0}
                         rowKey="1"
                         columnCount={1}
-                        rowNameKeys={['Name']}
+                        rowNameHeaders={['Name']}
                         columns={[
                             {
                                 header: 'Name',
@@ -272,7 +272,7 @@ describe('BodyRow', () => {
                         rowIndex={0}
                         rowKey="1"
                         columnCount={1}
-                        rowNameKeys={['Name']}
+                        rowNameHeaders={['Name']}
                         rowAttributes={({ row }) => ({ 'aria-label': `Team lead ${row.name}` })}
                         columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
                     />
@@ -294,7 +294,7 @@ describe('BodyRow', () => {
                         rowIndex={0}
                         rowKey="1"
                         columnCount={1}
-                        rowNameKeys={['Name']}
+                        rowNameHeaders={['Name']}
                         rowAttributes={{ 'aria-labelledby': undefined }}
                         columns={[
                             { header: 'Name', renderer: ({ row }) => row.name },
@@ -322,7 +322,7 @@ describe('BodyRow', () => {
                         rowIndex={0}
                         rowKey="1"
                         columnCount={1}
-                        rowNameKeys={['Name']}
+                        rowNameHeaders={['Name']}
                         rowAttributes={rowAttributes}
                         selectableConfig={{ referenceField: 'id', selectedItems: [], onSelect: vi.fn() }}
                         columns={[
@@ -361,7 +361,7 @@ describe('BodyRow', () => {
                         rowIndex={0}
                         rowKey="1"
                         columnCount={2}
-                        rowNameKeys={[]}
+                        rowNameHeaders={[]}
                         rowActionConfig={rowActionConfig}
                         columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
                     />
