@@ -68,6 +68,17 @@ describe('CheckboxGroup', () => {
         }
     });
 
+    it.each([
+        { title: 'an empty error', error: '' },
+        { title: 'a list with only an empty error', error: [''] },
+    ])("isn't invalid for $title", ({ error }) => {
+        render(<CheckboxGroup legend={LEGEND} options={OPTIONS} error={error} />);
+
+        const giftWrapCheckbox = screen.getByRole('checkbox', { name: 'Gift wrap' });
+
+        expect(giftWrapCheckbox).not.toHaveAttribute('aria-invalid');
+    });
+
     it("shows its Form's error for its name", () => {
         render(
             <Form errors={{ extras: ERROR }}>

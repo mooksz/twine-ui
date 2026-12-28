@@ -11,6 +11,7 @@ import { FieldDescription } from '../field-description/FieldDescription';
 import { FormFieldErrors } from '../form-field-errors/FormFieldErrors';
 import { Label } from '../label/Label';
 import { resolveStateClassName } from '@/utils/resolve-state-class-name';
+import { hasErrorMessage } from '@/utils/has-error-message';
 
 type CheckboxGroupOption = {
     value: string;
@@ -64,7 +65,7 @@ export function CheckboxGroup(props: Readonly<CheckboxGroupProps>) {
 
     return (
         <Field.Root
-            invalid={invalid || !!error?.length}
+            invalid={invalid || hasErrorMessage(error)}
             disabled={disabled}
             className={state => clsx(css['checkbox-group'], resolveStateClassName({ className, state }))}
             {...rest}

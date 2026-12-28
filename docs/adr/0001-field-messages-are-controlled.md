@@ -6,7 +6,7 @@ FormField shows a message from three sources, all set by the app or its own comp
 - **Base UI Form's `errors`**: `<Form errors={{ email: '…' }}>` reaches the field whose control registers `name="email"`. Base UI drops it once the visitor edits that field.
 - **The control's own error**: a check only the control can make, e.g. a DatePicker whose chosen date is one of its `disabledDays`. The control reports its message to the FormField around it through `ControlErrorContext`, and `undefined` once it's gone or the control unmounts. It calls its own `onErrorChange` with the same message. `FormFieldRootErrors` (`form-field/form-field-root-errors/`) reads the message from the context and shows it with the field's errors. Each control has its own message there, so with two DatePickers in one field, one can't clear the other's. Only FormField renders it, so a Checkbox or group beside the control doesn't show the message too. The message is the control's own dictionary copy, unless the app replaces it with a prop, like a DatePicker's `messages`.
 
-When a field has several, all show: the `error` prop, its controls' own errors, then Form's errors. The same text shows once.
+When a field has several, all show: the `error` prop, its controls' own errors, then Form's errors. The same text shows once. An empty message isn't an error: it doesn't mark the field invalid, because nothing would say why. The `invalid` prop marks a field without a message.
 
 A failed **native check** (`required`, `type="email"`, `minLength`, …) shows **no message**. Base UI still marks the control invalid (`aria-invalid`, the invalid style), but the explanation has to come from one of the sources above. FormField has no `validate` prop and no per-check messages.
 

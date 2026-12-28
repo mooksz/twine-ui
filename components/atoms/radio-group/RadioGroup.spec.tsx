@@ -260,6 +260,17 @@ describe('RadioGroup', () => {
         expect(standardRadio).toHaveAttribute('aria-invalid', 'true');
     });
 
+    it.each([
+        { title: 'an empty error', error: '' },
+        { title: 'a list with only an empty error', error: [''] },
+    ])("isn't invalid for $title", ({ error }) => {
+        render(<RadioGroup legend={LEGEND} options={OPTIONS} error={error} />);
+
+        const standardRadio = screen.getByRole('radio', { name: 'Standard' });
+
+        expect(standardRadio).not.toHaveAttribute('aria-invalid');
+    });
+
     it("shows its Form's error for its name", () => {
         render(
             <Form errors={{ delivery: ERROR }}>

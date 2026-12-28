@@ -17,6 +17,7 @@ import { clsx } from 'clsx';
 import { FormFieldRoot } from './form-field-root/FormFieldRoot';
 import { FormFieldRootErrors } from './form-field-root-errors/FormFieldRootErrors';
 import { isObject } from '@/utils/is-object';
+import { hasErrorMessage } from '@/utils/has-error-message';
 
 type FormFieldBaseUIProps = Pick<
     Field.Root.Props,
@@ -102,11 +103,10 @@ export function FormField(props: Readonly<FormFieldProps>) {
     isAllowedControl(control);
 
     const renderWithoutFieldControl = isBaseUIControl(control);
-    const hasError = [error ?? []].flat().length > 0;
 
     return (
         <FormFieldRoot
-            invalid={invalid || hasError}
+            invalid={invalid || hasErrorMessage(error)}
             disabled={disabled || isDisabled(control)}
             className={clsx(css['form-field'], className)}
             {...rest}

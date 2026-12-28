@@ -405,21 +405,16 @@ describe('FormField', () => {
         expect(labelledControl).toHaveAccessibleDescription(`${ERROR} Choose a date.`);
     });
 
-    it('marks the control invalid for an error without a text', () => {
-        render(<FormField label={LABEL} error="" control={<Input required />} />);
-
-        const labelledControl = screen.getByLabelText(LABEL);
-
-        expect(labelledControl).toHaveAttribute('aria-invalid', 'true');
-    });
-
-    it("doesn't mark the control invalid for an empty list of errors", () => {
-        render(<FormField label={LABEL} error={[]} control={<Input required />} />);
+    it.each([
+        { title: 'an empty error', error: '' },
+        { title: 'an empty list of errors', error: [] },
+        { title: 'a list with only an empty error', error: [''] },
+    ])("doesn't mark the control invalid for $title", ({ error }) => {
+        render(<FormField label={LABEL} error={error} control={<Input required />} />);
 
         const labelledControl = screen.getByLabelText(LABEL);
 
         expect(labelledControl).not.toHaveAttribute('aria-invalid');
-        expect(labelledControl).not.toHaveAttribute('aria-describedby');
     });
 
     it('puts the control and what it renders in one element', () => {

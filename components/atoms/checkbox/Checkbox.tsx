@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { CheckboxItem } from '../checkbox-item/CheckboxItem';
 import { FormFieldErrors } from '../form-field-errors/FormFieldErrors';
 import type { OmitStrict } from '@/types/omit-strict';
+import { hasErrorMessage } from '@/utils/has-error-message';
 
 type CheckboxBaseUIProps = OmitStrict<Omit<BaseCheckbox.Root.Props, 'className'>, 'inputRef' | 'render'> &
     Pick<
@@ -40,7 +41,7 @@ export function Checkbox(props: Readonly<CheckboxProps>) {
             name={name}
             validationMode={validationMode}
             validationDebounceTime={validationDebounceTime}
-            invalid={invalid || !!error?.length}
+            invalid={invalid || hasErrorMessage(error)}
             disabled={disabled}
             dirty={dirty}
             touched={touched}

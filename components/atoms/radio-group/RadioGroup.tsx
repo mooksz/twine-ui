@@ -11,6 +11,7 @@ import { FormFieldErrors } from '../form-field-errors/FormFieldErrors';
 import { Radio } from './radio/Radio';
 import { Label } from '../label/Label';
 import { resolveStateClassName } from '@/utils/resolve-state-class-name';
+import { hasErrorMessage } from '@/utils/has-error-message';
 
 type RadioGroupOption = {
     value: string;
@@ -67,7 +68,7 @@ export function RadioGroup(props: Readonly<RadioGroupProps>) {
 
     return (
         <Field.Root
-            invalid={invalid || !!error?.length}
+            invalid={invalid || hasErrorMessage(error)}
             disabled={disabled}
             className={state => clsx(css['radio-group'], resolveStateClassName({ className, state }))}
             {...rest}
