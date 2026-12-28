@@ -19,7 +19,8 @@ type FormFieldProps = FormFieldBaseUIProps & {
     /**
      * One of our controls (Input, Select, DatePicker, …), a native `<input>`, `<textarea>` or `<select>`, or your own
      * component. Your own has to render one of our controls or a Base UI `Field.Control`: that links it to the label,
-     * the description and the errors. A Checkbox has a field and label of its own, so it doesn't go in here.
+     * the description and the errors. Not a Checkbox, CheckboxGroup or RadioGroup: they're a
+     * field of their own.
      */
     control: ReactElement;
     wrapControl?: (control: ReactElement) => ReactElement;

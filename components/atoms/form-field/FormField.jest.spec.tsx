@@ -42,7 +42,9 @@ type ControlCase = {
     role: 'textbox' | 'searchbox' | 'combobox' | 'button';
 };
 
-function CustomInput(props: Readonly<ControlProps>) {
+type CustomInputProps = ControlProps;
+
+function CustomInput(props: Readonly<CustomInputProps>) {
     const { defaultValue, ...rest } = props;
 
     return <Input defaultValue={defaultValue as string} {...rest} />;
@@ -140,10 +142,6 @@ const UNAVAILABLE_DATE = t('datePicker.unavailableDate');
 const JUNE_15_2030 = new Date(2030, 5, 15);
 
 describe('FormField', () => {
-    afterEach(() => {
-        jest.restoreAllMocks();
-    });
-
     describe.each(CONTROLS)('with a $name', ({ control, value, role }) => {
         it('labels the control', () => {
             render(<FormField label={LABEL} control={control} />);
