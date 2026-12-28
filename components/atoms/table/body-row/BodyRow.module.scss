@@ -18,7 +18,7 @@
         transition: background-color var(--duration-fast);
     }
 
-    // Only while its link or button isn't disabled: a loading button is, unless it has `disabled: false`.
+    // Only while its link or button isn't disabled: a loading button always is.
     .clickable:hover:has([data-row-action]:not([data-disabled])) {
         background-color: var(--clr-primary-soft);
     }

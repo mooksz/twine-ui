@@ -26,10 +26,7 @@ type TableRowLink<R extends Row> = {
 type TableRowButton<R extends Row> = {
     /** For an `onClick` instead of a link, e.g. to open a Dialog. To go to a page, use a link. */
     type: 'button';
-    /**
-     * With `disabled` or `loading`, the row isn't clickable. Like on Button, an explicit `disabled: false`
-     * keeps it clickable while loading.
-     */
+    /** With `disabled` or `loading`, the row isn't clickable. */
     buttonAttributes: TableRowActionButtonAttributes | ((state: TableRowState<R>) => TableRowActionButtonAttributes);
     linkAttributes?: never;
 };
