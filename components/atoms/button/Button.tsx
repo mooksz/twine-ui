@@ -40,8 +40,8 @@ export function Button(props: Readonly<ButtonProps>) {
     /** If state is loading, the button should be focusable, but only if focusableWhenDisabled prop is not controlled/specified */
     const isFocusableWhenDisabled = focusableWhenDisabled ?? loading;
 
-    /** If state is loading, the button should be disabled, but only if disable prop is not controlled/specified */
-    const isDisabled = disabled ?? loading;
+    /** A loading button is always disabled, also with `disabled={false}`: a second click would submit twice. */
+    const isDisabled = disabled || loading;
 
     /** While loading, a spinner takes the icon's place */
     const shownIcon = loading ? <Spinner /> : icon;

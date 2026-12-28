@@ -285,7 +285,7 @@ describe('Button', () => {
             expect(button).toHaveStyle({ opacity: '0.5' });
         });
 
-        it('leaves disabled to the consumer when they set it', async () => {
+        it('stays focusable but cannot be clicked with disabled={false}', async () => {
             const user = userEvent.setup();
             const onClick = vi.fn();
 
@@ -297,9 +297,11 @@ describe('Button', () => {
 
             const button = screen.getByRole('button', { name: 'Sending…' });
 
+            await user.tab();
             await user.click(button);
 
-            expect(onClick).toHaveBeenCalledTimes(1);
+            expect(button).toHaveFocus();
+            expect(onClick).not.toHaveBeenCalled();
         });
     });
 
