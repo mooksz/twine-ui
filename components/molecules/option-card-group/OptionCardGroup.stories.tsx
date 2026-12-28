@@ -63,6 +63,8 @@ const meta = {
     },
     argTypes: {
         options: { control: false },
+        // Checkboxes take a list as value and radios one string, so switching only the type would break the story.
+        type: { control: false },
     },
 } satisfies Meta<typeof OptionCardGroup>;
 
@@ -141,4 +143,49 @@ export const Invalid: Story = {
         defaultValue: [],
         error: 'Pick at least one.',
     },
+};
+
+export const Radio: Story = {
+    args: {
+        type: 'radio',
+        legend: 'Wrapping',
+        description: 'Pick one.',
+        name: 'wrapping',
+        defaultValue: 'paper',
+        options: [
+            {
+                value: 'paper',
+                label: 'Wrapping paper',
+                price: '€3',
+                image: {
+                    src: 'https://images.pexels.com/photos/1303080/pexels-photo-1303080.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+                },
+            },
+            {
+                value: 'gift-box',
+                label: 'Gift box',
+                price: '€5',
+                image: {
+                    src: 'https://images.pexels.com/photos/7430705/pexels-photo-7430705.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+                },
+            },
+            {
+                value: 'none',
+                label: 'No wrapping',
+                image: {
+                    src: 'https://images.pexels.com/photos/4440801/pexels-photo-4440801.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+                },
+            },
+        ],
+    },
+    render: args => (
+        <>
+            <StoryExplanation>
+                With type=&quot;radio&quot; only one card can be chosen, so value, defaultValue and onValueChange take
+                one string instead of a list. Tab goes to the chosen card and then out of the group, and the arrow keys
+                move between the cards.
+            </StoryExplanation>
+            <OptionCardGroup {...args} />
+        </>
+    ),
 };

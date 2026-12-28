@@ -1,17 +1,14 @@
-import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox';
 import { Field } from '@base-ui/react/field';
 import Image, { type ImageProps } from 'next/image';
 import type { ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { Badge } from '@/components/atoms/badge/Badge';
-import { CheckboxMarker } from '@/components/atoms/checkbox-marker/CheckboxMarker';
 import { Surface } from '@/components/atoms/surface/Surface';
+import { OptionCardControl } from './option-card-control/OptionCardControl';
 import css from './OptionCard.module.scss';
-import type { OmitStrict } from '@/types/omit-strict';
+import type { OptionCardTypeProps } from './types/option-card-type-props';
 
-type OptionCardBaseUIProps = OmitStrict<Omit<BaseCheckbox.Root.Props, 'className'>, 'inputRef' | 'render' | 'children'>;
-
-type OptionCardProps = OptionCardBaseUIProps & {
+type OptionCardProps = OptionCardTypeProps & {
     image: Pick<ImageProps, 'src' | 'sizes'>;
     label: ReactNode;
     labelSrOnly?: boolean;
@@ -20,7 +17,7 @@ type OptionCardProps = OptionCardBaseUIProps & {
 };
 
 export function OptionCard(props: Readonly<OptionCardProps>) {
-    const { image, label, labelSrOnly, price, disabled, className, ...rest } = props;
+    const { image, label, labelSrOnly, price, disabled, className, ...controlProps } = props;
 
     return (
         <Field.Item
@@ -37,7 +34,7 @@ export function OptionCard(props: Readonly<OptionCardProps>) {
                         <span className={clsx(css.label, labelSrOnly && 'sr-only')}>{label}</span>{' '}
                         {price && <Badge className={css.badge}>{price}</Badge>}
                     </span>
-                    <BaseCheckbox.Root className={css.marker} render={<CheckboxMarker />} {...rest} />
+                    <OptionCardControl className={css.marker} {...controlProps} />
                 </span>
             </Field.Label>
         </Field.Item>
