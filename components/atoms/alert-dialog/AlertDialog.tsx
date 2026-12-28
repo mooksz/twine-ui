@@ -88,11 +88,11 @@ export function AlertDialog(props: Readonly<AlertDialogProps>) {
     }
 
     async function onClickConfirmButton() {
-        const success = onConfirm();
+        const shouldClose = onConfirm();
 
         // Not async: close right away, unless it returned false.
-        if (!(success instanceof Promise)) {
-            if (success !== false) actionsRef.current?.close();
+        if (!(shouldClose instanceof Promise)) {
+            if (shouldClose !== false) actionsRef.current?.close();
             return;
         }
 
@@ -100,9 +100,9 @@ export function AlertDialog(props: Readonly<AlertDialogProps>) {
         setConfirmPending(true);
 
         try {
-            const awaitedSuccess = await success;
+            const awaitedShouldClose = await shouldClose;
 
-            if (awaitedSuccess !== false) actionsRef.current?.close();
+            if (awaitedShouldClose !== false) actionsRef.current?.close();
         } finally {
             // Also after an error, which skips the close above and goes on to the console.
             setConfirmPending(false);
