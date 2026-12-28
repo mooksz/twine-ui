@@ -415,6 +415,7 @@ describe('FormField', () => {
         const labelledControl = screen.getByLabelText(LABEL);
 
         expect(labelledControl).not.toHaveAttribute('aria-invalid');
+        expect(labelledControl).not.toHaveAttribute('aria-describedby');
     });
 
     it('puts the control and what it renders in one element', () => {
