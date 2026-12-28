@@ -21,9 +21,9 @@ type BodyRowProps<R extends Row> = {
     rowIndex: number;
     /** Identifies the row, to keep it open when the rows are sorted. */
     rowKey: string;
-    columns: TableColumn<R>[];
+    columns: readonly TableColumn<R>[];
     /** The `header` of each column that names the row. Empty: all cells name it. */
-    rowNameKeys: string[];
+    rowNameHeaders: string[];
     rowAttributes?: TableRowAttributes<R> | ((state: TableRowState<R>) => TableRowAttributes<R>);
     selectableConfig?: TableSelectableConfig<R>;
     collapsibleRowConfig?: TableCollapsibleRowConfig<R>;
@@ -38,7 +38,7 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
         rowIndex,
         rowKey,
         columns,
-        rowNameKeys,
+        rowNameHeaders,
         rowAttributes,
         selectableConfig,
         collapsibleRowConfig,
@@ -69,9 +69,9 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
         return { id, column };
     });
 
-    // With rowNameKeys, only those columns' cells name the row. Otherwise all cells do, except omitFromRowName ones.
+    // With rowNameHeaders, only those columns' cells name the row. Otherwise all cells do, except omitFromRowName ones.
     const namingCells = cells.filter(({ column }) =>
-        rowNameKeys.length ? rowNameKeys.includes(column.header) : !column.omitFromRowName,
+        rowNameHeaders.length ? rowNameHeaders.includes(column.header) : !column.omitFromRowName,
     );
     const cellNameIds = namingCells.map(({ id }) => id).join(' ');
 
@@ -112,7 +112,7 @@ export function BodyRow<R extends Row>(props: Readonly<BodyRowProps<R>>) {
                         row={row}
                         rowIndex={rowIndex}
                         column={column}
-                        isRowHeader={rowNameKeys.includes(column.header)}
+                        isRowHeader={rowNameHeaders.includes(column.header)}
                     />
                 ))}
 
