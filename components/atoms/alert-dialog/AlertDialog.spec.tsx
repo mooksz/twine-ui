@@ -262,6 +262,17 @@ describe('AlertDialog', () => {
         await waitFor(() => expect(alertDialog).not.toBeInTheDocument());
     });
 
+    it('closes when the Promise onConfirm returns resolves to an empty value other than false', async () => {
+        const { user } = await openAlertDialog({ onConfirm: () => Promise.resolve(null) });
+
+        const alertDialog = screen.getByRole('alertdialog', { name: TITLE });
+        const confirmButton = screen.getByRole('button', { name: CONFIRM });
+
+        await user.click(confirmButton);
+
+        await waitFor(() => expect(alertDialog).not.toBeInTheDocument());
+    });
+
     it('stays open when the Promise onConfirm returns resolves to false', async () => {
         const { promise, resolve } = Promise.withResolvers<boolean>();
         const { user } = await openAlertDialog({ onConfirm: () => promise });
