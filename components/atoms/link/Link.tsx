@@ -6,6 +6,7 @@ import { isInternalNonNextLink } from './utils/is-internal-non-next-link';
 import { isExternalLink } from './utils/is-external-link';
 import { getTarget } from './utils/get-target';
 import { getRel } from './utils/get-rel';
+import { omitNextLinkProps } from './utils/omit-next-link-props';
 import { Route } from 'next';
 import { clsx } from 'clsx';
 import { ExternalLink } from 'lucide-react';
@@ -38,13 +39,15 @@ export function Link<T extends string>(props: Readonly<LinkProps<T>>) {
 
     const isExternal = isExternalLink(href);
 
+    const isPlainLink = disabled || isInternalNonNextLink(href) || isExternal || nonNextLink;
+
     /**
      * Either way Comp renders an <a>, so it's typed as one: that unifies the
      * interface and lets a disabled link go without href.
      */
-    const Comp = (
-        disabled || isInternalNonNextLink(href) || isExternal || nonNextLink ? 'a' : NextLink
-    ) as ComponentType<ComponentProps<'a'>>;
+    const Comp = (isPlainLink ? 'a' : NextLink) as ComponentType<ComponentProps<'a'>>;
+
+    const elementProps = isPlainLink ? omitNextLinkProps(rest) : rest;
 
     const showExternalIcon = isExternal && !icon;
 
@@ -83,7 +86,7 @@ export function Link<T extends string>(props: Readonly<LinkProps<T>>) {
             )}
             aria-label={computedAriaLabel}
             {...linkProps}
-            {...rest}
+            {...elementProps}
         >
             {iconPosition === 'start' && showExternalIcon && (
                 <span className={css.icon} aria-hidden="true">
