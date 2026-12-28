@@ -82,6 +82,10 @@ Take the components you want from `components/atoms/` and `components/molecules/
 
 The components import each other and these files through the `@/` alias (`tsconfig.json`'s `paths`), and their stylesheets sit in the cascade layers declared in `styles/layers.css`, which the root layout imports first. Links read `NEXT_PUBLIC_SITE_URL` to tell internal links from external ones, so add it to your environment (see `.env.example`). The copy is English: translate the dictionary namespaces into your site's language, and set the locale in `consts/locales.ts`.
 
+#### Base UI's version
+
+Install the exact `@base-ui/react` version from Twine UI's `package.json`, without a `^`. Select, Textarea, DatePicker and FormFieldErrors import from `@base-ui/react/internals/*`, which isn't Base UI's documented API, so even a minor update can break them. FormFieldErrors is part of FormField, Checkbox, CheckboxGroup, RadioGroup and OptionCardGroup. When you update Base UI, run the specs of these components, and see [ADR 0001](docs/adr/0001-field-messages-are-controlled.md) for what they use.
+
 #### Vitest or Jest
 
 The specs come for both Vitest and Jest. After you fork Twine UI, or before you copy from it, run the setup script once (see [Choose a test runner](#choose-a-test-runner)): it keeps the runner your project uses and removes the other, so what you copy is a plain Vitest or Jest setup.
