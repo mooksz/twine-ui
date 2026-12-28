@@ -14,7 +14,6 @@ import { LoadingIndicator } from './loading-indicator/LoadingIndicator';
 import { SelectedCount } from './selected-count/SelectedCount';
 import { SpanningRow } from './spanning-row/SpanningRow';
 import { StackedControls } from './stacked-controls/StackedControls';
-import { getColumnKey } from './utils/get-column-key';
 import { shouldShowSelectAllCheckbox } from './utils/should-show-select-all-checkbox';
 import css from './Table.module.scss';
 import type { TableCollapsibleRowConfig } from './types/table-collapsible-row-config';
@@ -27,7 +26,7 @@ import type { TableStackedConfig } from './types/table-stacked-config';
 import type { StringOrNumberPropertyValues } from '@/types/property-values';
 import type { Row, TableRowAttributes, TableRowState } from './types/row';
 
-export type TableProps<R extends Row, K extends string = string> = {
+export type TableProps<R extends Row, K extends string = string, H extends string = string> = {
     /** Names the table for screen readers. Visually hidden, unless `showCaption` is set. */
     caption: string;
     showCaption?: boolean;
@@ -71,7 +70,7 @@ export type TableProps<R extends Row, K extends string = string> = {
      * is the footer's first row. Without any row, there's no footer.
      */
     footer?: TableFooterConfig;
-    columns: TableColumn<R, K>[];
+    columns: readonly TableColumn<R, K, H>[];
     rows: R[];
     /** The row field that identifies each row, e.g. `id`. Its value must be unique. */
     rowKey: StringOrNumberPropertyValues<R>;
@@ -80,15 +79,18 @@ export type TableProps<R extends Row, K extends string = string> = {
      * a `<th>`: on the cell "€84.50", a screen reader can then say "#1042, €84.50".
      * Several columns name the row together, in the order they have in the table.
      *
-     * Takes the column's `alternativeKey` if it has one, otherwise its `header`. The `header` of a
-     * column with an `alternativeKey` doesn't match.
+     * Takes the column's `header`. TypeScript only allows the headers in `columns` when those are written inline, or
+     * declared as `[...] as const satisfies TableColumn<Order>[]`. A `TableColumn<Order>[]` or a Table with type
+     * arguments (`<Table<Order>>`) takes any string.
      *
      * By default, all cells together name the row, except those of columns with `omitFromRowName`.
      */
-    rowName?: string | string[];
+    rowName?: NoInfer<H> | NoInfer<H>[];
 };
 
-export function Table<R extends Row, K extends string = string>(props: Readonly<TableProps<R, K>>) {
+export function Table<R extends Row, K extends string = string, H extends string = string>(
+    props: Readonly<TableProps<R, K, H>>,
+) {
     const {
         caption,
         showCaption,
@@ -119,14 +121,18 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
     const { className: headClassName, ...headElementAttributes } = headAttributes ?? {};
     const { className: footClassName, ...footElementAttributes } = footer?.footerAttributes ?? {};
 
-    const rowNameKeys = rowName ? [rowName].flat() : [];
-    const columnKeys = new Set(columns.map(column => getColumnKey(column)));
-    const unknownRowNameKeys = rowNameKeys.filter(key => !columnKeys.has(key));
+    const rowNameHeaders = rowName ? [rowName].flat() : [];
+    const headers: string[] = columns.map(column => column.header);
+    const unknownRowNameHeaders = rowNameHeaders.filter(header => !headers.includes(header));
+    const duplicateHeaders = new Set(headers.filter((header, index) => headers.indexOf(header) !== index));
 
     if (!isProd()) {
-        unknownRowNameKeys.forEach(key =>
+        unknownRowNameHeaders.forEach(header =>
+            console.error(`Table "${caption}": rowName "${header}" doesn't match the header of any column.`),
+        );
+        duplicateHeaders.forEach(header =>
             console.error(
-                `Table "${caption}": rowName "${key}" doesn't match the alternativeKey or header of any column.`,
+                `Table "${caption}": several columns have the header "${header}". Give each column its own header.`,
             ),
         );
     }
@@ -231,7 +237,7 @@ export function Table<R extends Row, K extends string = string>(props: Readonly<
                                     rowIndex={rowIndex}
                                     rowKey={String(row[rowKey])}
                                     columns={columns}
-                                    rowNameKeys={rowNameKeys}
+                                    rowNameHeaders={rowNameHeaders}
                                     rowAttributes={rowAttributes}
                                     selectableConfig={selectableConfig}
                                     collapsibleRowConfig={collapsibleRowConfig}

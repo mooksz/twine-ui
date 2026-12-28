@@ -9,7 +9,7 @@ import css from './StackedControls.module.scss';
 
 type StackedControlsProps<R extends Row, K extends string> = {
     stacked: TableStackedConfig;
-    columns: TableColumn<R, K>[];
+    columns: readonly TableColumn<R, K>[];
     rows: R[];
     sortable?: TableSortConfig<R, K>;
     selectableConfig?: TableSelectableConfig<R>;

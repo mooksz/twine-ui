@@ -30,6 +30,12 @@ const PEOPLE: Person[] = [
 
 const NOBODY: Person[] = [];
 
+/** Their headers are typed as `string`, so TypeScript doesn't check a `rowName` against them. */
+const PEOPLE_COLUMNS: TableColumn<Person>[] = [
+    { header: 'Name', renderer: ({ row }) => row.name },
+    { header: 'Age', renderer: ({ row }) => row.age },
+];
+
 /** The browser fires `beforematch` on the hidden element in which its page search finds text. */
 function findInPage(element: HTMLElement) {
     act(() => {
@@ -426,35 +432,16 @@ describe('Table', () => {
         expect(johnRow).toBeInTheDocument();
     });
 
-    it('finds the rowName column by its alternativeKey', () => {
-        render(
-            <Table
-                caption="People"
-                rowKey="id"
-                rowName="full-name"
-                rows={PEOPLE}
-                columns={[
-                    { header: 'Name', alternativeKey: 'full-name', renderer: ({ row }) => row.name },
-                    { header: 'Age', renderer: ({ row }) => row.age },
-                ]}
-            />,
-        );
-
-        const janeRow = screen.getByRole('row', { name: 'Jane Doe' });
-
-        expect(janeRow).toBeInTheDocument();
-    });
-
     it('names each row and its checkbox by several rowName columns, in the order of the columns', () => {
         render(
             <Table
                 caption="People"
                 rowKey="id"
-                rowName={['City', 'full-name']}
+                rowName={['City', 'Name']}
                 rows={[{ id: 1, name: 'Jane Doe', age: 34, city: 'London' }]}
                 selectable={{ referenceField: 'id', selectedItems: [], onSelect: jest.fn() }}
                 columns={[
-                    { header: 'Name', alternativeKey: 'full-name', renderer: ({ row }) => row.name },
+                    { header: 'Name', renderer: ({ row }) => row.name },
                     { header: 'Age', renderer: ({ row }) => row.age },
                     { header: 'City', renderer: ({ row }) => row.city },
                 ]}
@@ -523,18 +510,10 @@ describe('Table', () => {
     it('logs an error when no column matches rowName', () => {
         const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
 
-        render(
-            <Table
-                caption="People"
-                rowKey="id"
-                rowName="Nmae"
-                rows={PEOPLE}
-                columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
-            />,
-        );
+        render(<Table caption="People" rowKey="id" rowName="Nmae" rows={PEOPLE} columns={PEOPLE_COLUMNS} />);
 
         expect(consoleError).toHaveBeenCalledWith(
-            'Table "People": rowName "Nmae" doesn\'t match the alternativeKey or header of any column.',
+            'Table "People": rowName "Nmae" doesn\'t match the header of any column.',
         );
     });
 
@@ -547,19 +526,16 @@ describe('Table', () => {
                 rowKey="id"
                 rowName={['Nmae', 'Age', 'Ctiy']}
                 rows={PEOPLE}
-                columns={[
-                    { header: 'Name', renderer: ({ row }) => row.name },
-                    { header: 'Age', renderer: ({ row }) => row.age },
-                ]}
+                columns={PEOPLE_COLUMNS}
             />,
         );
 
         expect(consoleError).toHaveBeenCalledTimes(2);
         expect(consoleError).toHaveBeenCalledWith(
-            'Table "People": rowName "Nmae" doesn\'t match the alternativeKey or header of any column.',
+            'Table "People": rowName "Nmae" doesn\'t match the header of any column.',
         );
         expect(consoleError).toHaveBeenCalledWith(
-            'Table "People": rowName "Ctiy" doesn\'t match the alternativeKey or header of any column.',
+            'Table "People": rowName "Ctiy" doesn\'t match the header of any column.',
         );
     });
 
@@ -567,17 +543,99 @@ describe('Table', () => {
         jest.replaceProperty(process, 'env', { ...process.env, NODE_ENV: 'production' });
         const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
 
+        render(<Table caption="People" rowKey="id" rowName="Nmae" rows={PEOPLE} columns={PEOPLE_COLUMNS} />);
+
+        expect(consoleError).not.toHaveBeenCalled();
+    });
+
+    it('only types a rowName that is one of the headers with inline columns', () => {
+        const tables = [
+            <Table
+                key="one"
+                caption="People"
+                rowKey="id"
+                // @ts-expect-error: no column has this header
+                rowName="Nmae"
+                rows={PEOPLE}
+                columns={[
+                    { header: 'Name', renderer: ({ row }) => row.name },
+                    { header: 'Age', renderer: ({ row }) => row.age },
+                ]}
+            />,
+            <Table
+                key="several"
+                caption="People"
+                rowKey="id"
+                // @ts-expect-error: no column has the second header
+                rowName={['Name', 'Aeg']}
+                rows={PEOPLE}
+                columns={[
+                    { header: 'Name', renderer: ({ row }) => row.name },
+                    { header: 'Age', renderer: ({ row }) => row.age },
+                ]}
+            />,
+        ];
+
+        expect(tables).toBeDefined();
+    });
+
+    it('only types a rowName that is one of the headers with columns declared as const', () => {
+        const columns = [
+            { header: 'Name', renderer: ({ row }) => row.name },
+            { header: 'Age', renderer: ({ row }) => row.age },
+        ] as const satisfies TableColumn<Person>[];
+
+        const tables = [
+            <Table key="known" caption="People" rowKey="id" rowName="Name" rows={PEOPLE} columns={columns} />,
+            // @ts-expect-error: no column has this header
+            <Table key="unknown" caption="People" rowKey="id" rowName="Nmae" rows={PEOPLE} columns={columns} />,
+        ];
+
+        expect(tables).toBeDefined();
+    });
+
+    it('logs one error for each header that several columns have', () => {
+        const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
+
         render(
             <Table
                 caption="People"
                 rowKey="id"
-                rowName="Nmae"
                 rows={PEOPLE}
-                columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
+                columns={[
+                    { header: 'Name', renderer: ({ row }) => row.name },
+                    { header: 'Age', renderer: ({ row }) => row.age },
+                    { header: 'Name', renderer: ({ row }) => row.name },
+                    { header: 'Name', renderer: ({ row }) => row.name },
+                ]}
             />,
         );
 
-        expect(consoleError).not.toHaveBeenCalled();
+        const tableErrors = consoleError.mock.calls.filter(([message]) => String(message).startsWith('Table'));
+
+        expect(tableErrors).toEqual([
+            ['Table "People": several columns have the header "Name". Give each column its own header.'],
+        ]);
+    });
+
+    it('logs no error in production when several columns have the same header', () => {
+        jest.replaceProperty(process, 'env', { ...process.env, NODE_ENV: 'production' });
+        const consoleError = jest.spyOn(console, 'error').mockImplementation(() => {});
+
+        render(
+            <Table
+                caption="People"
+                rowKey="id"
+                rows={PEOPLE}
+                columns={[
+                    { header: 'Name', renderer: ({ row }) => row.name },
+                    { header: 'Name', renderer: ({ row }) => row.name },
+                ]}
+            />,
+        );
+
+        // React's development build, which the specs run on, logs its own error for the double key.
+        expect(consoleError).not.toHaveBeenCalledWith(expect.stringContaining('several columns have the header'));
     });
 
     it('logs no error when a column matches rowName', () => {
