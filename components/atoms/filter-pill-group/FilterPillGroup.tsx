@@ -4,7 +4,8 @@ import { ToggleGroup } from '@base-ui/react/toggle-group';
 import css from './FilterPillGroup.module.scss';
 import type { ReactNode } from 'react';
 import { clsx } from 'clsx';
-import { type FilterPillCountLabel, FilterPillGroupContext } from './filter-pill-group-context';
+import { FilterPillGroupContext } from './filter-pill-group-context';
+import type { CountLabel } from '@/types/count-label';
 import type { OmitStrict } from '@/types/omit-strict';
 
 type FilterPillGroupBaseUIProps = OmitStrict<
@@ -14,7 +15,7 @@ type FilterPillGroupBaseUIProps = OmitStrict<
 
 type FilterPillGroupProps = FilterPillGroupBaseUIProps & {
     label: string;
-    countLabel?: FilterPillCountLabel;
+    countLabel?: string | CountLabel;
     children: ReactNode;
     className?: string;
 };

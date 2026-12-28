@@ -161,7 +161,7 @@ export const MultiSelectWithCount: Story = {
         <>
             <StoryExplanation>
                 showCount shows how many options are chosen instead of the list. countLabel replaces the
-                dictionary&apos;s words, like the second one.
+                dictionary&apos;s text, like the second one.
             </StoryExplanation>
             <ExampleGroup>
                 <LabeledExample label="showCount" formControl>
@@ -178,7 +178,7 @@ export const MultiSelectWithCount: Story = {
                         aria-label="Topic"
                         multiple
                         showCount
-                        countLabel={{ singular: 'topic', plural: 'topics' }}
+                        countLabel={count => `${count} ${count === 1 ? 'topic' : 'topics'}`}
                         options={SELECT_TOPIC_OPTIONS}
                         defaultValue={['general-question', 'partnership']}
                     />

@@ -3,20 +3,18 @@
 import { type ComponentProps, use } from 'react';
 import css from './FilterPill.module.scss';
 import { clsx } from 'clsx';
-import {
-    type FilterPillCountLabel,
-    FilterPillGroupContext,
-} from '@/components/atoms/filter-pill-group/filter-pill-group-context';
+import { FilterPillGroupContext } from '@/components/atoms/filter-pill-group/filter-pill-group-context';
+import type { CountLabel } from '@/types/count-label';
 import { Pill } from '@/components/atoms/pill/Pill';
 import { t } from '@/dictionary/dictionary';
 import { isFunc } from '@/utils/is-func';
 
 type FilterPillProps = ComponentProps<typeof Pill> & {
     count?: number;
-    countLabel?: FilterPillCountLabel;
+    countLabel?: string | CountLabel;
 };
 
-function getCountText(count: number, countLabel: FilterPillCountLabel | undefined) {
+function getCountText(count: number, countLabel: string | CountLabel | undefined) {
     if (isFunc(countLabel)) return countLabel(count);
     if (countLabel !== undefined) return countLabel;
 

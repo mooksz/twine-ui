@@ -28,7 +28,7 @@ describe('DatePickerMultiple', () => {
 
         const trigger = screen.getByRole('button', { name: LABEL });
 
-        expect(trigger).toHaveTextContent(new RegExp(`^2 ${t('datePicker.countLabel.plural')}$`));
+        expect(trigger).toHaveTextContent(new RegExp(`^${t('datePicker.countLabel.plural', { count: 2 })}$`));
     });
 
     it('submits each chosen date under its name', () => {

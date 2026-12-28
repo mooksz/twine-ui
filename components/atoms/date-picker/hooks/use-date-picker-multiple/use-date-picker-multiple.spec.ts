@@ -14,7 +14,7 @@ const OPTIONS: Options = {
     mode: 'multiple',
     defaultOpen: false,
     clearable: true,
-    countLabel: { singular: 'day', plural: 'days' },
+    countLabel: (count: number) => `${count} ${count === 1 ? 'day' : 'days'}`,
 };
 
 describe('useDatePickerMultiple', () => {
