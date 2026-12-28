@@ -120,14 +120,14 @@ export function Table<R extends Row, K extends string = string, H extends string
     const { className: headClassName, ...headElementAttributes } = headAttributes ?? {};
     const { className: footClassName, ...footElementAttributes } = footer?.footerAttributes ?? {};
 
-    const rowNameKeys = rowName ? [rowName].flat() : [];
+    const rowNameHeaders = rowName ? [rowName].flat() : [];
     const headers: string[] = columns.map(column => column.header);
-    const unknownRowNameKeys = rowNameKeys.filter(key => !headers.includes(key));
+    const unknownRowNameHeaders = rowNameHeaders.filter(header => !headers.includes(header));
     const duplicateHeaders = new Set(headers.filter((header, index) => headers.indexOf(header) !== index));
 
     if (!isProd()) {
-        unknownRowNameKeys.forEach(key =>
-            console.error(`Table "${caption}": rowName "${key}" doesn't match the header of any column.`),
+        unknownRowNameHeaders.forEach(header =>
+            console.error(`Table "${caption}": rowName "${header}" doesn't match the header of any column.`),
         );
         duplicateHeaders.forEach(header =>
             console.error(
@@ -236,7 +236,7 @@ export function Table<R extends Row, K extends string = string, H extends string
                                     rowIndex={rowIndex}
                                     rowKey={String(row[rowKey])}
                                     columns={columns}
-                                    rowNameKeys={rowNameKeys}
+                                    rowNameHeaders={rowNameHeaders}
                                     rowAttributes={rowAttributes}
                                     selectableConfig={selectableConfig}
                                     collapsibleRowConfig={collapsibleRowConfig}
