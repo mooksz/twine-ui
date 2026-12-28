@@ -225,6 +225,19 @@ describe('AlertDialog', () => {
         expect(confirmButton).toHaveAttribute('aria-busy', 'true');
     });
 
+    it('calls onConfirm once with confirmDisabled={false} while the Promise it returns is pending', async () => {
+        const { promise } = Promise.withResolvers<void>();
+        const onConfirm = vi.fn(() => promise);
+        const { user } = await openAlertDialog({ onConfirm, confirmDisabled: false });
+
+        const confirmButton = screen.getByRole('button', { name: CONFIRM });
+
+        await user.click(confirmButton);
+        await user.click(confirmButton);
+
+        expect(onConfirm).toHaveBeenCalledTimes(1);
+    });
+
     it('shows confirmLoadingLabel on its confirm button while the Promise onConfirm returns is pending', async () => {
         const { promise } = Promise.withResolvers<void>();
         const { user } = await openAlertDialog({ onConfirm: () => promise, confirmLoadingLabel: CONFIRM_LOADING });
