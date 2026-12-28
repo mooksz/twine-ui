@@ -18,8 +18,9 @@ export type TableColumn<R extends Row, K extends string = string> = {
      */
     sortableKey?: K;
     /**
-     * Replaces "ascending" and "descending" in this column's options in the stacked "Sort by" Select,
-     * e.g. `{ descending: 'newest first' }` for "Date (newest first)".
+     * Replaces "ascending" and "descending" for this column, e.g. `{ descending: 'newest first' }`: in the hidden
+     * description of its sort button ("Sort newest first"), and in its options in the stacked "Sort by" Select
+     * ("Date (newest first)").
      */
     sortLabels?: Partial<Record<SortDirection, string>>;
     width?: string;

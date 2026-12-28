@@ -156,7 +156,9 @@ export const Sortable: Story = {
                 Click a header to sort by it, and click it again to reverse the order. The table only reports the click
                 through onSort; this story sorts the rows. The active column always shows its arrow, the others show an
                 icon on hover or keyboard focus, and always on a touch screen. Status has no sortableKey, so its header
-                is plain text.
+                is plain text. Each sort button has a hidden description that tells a screen reader what a click does:
+                &quot;Sort ascending&quot;, or &quot;Sort descending&quot; when the column is sorted ascending. A
+                column&apos;s sortLabels replace those words.
             </StoryExplanation>
             <SortableOrders initialSortKey="number" />
         </>

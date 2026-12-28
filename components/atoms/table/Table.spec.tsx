@@ -14,7 +14,7 @@ import type { TableColumn } from './types/table-column';
 import type { TableCollapsibleRowConfig } from './types/table-collapsible-row-config';
 import type { TableRowActionConfig } from './types/table-row-action-config';
 import type { TableSelectableConfig } from './types/table-selectable-config';
-import type { TableSortConfig } from './types/table-sort-config';
+import type { TableSortChange, TableSortConfig } from './types/table-sort-config';
 import type { TableStackedConfig } from './types/table-stacked-config';
 
 const router = vi.hoisted(() => ({ replace: vi.fn() }));
@@ -52,6 +52,24 @@ function StackedPeople(props: Readonly<StackedPeopleProps>) {
             collapsibleRow={{ renderer: 'Extra content' }}
             rowAction={{ type: 'button', buttonAttributes: { onClick: vi.fn() } }}
             columns={[{ header: 'Name', renderer: ({ row }) => row.name }]}
+        />
+    );
+}
+
+function SortablePeople() {
+    const [sort, setSort] = useState<TableSortChange | null>(null);
+
+    return (
+        <Table
+            caption="People"
+            rowKey="id"
+            rows={PEOPLE}
+            sortable={{
+                activeSortKey: sort && sort.sortKey,
+                activeSortDirection: sort && sort.direction,
+                onSort: setSort,
+            }}
+            columns={[{ header: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }]}
         />
     );
 }
@@ -745,7 +763,7 @@ describe('Table', () => {
                     activeSortKey: 'name',
                     activeSortDirection: 'ascending',
                     onSort: vi.fn(),
-                    sortButtonAttributes: { 'aria-describedby': 'sort-help' },
+                    sortButtonAttributes: { lang: 'en' },
                     sortSelectAttributes: { id: 'sort-select' },
                 }}
                 columns={[
@@ -759,9 +777,51 @@ describe('Table', () => {
         const ageSortButton = screen.getByRole('button', { name: 'Age' });
         const sortSelect = screen.getByRole('combobox');
 
-        expect(nameSortButton).toHaveAttribute('aria-describedby', 'sort-help');
-        expect(ageSortButton).toHaveAttribute('aria-describedby', 'sort-help');
+        expect(nameSortButton).toHaveAttribute('lang', 'en');
+        expect(ageSortButton).toHaveAttribute('lang', 'en');
         expect(sortSelect).toHaveAttribute('id', 'sort-select');
+    });
+
+    it('describes what the next click on a sort button does, and changes it after a sort', async () => {
+        const user = userEvent.setup();
+
+        render(<SortablePeople />);
+
+        const nameSortButton = screen.getByRole('button', { name: 'Name' });
+
+        expect(nameSortButton).toHaveAccessibleDescription('Sort ascending');
+
+        await user.click(nameSortButton);
+
+        expect(nameSortButton).toHaveAccessibleDescription('Sort descending');
+
+        await user.click(nameSortButton);
+
+        expect(nameSortButton).toHaveAccessibleDescription('Sort ascending');
+    });
+
+    it("keeps the aria-describedby of sortButtonAttributes next to the sort button's own description", () => {
+        render(
+            <>
+                <p id="sort-help">Only sorts this page.</p>
+                <Table
+                    caption="People"
+                    rowKey="id"
+                    rows={PEOPLE}
+                    sortable={{
+                        activeSortKey: null,
+                        activeSortDirection: null,
+                        onSort: vi.fn(),
+                        sortButtonAttributes: { 'aria-describedby': 'sort-help' },
+                    }}
+                    columns={[{ header: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name }]}
+                />
+            </>,
+        );
+
+        const nameSortButton = screen.getByRole('button', { name: 'Name' });
+
+        expect(nameSortButton).toHaveAccessibleDescription('Only sorts this page. Sort ascending');
     });
 
     it('only types sort attributes that the table does not set itself', () => {

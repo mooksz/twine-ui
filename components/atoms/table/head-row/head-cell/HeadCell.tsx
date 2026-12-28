@@ -14,7 +14,7 @@ type HeadCellProps<R extends Row, K extends string> = {
 
 export function HeadCell<R extends Row, K extends string = string>(props: Readonly<HeadCellProps<R, K>>) {
     const { column, sortable, loading } = props;
-    const { header, headerSrOnly, sortableKey, width, minWidth, headerCellAttributes } = column;
+    const { header, headerSrOnly, sortableKey, sortLabels, width, minWidth, headerCellAttributes } = column;
     const { className, ...attributes } = headerCellAttributes ?? {};
 
     const activeDirection =
@@ -36,6 +36,7 @@ export function HeadCell<R extends Row, K extends string = string>(props: Readon
                 <SortButton
                     sortKey={sortableKey}
                     activeDirection={activeDirection}
+                    sortLabels={sortLabels}
                     urlState={sortable.urlState}
                     onSort={sortable.onSort}
                     loading={loading}

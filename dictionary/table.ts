@@ -10,5 +10,6 @@ export const TABLE = {
     selectAll: 'Select all',
     selectedCount: '{count} selected',
     sortBy: 'Sort by',
+    sortDirection: 'Sort {direction}',
     view: 'View',
 } as const;
