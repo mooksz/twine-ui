@@ -75,6 +75,14 @@ describe('OptionCardGroup', () => {
         expect(checkbox).toHaveAttribute('aria-invalid', 'true');
     });
 
+    it('is invalid with invalid, without a message', () => {
+        render(<OptionCardGroup legend={LEGEND} options={OPTIONS} invalid />);
+
+        const checkbox = screen.getByRole('checkbox', { name: 'Gift wrap €5' });
+
+        expect(checkbox).toHaveAttribute('aria-invalid', 'true');
+    });
+
     it.each([
         { title: 'an empty error', error: '' },
         { title: 'a list with only an empty error', error: [''] },
