@@ -126,7 +126,8 @@ function FailedConfirmExample() {
             await failAfter(2000);
         } catch (error) {
             if (error instanceof Error) setErrorMessage(error.message);
-            throw error;
+
+            return false;
         }
     }
 
@@ -151,9 +152,10 @@ export const FailedConfirm: Story = {
     render: () => (
         <>
             <StoryExplanation>
-                Press the confirm button: the Promise onConfirm returns rejects after two seconds, so the dialog stays
-                open and stops loading. The dialog shows no error itself: onConfirm catches the error, stores it, shows
-                it in the children as an Alert and throws it again to keep the dialog open.
+                Press the confirm button: the request fails after two seconds, and the dialog stays open and stops
+                loading. The dialog shows no error itself: onConfirm catches the error, stores it, shows it in the
+                children as an Alert and returns false to keep the dialog open. An error onConfirm doesn&apos;t catch
+                keeps the dialog open too, and shows up in the console.
             </StoryExplanation>
             <FailedConfirmExample />
         </>

@@ -29,7 +29,11 @@ type AlertDialogProps = AlertDialogBaseUIProps &
         confirmLoading?: boolean;
         confirmLoadingLabel?: string;
         confirmDisabled?: boolean;
-        onConfirm: () => void | Promise<unknown>;
+        /**
+         * The dialog closes once this is done. Return `false` to keep it open, async or not, e.g. for an error you
+         * handled yourself. An error you don't handle keeps it open too, and shows up in the console.
+         */
+        onConfirm: () => void | boolean | Promise<unknown>;
     };
 
 const CONFIRM_VARIANTS = {
@@ -84,20 +88,25 @@ export function AlertDialog(props: Readonly<AlertDialogProps>) {
     }
 
     async function onClickConfirmButton() {
-        const confirmation = onConfirm();
+        const shouldClose = onConfirm();
 
-        if (!(confirmation instanceof Promise)) {
-            actionsRef.current?.close();
+        // Not async: close right away, unless it returned false.
+        if (!(shouldClose instanceof Promise)) {
+            if (shouldClose !== false) actionsRef.current?.close();
             return;
         }
 
+        // Async: show the button as loading until it's done, then close, unless it returned false.
         setConfirmPending(true);
 
-        const confirmed = await confirmation.then(() => true).catch(() => false);
+        try {
+            const awaitedShouldClose = await shouldClose;
 
-        setConfirmPending(false);
-
-        if (confirmed) actionsRef.current?.close();
+            if (awaitedShouldClose !== false) actionsRef.current?.close();
+        } finally {
+            // Also after an error, which skips the close above and goes on to the console.
+            setConfirmPending(false);
+        }
     }
 
     return (
