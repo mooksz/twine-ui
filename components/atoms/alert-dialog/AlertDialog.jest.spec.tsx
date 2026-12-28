@@ -262,14 +262,14 @@ describe('AlertDialog', () => {
         await waitFor(() => expect(alertDialog).not.toBeInTheDocument());
     });
 
-    it('stays open when the Promise onConfirm returns rejects', async () => {
-        const { promise, reject } = Promise.withResolvers<void>();
+    it('stays open when the Promise onConfirm returns resolves to false', async () => {
+        const { promise, resolve } = Promise.withResolvers<boolean>();
         const { user } = await openAlertDialog({ onConfirm: () => promise });
 
         const confirmButton = screen.getByRole('button', { name: CONFIRM });
 
         await user.click(confirmButton);
-        reject(new Error('Failed'));
+        resolve(false);
 
         await waitFor(() => expect(confirmButton).not.toHaveAttribute('aria-busy'));
 
@@ -278,16 +278,50 @@ describe('AlertDialog', () => {
         expect(alertDialog).toBeInTheDocument();
     });
 
-    it('stops marking its confirm button busy when the Promise onConfirm returns rejects', async () => {
-        const { promise, reject } = Promise.withResolvers<void>();
-        const { user } = await openAlertDialog({ onConfirm: () => promise });
+    describe('when the Promise onConfirm returns rejects', () => {
+        const onUnhandledRejection = jest.fn();
+        let runnerListeners: NodeJS.UnhandledRejectionListener[] = [];
 
-        const confirmButton = screen.getByRole('button', { name: CONFIRM });
+        // The test runner fails a run with an unhandled rejection, so these specs listen for it in its place.
+        beforeEach(() => {
+            onUnhandledRejection.mockReset();
+            runnerListeners = process.listeners('unhandledRejection');
+            process.removeAllListeners('unhandledRejection');
+            process.on('unhandledRejection', onUnhandledRejection);
+        });
 
-        await user.click(confirmButton);
-        reject(new Error('Failed'));
+        afterEach(() => {
+            process.removeAllListeners('unhandledRejection');
+            runnerListeners.forEach(listener => process.on('unhandledRejection', listener));
+        });
 
-        await waitFor(() => expect(confirmButton).not.toHaveAttribute('aria-busy'));
+        it('stays open and stops marking its confirm button busy', async () => {
+            const { promise, reject } = Promise.withResolvers<void>();
+            const { user } = await openAlertDialog({ onConfirm: () => promise });
+
+            const confirmButton = screen.getByRole('button', { name: CONFIRM });
+
+            await user.click(confirmButton);
+            reject(new Error('Failed'));
+
+            await waitFor(() => expect(confirmButton).not.toHaveAttribute('aria-busy'));
+
+            const alertDialog = screen.queryByRole('alertdialog', { name: TITLE });
+
+            expect(alertDialog).toBeInTheDocument();
+            await waitFor(() => expect(onUnhandledRejection).toHaveBeenCalled());
+        });
+
+        it("doesn't hide the error", async () => {
+            const error = new Error('Failed');
+            const { user } = await openAlertDialog({ onConfirm: () => Promise.reject(error) });
+
+            const confirmButton = screen.getByRole('button', { name: CONFIRM });
+
+            await user.click(confirmButton);
+
+            await waitFor(() => expect(onUnhandledRejection).toHaveBeenCalledWith(error, expect.anything()));
+        });
     });
 
     it('calls onOpenChange with false when its confirm button is clicked while controlled', async () => {
