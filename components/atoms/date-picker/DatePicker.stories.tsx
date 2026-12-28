@@ -264,6 +264,28 @@ export const NumberOfMonths: Story = {
     ),
 };
 
+export const CaptionLayout: Story = {
+    render: args => (
+        <>
+            <StoryExplanation>
+                captionLayout=&quot;dropdown&quot; turns the month and year into dropdowns, so a date far away, like a
+                birth date, takes a few clicks. The years go from minDate to maxDate. Without them, they go from 100
+                years ago to the end of this year.
+            </StoryExplanation>
+            <FormControlWrapper>
+                <DatePicker {...args} />
+            </FormControlWrapper>
+        </>
+    ),
+    args: {
+        'aria-label': 'Date of birth',
+        captionLayout: 'dropdown',
+        defaultValue: new Date(1990, 5, 15),
+        maxDate: new Date(2030, 5, 15),
+        defaultOpen: true,
+    },
+};
+
 export const Footer: Story = {
     parameters: {
         docs: { story: { inline: false, iframeHeight: 540 } },

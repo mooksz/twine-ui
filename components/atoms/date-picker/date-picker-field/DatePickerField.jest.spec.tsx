@@ -292,6 +292,33 @@ describe('DatePickerField', () => {
             expect(months).toHaveClass(css.months);
         });
 
+        it('shows the month and year as text by default', () => {
+            render(<TestField open />);
+
+            const dropdowns = screen.queryAllByRole('combobox');
+
+            expect(dropdowns).toHaveLength(0);
+        });
+
+        it('only offers the years from startMonth up to endMonth in the year dropdown', () => {
+            render(
+                <TestField
+                    open
+                    startMonth={new Date(2029, 0, 1)}
+                    endMonth={new Date(2031, 11, 31)}
+                    calendarProps={{ captionLayout: 'dropdown-years' }}
+                />,
+            );
+
+            const yearSelect = screen.getByRole('combobox', { name: 'Choose the Year' });
+            const years = within(yearSelect)
+                .getAllByRole('option')
+                .map(option => option.textContent);
+
+            expect(yearSelect).toHaveClass(css.dropdown);
+            expect(years).toEqual(['2029', '2030', '2031']);
+        });
+
         it('shows the footer under the calendar', () => {
             render(<TestField open calendarProps={{ footer: 'Weekends are not available.' }} />);
 

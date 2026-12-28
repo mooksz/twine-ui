@@ -132,6 +132,39 @@
         font-weight: var(--font-weight-bold);
     }
 
+    .dropdowns {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--spacing-xs);
+        font-weight: var(--font-weight-bold);
+    }
+
+    // DayPicker repeats the chosen option as text, to lay over a select without a look of its own. Ours has one.
+    .dropdown-root .caption-label {
+        display: none;
+    }
+
+    .dropdown {
+        padding: var(--spacing-xs);
+        border: 0;
+        border-radius: var(--radius-md);
+        background-color: transparent;
+        color: var(--clr-popover-foreground);
+        font: inherit;
+        cursor: pointer;
+
+        &:hover {
+            background-color: var(--clr-primary-soft);
+            color: var(--clr-primary);
+        }
+
+        &:focus-visible {
+            outline: var(--focus-ring-width) solid var(--clr-ring);
+            outline-offset: var(--focus-ring-offset-text);
+        }
+    }
+
     .month-button {
         display: inline-flex;
         align-items: center;
