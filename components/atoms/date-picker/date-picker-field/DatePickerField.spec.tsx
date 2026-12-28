@@ -319,6 +319,47 @@ describe('DatePickerField', () => {
             expect(years).toEqual(['2029', '2030', '2031']);
         });
 
+        it('offers the whole year of a startMonth after this year in the year dropdown, without an endMonth', () => {
+            const nextYear = new Date().getFullYear() + 1;
+            const startMonth = new Date(nextYear, 5, 1);
+            render(
+                <TestField
+                    open
+                    defaultMonth={startMonth}
+                    startMonth={startMonth}
+                    calendarProps={{ captionLayout: 'dropdown' }}
+                />,
+            );
+
+            const calendar = screen.getByRole('grid', { name: `June ${nextYear}` });
+            const yearSelect = screen.getByRole('combobox', { name: 'Choose the Year' });
+            const monthSelect = screen.getByRole('combobox', { name: 'Choose the Month' });
+            const december = within(monthSelect).getByRole('option', { name: 'December' });
+
+            expect(calendar).toBeInTheDocument();
+            expect(yearSelect).toHaveValue(String(nextYear));
+            expect(december).toBeEnabled();
+        });
+
+        it('ends the year dropdown at this year with a startMonth before it, without an endMonth', () => {
+            const thisYear = new Date().getFullYear();
+            render(
+                <TestField
+                    open
+                    defaultMonth={new Date(thisYear, 0, 1)}
+                    startMonth={new Date(thisYear - 1, 0, 1)}
+                    calendarProps={{ captionLayout: 'dropdown-years' }}
+                />,
+            );
+
+            const yearSelect = screen.getByRole('combobox', { name: 'Choose the Year' });
+            const years = within(yearSelect)
+                .getAllByRole('option')
+                .map(option => option.textContent);
+
+            expect(years).toEqual([String(thisYear - 1), String(thisYear)]);
+        });
+
         it('shows the footer under the calendar', () => {
             render(<TestField open calendarProps={{ footer: 'Weekends are not available.' }} />);
 

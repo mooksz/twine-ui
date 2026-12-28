@@ -181,6 +181,22 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
         return describedBy ? `${describedBy} ${readOnlyId}` : readOnlyId;
     }
 
+    /**
+     * With a year dropdown and no endMonth, DayPicker ends at this year. A startMonth after that would leave the
+     * calendar empty, so it then ends at the end of the startMonth's year.
+     */
+    function getLastMonth() {
+        const hasYearDropdown =
+            calendarProps?.captionLayout === 'dropdown' || calendarProps?.captionLayout === 'dropdown-years';
+
+        if (endMonth || !startMonth || !hasYearDropdown) return endMonth;
+
+        const startYear = startMonth.getFullYear();
+        const startsAfterThisYear = startYear > new Date().getFullYear();
+
+        return startsAfterThisYear ? new Date(startYear, 11) : undefined;
+    }
+
     // A failed submit focuses the first invalid input: here the hidden one, so focus moves on to the trigger.
     function onFocusInput() {
         triggerRef.current?.focus();
@@ -291,7 +307,7 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
                             {...dayPickerProps}
                             {...calendarProps}
                             startMonth={startMonth}
-                            endMonth={endMonth}
+                            endMonth={getLastMonth()}
                             disabled={disabledDays}
                             defaultMonth={defaultMonth}
                             locale={DAY_PICKER_LOCALES[locale]}
