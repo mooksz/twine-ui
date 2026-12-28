@@ -18,7 +18,7 @@ type OpenAlertDialogOptions = {
     size?: DialogSize;
     description?: ReactNode;
     children?: ReactNode;
-    onConfirm?: () => void | Promise<unknown>;
+    onConfirm?: () => void | boolean | Promise<unknown>;
     confirmLoading?: boolean;
     confirmLoadingLabel?: string;
     confirmDisabled?: boolean;
@@ -271,6 +271,19 @@ describe('AlertDialog', () => {
         await user.click(confirmButton);
 
         await waitFor(() => expect(alertDialog).not.toBeInTheDocument());
+    });
+
+    it('stays open when onConfirm returns false', async () => {
+        const { user } = await openAlertDialog({ onConfirm: () => false });
+
+        const confirmButton = screen.getByRole('button', { name: CONFIRM });
+
+        await user.click(confirmButton);
+
+        const alertDialog = screen.queryByRole('alertdialog', { name: TITLE });
+
+        expect(alertDialog).toBeInTheDocument();
+        expect(alertDialog).not.toHaveAttribute('data-ending-style');
     });
 
     it('stays open when the Promise onConfirm returns resolves to false', async () => {
