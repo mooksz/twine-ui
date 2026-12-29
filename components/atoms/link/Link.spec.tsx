@@ -27,6 +27,7 @@ describe('Link', () => {
 
     afterEach(() => {
         vi.unstubAllEnvs();
+        vi.restoreAllMocks();
     });
 
     describe('internal', () => {
@@ -174,6 +175,44 @@ describe('Link', () => {
             expect(link.textContent).toBe(`Instagram ${t('link.externalLink')} ${t('link.opensInNewTab')}`);
             expect(externalText).toHaveClass('sr-only');
             expect(newTabText).toHaveClass('sr-only');
+        });
+    });
+
+    describe('props only next/link knows', () => {
+        it('go to next/link for an internal link', () => {
+            render(
+                <Link href="/" prefetch="auto">
+                    Home
+                </Link>,
+            );
+
+            const link = screen.getByRole('link', { name: 'Home' });
+
+            expect(link).toHaveAttribute('data-next-link');
+            expect(link).toHaveAttribute('prefetch', 'auto');
+        });
+
+        it.each([
+            { title: 'an external link', props: { href: 'https://www.instagram.com/' } },
+            { title: 'a mailto link', props: { href: 'mailto:info@example.com' } },
+            { title: 'a nonNextLink', props: { href: '/', nonNextLink: true } },
+            { title: 'a disabled link', props: { href: '/', disabled: true } },
+        ] as const)('stay off the plain link of $title', ({ props }) => {
+            const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+            render(
+                <Link {...props} prefetch="auto" replace scroll={false} transitionTypes={['slide']} id="contact">
+                    Contact
+                </Link>,
+            );
+
+            const link = screen.getByRole('link', { name: /^Contact/ });
+
+            expect(link).not.toHaveAttribute('prefetch');
+            expect(link).not.toHaveAttribute('transitionTypes');
+            expect(link).toHaveAttribute('id', 'contact');
+            // React logs an error for a boolean on an attribute it doesn't know.
+            expect(consoleError).not.toHaveBeenCalled();
         });
     });
 
