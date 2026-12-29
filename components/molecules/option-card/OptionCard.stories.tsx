@@ -68,7 +68,7 @@ const CARD_PSEUDO_STATE_PARAMETERS = {
     },
 };
 
-export const States: Story = {
+export const CheckboxStates: Story = {
     parameters: CARD_PSEUDO_STATE_PARAMETERS,
     decorators: [withField],
     render: () => (

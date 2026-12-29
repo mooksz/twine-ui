@@ -579,6 +579,21 @@ describe('Table', () => {
         expect(tables).toBeDefined();
     });
 
+    it('only types a rowName that is one of the headers with columns declared as const', () => {
+        const columns = [
+            { header: 'Name', renderer: ({ row }) => row.name },
+            { header: 'Age', renderer: ({ row }) => row.age },
+        ] as const satisfies TableColumn<Person>[];
+
+        const tables = [
+            <Table key="known" caption="People" rowKey="id" rowName="Name" rows={PEOPLE} columns={columns} />,
+            // @ts-expect-error: no column has this header
+            <Table key="unknown" caption="People" rowKey="id" rowName="Nmae" rows={PEOPLE} columns={columns} />,
+        ];
+
+        expect(tables).toBeDefined();
+    });
+
     it('logs one error for each header that several columns have', () => {
         const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
 

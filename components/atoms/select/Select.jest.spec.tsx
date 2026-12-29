@@ -389,7 +389,7 @@ describe('Select', () => {
 
             const trigger = screen.getByRole('combobox');
 
-            expect(trigger).toHaveTextContent(new RegExp(`^2 ${t('select.countLabel.plural')}$`));
+            expect(trigger).toHaveTextContent(new RegExp(`^${t('select.countLabel.plural', { count: 2 })}$`));
         });
 
         it('shows the singular with one selected option and showCount', () => {
@@ -397,7 +397,7 @@ describe('Select', () => {
 
             const trigger = screen.getByRole('combobox');
 
-            expect(trigger).toHaveTextContent(new RegExp(`^1 ${t('select.countLabel.singular')}$`));
+            expect(trigger).toHaveTextContent(new RegExp(`^${t('select.countLabel.singular', { count: 1 })}$`));
         });
 
         it('shows its own countLabel with showCount', () => {
@@ -405,7 +405,7 @@ describe('Select', () => {
                 <Select
                     multiple
                     showCount
-                    countLabel={{ singular: 'fruit', plural: 'fruits' }}
+                    countLabel={({ count }) => `${count} ${count === 1 ? 'fruit' : 'fruits'}`}
                     options={OPTIONS}
                     placeholder={PLACEHOLDER}
                     defaultValue={['apple', 'banana']}
@@ -436,7 +436,7 @@ describe('Select', () => {
         it('shows the selected label, not a count, with countLabel but no multiple', () => {
             render(
                 <Select
-                    countLabel={{ singular: 'fruit', plural: 'fruits' }}
+                    countLabel={({ count }) => `${count} ${count === 1 ? 'fruit' : 'fruits'}`}
                     options={OPTIONS}
                     placeholder={PLACEHOLDER}
                     defaultValue="apple"

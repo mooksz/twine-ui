@@ -63,6 +63,7 @@ const meta = {
     },
     argTypes: {
         options: { control: false },
+        // Checkboxes take a list as value and radios one string, so switching only the type would break the story.
         type: { control: false },
     },
 } satisfies Meta<typeof OptionCardGroup>;

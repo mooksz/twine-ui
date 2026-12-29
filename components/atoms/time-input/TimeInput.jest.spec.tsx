@@ -260,7 +260,7 @@ describe('TimeInput', () => {
 
             const trigger = screen.getByRole('combobox');
 
-            expect(trigger).toHaveTextContent(new RegExp(`^2 ${t('timeInput.countLabel.plural')}$`));
+            expect(trigger).toHaveTextContent(new RegExp(`^${t('timeInput.countLabel.plural', { count: 2 })}$`));
         });
 
         it('counts one chosen time in the singular with showCount', () => {
@@ -268,7 +268,7 @@ describe('TimeInput', () => {
 
             const trigger = screen.getByRole('combobox');
 
-            expect(trigger).toHaveTextContent(new RegExp(`^1 ${t('timeInput.countLabel.singular')}$`));
+            expect(trigger).toHaveTextContent(new RegExp(`^${t('timeInput.countLabel.singular', { count: 1 })}$`));
         });
 
         it('counts with its own countLabel over its default', () => {
@@ -276,7 +276,7 @@ describe('TimeInput', () => {
                 <TimeInput
                     multiple
                     showCount
-                    countLabel={{ singular: 'slot', plural: 'slots' }}
+                    countLabel={({ count }) => `${count} ${count === 1 ? 'slot' : 'slots'}`}
                     defaultValue={['09:00', '10:30']}
                 />,
             );

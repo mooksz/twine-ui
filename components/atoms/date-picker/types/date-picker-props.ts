@@ -1,4 +1,3 @@
-import type { CountLabel } from '@/types/count-label';
 import type { ComponentProps } from 'react';
 import type { DateRange, DayPickerProps, Matcher } from 'react-day-picker';
 import type { OmitStrict } from '@/types/omit-strict';
@@ -54,7 +53,7 @@ export type DatePickerMultipleProps = DatePickerBaseProps & {
     defaultValue?: Date[];
     onValueChange?: (value: Date[]) => void;
     showCount?: boolean;
-    countLabel?: CountLabel;
+    countLabel?: (state: { count: number }) => string;
     // The fewest dates that stay chosen: clicking a chosen date doesn't take it off below this.
     minDays?: number;
     // The most dates: once chosen, the other days are disabled until a date is taken off.
