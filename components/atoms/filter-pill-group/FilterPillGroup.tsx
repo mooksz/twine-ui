@@ -14,7 +14,7 @@ type FilterPillGroupBaseUIProps = OmitStrict<
 
 type FilterPillGroupProps = FilterPillGroupBaseUIProps & {
     label: string;
-    countLabel?: string | ((state: { count: number }) => string);
+    countLabel?: (state: { count: number }) => string;
     children: ReactNode;
     className?: string;
 };

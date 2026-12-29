@@ -57,7 +57,7 @@ describe('FilterPillGroup', () => {
     it('lets a FilterPill’s own countLabel win over its countLabel', () => {
         render(
             <FilterPillGroup label={LABEL} countLabel={({ count }) => `${count} items`}>
-                <FilterPill value="indoor" count={3} countLabel="3 products">
+                <FilterPill value="indoor" count={3} countLabel={({ count }) => `${count} products`}>
                     {FIRST}
                 </FilterPill>
             </FilterPillGroup>,
