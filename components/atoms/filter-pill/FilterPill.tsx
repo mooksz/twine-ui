@@ -12,15 +12,24 @@ type FilterPillProps = ComponentProps<typeof Pill> & {
     countLabel?: (state: { count: number }) => string;
 };
 
-function getCountText(state: { count: number }) {
-    const { count } = state;
+type GetCountTextOptions = {
+    count: number;
+    countLabel: FilterPillProps['countLabel'];
+    groupCountLabel: FilterPillProps['countLabel'];
+};
+
+function getCountText(options: GetCountTextOptions) {
+    const { count, countLabel, groupCountLabel } = options;
+
+    if (countLabel) return countLabel({ count });
+    if (groupCountLabel) return groupCountLabel({ count });
 
     return count === 1 ? t('filterPill.countLabel.singular', { count }) : t('filterPill.countLabel.plural', { count });
 }
 
 export function FilterPill(props: Readonly<FilterPillProps>) {
-    const group = use(FilterPillGroupContext);
-    const { children, className, count, countLabel = group.countLabel ?? getCountText, ...rest } = props;
+    const { children, className, count, countLabel, ...rest } = props;
+    const { countLabel: groupCountLabel } = use(FilterPillGroupContext);
 
     return (
         <Pill className={clsx(css['filter-pill'], className)} {...rest}>
@@ -28,7 +37,7 @@ export function FilterPill(props: Readonly<FilterPillProps>) {
             {count !== undefined && (
                 <span className={css.count}>
                     <span aria-hidden="true">{count}</span>
-                    <span className="sr-only">, {countLabel({ count })}</span>
+                    <span className="sr-only">, {getCountText({ count, countLabel, groupCountLabel })}</span>
                 </span>
             )}
         </Pill>
