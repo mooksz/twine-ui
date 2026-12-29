@@ -13,7 +13,7 @@ describe('FilterPill', () => {
         render(<FilterPill count={3}>{LABEL}</FilterPill>);
 
         const filterPill = screen.queryByRole('button', {
-            name: `${LABEL}, ${t('filterPill.results', { count: 3 })}`,
+            name: `${LABEL}, ${t('filterPill.countLabel.plural', { count: 3 })}`,
         });
 
         expect(filterPill).toBeInTheDocument();
@@ -23,7 +23,7 @@ describe('FilterPill', () => {
         render(<FilterPill count={1}>{LABEL}</FilterPill>);
 
         const filterPill = screen.queryByRole('button', {
-            name: `${LABEL}, ${t('filterPill.result', { count: 1 })}`,
+            name: `${LABEL}, ${t('filterPill.countLabel.singular', { count: 1 })}`,
         });
 
         expect(filterPill).toBeInTheDocument();

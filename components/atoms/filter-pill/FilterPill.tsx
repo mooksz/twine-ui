@@ -15,7 +15,7 @@ type FilterPillProps = ComponentProps<typeof Pill> & {
 function getCountText(state: { count: number }) {
     const { count } = state;
 
-    return count === 1 ? t('filterPill.result', { count }) : t('filterPill.results', { count });
+    return count === 1 ? t('filterPill.countLabel.singular', { count }) : t('filterPill.countLabel.plural', { count });
 }
 
 export function FilterPill(props: Readonly<FilterPillProps>) {
