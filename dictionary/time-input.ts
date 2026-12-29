@@ -1,7 +1,7 @@
 export const TIME_INPUT = {
     countLabel: {
-        singular: 'time',
-        plural: 'times',
+        singular: '{count} time',
+        plural: '{count} times',
     },
     placeholder: 'Choose a time',
 } as const;

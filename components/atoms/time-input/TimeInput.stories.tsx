@@ -92,7 +92,7 @@ export const MultipleWithCount: Story = {
         <>
             <StoryExplanation>
                 showCount shows how many times are chosen instead of the list. countLabel replaces the dictionary&apos;s
-                words, like the second one.
+                text, like the second one.
             </StoryExplanation>
             <ExampleGroup>
                 <LabeledExample label="showCount" formControl>
@@ -109,7 +109,7 @@ export const MultipleWithCount: Story = {
                         aria-label="Time"
                         multiple
                         showCount
-                        countLabel={{ singular: 'slot', plural: 'slots' }}
+                        countLabel={({ count }) => `${count} ${count === 1 ? 'slot' : 'slots'}`}
                         placeholder="Choose times"
                         defaultValue={['09:00', '10:30']}
                     />

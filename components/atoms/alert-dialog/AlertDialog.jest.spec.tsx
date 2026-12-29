@@ -18,7 +18,7 @@ type OpenAlertDialogOptions = {
     size?: DialogSize;
     description?: ReactNode;
     children?: ReactNode;
-    onConfirm?: () => void | Promise<unknown>;
+    onConfirm?: () => void | boolean | Promise<unknown>;
     confirmLoading?: boolean;
     confirmLoadingLabel?: string;
     confirmDisabled?: boolean;
@@ -273,6 +273,19 @@ describe('AlertDialog', () => {
         await waitFor(() => expect(alertDialog).not.toBeInTheDocument());
     });
 
+    it('stays open when onConfirm returns false', async () => {
+        const { user } = await openAlertDialog({ onConfirm: () => false });
+
+        const confirmButton = screen.getByRole('button', { name: CONFIRM });
+
+        await user.click(confirmButton);
+
+        const alertDialog = screen.queryByRole('alertdialog', { name: TITLE });
+
+        expect(alertDialog).toBeInTheDocument();
+        expect(alertDialog).not.toHaveAttribute('data-ending-style');
+    });
+
     it('stays open when the Promise onConfirm returns resolves to false', async () => {
         const { promise, resolve } = Promise.withResolvers<boolean>();
         const { user } = await openAlertDialog({ onConfirm: () => promise });
@@ -289,7 +302,7 @@ describe('AlertDialog', () => {
         expect(alertDialog).toBeInTheDocument();
     });
 
-    describe('when the Promise onConfirm returns rejects', () => {
+    describe('when onConfirm fails', () => {
         const onUnhandledRejection = jest.fn();
         let runnerListeners: NodeJS.UnhandledRejectionListener[] = [];
 
@@ -306,7 +319,7 @@ describe('AlertDialog', () => {
             runnerListeners.forEach(listener => process.on('unhandledRejection', listener));
         });
 
-        it('stays open and stops marking its confirm button busy', async () => {
+        it('stays open and stops marking its confirm button busy when the Promise rejects', async () => {
             const { promise, reject } = Promise.withResolvers<void>();
             const { user } = await openAlertDialog({ onConfirm: () => promise });
 
@@ -323,7 +336,7 @@ describe('AlertDialog', () => {
             await waitFor(() => expect(onUnhandledRejection).toHaveBeenCalled());
         });
 
-        it("doesn't hide the error", async () => {
+        it("doesn't hide the error when the Promise rejects", async () => {
             const error = new Error('Failed');
             const { user } = await openAlertDialog({ onConfirm: () => Promise.reject(error) });
 
@@ -332,6 +345,27 @@ describe('AlertDialog', () => {
             await user.click(confirmButton);
 
             await waitFor(() => expect(onUnhandledRejection).toHaveBeenCalledWith(error, expect.anything()));
+        });
+
+        it("stays open and doesn't hide the error when it throws without a Promise", async () => {
+            const error = new Error('Failed');
+            const { user } = await openAlertDialog({
+                onConfirm: () => {
+                    throw error;
+                },
+            });
+
+            const confirmButton = screen.getByRole('button', { name: CONFIRM });
+
+            await user.click(confirmButton);
+
+            await waitFor(() => expect(onUnhandledRejection).toHaveBeenCalledWith(error, expect.anything()));
+
+            const alertDialog = screen.queryByRole('alertdialog', { name: TITLE });
+
+            expect(alertDialog).toBeInTheDocument();
+            expect(alertDialog).not.toHaveAttribute('data-ending-style');
+            expect(confirmButton).not.toHaveAttribute('aria-busy');
         });
     });
 
