@@ -69,7 +69,7 @@ export const CountLabel: Story = {
                 over the group&apos;s: here Weekend reads &quot;Weekend, 1 venue&quot; and the others &quot;Indoor, 4
                 locations&quot;.
             </StoryExplanation>
-            <FilterPillGroup {...args} countLabel={count => `${count} locations`}>
+            <FilterPillGroup {...args} countLabel={({ count }) => `${count} locations`}>
                 <FilterPill value="indoor" count={4}>
                     Indoor
                 </FilterPill>

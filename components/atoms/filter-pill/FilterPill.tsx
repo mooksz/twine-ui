@@ -4,18 +4,17 @@ import { type ComponentProps, use } from 'react';
 import css from './FilterPill.module.scss';
 import { clsx } from 'clsx';
 import { FilterPillGroupContext } from '@/components/atoms/filter-pill-group/filter-pill-group-context';
-import type { CountLabel } from '@/types/count-label';
 import { Pill } from '@/components/atoms/pill/Pill';
 import { t } from '@/dictionary/dictionary';
 import { isFunc } from '@/utils/is-func';
 
 type FilterPillProps = ComponentProps<typeof Pill> & {
     count?: number;
-    countLabel?: string | CountLabel;
+    countLabel?: string | ((state: { count: number }) => string);
 };
 
-function getCountText(count: number, countLabel: string | CountLabel | undefined) {
-    if (isFunc(countLabel)) return countLabel(count);
+function getCountText(count: number, countLabel: FilterPillProps['countLabel']) {
+    if (isFunc(countLabel)) return countLabel({ count });
     if (countLabel !== undefined) return countLabel;
 
     return count === 1 ? t('filterPill.result', { count }) : t('filterPill.results', { count });

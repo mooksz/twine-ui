@@ -1877,7 +1877,7 @@ describe('DatePicker', () => {
                 <DatePicker
                     mode="multiple"
                     showCount
-                    countLabel={count => `${count} ${count === 1 ? 'day' : 'days'}`}
+                    countLabel={({ count }) => `${count} ${count === 1 ? 'day' : 'days'}`}
                     aria-label={LABEL}
                     defaultValue={[JUNE_10_2030, JUNE_15_2030]}
                 />,

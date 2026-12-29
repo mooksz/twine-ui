@@ -23,7 +23,7 @@ export function TimeInput<Multiple extends boolean | undefined = false>(props: R
         max = '23:59',
         step = 30,
         placeholder = t('timeInput.placeholder'),
-        countLabel = count =>
+        countLabel = ({ count }) =>
             count === 1 ? t('timeInput.countLabel.singular', { count }) : t('timeInput.countLabel.plural', { count }),
         ...rest
     } = props;

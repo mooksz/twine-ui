@@ -43,7 +43,7 @@ describe('FilterPill', () => {
 
     it('names its count with a countLabel function', () => {
         render(
-            <FilterPill count={3} countLabel={count => `${count} items`}>
+            <FilterPill count={3} countLabel={({ count }) => `${count} items`}>
                 {LABEL}
             </FilterPill>,
         );

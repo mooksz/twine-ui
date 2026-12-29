@@ -276,7 +276,7 @@ describe('TimeInput', () => {
                 <TimeInput
                     multiple
                     showCount
-                    countLabel={count => `${count} ${count === 1 ? 'slot' : 'slots'}`}
+                    countLabel={({ count }) => `${count} ${count === 1 ? 'slot' : 'slots'}`}
                     defaultValue={['09:00', '10:30']}
                 />,
             );

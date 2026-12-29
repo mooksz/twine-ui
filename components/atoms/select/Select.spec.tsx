@@ -405,7 +405,7 @@ describe('Select', () => {
                 <Select
                     multiple
                     showCount
-                    countLabel={count => `${count} ${count === 1 ? 'fruit' : 'fruits'}`}
+                    countLabel={({ count }) => `${count} ${count === 1 ? 'fruit' : 'fruits'}`}
                     options={OPTIONS}
                     placeholder={PLACEHOLDER}
                     defaultValue={['apple', 'banana']}
@@ -436,7 +436,7 @@ describe('Select', () => {
         it('shows the selected label, not a count, with countLabel but no multiple', () => {
             render(
                 <Select
-                    countLabel={count => `${count} ${count === 1 ? 'fruit' : 'fruits'}`}
+                    countLabel={({ count }) => `${count} ${count === 1 ? 'fruit' : 'fruits'}`}
                     options={OPTIONS}
                     placeholder={PLACEHOLDER}
                     defaultValue="apple"

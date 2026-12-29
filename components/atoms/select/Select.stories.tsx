@@ -178,7 +178,7 @@ export const MultiSelectWithCount: Story = {
                         aria-label="Topic"
                         multiple
                         showCount
-                        countLabel={count => `${count} ${count === 1 ? 'topic' : 'topics'}`}
+                        countLabel={({ count }) => `${count} ${count === 1 ? 'topic' : 'topics'}`}
                         options={SELECT_TOPIC_OPTIONS}
                         defaultValue={['general-question', 'partnership']}
                     />

@@ -327,7 +327,7 @@ export const MultipleWithCount: Story = {
                     <DatePicker
                         mode="multiple"
                         showCount
-                        countLabel={count => `${count} ${count === 1 ? 'day' : 'days'}`}
+                        countLabel={({ count }) => `${count} ${count === 1 ? 'day' : 'days'}`}
                         aria-label="Dates"
                         defaultValue={[new Date(2030, 5, 10), new Date(2030, 5, 15)]}
                     />

@@ -5,7 +5,6 @@ import css from './FilterPillGroup.module.scss';
 import type { ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { FilterPillGroupContext } from './filter-pill-group-context';
-import type { CountLabel } from '@/types/count-label';
 import type { OmitStrict } from '@/types/omit-strict';
 
 type FilterPillGroupBaseUIProps = OmitStrict<
@@ -15,7 +14,7 @@ type FilterPillGroupBaseUIProps = OmitStrict<
 
 type FilterPillGroupProps = FilterPillGroupBaseUIProps & {
     label: string;
-    countLabel?: string | CountLabel;
+    countLabel?: string | ((state: { count: number }) => string);
     children: ReactNode;
     className?: string;
 };

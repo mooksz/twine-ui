@@ -1,10 +1,9 @@
 'use client';
 
 import { createContext } from 'react';
-import type { CountLabel } from '@/types/count-label';
 
 type FilterPillGroupContextValue = {
-    countLabel?: string | CountLabel;
+    countLabel?: string | ((state: { count: number }) => string);
 };
 
 export const FilterPillGroupContext = createContext<FilterPillGroupContextValue>({});

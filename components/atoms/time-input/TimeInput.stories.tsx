@@ -109,7 +109,7 @@ export const MultipleWithCount: Story = {
                         aria-label="Time"
                         multiple
                         showCount
-                        countLabel={count => `${count} ${count === 1 ? 'slot' : 'slots'}`}
+                        countLabel={({ count }) => `${count} ${count === 1 ? 'slot' : 'slots'}`}
                         placeholder="Choose times"
                         defaultValue={['09:00', '10:30']}
                     />
