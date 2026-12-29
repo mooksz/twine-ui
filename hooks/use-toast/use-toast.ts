@@ -24,7 +24,9 @@ export function useToast() {
     function showToast(options: ShowToastOptions) {
         const { type, priority } = options;
 
-        toastManager.add({ ...options, priority: priority ?? (type === 'error' ? 'high' : 'low') });
+        const defaultPriority = type === 'error' ? 'high' : 'low';
+
+        toastManager.add({ ...options, priority: priority ?? defaultPriority });
     }
 
     return { showToast };
