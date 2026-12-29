@@ -1861,7 +1861,7 @@ describe('DatePicker', () => {
 
             const trigger = screen.getByRole('button', { name: LABEL });
 
-            expect(trigger).toHaveTextContent(new RegExp(`^2 ${t('datePicker.countLabel.plural')}$`));
+            expect(trigger).toHaveTextContent(new RegExp(`^${t('datePicker.countLabel.plural', { count: 2 })}$`));
         });
 
         it('counts one chosen date in the singular with showCount', () => {
@@ -1869,7 +1869,7 @@ describe('DatePicker', () => {
 
             const trigger = screen.getByRole('button', { name: LABEL });
 
-            expect(trigger).toHaveTextContent(new RegExp(`^1 ${t('datePicker.countLabel.singular')}$`));
+            expect(trigger).toHaveTextContent(new RegExp(`^${t('datePicker.countLabel.singular', { count: 1 })}$`));
         });
 
         it('counts with its own countLabel', () => {
@@ -1877,7 +1877,7 @@ describe('DatePicker', () => {
                 <DatePicker
                     mode="multiple"
                     showCount
-                    countLabel={{ singular: 'day', plural: 'days' }}
+                    countLabel={({ count }) => `${count} ${count === 1 ? 'day' : 'days'}`}
                     aria-label={LABEL}
                     defaultValue={[JUNE_10_2030, JUNE_15_2030]}
                 />,

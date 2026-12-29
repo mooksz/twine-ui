@@ -312,7 +312,7 @@ export const MultipleWithCount: Story = {
         <>
             <StoryExplanation>
                 showCount shows how many dates are chosen instead of the list. countLabel replaces the dictionary&apos;s
-                words, like the second one.
+                text, like the second one.
             </StoryExplanation>
             <ExampleGroup>
                 <LabeledExample label="showCount" formControl>
@@ -327,7 +327,7 @@ export const MultipleWithCount: Story = {
                     <DatePicker
                         mode="multiple"
                         showCount
-                        countLabel={{ singular: 'day', plural: 'days' }}
+                        countLabel={({ count }) => `${count} ${count === 1 ? 'day' : 'days'}`}
                         aria-label="Dates"
                         defaultValue={[new Date(2030, 5, 10), new Date(2030, 5, 15)]}
                     />

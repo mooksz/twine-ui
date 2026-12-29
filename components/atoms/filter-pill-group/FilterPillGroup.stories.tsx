@@ -65,18 +65,22 @@ export const CountLabel: Story = {
         <>
             <StoryExplanation>
                 A screen reader reads each count as text after the label. countLabel on the group names the counts of
-                all its FilterPills, as a string or a function of the count. A FilterPill&apos;s own countLabel wins
-                over the group&apos;s: here Weekend reads &quot;Weekend, 1 venue&quot; and the others &quot;Indoor, 4
+                all its FilterPills, as a function of the count. A FilterPill&apos;s own countLabel wins over the
+                group&apos;s: here Weekend reads &quot;Weekend, 1 venue&quot; and the others &quot;Indoor, 4
                 locations&quot;.
             </StoryExplanation>
-            <FilterPillGroup {...args} countLabel={count => `${count} locations`}>
+            <FilterPillGroup {...args} countLabel={({ count }) => `${count} locations`}>
                 <FilterPill value="indoor" count={4}>
                     Indoor
                 </FilterPill>
                 <FilterPill value="outdoor" count={3}>
                     Outdoor
                 </FilterPill>
-                <FilterPill value="weekend" count={1} countLabel="1 venue">
+                <FilterPill
+                    value="weekend"
+                    count={1}
+                    countLabel={({ count }) => `${count} ${count === 1 ? 'venue' : 'venues'}`}
+                >
                     Weekend
                 </FilterPill>
             </FilterPillGroup>

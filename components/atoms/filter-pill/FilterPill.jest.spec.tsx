@@ -13,7 +13,7 @@ describe('FilterPill', () => {
         render(<FilterPill count={3}>{LABEL}</FilterPill>);
 
         const filterPill = screen.queryByRole('button', {
-            name: `${LABEL}, ${t('filterPill.results', { count: 3 })}`,
+            name: `${LABEL}, ${t('filterPill.countLabel.plural', { count: 3 })}`,
         });
 
         expect(filterPill).toBeInTheDocument();
@@ -23,27 +23,15 @@ describe('FilterPill', () => {
         render(<FilterPill count={1}>{LABEL}</FilterPill>);
 
         const filterPill = screen.queryByRole('button', {
-            name: `${LABEL}, ${t('filterPill.result', { count: 1 })}`,
+            name: `${LABEL}, ${t('filterPill.countLabel.singular', { count: 1 })}`,
         });
 
         expect(filterPill).toBeInTheDocument();
     });
 
-    it('names its count with a countLabel string', () => {
+    it('names its count with its own countLabel', () => {
         render(
-            <FilterPill count={3} countLabel="3 items">
-                {LABEL}
-            </FilterPill>,
-        );
-
-        const filterPill = screen.queryByRole('button', { name: `${LABEL}, 3 items` });
-
-        expect(filterPill).toBeInTheDocument();
-    });
-
-    it('names its count with a countLabel function', () => {
-        render(
-            <FilterPill count={3} countLabel={count => `${count} items`}>
+            <FilterPill count={3} countLabel={({ count }) => `${count} items`}>
                 {LABEL}
             </FilterPill>,
         );
