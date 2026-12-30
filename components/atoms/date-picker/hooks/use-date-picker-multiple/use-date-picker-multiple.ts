@@ -33,10 +33,8 @@ export function useDatePickerMultiple(props: Readonly<DatePickerMultipleProps>):
         defaultOpen,
         clearable = true,
         showCount,
-        countLabel = {
-            singular: t('datePicker.countLabel.singular'),
-            plural: t('datePicker.countLabel.plural'),
-        },
+        countLabel = ({ count }) =>
+            count === 1 ? t('datePicker.countLabel.singular', { count }) : t('datePicker.countLabel.plural', { count }),
         minDays,
         maxDays,
         showWeekNumber,
@@ -91,7 +89,7 @@ export function useDatePickerMultiple(props: Readonly<DatePickerMultipleProps>):
     function formatValue(dates: Date[]) {
         if (dates.length === 0) return undefined;
 
-        if (showCount) return `${dates.length} ${dates.length === 1 ? countLabel.singular : countLabel.plural}`;
+        if (showCount) return countLabel({ count: dates.length });
 
         return listFormatter(locale).format(dates.map(date => longDateFormatter(locale).format(date)));
     }

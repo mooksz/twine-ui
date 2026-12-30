@@ -8,7 +8,6 @@ import { clsx } from 'clsx';
 import { Chevron } from '../chevron/Chevron';
 import { ClearButton } from '../clear-button/ClearButton';
 import { t } from '@/dictionary/dictionary';
-import type { CountLabel } from '@/types/count-label';
 import { useLocale } from '@/hooks/use-locale/use-locale';
 import { useMergeRefs } from '@/hooks/use-merge-refs/use-merge-refs';
 import { useStopOwnPress } from '@/hooks/use-stop-own-press/use-stop-own-press';
@@ -46,8 +45,8 @@ type SelectProps<TOption extends Option, Value, Multiple extends boolean | undef
     icon?: ReactElement;
     // Only for multiple: shows "3 options" instead of the list. Ignored without multiple.
     showCount?: boolean;
-    // The words for showCount ("option"/"options" from the dictionary by default). Ignored without multiple.
-    countLabel?: CountLabel;
+    // The text for showCount ("3 options" from the dictionary by default). Ignored without multiple.
+    countLabel?: (state: { count: number }) => string;
     /**
      * Shows the X once something is chosen. With false, a multiple Select also can't deselect its last option.
      * By default Base UI's single select does not deselect its value when clicking it again.
@@ -69,7 +68,8 @@ export function Select<TOption extends Option, Value, Multiple extends boolean |
         multiple,
         icon,
         showCount,
-        countLabel,
+        countLabel = ({ count }) =>
+            count === 1 ? t('select.countLabel.singular', { count }) : t('select.countLabel.plural', { count }),
         clearable = true,
         value,
         defaultValue,
@@ -138,19 +138,11 @@ export function Select<TOption extends Option, Value, Multiple extends boolean |
     const popupNameProps = hasOptions ? {} : { role: 'group', 'aria-labelledby': noOptionsTextId };
 
     const locale = useLocale();
-    const selectedCountLabel: CountLabel = countLabel ?? {
-        singular: t('select.countLabel.singular'),
-        plural: t('select.countLabel.plural'),
-    };
 
     function renderMultipleValue(selectedValues: Value[]) {
         if (selectedValues.length === 0) return placeholder;
 
-        if (showCount) {
-            const { length } = selectedValues;
-
-            return `${length} ${length === 1 ? selectedCountLabel.singular : selectedCountLabel.plural}`;
-        }
+        if (showCount) return countLabel({ count: selectedValues.length });
 
         // Option values are strings and Value is generic, so .some() over .includes() which would need a cast.
         const labels = items

@@ -22,9 +22,11 @@ export function useToast() {
      * speaking. `priority` changes that.
      */
     function showToast(options: ShowToastOptions) {
-        const { type, priority = type === 'error' ? 'high' : 'low' } = options;
+        const { type, priority } = options;
 
-        toastManager.add({ ...options, priority });
+        const defaultPriority = type === 'error' ? 'high' : 'low';
+
+        toastManager.add({ ...options, priority: priority ?? defaultPriority });
     }
 
     return { showToast };

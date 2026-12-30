@@ -2,10 +2,8 @@
 
 import { createContext } from 'react';
 
-export type FilterPillCountLabel = string | ((count: number) => string);
-
 type FilterPillGroupContextValue = {
-    countLabel?: FilterPillCountLabel;
+    countLabel?: (state: { count: number }) => string;
 };
 
 export const FilterPillGroupContext = createContext<FilterPillGroupContextValue>({});

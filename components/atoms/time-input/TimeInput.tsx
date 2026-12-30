@@ -1,3 +1,5 @@
+'use client';
+
 import type { ComponentProps } from 'react';
 import { Clock } from 'lucide-react';
 import { t } from '@/dictionary/dictionary';
@@ -21,10 +23,8 @@ export function TimeInput<Multiple extends boolean | undefined = false>(props: R
         max = '23:59',
         step = 30,
         placeholder = t('timeInput.placeholder'),
-        countLabel = {
-            singular: t('timeInput.countLabel.singular'),
-            plural: t('timeInput.countLabel.plural'),
-        },
+        countLabel = ({ count }) =>
+            count === 1 ? t('timeInput.countLabel.singular', { count }) : t('timeInput.countLabel.plural', { count }),
         ...rest
     } = props;
 
