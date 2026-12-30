@@ -1,4 +1,3 @@
-import { useFieldRootContext } from '@base-ui/react/internals/field-root-context';
 import { use, useEffect, useEffectEvent, useId, useRef, useState } from 'react';
 import { dateMatchModifiers, type Matcher } from 'react-day-picker';
 import { t } from '@/dictionary/dictionary';
@@ -50,9 +49,8 @@ export function useDatePicker<Value>(options: UseDatePickerOptions<Value>) {
     const controlId = useId();
     const triggerRef = useRef<HTMLButtonElement>(null);
     const [openState, setOpenState] = useState(defaultOpen);
-    const { disabled: fieldDisabled } = useFieldRootContext();
     const { setControlError } = use(ControlErrorContext);
-    const isEditable = !disabled && !fieldDisabled && !readOnly;
+    const isEditable = !disabled && !readOnly;
     const open = openState && isEditable;
 
     // Without this, a DatePicker that closed because it was disabled would open again once it's enabled.

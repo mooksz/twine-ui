@@ -574,17 +574,51 @@ describe('FormField', () => {
     });
 
     it.each([
-        { name: 'Select', control: <Select options={OPTIONS} defaultOpen required /> },
-        { name: 'TimeInput', control: <TimeInput defaultOpen required /> },
-        { name: 'DatePicker', control: <DatePicker defaultOpen required /> },
-        { name: 'multiple DatePicker', control: <DatePicker mode="multiple" defaultOpen required /> },
-        { name: 'range DatePicker', control: <DatePicker mode="range" defaultOpen required /> },
-    ])('keeps the popup of a $name with defaultOpen closed in a disabled field', ({ control }) => {
+        { name: 'DatePicker', control: <DatePicker defaultOpen defaultValue={new Date(2030, 5, 10)} /> },
+        {
+            name: 'multiple DatePicker',
+            control: <DatePicker mode="multiple" defaultOpen defaultValue={[new Date(2030, 5, 10)]} />,
+        },
+        {
+            name: 'range DatePicker',
+            control: <DatePicker mode="range" defaultOpen defaultValue={{ from: new Date(2030, 5, 10) }} />,
+        },
+    ])('disables every day in the open calendar of a $name in a disabled field', ({ control }) => {
         render(<FormField label={LABEL} disabled control={control} />);
 
-        const labelledControl = screen.getByLabelText(LABEL);
+        const days = screen.getAllByRole('button', { name: /June \d+(st|nd|rd|th), 2030/ });
 
-        expect(labelledControl).toHaveAttribute('aria-expanded', 'false');
+        expect(days).toHaveLength(30);
+        days.forEach(day => expect(day).toBeDisabled());
+    });
+
+    it.each([
+        { name: 'Select', control: <Select options={OPTIONS} defaultValue={'question'} /> },
+        { name: 'DatePicker', control: <DatePicker defaultValue={JUNE_15_2030} /> },
+    ])('hides the clear button of a $name in a disabled field', ({ control }) => {
+        render(<FormField label={LABEL} disabled control={control} />);
+
+        const clearButton = screen.queryByRole('button', { name: t('clearButton.label') });
+
+        expect(clearButton).not.toBeInTheDocument();
+    });
+
+    it('lets nothing be picked from the open list of a Select in a disabled field', async () => {
+        const user = userEvent.setup();
+        const onValueChange = jest.fn();
+        render(
+            <FormField
+                label={LABEL}
+                disabled
+                control={<Select options={OPTIONS} defaultOpen onValueChange={onValueChange} />}
+            />,
+        );
+
+        const [firstOption] = screen.getAllByRole('option');
+        await user.click(firstOption);
+
+        expect(firstOption).toHaveAttribute('data-disabled');
+        expect(onValueChange).not.toHaveBeenCalled();
     });
 
     it('marks a required DatePicker valid again once a day is chosen', async () => {

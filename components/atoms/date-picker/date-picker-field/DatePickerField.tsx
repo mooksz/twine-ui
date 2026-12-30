@@ -208,6 +208,7 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
                         } = fieldProps as FieldControlProps;
                         // The DatePicker's own disabled or its FormField's.
                         const fieldDisabled = restFieldProps.disabled;
+                        const hasClearButton = showClearButton && !fieldDisabled;
 
                         return (
                             <>
@@ -218,7 +219,7 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
                                     // An aria-labelledby of the DatePicker's own wins over FormField's label.
                                     aria-labelledby={labelledByWithText(triggerLabelledBy ?? fieldLabelledBy)}
                                     aria-describedby={describedByWithReadOnly(fieldDescribedBy)}
-                                    className={clsx(css.trigger, showClearButton && css['has-clear-button'], className)}
+                                    className={clsx(css.trigger, hasClearButton && css['has-clear-button'], className)}
                                     {...restTriggerProps}
                                 >
                                     <Calendar className={css.icon} aria-hidden="true" />
@@ -260,7 +261,7 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
                                     aria-hidden="true"
                                 />
 
-                                {showClearButton && <ClearButton onClick={onClear} className={css['clear-button']} />}
+                                {hasClearButton && <ClearButton onClick={onClear} className={css['clear-button']} />}
 
                                 {/* Disabled with the field, so a disabled DatePicker submits nothing, like a
                                     native input. */}
@@ -273,38 +274,48 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
                                         disabled={fieldDisabled}
                                     />
                                 ))}
+
+                                <Popover.Portal>
+                                    <Popover.Positioner
+                                        side="bottom"
+                                        align="start"
+                                        sideOffset={6}
+                                        className={css.positioner}
+                                    >
+                                        {/* initialFocus={false}: the popup doesn't move focus itself; DayPicker's autoFocus
+                                            puts it on the chosen day or today. */}
+                                        <Popover.Popup
+                                            aria-label={calendarLabel}
+                                            className={css.popup}
+                                            initialFocus={false}
+                                        >
+                                            <DayPicker
+                                                {...dayPickerProps}
+                                                {...calendarProps}
+                                                startMonth={startMonth}
+                                                endMonth={endMonth}
+                                                // A calendar that's open when its FormField becomes disabled stays open, with every day disabled.
+                                                disabled={fieldDisabled || disabledDays}
+                                                defaultMonth={defaultMonth}
+                                                locale={DAY_PICKER_LOCALES[locale]}
+                                                // Weeks start on Monday.
+                                                weekStartsOn={1}
+                                                // The month arrows on either side of the month name.
+                                                navLayout="around"
+                                                classNames={CALENDAR_CLASS_NAMES}
+                                                components={CALENDAR_COMPONENTS}
+                                                // The calendar mounts once the user opens it; focus goes to the chosen day or today.
+                                                // eslint-disable-next-line jsx-a11y/no-autofocus
+                                                autoFocus
+                                            />
+                                        </Popover.Popup>
+                                    </Popover.Positioner>
+                                </Popover.Portal>
                             </>
                         );
                     }}
                 />
             </div>
-
-            <Popover.Portal>
-                <Popover.Positioner side="bottom" align="start" sideOffset={6} className={css.positioner}>
-                    {/* initialFocus={false}: the popup doesn't move focus itself; DayPicker's autoFocus puts it on
-                        the chosen day or today. */}
-                    <Popover.Popup aria-label={calendarLabel} className={css.popup} initialFocus={false}>
-                        <DayPicker
-                            {...dayPickerProps}
-                            {...calendarProps}
-                            startMonth={startMonth}
-                            endMonth={endMonth}
-                            disabled={disabledDays}
-                            defaultMonth={defaultMonth}
-                            locale={DAY_PICKER_LOCALES[locale]}
-                            // Weeks start on Monday.
-                            weekStartsOn={1}
-                            // The month arrows on either side of the month name.
-                            navLayout="around"
-                            classNames={CALENDAR_CLASS_NAMES}
-                            components={CALENDAR_COMPONENTS}
-                            // The calendar mounts once the user opens it; focus goes to the chosen day or today.
-                            // eslint-disable-next-line jsx-a11y/no-autofocus
-                            autoFocus
-                        />
-                    </Popover.Popup>
-                </Popover.Positioner>
-            </Popover.Portal>
         </Popover.Root>
     );
 }
