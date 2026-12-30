@@ -90,9 +90,7 @@ export function useMobileNavigation(options: UseMobileNavigationOptions) {
 
     // While open: makes Main and Footer inert through the LayoutProvider, so they can't be clicked or focused.
     useEffect(() => {
-        if (!isOpen) return;
-
-        setMobileNavigationOpen(true);
+        setMobileNavigationOpen(isOpen);
 
         return () => setMobileNavigationOpen(false);
     }, [isOpen, setMobileNavigationOpen]);
