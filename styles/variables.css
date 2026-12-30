@@ -12,9 +12,9 @@
 
 @layer tokens {
     :root {
-        /* Color — only a base for Twine UI: add your project's own brand colors,
-         e.g. --clr-brand-600, and use them in theme.css. The names and levels
-         follow Tailwind's palette, and most values do too, so take any other
+        /* Color — only a base for Twine UI: add your project's own brand colors
+         and use them in theme.css. The names and levels follow Tailwind's
+         palette, and most values do too, so optionally you can take any other
          shade you need from there. */
         --clr-white: #ffffff;
 
