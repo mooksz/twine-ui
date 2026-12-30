@@ -2,7 +2,6 @@
 
 import { type ChangeEvent, useId, useState, type ComponentProps } from 'react';
 import css from './Textarea.module.scss';
-import { useFieldRootContext } from '@base-ui/react/internals/field-root-context';
 import { Input as BaseInput } from '@base-ui/react/input';
 import { mergeProps } from '@base-ui/react/merge-props';
 import { FieldDescription } from '../field-description/FieldDescription';
@@ -31,7 +30,6 @@ export function Textarea(props: Readonly<TextareaProps>) {
     // Track the character count of an uncontrolled textarea
     const [characterCount, setCharacterCount] = useState(defaultValue?.toString().length ?? 0);
     const characterCountId = useId();
-    const { disabled: fieldDisabled } = useFieldRootContext();
 
     /**
      * Base UI calls both on every change: onChange from the textarea, then onValueChange with its value.
@@ -60,8 +58,6 @@ export function Textarea(props: Readonly<TextareaProps>) {
      */
     const isOverMaxLength = !!maxLength && displayedCharacterCount > maxLength;
     const showCharacterCount = !!maxLength && !hideCharacterCount;
-    // A disabled textarea's text can't change, so its count is dimmed and never red.
-    const isDisabled = disabled || fieldDisabled;
 
     function describedByWithCharacterCount(describedBy: string | undefined) {
         if (!showCharacterCount) return describedBy;
@@ -98,10 +94,7 @@ export function Textarea(props: Readonly<TextareaProps>) {
                 <FieldDescription
                     id={characterCountId}
                     align="end"
-                    className={clsx(
-                        css['character-count'],
-                        isDisabled ? css.disabled : isOverMaxLength && css['over-limit'],
-                    )}
+                    className={clsx(css['character-count'], isOverMaxLength && css['over-limit'])}
                 >
                     {displayedCharacterCount}/{maxLength} {characterCountTrailingText}
                 </FieldDescription>
