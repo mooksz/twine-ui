@@ -14,6 +14,7 @@
     :root {
         /* Color */
         --clr-white: #ffffff;
+
         --clr-gray-50: #fafafa;
         --clr-gray-100: #f4f4f5;
         --clr-gray-200: #e4e4e7;
@@ -22,22 +23,27 @@
         --clr-gray-500: #6d6d76;
         --clr-gray-800: #27272a;
         --clr-gray-950: #09090b;
+
         --clr-blue-50: #eff6ff;
         --clr-blue-100: #dbeafe;
         --clr-blue-200: #bfdbfe;
         --clr-blue-600: #2563eb;
         --clr-blue-700: #1d4ed8;
         --clr-blue-800: #1e40af;
+
         --clr-red-50: #fef2f2;
         --clr-red-200: #fecaca;
         --clr-red-700: #c81e1e;
         --clr-red-800: #9b1c1c;
+
         --clr-amber-50: #fffbeb;
         --clr-amber-200: #fde68a;
         --clr-amber-700: #b45309;
+
         --clr-green-50: #f0fdf4;
         --clr-green-200: #bbf7d0;
         --clr-green-700: #15803d;
+
         /* Dims the page behind a modal. */
         --clr-scrim: rgb(0 0 0 / 40%);
 
