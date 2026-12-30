@@ -113,11 +113,92 @@ Either way, a disabled control submits nothing and isn't checked: a required, em
 
 ## What a submit gives you
 
-A Form can be read in two ways, or three when its controls are controlled.
+A Form can be read in two ways, or three when its controls are controlled. `onSubmit` and `onFormSubmit` both only run when every native check passes, and a disabled control is in neither.
 
-**The native submit** (`onSubmit`, or a form `action`) sends `FormData`: one entry per control, under its `name`, as text. A DatePicker sends its date as `YYYY-MM-DD`; with `mode="multiple"` one entry per date under the same name; with `mode="range"` two entries, `<name>-from` and `<name>-to`. An empty text field sends an empty value, and so does a DatePicker without a date; an unchecked checkbox sends nothing.
+### `onSubmit`
 
-**Form's `onFormSubmit`** only runs when every field passes, and gets an object of values by `name`, each in the control's own shape:
+Gets the browser's submit event. Read the values from it with `FormData`: entries under each control's `name`, always as text. Call `event.preventDefault()` yourself to keep the page from reloading. A form `action` gets the same `FormData`.
+
+```tsx
+<Form
+    onSubmit={event => {
+        event.preventDefault();
+        const formData = new FormData(event.currentTarget);
+
+        formData.get('guests'); // '4'
+        formData.getAll('extras'); // ['card', 'gift-wrap']
+    }}
+/>
+```
+
+<Table
+    headers={['Control', 'In the FormData']}
+    rows={[
+        ['Input, EmailInput, PhoneInput, SearchInput, Textarea', 'the text'],
+        [
+            'Checkbox',
+            <>
+                <code>'on'</code>, or no entry when unchecked
+            </>,
+        ],
+        ['CheckboxGroup', 'one entry per checked value, or none'],
+        ['RadioGroup', 'the chosen value, or no entry'],
+        [
+            'Select, TimeInput',
+            <>
+                the chosen value, or <code>''</code>
+            </>,
+        ],
+        [
+            <>
+                Select, TimeInput, <code>multiple</code>
+            </>,
+            'one entry per chosen value, or none',
+        ],
+        [
+            'NumberInput',
+            <>
+                the number as text, or <code>''</code>
+            </>,
+        ],
+        [
+            'DatePicker',
+            <>
+                <code>'2030-06-15'</code>, or <code>''</code>
+            </>,
+        ],
+        [
+            <>
+                DatePicker, <code>mode="multiple"</code>
+            </>,
+            <>
+                one entry per date, or one <code>''</code>
+            </>,
+        ],
+        [
+            <>
+                DatePicker, <code>mode="range"</code>
+            </>,
+            <>
+                two entries, <code>{'<name>-from'}</code> and <code>{'<name>-to'}</code>, with <code>''</code> for a
+                date not chosen yet
+            </>,
+        ],
+    ]}
+/>
+
+### `onFormSubmit`
+
+Gets an object with one value per `name`, not always text: a NumberInput gives a number and a CheckboxGroup an array. It prevents the reload itself.
+
+```tsx
+<Form
+    onFormSubmit={values => {
+        values.guests; // 4
+        values.extras; // ['card', 'gift-wrap']
+    }}
+/>
+```
 
 <Table
     headers={['Control', 'Value']}
@@ -126,42 +207,65 @@ A Form can be read in two ways, or three when its controls are controlled.
         [
             'Checkbox',
             <>
-                <code>true</code> when checked
+                <code>true</code> or <code>false</code>
             </>,
         ],
-        ['CheckboxGroup', 'the checked values, as an array'],
-        ['RadioGroup, Select', "the chosen option's value"],
-        ['NumberInput', 'the number'],
+        ['CheckboxGroup', 'an array of the checked values'],
         [
-            'TimeInput',
+            'RadioGroup',
             <>
-                the time, <code>HH:mm</code>
+                the chosen value, or <code>null</code>
+            </>,
+        ],
+        [
+            'Select, TimeInput',
+            <>
+                the chosen value, or <code>''</code>
+            </>,
+        ],
+        [
+            <>
+                Select, TimeInput, <code>multiple</code>
+            </>,
+            'an array of the chosen values',
+        ],
+        [
+            'NumberInput',
+            <>
+                the number, or <code>null</code>
             </>,
         ],
         [
             'DatePicker',
             <>
-                the date, <code>YYYY-MM-DD</code>
+                <code>'2030-06-15'</code>, or <code>''</code>
             </>,
         ],
         [
             <>
                 DatePicker, <code>mode="multiple"</code>
             </>,
-            'the dates, as an array',
+            <>
+                <code>'2030-06-15,2030-06-20'</code>, or <code>''</code>
+            </>,
         ],
         [
             <>
                 DatePicker, <code>mode="range"</code>
             </>,
             <>
-                <code>{'{ from, to }'}</code>, with <code>''</code> for a date not chosen yet
+                <code>'2030-06-15/2030-06-20'</code>, <code>'2030-06-15'</code> with only a start date, or{' '}
+                <code>''</code>
             </>,
         ],
     ]}
 />
 
-**The app's own state**: a controlled control's value is already in the app, so it can be read at any time, not only on submit (see Controlled and uncontrolled below).
+Multiple dates and a range are one text: split it with `value.split(',')` or `value.split('/')`. Check for `''` first, because splitting that gives `['']`.
+
+### The app's own state
+
+A controlled control's value is already in the app, so it can be read at any time, not only on submit (see Controlled and uncontrolled below).
 
 ## Controlled and uncontrolled
 

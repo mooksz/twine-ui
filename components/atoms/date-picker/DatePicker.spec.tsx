@@ -1692,7 +1692,7 @@ describe('DatePicker', () => {
             expect([...formData]).toEqual([]);
         });
 
-        it("gives its Form's onFormSubmit the start and end date", async () => {
+        it("gives its Form's onFormSubmit the start and end date, separated by a slash", async () => {
             const user = userEvent.setup();
             const onFormSubmit = vi.fn();
             render(
@@ -1715,13 +1715,10 @@ describe('DatePicker', () => {
             await user.click(submitButton);
 
             expect(onFormSubmit).toHaveBeenCalledTimes(1);
-            expect(onFormSubmit).toHaveBeenCalledWith(
-                { date: { from: '2030-06-10', to: '2030-06-20' } },
-                expect.anything(),
-            );
+            expect(onFormSubmit).toHaveBeenCalledWith({ date: '2030-06-10/2030-06-20' }, expect.anything());
         });
 
-        it("gives its Form's onFormSubmit an empty start and end without a range", async () => {
+        it("gives its Form's onFormSubmit an empty text without a range", async () => {
             const user = userEvent.setup();
             const onFormSubmit = vi.fn();
             render(
@@ -1735,10 +1732,10 @@ describe('DatePicker', () => {
             await user.click(submitButton);
 
             expect(onFormSubmit).toHaveBeenCalledTimes(1);
-            expect(onFormSubmit).toHaveBeenCalledWith({ date: { from: '', to: '' } }, expect.anything());
+            expect(onFormSubmit).toHaveBeenCalledWith({ date: '' }, expect.anything());
         });
 
-        it("gives its Form's onFormSubmit an empty end with only a start date", async () => {
+        it("gives its Form's onFormSubmit the start date alone without an end date", async () => {
             const user = userEvent.setup();
             const onFormSubmit = vi.fn();
             render(
@@ -1755,7 +1752,7 @@ describe('DatePicker', () => {
             await user.click(submitButton);
 
             expect(onFormSubmit).toHaveBeenCalledTimes(1);
-            expect(onFormSubmit).toHaveBeenCalledWith({ date: { from: '2030-06-10', to: '' } }, expect.anything());
+            expect(onFormSubmit).toHaveBeenCalledWith({ date: '2030-06-10' }, expect.anything());
         });
 
         it("gives its Form's onFormSubmit the range chosen after the first render", async () => {
@@ -1780,10 +1777,7 @@ describe('DatePicker', () => {
             await user.click(submitButton);
 
             expect(onFormSubmit).toHaveBeenCalledTimes(1);
-            expect(onFormSubmit).toHaveBeenCalledWith(
-                { date: { from: '2030-06-10', to: '2030-06-20' } },
-                expect.anything(),
-            );
+            expect(onFormSubmit).toHaveBeenCalledWith({ date: '2030-06-10/2030-06-20' }, expect.anything());
         });
 
         it("doesn't call its Form's onFormSubmit while required with only a start date", async () => {
@@ -1943,7 +1937,7 @@ describe('DatePicker', () => {
             expect([...formData]).toEqual([]);
         });
 
-        it("gives its Form's onFormSubmit the chosen dates as an array", async () => {
+        it("gives its Form's onFormSubmit the chosen dates, separated by commas", async () => {
             const user = userEvent.setup();
             const onFormSubmit = vi.fn();
             render(
@@ -1960,10 +1954,10 @@ describe('DatePicker', () => {
             await user.click(submitButton);
 
             expect(onFormSubmit).toHaveBeenCalledTimes(1);
-            expect(onFormSubmit).toHaveBeenCalledWith({ date: ['2030-06-10', '2030-06-20'] }, expect.anything());
+            expect(onFormSubmit).toHaveBeenCalledWith({ date: '2030-06-10,2030-06-20' }, expect.anything());
         });
 
-        it("gives its Form's onFormSubmit an empty array without dates", async () => {
+        it("gives its Form's onFormSubmit an empty text without dates", async () => {
             const user = userEvent.setup();
             const onFormSubmit = vi.fn();
             render(
@@ -1977,7 +1971,7 @@ describe('DatePicker', () => {
             await user.click(submitButton);
 
             expect(onFormSubmit).toHaveBeenCalledTimes(1);
-            expect(onFormSubmit).toHaveBeenCalledWith({ date: [] }, expect.anything());
+            expect(onFormSubmit).toHaveBeenCalledWith({ date: '' }, expect.anything());
         });
 
         it("gives its Form's onFormSubmit the dates chosen after the first render", async () => {
@@ -2002,7 +1996,7 @@ describe('DatePicker', () => {
             await user.click(submitButton);
 
             expect(onFormSubmit).toHaveBeenCalledTimes(1);
-            expect(onFormSubmit).toHaveBeenCalledWith({ date: ['2030-06-10', '2030-06-20'] }, expect.anything());
+            expect(onFormSubmit).toHaveBeenCalledWith({ date: '2030-06-10,2030-06-20' }, expect.anything());
         });
 
         it("removes its Form's error once a date is chosen", async () => {

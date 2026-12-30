@@ -120,9 +120,8 @@ export function useDatePickerMultiple(props: Readonly<DatePickerMultipleProps>):
     const isMaxDaysReached = maxDays !== undefined && selected.length >= maxDays;
     const unchosenDays: Matcher[] = isMaxDaysReached ? [(date: Date) => !dateMatchModifiers(date, selected)] : [];
 
-    const formValue = selected.map(date => toIsoDate(date));
     // The dates separated by commas, or "" without any.
-    const validationInputValue = formValue.join(',');
+    const validationInputValue = selected.map(date => toIsoDate(date)).join(',');
     const valueInputs = createValueInputs(selected);
     const formattedValue = formatValue(selected);
     const defaultMonth = selected[0];
@@ -131,7 +130,6 @@ export function useDatePickerMultiple(props: Readonly<DatePickerMultipleProps>):
         validationInputName: name,
         validationInputValue,
         validationInputRequired: required,
-        formValue,
         valueInputs,
         formattedValue,
         defaultMonth,

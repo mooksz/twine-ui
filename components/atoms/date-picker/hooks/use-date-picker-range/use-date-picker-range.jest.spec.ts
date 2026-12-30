@@ -92,30 +92,28 @@ describe('useDatePickerRange', () => {
         });
     });
 
-    it("gives the start and end date as YYYY-MM-DD for Form's onFormSubmit", () => {
-        const { result } = renderHook(() =>
-            useDatePickerRange({ ...OPTIONS, defaultValue: { from: JUNE_10_2030, to: JUNE_20_2030 } }),
-        );
-
-        expect(result.current.formValue).toEqual({ from: '2030-06-10', to: '2030-06-20' });
-    });
-
-    it("gives an empty end for Form's onFormSubmit with only a start date", () => {
+    it('gives the start date alone to the validation input without an end date', () => {
         const { result } = renderHook(() => useDatePickerRange({ ...OPTIONS, defaultValue: { from: JUNE_10_2030 } }));
 
-        expect(result.current.formValue).toEqual({ from: '2030-06-10', to: '' });
+        expect(result.current.validationInputValue).toBe('2030-06-10');
     });
 
-    it("gives an empty start and end for Form's onFormSubmit without a range", () => {
+    it('gives an empty validation input value without a range', () => {
         const { result } = renderHook(() => useDatePickerRange(OPTIONS));
 
-        expect(result.current.formValue).toEqual({ from: '', to: '' });
+        expect(result.current.validationInputValue).toBe('');
     });
 
-    it('gives an empty validation input value with only a start date', () => {
-        const { result } = renderHook(() => useDatePickerRange({ ...OPTIONS, defaultValue: { from: JUNE_10_2030 } }));
+    it('asks the validation input for two dates while required', () => {
+        const { result } = renderHook(() => useDatePickerRange({ ...OPTIONS, required: true }));
 
-        expect(result.current.validationInputValue).toBe('');
+        expect(result.current.validationInputPattern).toBe('.+/.+');
+    });
+
+    it('asks the validation input for no pattern while not required', () => {
+        const { result } = renderHook(() => useDatePickerRange(OPTIONS));
+
+        expect(result.current.validationInputPattern).toBeUndefined();
     });
 
     it('passes required to the validation input', () => {
