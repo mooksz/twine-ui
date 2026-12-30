@@ -102,6 +102,7 @@ While a field still shows an error, a new submit stops at that field and the app
 - **[Form](?path=/docs/atoms-form--docs)** is the `<form>`. It checks every field on submit and hands errors to its fields by name.
 - **[FormField](?path=/docs/atoms-formfield--docs)** is one question: a label, its control, an optional description and the field's errors, linked together so a screen reader reads them with the control. Lay a form's fields out with `FormFieldRow` and a `FormFieldColumn` per field.
 - **Checkbox, CheckboxGroup and RadioGroup** are a field of their own, with a label and errors built in. They take `error` and show Form's errors without a FormField, so they can't be a FormField's `control`. They can sit beside it, through `wrapControl`.
+- **Your own component can be a FormField's `control`** if it renders one of our controls or a Base UI `Field.Control`. Otherwise the field's label, description and errors aren't linked to it.
 - **A bare control**, like an `Input` without a FormField, has no label, description or errors. Give it a name with your own `<label htmlFor>` or an `aria-label`, and show its errors yourself, or put it in a FormField.
 
 ## Required and optional fields
