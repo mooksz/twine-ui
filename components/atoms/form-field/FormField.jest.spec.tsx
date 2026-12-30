@@ -753,17 +753,17 @@ describe('FormField', () => {
         expect(datePicker).toHaveFocus();
     });
 
-    it('marks a failed native check invalid without a message', async () => {
+    it("shows the browser's message for a failed native check", async () => {
         const user = userEvent.setup();
         render(<FormField label={LABEL} validationMode="onBlur" control={<Input type="email" required />} />);
 
-        const labelledControl = screen.getByLabelText(LABEL);
+        const labelledControl = screen.getByLabelText<HTMLInputElement>(LABEL);
 
         await user.type(labelledControl, 'jane@');
         await user.tab();
 
         expect(labelledControl).toHaveAttribute('aria-invalid', 'true');
-        expect(labelledControl).not.toHaveAttribute('aria-describedby');
+        expect(labelledControl).toHaveAccessibleDescription(labelledControl.validationMessage);
     });
 
     describe("with a control's own error", () => {

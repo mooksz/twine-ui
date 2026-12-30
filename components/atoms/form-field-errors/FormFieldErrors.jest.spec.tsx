@@ -74,20 +74,41 @@ describe('FormFieldErrors', () => {
         expect(labelledControl).not.toHaveAttribute('aria-describedby');
     });
 
-    it('shows a repeated message once', () => {
-        render(<EmailField errors={{ email: [FORM_ERROR, FORM_ERROR] }} />);
+    it('shows several Form errors as a list, after the field error', () => {
+        render(<EmailField errors={{ email: [FORM_ERROR, REQUIRED_ERROR] }} error={FIELD_ERROR} />);
 
-        const messages = screen.getAllByText(FORM_ERROR);
+        const fieldErrorMessage = screen.getByText(FIELD_ERROR);
+        const formErrorList = screen.getByRole('list');
+        const formErrorMessages = screen.getAllByRole('listitem').map(item => item.textContent);
 
-        expect(messages).toHaveLength(1);
+        expect(formErrorMessages).toEqual([FORM_ERROR, REQUIRED_ERROR]);
+        expect(fieldErrorMessage.nextElementSibling).toBe(formErrorList);
     });
 
-    it("shows a field error that's also Form's error once", () => {
+    it("shows a field error that's also Form's error twice", () => {
         render(<EmailField errors={{ email: FORM_ERROR }} error={FORM_ERROR} />);
 
         const messages = screen.getAllByText(FORM_ERROR);
 
-        expect(messages).toHaveLength(1);
+        expect(messages).toHaveLength(2);
+    });
+
+    it("shows the browser's message for a failed native check, after the field error", async () => {
+        const user = userEvent.setup();
+        render(
+            <Field.Root invalid validationMode="onBlur">
+                <Field.Label>{LABEL}</Field.Label>
+                <Field.Control type="email" />
+                <FormFieldErrors error={FIELD_ERROR} />
+            </Field.Root>,
+        );
+
+        const labelledControl = screen.getByLabelText<HTMLInputElement>(LABEL);
+
+        await user.type(labelledControl, 'jane@');
+        await user.tab();
+
+        expect(labelledControl).toHaveAccessibleDescription(`${FIELD_ERROR} ${labelledControl.validationMessage}`);
     });
 
     it('shows each of several field errors, before a different Form error', () => {
