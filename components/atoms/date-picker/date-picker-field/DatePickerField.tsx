@@ -1,7 +1,6 @@
 'use client';
 
 import { Field } from '@base-ui/react/field';
-import { FieldRootContext } from '@base-ui/react/internals/field-root-context';
 import { Popover } from '@base-ui/react/popover';
 import { type ChangeEventHandler, type ComponentProps, type Ref, type RefObject, useId } from 'react';
 import {
@@ -24,10 +23,8 @@ import { t } from '@/dictionary/dictionary';
 import { Chevron } from '../../chevron/Chevron';
 import { ClearButton } from '../../clear-button/ClearButton';
 import { DAY_PICKER_LOCALES } from '../consts/day-picker-locales';
-import { useFieldRootWithFormValue } from '../hooks/use-field-root-with-form-value/use-field-root-with-form-value';
 import css from './DatePickerField.module.scss';
 import type { DatePickerCalendarProps, DatePickerTriggerProps } from '../types/date-picker-props';
-import type { FormValue } from '../types/form-value';
 import type { ValueInput } from '../types/value-input';
 
 // DayPicker's own CSS isn't loaded: every part it renders gets one of our classes instead.
@@ -66,8 +63,8 @@ export type DatePickerFieldProps = {
     validationInputInFormData?: boolean;
     validationInputValue?: string;
     validationInputRequired?: boolean;
-    // What Form's onFormSubmit gets instead of the validation input's value.
-    formValue?: FormValue;
+    // What the validation input's value has to look like, for a check required can't do. Only range sets it.
+    validationInputPattern?: string;
     // Hidden inputs for what multiple and range submit: one per date, or a -from and a -to.
     valueInputs?: ValueInput[];
     // The chosen value as text for the trigger, or undefined to show the placeholder.
@@ -120,7 +117,7 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
         validationInputInFormData,
         validationInputValue = '',
         validationInputRequired,
-        formValue,
+        validationInputPattern,
         valueInputs = [],
         formattedValue,
         defaultMonth,
@@ -161,7 +158,6 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
      * through it to the element around it, and a clickable parent, like a card, would react. This stops that click.
      */
     const controlRef = useStopOwnPress<HTMLDivElement>();
-    const fieldRootWithFormValue = useFieldRootWithFormValue(formValue);
 
     /**
      * In a FormField, Field.Control links the trigger to FormField's label (say "Eventdate") through aria-labelledby.
@@ -190,107 +186,97 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
     return (
         <Popover.Root open={open} onOpenChange={onOpenChange}>
             <div ref={controlRef} className={css.control}>
-                <FieldRootContext value={fieldRootWithFormValue}>
-                    {/* Field.Control has to render an input, the only element with native validation. The render
-                        function splits its props: the input ones go on a hidden input, the rest (id, aria links,
-                        focus handlers, disabled) on the trigger, so FormField's label and errors point at the button. */}
-                    <Field.Control
-                        name={validationInputName}
-                        value={validationInputValue}
-                        required={validationInputRequired}
-                        disabled={disabled}
-                        {...triggerFieldProps}
-                        render={fieldProps => {
-                            const {
-                                ref,
-                                name,
-                                value,
-                                onChange,
-                                required,
-                                'aria-labelledby': fieldLabelledBy,
-                                'aria-describedby': fieldDescribedBy,
-                                ...restFieldProps
-                            } = fieldProps as FieldControlProps;
-                            // The DatePicker's own disabled or its FormField's.
-                            const fieldDisabled = restFieldProps.disabled;
+                {/* Field.Control has to render an input, the only element with native validation. The render
+                    function splits its props: the input ones go on a hidden input, the rest (id, aria links,
+                    focus handlers, disabled) on the trigger, so FormField's label and errors point at the button. */}
+                <Field.Control
+                    name={validationInputName}
+                    value={validationInputValue}
+                    required={validationInputRequired}
+                    disabled={disabled}
+                    {...triggerFieldProps}
+                    render={fieldProps => {
+                        const {
+                            ref,
+                            name,
+                            value,
+                            onChange,
+                            required,
+                            'aria-labelledby': fieldLabelledBy,
+                            'aria-describedby': fieldDescribedBy,
+                            ...restFieldProps
+                        } = fieldProps as FieldControlProps;
+                        // The DatePicker's own disabled or its FormField's.
+                        const fieldDisabled = restFieldProps.disabled;
 
-                            return (
-                                <>
-                                    <Popover.Trigger
-                                        {...restFieldProps}
-                                        ref={mergedTriggerRef}
-                                        data-readonly={readOnly || undefined}
-                                        // An aria-labelledby of the DatePicker's own wins over FormField's label.
-                                        aria-labelledby={labelledByWithText(triggerLabelledBy ?? fieldLabelledBy)}
-                                        aria-describedby={describedByWithReadOnly(fieldDescribedBy)}
-                                        className={clsx(
-                                            css.trigger,
-                                            showClearButton && css['has-clear-button'],
-                                            className,
-                                        )}
-                                        {...restTriggerProps}
-                                    >
-                                        <Calendar className={css.icon} aria-hidden="true" />
-                                        <span
-                                            id={valueId}
-                                            className={clsx(css.value, !formattedValue && css.placeholder)}
-                                        >
-                                            {formattedValue ?? placeholder}
+                        return (
+                            <>
+                                <Popover.Trigger
+                                    {...restFieldProps}
+                                    ref={mergedTriggerRef}
+                                    data-readonly={readOnly || undefined}
+                                    // An aria-labelledby of the DatePicker's own wins over FormField's label.
+                                    aria-labelledby={labelledByWithText(triggerLabelledBy ?? fieldLabelledBy)}
+                                    aria-describedby={describedByWithReadOnly(fieldDescribedBy)}
+                                    className={clsx(css.trigger, showClearButton && css['has-clear-button'], className)}
+                                    {...restTriggerProps}
+                                >
+                                    <Calendar className={css.icon} aria-hidden="true" />
+                                    <span id={valueId} className={clsx(css.value, !formattedValue && css.placeholder)}>
+                                        {formattedValue ?? placeholder}
+                                    </span>
+                                    {readOnly && (
+                                        <span id={readOnlyId} className="sr-only">
+                                            {t('datePicker.readOnly')}
                                         </span>
-                                        {readOnly && (
-                                            <span id={readOnlyId} className="sr-only">
-                                                {t('datePicker.readOnly')}
-                                            </span>
-                                        )}
-                                    </Popover.Trigger>
-
-                                    {/* Base UI's Form builds onFormSubmit from the name Field.Control holds in React, not from this <input>;
-                                    the browser's form data only has what's on this <input>. Multiple and range leave it nameless, so
-                                    their value inputs alone are in the form data. Single has no value inputs: its name goes on this
-                                    <input>, which covers both the form data and onFormSubmit. */}
-                                    <input
-                                        ref={ref}
-                                        name={validationInputInFormData ? name : undefined}
-                                        value={value}
-                                        onChange={onChange}
-                                        required={required}
-                                        /*
-                                         * A disabled input is left out of validation, so a disabled field never blocks a
-                                         * submit.
-                                         */
-                                        disabled={fieldDisabled}
-                                        // Like a native read-only input, a read-only DatePicker is left out of validation.
-                                        readOnly={readOnly}
-                                        onFocus={onFocusInput}
-                                        /*
-                                         * Invisible, out of the tab order and hidden from screen readers: the trigger is
-                                         * what people use.
-                                         */
-                                        className="sr-only"
-                                        tabIndex={-1}
-                                        aria-hidden="true"
-                                    />
-
-                                    {showClearButton && (
-                                        <ClearButton onClick={onClear} className={css['clear-button']} />
                                     )}
+                                </Popover.Trigger>
 
-                                    {/* Disabled with the field, so a disabled DatePicker submits nothing, like a
-                                        native input. */}
-                                    {valueInputs.map(valueInput => (
-                                        <input
-                                            key={`${valueInput.name}-${valueInput.value}`}
-                                            type="hidden"
-                                            name={valueInput.name}
-                                            value={valueInput.value}
-                                            disabled={fieldDisabled}
-                                        />
-                                    ))}
-                                </>
-                            );
-                        }}
-                    />
-                </FieldRootContext>
+                                {/* Base UI's Form builds onFormSubmit from the name Field.Control holds in React, not from this <input>;
+                                the browser's form data only has what's on this <input>. Multiple and range leave it nameless, so
+                                their value inputs alone are in the form data. Single has no value inputs: its name goes on this
+                                <input>, which covers both the form data and onFormSubmit. */}
+                                <input
+                                    ref={ref}
+                                    name={validationInputInFormData ? name : undefined}
+                                    value={value}
+                                    onChange={onChange}
+                                    required={required}
+                                    pattern={validationInputPattern}
+                                    /*
+                                     * A disabled input is left out of validation, so a disabled field never blocks a
+                                     * submit.
+                                     */
+                                    disabled={fieldDisabled}
+                                    // Like a native read-only input, a read-only DatePicker is left out of validation.
+                                    readOnly={readOnly}
+                                    onFocus={onFocusInput}
+                                    /*
+                                     * Invisible, out of the tab order and hidden from screen readers: the trigger is
+                                     * what people use.
+                                     */
+                                    className="sr-only"
+                                    tabIndex={-1}
+                                    aria-hidden="true"
+                                />
+
+                                {showClearButton && <ClearButton onClick={onClear} className={css['clear-button']} />}
+
+                                {/* Disabled with the field, so a disabled DatePicker submits nothing, like a
+                                    native input. */}
+                                {valueInputs.map(valueInput => (
+                                    <input
+                                        key={`${valueInput.name}-${valueInput.value}`}
+                                        type="hidden"
+                                        name={valueInput.name}
+                                        value={valueInput.value}
+                                        disabled={fieldDisabled}
+                                    />
+                                ))}
+                            </>
+                        );
+                    }}
+                />
             </div>
 
             <Popover.Portal>

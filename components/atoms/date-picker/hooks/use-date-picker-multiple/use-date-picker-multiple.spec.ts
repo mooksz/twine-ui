@@ -82,20 +82,6 @@ describe('useDatePickerMultiple', () => {
         });
     });
 
-    it("gives the chosen dates as YYYY-MM-DD in an array for Form's onFormSubmit", () => {
-        const { result } = renderHook(() =>
-            useDatePickerMultiple({ ...OPTIONS, defaultValue: [JUNE_10_2030, JUNE_20_2030] }),
-        );
-
-        expect(result.current.formValue).toEqual(['2030-06-10', '2030-06-20']);
-    });
-
-    it("gives an empty array for Form's onFormSubmit without chosen dates", () => {
-        const { result } = renderHook(() => useDatePickerMultiple(OPTIONS));
-
-        expect(result.current.formValue).toEqual([]);
-    });
-
     it('gives an empty validation input value without chosen dates', () => {
         const { result } = renderHook(() => useDatePickerMultiple(OPTIONS));
 

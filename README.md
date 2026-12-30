@@ -84,7 +84,7 @@ The components import each other and these files through the `@/` alias (`tsconf
 
 #### Base UI's version
 
-Install the exact `@base-ui/react` version from Twine UI's `package.json`, without a `^`. Select, Textarea, DatePicker and FormFieldErrors import from `@base-ui/react/internals/*`, which isn't Base UI's documented API, so even a minor update can break them. FormFieldErrors is part of FormField, Checkbox, CheckboxGroup, RadioGroup and OptionCardGroup. When you update Base UI, run the specs of these components, and see [ADR 0001](docs/adr/0001-field-messages-are-controlled.md) for what they use.
+Install the exact `@base-ui/react` version from Twine UI's `package.json`, without a `^`. Select, DatePicker and FormFieldErrors import from `@base-ui/react/internals/*`, which isn't Base UI's documented API, so even a minor update can break them. FormFieldErrors is part of FormField, Checkbox, CheckboxGroup, RadioGroup and OptionCardGroup. When you update Base UI, run the specs of these components, and see [ADR 0001](docs/adr/0001-field-messages-are-controlled.md) for what they use.
 
 #### Vitest or Jest
 

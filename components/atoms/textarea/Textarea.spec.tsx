@@ -305,28 +305,14 @@ describe('Textarea', () => {
         expect(textarea).toHaveAccessibleDescription(`${HINT} 0/10`);
     });
 
-    it('dims its count while disabled', () => {
-        render(<Textarea maxLength={10} defaultValue="Hey" disabled />);
-
-        const count = screen.getByText('3/10');
-
-        expect(count).toHaveClass(css.disabled);
-    });
-
-    it('dims its count while its FormField is disabled', () => {
+    it('puts its count right after the textarea, where the stylesheet dims it while disabled', () => {
         render(<FormField label={LABEL} disabled control={<Textarea maxLength={10} defaultValue="Hey" />} />);
 
+        const textarea = screen.getByRole('textbox');
         const count = screen.getByText('3/10');
 
-        expect(count).toHaveClass(css.disabled);
-    });
-
-    it('keeps the count dimmed, not red, past maxLength while disabled', () => {
-        render(<Textarea maxLength={10} defaultValue="Hello world!" disabled />);
-
-        const count = screen.getByText('12/10');
-
-        expect(count).not.toHaveClass(css['over-limit']);
+        expect(textarea).toBeDisabled();
+        expect(textarea.nextElementSibling).toBe(count);
     });
 
     it('keeps the count as it is while its FormField is invalid', () => {

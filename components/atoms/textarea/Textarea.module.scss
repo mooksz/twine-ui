@@ -42,7 +42,8 @@
         color: var(--clr-destructive);
     }
 
-    .character-count.disabled {
+    // A disabled textarea's text can't change, so its count is dimmed and never red.
+    .textarea:disabled + .character-count {
         color: var(--clr-disabled-foreground);
     }
 }
