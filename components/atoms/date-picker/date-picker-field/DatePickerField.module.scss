@@ -140,29 +140,44 @@
         font-weight: var(--font-weight-bold);
     }
 
-    // DayPicker repeats the chosen option as text, to lay over a select without a look of its own. Ours has one.
+    .dropdown-root {
+        position: relative;
+    }
+
+    // DayPicker shows the chosen month or year as text, with an invisible native <select> on top of it.
     .dropdown-root .caption-label {
-        display: none;
+        display: inline-flex;
+        align-items: center;
+        gap: var(--spacing-xs);
+        padding: var(--spacing-xs);
+        border-radius: var(--radius-md);
+    }
+
+    .dropdown-root .chevron {
+        color: var(--clr-control-icon);
     }
 
     .dropdown {
-        padding: var(--spacing-xs);
-        border: 0;
-        border-radius: var(--radius-md);
-        background-color: transparent;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: var(--clr-popover);
         color: var(--clr-popover-foreground);
         font: inherit;
+        opacity: 0;
         cursor: pointer;
+    }
 
-        &:hover {
-            background-color: var(--clr-primary-soft);
-            color: var(--clr-primary);
-        }
+    .dropdown:hover ~ .caption-label {
+        background-color: var(--clr-primary-soft);
+        color: var(--clr-primary);
+    }
 
-        &:focus-visible {
-            outline: var(--focus-ring-width) solid var(--clr-ring);
-            outline-offset: var(--focus-ring-offset-text);
-        }
+    .dropdown:focus-visible ~ .caption-label {
+        outline: var(--focus-ring-width) solid var(--clr-ring);
+        outline-offset: var(--focus-ring-offset-text);
     }
 
     .month-button {

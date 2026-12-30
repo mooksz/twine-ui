@@ -56,7 +56,7 @@ const CALENDAR_CLASS_NAMES: Partial<ClassNames> = {
     footer: css.footer,
 };
 
-// The month arrows use our Chevron Atom instead of DayPicker's own icon.
+// The month arrows and dropdowns use our Chevron Atom instead of DayPicker's own icon.
 const CALENDAR_COMPONENTS = { Chevron };
 
 export type DatePickerFieldProps = {
