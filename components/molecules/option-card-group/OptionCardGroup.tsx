@@ -81,7 +81,7 @@ export function OptionCardGroup(props: Readonly<OptionCardGroupProps>) {
 
     return (
         <Field.Root
-            invalid={invalid || !!error?.length}
+            invalid={!disabled && (invalid || !!error?.length)}
             disabled={disabled}
             className={clsx(css['option-card-group'], className)}
             {...rest}
@@ -146,7 +146,7 @@ export function OptionCardGroup(props: Readonly<OptionCardGroupProps>) {
                         })}
                     </Row>
 
-                    <FormFieldErrors error={error} />
+                    <FormFieldErrors error={disabled ? undefined : error} />
                 </div>
             </Fieldset.Root>
         </Field.Root>

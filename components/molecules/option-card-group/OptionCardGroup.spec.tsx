@@ -83,6 +83,16 @@ describe('OptionCardGroup', () => {
         expect(error).toBeInTheDocument();
     });
 
+    it('shows no error while disabled', () => {
+        render(<OptionCardGroup legend={LEGEND} options={OPTIONS} disabled error="Pick at least one." />);
+
+        const group = screen.getByRole('group', { name: LEGEND });
+        const checkbox = screen.getByRole('checkbox', { name: 'Gift wrap €5' });
+
+        expect(group).not.toHaveAccessibleDescription();
+        expect(checkbox).not.toHaveAttribute('aria-invalid');
+    });
+
     it('disables a disabled option', () => {
         render(<OptionCardGroup legend={LEGEND} options={[{ ...OPTIONS[0], disabled: true }, OPTIONS[1]]} />);
 
