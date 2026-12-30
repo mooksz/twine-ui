@@ -1,6 +1,5 @@
 'use client';
 
-import { useFieldRootContext } from '@base-ui/react/internals/field-root-context';
 import { Select as BaseSelect } from '@base-ui/react/select';
 import css from './Select.module.scss';
 import { type ReactElement, type ReactNode, useId, useRef, useState } from 'react';
@@ -115,8 +114,7 @@ export function Select<TOption extends Option, Value, Multiple extends boolean |
      * through it to the element around it, and a clickable parent, like a card, would react. This stops that click.
      */
     const controlRef = useStopOwnPress<HTMLDivElement>();
-    const { disabled: fieldDisabled } = useFieldRootContext();
-    const isEditable = !disabled && !fieldDisabled && !readOnly;
+    const isEditable = !disabled && !readOnly;
     const [openState, setOpenState] = useState(defaultOpen ?? false);
 
     // Without this, a Select that closed because it was disabled would open again once it's enabled.
@@ -220,10 +218,19 @@ export function Select<TOption extends Option, Value, Multiple extends boolean |
                     className={state =>
                         clsx(
                             css.select,
-                            showClearButton && css['has-clear-button'],
+                            showClearButton && !state.disabled && css['has-clear-button'],
                             resolveStateClassName({ className, state }),
                         )
                     }
+                    // Only the trigger knows whether its FormField is disabled, so the X is rendered with it.
+                    render={(triggerProps, state) => (
+                        <>
+                            <button {...triggerProps} />
+                            {showClearButton && !state.disabled && (
+                                <ClearButton onClick={onClickClearButton} className={css['clear-button']} />
+                            )}
+                        </>
+                    )}
                     {...rest}
                 >
                     {icon && (
@@ -243,8 +250,6 @@ export function Select<TOption extends Option, Value, Multiple extends boolean |
                         )}
                     />
                 </BaseSelect.Trigger>
-
-                {showClearButton && <ClearButton onClick={onClickClearButton} className={css['clear-button']} />}
             </div>
 
             <BaseSelect.Portal>
