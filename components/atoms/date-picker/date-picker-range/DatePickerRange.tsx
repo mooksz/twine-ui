@@ -10,8 +10,9 @@ import type { DatePickerRangeProps } from '../types/date-picker-props';
  * - Value inputs: `${name}-from` and `${name}-to`, `""` for a date not chosen yet.
  *   Without a name, they aren't rendered.
  * - Validation input: the range as `2030-06-10/2030-06-20`, the start date alone until the end is chosen, or `""`
- *   without a range, and `required`, which asks for both dates. It isn't in the form data, but gives Base UI's Form
- *   the name (its `errors[name]`) and `onFormSubmit` its value.
+ *   without a range. It isn't in the form data, but gives Base UI's Form the name (its `errors[name]`) and
+ *   `onFormSubmit` its value.
+ * - Required: native `required` on the validation input, plus a `pattern` that asks for both dates.
  * - `clearable={false}`: no X, and the range can't be emptied.
  */
 export function DatePickerRange(props: Readonly<DatePickerRangeProps>) {
