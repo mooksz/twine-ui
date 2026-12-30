@@ -22,12 +22,13 @@ export function ToastList() {
 
     return toasts.map(toast => {
         const { id, type, title, description } = toast;
-        const toastType = type as ToastType;
-        const Icon = ICONS[toastType];
+        // Base UI types it as any string: a toast without one of our types gets no icon and no colour.
+        const toastType = type as ToastType | undefined;
+        const Icon = toastType && ICONS[toastType];
 
         return (
-            <Toast.Root key={id} toast={toast} className={clsx(css.toast, css[toastType])}>
-                <Icon className={css.icon} />
+            <Toast.Root key={id} toast={toast} className={clsx(css.toast, toastType && css[toastType])}>
+                {Icon && <Icon className={css.icon} />}
                 <div className={css.content}>
                     <Toast.Title
                         render={
