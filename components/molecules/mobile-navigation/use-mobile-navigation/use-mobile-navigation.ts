@@ -20,14 +20,14 @@ export function useMobileNavigation(options: UseMobileNavigationOptions) {
     const { controlledOpen, defaultOpen = false, onOpenChange, containerRef } = options;
     const pathname = usePathname();
     const { setMobileNavigationOpen } = useContextOrDie(LayoutContext);
-    const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
-    const isOpen = controlledOpen ?? uncontrolledOpen;
+    const [internalOpen, setInternalOpen] = useState(defaultOpen);
+    const isOpen = controlledOpen ?? internalOpen;
     const previousPathnameRef = useRef(pathname);
     const triggerRef = useRef<HTMLButtonElement>(null);
     const navigationRef = useRef<HTMLElement>(null);
 
     function setOpen(nextOpen: boolean) {
-        setUncontrolledOpen(nextOpen);
+        setInternalOpen(nextOpen);
         onOpenChange?.(nextOpen);
     }
 
