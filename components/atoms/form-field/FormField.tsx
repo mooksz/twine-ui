@@ -54,9 +54,8 @@ export function FormField(props: Readonly<FormFieldProps>) {
     } = props;
 
     /**
-     * A native element needs Field.Control to get its id and aria links. It gets the element's own props, so it
-     * combines them with the field's. A component registers with Field.Root itself: in a Field.Control it would
-     * register twice.
+     * A native element, like `<input>`, knows nothing about the field. Field.Control links it to the label, the
+     * description and the errors. Our own controls already do that themselves, so they're rendered as they are.
      */
     const needsFieldControl = typeof control.type === 'string';
     const hasError = [error ?? []].flat().length > 0;
