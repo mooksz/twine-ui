@@ -8,7 +8,7 @@ Replaces [ADR 0002](0002-fields-are-required-by-default.md), where every require
 
 ## Why
 
-`required` did two things: it left out the "(optional)" marker, and it was a native check. Our Form runs the native checks before `onSubmit` and `onFormSubmit`, and stops at a failed one. So an empty required field blocked the submit before the app's validation could run, and turned red without a message ([ADR 0001](0001-field-messages-are-controlled.md)).
+`required` did two things: it left out the "(optional)" marker, and it was a native check. Our Form runs the native checks before `onSubmit` and `onFormSubmit`, and stops at a failed one. So an empty required field blocked the submit before the app's validation could run, and turned red without a message. It now shows the browser's message ([ADR 0001](0001-field-messages-are-controlled.md)), but still comes before the app's validation.
 
 ## Turned down
 
@@ -16,7 +16,7 @@ Replaces [ADR 0002](0002-fields-are-required-by-default.md), where every require
 
 ## Consequences
 
-- `required` without `noValidate={false}` blocks the submit without a message, so use the two together.
+- `required` without `noValidate={false}` blocks the submit too, with the browser's message under the field instead of in a popup.
 - A CheckboxGroup has no `required`: natively, "at least one checked" can't be required, so the app checks it.
 - `EmailInput` is a text input with the email keyboard and autofill, because `type="email"` is a native check. Its `nativeValidation` prop makes it a `type="email"` again, for a form with native validation.
-- A NumberInput's `min` and `max` are native checks too. A value outside them blocks the submit without a message.
+- A NumberInput's `min` and `max` are native checks too. A value outside them blocks the submit, with the browser's message.

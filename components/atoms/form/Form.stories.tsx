@@ -291,13 +291,13 @@ export const WithFieldAndFormError: Story = {
         <>
             <StoryExplanation>
                 A field can get both: its own error prop and Form&apos;s error for its name. Both show, the error prop
-                first. Editing the field clears only Form&apos;s. The same error shows only once.
+                first. Editing the field clears only Form&apos;s.
             </StoryExplanation>
             <Form {...args} />
         </>
     ),
     args: {
-        errors: { email: ['This email address is already in use.', 'Use your work email address.'] },
+        errors: { email: ['This email address is already in use.', 'This email address is too long.'] },
         children: (
             <FormFieldRow>
                 <FormFieldColumn {...FIELD_COLUMN}>
