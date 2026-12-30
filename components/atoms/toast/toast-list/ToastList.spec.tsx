@@ -30,6 +30,26 @@ describe('ToastList', () => {
         expect(toast).toContainElement(closeButton);
     });
 
+    it.each([
+        { title: 'without a type', type: undefined },
+        { title: 'with an unknown type', type: 'unknown' },
+    ])('shows a toast $title, without an icon', ({ type }) => {
+        const toastManager = Toast.createToastManager();
+        render(
+            <Toast.Provider toastManager={toastManager}>
+                <ToastList />
+            </Toast.Provider>,
+        );
+
+        act(() => {
+            toastManager.add({ type, title: TITLE });
+        });
+
+        const toast = screen.getByRole('dialog', { name: TITLE });
+
+        expect(toast.firstElementChild).toHaveClass(css.content);
+    });
+
     it('drops the title margin without a description', () => {
         const toastManager = Toast.createToastManager();
         render(

@@ -17,8 +17,16 @@ export type ShowToastOptions = ShowToastBaseUIOptions & {
 export function useToast() {
     const toastManager = Toast.useToastManager();
 
+    /**
+     * Shows a toast. A screen reader announces an error right away; every other type waits until it has finished
+     * speaking. `priority` changes that.
+     */
     function showToast(options: ShowToastOptions) {
-        toastManager.add(options);
+        const { type, priority } = options;
+
+        const defaultPriority = type === 'error' ? 'high' : 'low';
+
+        toastManager.add({ ...options, priority: priority ?? defaultPriority });
     }
 
     return { showToast };
