@@ -68,8 +68,9 @@ export function useMobileNavigation(options: UseMobileNavigationOptions) {
         }
 
         function onResizeWindow() {
-            // An element hidden with display: none, here by the parent's media query, has no client rects.
-            const isHidden = triggerRef.current?.getClientRects().length === 0;
+            // checkVisibility is false for an element hidden with display: none, visibility: hidden or opacity: 0.
+            const isHidden =
+                triggerRef.current?.checkVisibility({ visibilityProperty: true, opacityProperty: true }) === false;
 
             if (isHidden) close();
         }

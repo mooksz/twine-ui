@@ -186,7 +186,7 @@ describe('useMobileNavigation', () => {
 
     it('closes on a resize that hides its trigger', () => {
         const { result, trigger } = renderOpenMobileNavigation();
-        vi.spyOn(trigger, 'getClientRects').mockReturnValue([] as unknown as DOMRectList);
+        trigger.checkVisibility = () => false;
 
         act(() => window.dispatchEvent(new Event('resize')));
 
@@ -195,7 +195,7 @@ describe('useMobileNavigation', () => {
 
     it('stays open on a resize that keeps its trigger visible', () => {
         const { result, trigger } = renderOpenMobileNavigation();
-        vi.spyOn(trigger, 'getClientRects').mockReturnValue([new DOMRect()] as unknown as DOMRectList);
+        trigger.checkVisibility = () => true;
 
         act(() => window.dispatchEvent(new Event('resize')));
 
