@@ -98,7 +98,7 @@ A field doesn't show whether it's required or optional. To show it, add it to th
 
 Native checks are the ones the browser can do itself: `required`, `type="email"`, `minLength`, … To leave the validation to the browser, put `noValidate={false}` on the Form and the checks on its fields. The browser then blocks the submit and shows its own popup, in its own words and without our styling.
 
-**In our `Form`, `noValidate` is on by default**, but it only turns off the browser's popup, not the check. A `required` field that's empty then still blocks the submit, turns invalid and gets the focus, and `onSubmit` doesn't run. The browser's message shows under the field instead of in a popup. The same goes for an incomplete address in an EmailInput with `nativeValidation`, or a value outside a NumberInput's `min` or `max`. A `required` range DatePicker with only a start date gets the browser's message about the format, which doesn't say that the end date is missing.
+**In our `Form`, `noValidate` is on by default**, but it only turns off the browser's popup, not the check. A `required` field that's empty then still blocks the submit, turns invalid and gets the focus, and `onSubmit` doesn't run. The browser's message shows under the field instead of in a popup. The same goes for an incomplete address in an EmailInput (with the `nativeValidation` prop set to `true`), or a value outside a NumberInput's `min` or `max`. A `required` range DatePicker with only a start date gets the browser's message about the format, which doesn't say that the end date is missing.
 
 A CheckboxGroup can't be required natively. To check that at least one is selected, validate it in the app.
 
