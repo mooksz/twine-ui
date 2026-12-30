@@ -165,14 +165,12 @@ export function useDatePickerRange(props: Readonly<DatePickerRangeProps>): DateP
               { name: `${name}-to`, value: selected?.to ? toIsoDate(selected.to) : '' },
           ]
         : [];
-    // "" for a date not chosen yet.
-    const formValue = {
-        from: selected?.from ? toIsoDate(selected.from) : '',
-        to: selected?.to ? toIsoDate(selected.to) : '',
-    };
-    // The range as an ISO 8601 interval ("2030-06-10/2030-06-20"), or "" until both dates are chosen.
-    const validationInputValue =
-        selected?.from && selected.to ? `${toIsoDate(selected.from)}/${toIsoDate(selected.to)}` : '';
+    // The range as an ISO 8601 interval ("2030-06-10/2030-06-20"), the start date alone, or "" without a range.
+    const validationInputValue = selectedValueToDates(selected)
+        .map(date => toIsoDate(date))
+        .join('/');
+    // The native required is already happy with only a start date, so this asks for two dates with a slash between them.
+    const validationInputPattern = required ? '.+/.+' : undefined;
     const formattedValue = formatValue(selected);
     const defaultMonth = selected?.from;
 
@@ -180,7 +178,7 @@ export function useDatePickerRange(props: Readonly<DatePickerRangeProps>): DateP
         validationInputName: name,
         validationInputValue,
         validationInputRequired: required,
-        formValue,
+        validationInputPattern,
         valueInputs,
         formattedValue,
         defaultMonth,
