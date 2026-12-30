@@ -3,13 +3,11 @@
 import { Collapsible } from '@base-ui/react/collapsible';
 import { Menu, X } from 'lucide-react';
 import { usePathname } from 'next/navigation';
-import { type ComponentProps, type RefObject, useEffect } from 'react';
+import type { ComponentProps, RefObject } from 'react';
 import { Button } from '@/components/atoms/button/Button';
 import { Link } from '@/components/atoms/link/Link';
 import { Separator } from '@/components/atoms/separator/Separator';
 import { t } from '@/dictionary/dictionary';
-import { useContextOrDie } from '@/hooks/use-context-or-die/use-context-or-die';
-import { LayoutContext } from '@/providers/layout-provider/layout-context';
 import type { NavigationItem } from '@/types/navigation';
 import { isCurrentPage } from '@/utils/is-current-page';
 import css from './MobileNavigation.module.scss';
@@ -41,27 +39,17 @@ export function MobileNavigation(props: Readonly<MobileNavigationProps>) {
         ...rest
     } = props;
     const pathname = usePathname();
-    const { setMobileNavigationOpen } = useContextOrDie(LayoutContext);
-    const { open, setOpen, triggerRef, navigationRef } = useMobileNavigation({
+    const { isOpen, setOpen, triggerRef, navigationRef } = useMobileNavigation({
         containerRef,
-        open: controlledOpen,
+        controlledOpen,
         defaultOpen,
         onOpenChange,
     });
 
-    // From open itself, not from onOpenChange: a parent that controls open can change it, or not follow a click.
-    useEffect(() => {
-        if (!open) return;
-
-        setMobileNavigationOpen(true);
-
-        return () => setMobileNavigationOpen(false);
-    }, [open, setMobileNavigationOpen]);
-
     const links = items.flatMap(item => ('items' in item ? item.items : [item]));
 
     return (
-        <Collapsible.Root open={open} onOpenChange={setOpen} {...rest}>
+        <Collapsible.Root open={isOpen} onOpenChange={setOpen} {...rest}>
             <Collapsible.Trigger
                 ref={triggerRef}
                 className={css.trigger}

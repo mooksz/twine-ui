@@ -1,6 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { LayoutProvider } from '@/providers/layout-provider/LayoutProvider';
 import { useMobileNavigation } from './use-mobile-navigation';
 
 const navigation = vi.hoisted(() => ({ pathname: '/' }));
@@ -15,8 +16,14 @@ function appendElement(tagName: string) {
     return element;
 }
 
-function renderOpenMobileNavigation(options: Parameters<typeof useMobileNavigation>[0] = {}) {
-    const hook = renderHook(() => useMobileNavigation({ defaultOpen: true, ...options }));
+type Options = Parameters<typeof useMobileNavigation>[0];
+
+function renderMobileNavigation(options: Options = {}) {
+    return renderHook(() => useMobileNavigation(options), { wrapper: LayoutProvider });
+}
+
+function renderOpenMobileNavigation(options: Options = {}) {
+    const hook = renderMobileNavigation({ defaultOpen: true, ...options });
     const trigger = appendElement('button') as HTMLButtonElement;
     const navigationElement = appendElement('nav');
     hook.result.current.triggerRef.current = trigger;
@@ -33,28 +40,28 @@ describe('useMobileNavigation', () => {
     });
 
     it('is closed by default', () => {
-        const { result } = renderHook(() => useMobileNavigation({}));
+        const { result } = renderMobileNavigation();
 
-        expect(result.current.open).toBe(false);
+        expect(result.current.isOpen).toBe(false);
     });
 
     it('is open with defaultOpen', () => {
-        const { result } = renderHook(() => useMobileNavigation({ defaultOpen: true }));
+        const { result } = renderMobileNavigation({ defaultOpen: true });
 
-        expect(result.current.open).toBe(true);
+        expect(result.current.isOpen).toBe(true);
     });
 
     it('opens through setOpen', () => {
-        const { result } = renderHook(() => useMobileNavigation({}));
+        const { result } = renderMobileNavigation();
 
         act(() => result.current.setOpen(true));
 
-        expect(result.current.open).toBe(true);
+        expect(result.current.isOpen).toBe(true);
     });
 
     it('reports setOpen to onOpenChange', () => {
         const onOpenChange = vi.fn();
-        const { result } = renderHook(() => useMobileNavigation({ onOpenChange }));
+        const { result } = renderMobileNavigation({ onOpenChange });
 
         act(() => result.current.setOpen(true));
 
@@ -62,16 +69,16 @@ describe('useMobileNavigation', () => {
         expect(onOpenChange).toHaveBeenCalledWith(true);
     });
 
-    it('follows its open prop over setOpen', () => {
-        const { result } = renderHook(() => useMobileNavigation({ open: false }));
+    it('follows controlledOpen over setOpen', () => {
+        const { result } = renderMobileNavigation({ controlledOpen: false });
 
         act(() => result.current.setOpen(true));
 
-        expect(result.current.open).toBe(false);
+        expect(result.current.isOpen).toBe(false);
     });
 
     it('locks the page scroll while open', () => {
-        renderHook(() => useMobileNavigation({ defaultOpen: true }));
+        renderMobileNavigation({ defaultOpen: true });
 
         expect(document.documentElement).toHaveStyle({ overflow: 'hidden' });
     });
@@ -83,7 +90,7 @@ describe('useMobileNavigation', () => {
 
         await user.pointer({ keys: '[MouseLeft>]', target: outside });
 
-        expect(result.current.open).toBe(false);
+        expect(result.current.isOpen).toBe(false);
     });
 
     it('stays open on a pointer down on its trigger', async () => {
@@ -92,7 +99,7 @@ describe('useMobileNavigation', () => {
 
         await user.pointer({ keys: '[MouseLeft>]', target: trigger });
 
-        expect(result.current.open).toBe(true);
+        expect(result.current.isOpen).toBe(true);
     });
 
     it('stays open on a pointer down inside its navigation', async () => {
@@ -101,7 +108,7 @@ describe('useMobileNavigation', () => {
 
         await user.pointer({ keys: '[MouseLeft>]', target: navigationElement });
 
-        expect(result.current.open).toBe(true);
+        expect(result.current.isOpen).toBe(true);
     });
 
     it('stays open on a pointer down inside its containerRef', async () => {
@@ -111,7 +118,7 @@ describe('useMobileNavigation', () => {
 
         await user.pointer({ keys: '[MouseLeft>]', target: container });
 
-        expect(result.current.open).toBe(true);
+        expect(result.current.isOpen).toBe(true);
     });
 
     it('closes when focus moves outside it', () => {
@@ -120,7 +127,7 @@ describe('useMobileNavigation', () => {
 
         act(() => outside.focus());
 
-        expect(result.current.open).toBe(false);
+        expect(result.current.isOpen).toBe(false);
     });
 
     it('stays open when focus moves inside its navigation', () => {
@@ -128,7 +135,7 @@ describe('useMobileNavigation', () => {
 
         act(() => navigationElement.focus());
 
-        expect(result.current.open).toBe(true);
+        expect(result.current.isOpen).toBe(true);
     });
 
     it('stays open when focus moves inside its containerRef', () => {
@@ -137,7 +144,7 @@ describe('useMobileNavigation', () => {
 
         act(() => container.focus());
 
-        expect(result.current.open).toBe(true);
+        expect(result.current.isOpen).toBe(true);
     });
 
     it('closes on Escape', async () => {
@@ -146,7 +153,7 @@ describe('useMobileNavigation', () => {
 
         await user.keyboard('{Escape}');
 
-        expect(result.current.open).toBe(false);
+        expect(result.current.isOpen).toBe(false);
     });
 
     it('moves focus to its trigger on Escape', async () => {
@@ -159,17 +166,17 @@ describe('useMobileNavigation', () => {
     });
 
     it('closes when the current page changes', () => {
-        const { result, rerender } = renderHook(() => useMobileNavigation({ defaultOpen: true }));
+        const { result, rerender } = renderMobileNavigation({ defaultOpen: true });
 
         navigation.pathname = '/other';
         rerender();
 
-        expect(result.current.open).toBe(false);
+        expect(result.current.isOpen).toBe(false);
     });
 
     it('stays closed when the current page changes while closed', () => {
         const onOpenChange = vi.fn();
-        const { rerender } = renderHook(() => useMobileNavigation({ onOpenChange }));
+        const { rerender } = renderMobileNavigation({ onOpenChange });
 
         navigation.pathname = '/other';
         rerender();
@@ -183,7 +190,7 @@ describe('useMobileNavigation', () => {
 
         act(() => window.dispatchEvent(new Event('resize')));
 
-        expect(result.current.open).toBe(false);
+        expect(result.current.isOpen).toBe(false);
     });
 
     it('stays open on a resize that keeps its trigger visible', () => {
@@ -192,12 +199,12 @@ describe('useMobileNavigation', () => {
 
         act(() => window.dispatchEvent(new Event('resize')));
 
-        expect(result.current.open).toBe(true);
+        expect(result.current.isOpen).toBe(true);
     });
 
     it("doesn't report to onOpenChange when mounted or removed while open", () => {
         const onOpenChange = vi.fn();
-        const { unmount } = renderHook(() => useMobileNavigation({ open: true, onOpenChange }));
+        const { unmount } = renderMobileNavigation({ controlledOpen: true, onOpenChange });
 
         unmount();
 

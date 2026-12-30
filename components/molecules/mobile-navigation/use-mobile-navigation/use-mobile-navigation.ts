@@ -1,9 +1,11 @@
 import { usePathname } from 'next/navigation';
 import { type RefObject, useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
+import { useContextOrDie } from '@/hooks/use-context-or-die/use-context-or-die';
 import { useScrollLock } from '@/hooks/use-scroll-lock/use-scroll-lock';
+import { LayoutContext } from '@/providers/layout-provider/layout-context';
 
 type UseMobileNavigationOptions = {
-    open?: boolean;
+    controlledOpen?: boolean;
     defaultOpen?: boolean;
     onOpenChange?: (open: boolean) => void;
     /** The element it sits in, e.g. the Header: a click or focus inside it doesn't close the navigation. */
@@ -11,10 +13,11 @@ type UseMobileNavigationOptions = {
 };
 
 export function useMobileNavigation(options: UseMobileNavigationOptions) {
-    const { open: controlledOpen, defaultOpen = false, onOpenChange, containerRef } = options;
+    const { controlledOpen, defaultOpen = false, onOpenChange, containerRef } = options;
     const pathname = usePathname();
+    const { setMobileNavigationOpen } = useContextOrDie(LayoutContext);
     const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
-    const open = controlledOpen ?? uncontrolledOpen;
+    const isOpen = controlledOpen ?? uncontrolledOpen;
     const previousPathnameRef = useRef(pathname);
     const triggerRef = useRef<HTMLButtonElement>(null);
     const navigationRef = useRef<HTMLElement>(null);
@@ -25,7 +28,7 @@ export function useMobileNavigation(options: UseMobileNavigationOptions) {
     }
 
     const close = useEffectEvent(() => {
-        if (open) setOpen(false);
+        if (isOpen) setOpen(false);
     });
 
     useLayoutEffect(() => {
@@ -36,7 +39,7 @@ export function useMobileNavigation(options: UseMobileNavigationOptions) {
     }, [pathname]);
 
     useEffect(() => {
-        if (!open) return;
+        if (!isOpen) return;
 
         function isInside(target: EventTarget | null) {
             return (
@@ -76,9 +79,18 @@ export function useMobileNavigation(options: UseMobileNavigationOptions) {
             document.removeEventListener('keydown', onKeyDownDocument);
             window.removeEventListener('resize', onResizeWindow);
         };
-    }, [open, containerRef]);
+    }, [isOpen, containerRef]);
 
-    useScrollLock(open);
+    // From isOpen itself, not from onOpenChange: a parent that controls open can change it, or not follow a click.
+    useEffect(() => {
+        if (!isOpen) return;
 
-    return { open, setOpen, triggerRef, navigationRef };
+        setMobileNavigationOpen(true);
+
+        return () => setMobileNavigationOpen(false);
+    }, [isOpen, setMobileNavigationOpen]);
+
+    useScrollLock(isOpen);
+
+    return { isOpen, setOpen, triggerRef, navigationRef };
 }
