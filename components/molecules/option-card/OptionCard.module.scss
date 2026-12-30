@@ -17,7 +17,7 @@
         border-color: var(--clr-primary);
     }
 
-    .option-card:has(.marker[data-invalid]) {
+    .option-card:has(.marker[data-invalid]:not([data-disabled])) {
         border-color: var(--clr-destructive);
     }
 

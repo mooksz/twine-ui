@@ -64,7 +64,7 @@ export function CheckboxGroup(props: Readonly<CheckboxGroupProps>) {
 
     return (
         <Field.Root
-            invalid={invalid || !!error?.length}
+            invalid={!disabled && (invalid || !!error?.length)}
             disabled={disabled}
             className={state => clsx(css['checkbox-group'], resolveStateClassName({ className, state }))}
             {...rest}
@@ -102,7 +102,7 @@ export function CheckboxGroup(props: Readonly<CheckboxGroupProps>) {
                         ))}
                     </div>
 
-                    <FormFieldErrors error={error} />
+                    <FormFieldErrors error={disabled ? undefined : error} />
                 </div>
             </Fieldset.Root>
         </Field.Root>

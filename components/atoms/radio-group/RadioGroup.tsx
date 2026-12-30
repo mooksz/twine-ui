@@ -67,7 +67,7 @@ export function RadioGroup(props: Readonly<RadioGroupProps>) {
 
     return (
         <Field.Root
-            invalid={invalid || !!error?.length}
+            invalid={!disabled && (invalid || !!error?.length)}
             disabled={disabled}
             className={state => clsx(css['radio-group'], resolveStateClassName({ className, state }))}
             {...rest}
@@ -112,7 +112,7 @@ export function RadioGroup(props: Readonly<RadioGroupProps>) {
                         ))}
                     </div>
 
-                    <FormFieldErrors error={error} />
+                    <FormFieldErrors error={disabled ? undefined : error} />
                 </div>
             </Fieldset.Root>
         </Field.Root>

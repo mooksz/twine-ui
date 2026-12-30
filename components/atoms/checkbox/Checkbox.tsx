@@ -40,7 +40,7 @@ export function Checkbox(props: Readonly<CheckboxProps>) {
             name={name}
             validationMode={validationMode}
             validationDebounceTime={validationDebounceTime}
-            invalid={invalid || !!error?.length}
+            invalid={!disabled && (invalid || !!error?.length)}
             disabled={disabled}
             dirty={dirty}
             touched={touched}
@@ -48,7 +48,7 @@ export function Checkbox(props: Readonly<CheckboxProps>) {
         >
             <CheckboxItem label={label} className={className} {...rest} />
 
-            <FormFieldErrors error={error} />
+            <FormFieldErrors error={disabled ? undefined : error} />
         </Field.Root>
     );
 }

@@ -405,6 +405,18 @@ describe('FormField', () => {
         expect(labelledControl).toHaveAccessibleDescription(`${ERROR} Choose a date.`);
     });
 
+    it.each([
+        { name: 'disabled field', disabled: true, control: <Input /> },
+        { name: 'field with a disabled control', disabled: false, control: <Input disabled /> },
+    ])('shows no error in a $name', ({ disabled, control }) => {
+        render(<FormField label={LABEL} disabled={disabled} error={ERROR} control={control} />);
+
+        const labelledControl = screen.getByLabelText(LABEL);
+
+        expect(labelledControl).not.toHaveAttribute('aria-invalid');
+        expect(labelledControl).not.toHaveAccessibleDescription();
+    });
+
     it('marks the control invalid for an error without a text', () => {
         render(<FormField label={LABEL} error="" control={<Input required />} />);
 
@@ -895,6 +907,15 @@ describe('FormField', () => {
             );
 
             expect(onErrorChange).toHaveBeenLastCalledWith(UNAVAILABLE_DATE);
+        });
+
+        it('shows no error in a disabled field', () => {
+            render(<FormField label={LABEL} disabled control={unavailableDatePicker} />);
+
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
+
+            expect(trigger).not.toHaveAttribute('aria-invalid');
+            expect(trigger).not.toHaveAccessibleDescription();
         });
 
         it('removes the error once the control clears it', async () => {
