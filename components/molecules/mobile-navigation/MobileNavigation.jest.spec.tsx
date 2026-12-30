@@ -6,7 +6,7 @@ import { useRef } from 'react';
 import { runAxe } from '@/utils/run-axe';
 import { t } from '@/dictionary/dictionary';
 import type { NavigationItem } from '@/types/navigation';
-import { LayoutContext } from '@/providers/layout-provider/layout-context';
+import { Main } from '@/components/atoms/main/Main';
 import { LayoutProvider } from '@/providers/layout-provider/LayoutProvider';
 import { MobileNavigation } from './MobileNavigation';
 
@@ -410,18 +410,6 @@ describe('MobileNavigation', () => {
         expect(onOpenChange).toHaveBeenLastCalledWith(false);
     });
 
-    it('reports false to onOpenChange when removed while open', () => {
-        const onOpenChange = jest.fn();
-        const { unmount } = render(
-            <MobileNavigation label="Main" items={ITEMS} defaultOpen onOpenChange={onOpenChange} />,
-            { wrapper: LayoutProvider },
-        );
-
-        unmount();
-
-        expect(onOpenChange).toHaveBeenLastCalledWith(false);
-    });
-
     it('adds its className to its root', () => {
         const { container } = render(<MobileNavigation label="Main" items={ITEMS} className="custom" />, {
             wrapper: LayoutProvider,
@@ -451,19 +439,62 @@ describe('MobileNavigation', () => {
         expect(results).toHaveNoViolations();
     });
 
-    it('tells LayoutProvider it opened', async () => {
-        const user = userEvent.setup();
-        const setMobileNavigationOpen = jest.fn();
-        render(
-            <LayoutContext value={{ mobileNavigationOpen: false, setMobileNavigationOpen }}>
-                <MobileNavigation label="Main" items={ITEMS} />
-            </LayoutContext>,
-        );
+    describe('the page behind it', () => {
+        it('is inert while the navigation is open', async () => {
+            const user = userEvent.setup();
+            render(<PageWithNavigation />);
 
-        const trigger = screen.getByRole('button', { name: t('mobileNavigation.menu') });
-        await user.click(trigger);
+            const trigger = screen.getByRole('button', { name: t('mobileNavigation.menu') });
+            const main = screen.getByRole('main');
 
-        expect(setMobileNavigationOpen).toHaveBeenCalledWith(true);
+            await user.click(trigger);
+
+            expect(main).toHaveAttribute('inert');
+
+            await user.click(trigger);
+
+            expect(main).not.toHaveAttribute('inert');
+        });
+
+        it('is inert with defaultOpen', () => {
+            render(<PageWithNavigation defaultOpen />);
+
+            const main = screen.getByRole('main');
+
+            expect(main).toHaveAttribute('inert');
+        });
+
+        it('is no longer inert once the parent sets open to false', () => {
+            const { rerender } = render(<PageWithNavigation open />);
+
+            rerender(<PageWithNavigation open={false} />);
+
+            const main = screen.getByRole('main');
+
+            expect(main).not.toHaveAttribute('inert');
+        });
+
+        it("isn't inert after a click on the trigger while the parent keeps open false", async () => {
+            const user = userEvent.setup();
+            render(<PageWithNavigation open={false} />);
+
+            const trigger = screen.getByRole('button', { name: t('mobileNavigation.menu') });
+            const main = screen.getByRole('main');
+
+            await user.click(trigger);
+
+            expect(main).not.toHaveAttribute('inert');
+        });
+
+        it('is no longer inert once the navigation is removed while open', () => {
+            const { rerender } = render(<PageWithNavigation open />);
+
+            rerender(<PageWithNavigation withNavigation={false} />);
+
+            const main = screen.getByRole('main');
+
+            expect(main).not.toHaveAttribute('inert');
+        });
     });
 });
 
@@ -479,5 +510,22 @@ function NavigationInContainer() {
             </div>
             <p>Outside</p>
         </>
+    );
+}
+
+type PageWithNavigationProps = {
+    open?: boolean;
+    defaultOpen?: boolean;
+    withNavigation?: boolean;
+};
+
+function PageWithNavigation(props: Readonly<PageWithNavigationProps>) {
+    const { open, defaultOpen, withNavigation = true } = props;
+
+    return (
+        <LayoutProvider>
+            {withNavigation && <MobileNavigation label="Main" items={ITEMS} open={open} defaultOpen={defaultOpen} />}
+            <Main>Page</Main>
+        </LayoutProvider>
     );
 }
