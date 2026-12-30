@@ -24,26 +24,22 @@
         --clr-gray-950: #09090b;
         --clr-blue-50: #eff6ff;
         --clr-blue-100: #dbeafe;
+        --clr-blue-200: #bfdbfe;
         --clr-blue-600: #2563eb;
+        --clr-blue-700: #1d4ed8;
         --clr-blue-800: #1e40af;
+        --clr-red-50: #fef2f2;
+        --clr-red-200: #fecaca;
+        --clr-red-700: #c81e1e;
+        --clr-red-800: #9b1c1c;
+        --clr-amber-50: #fffbeb;
+        --clr-amber-200: #fde68a;
+        --clr-amber-700: #b45309;
+        --clr-green-50: #f0fdf4;
+        --clr-green-200: #bbf7d0;
+        --clr-green-700: #15803d;
         /* Dims the page behind a modal. */
         --clr-scrim: rgb(0 0 0 / 40%);
-
-        /* Status colors — primitives, distinctly named from their theme.css
-         semantic aliases to avoid a self-referencing var() cycle. */
-        --clr-status-error: #c81e1e;
-        --clr-status-error-dark: #9b1c1c;
-        --clr-status-error-soft: #fef2f2;
-        --clr-status-error-border: #fecaca;
-        --clr-status-warning: #b45309;
-        --clr-status-warning-soft: #fffbeb;
-        --clr-status-warning-border: #fde68a;
-        --clr-status-success: #15803d;
-        --clr-status-success-soft: #f0fdf4;
-        --clr-status-success-border: #bbf7d0;
-        --clr-status-info: #1d4ed8;
-        --clr-status-info-soft: #eff6ff;
-        --clr-status-info-border: #bfdbfe;
 
         /* Spacing */
         --spacing-xs: 0.25rem; /* 4px */
