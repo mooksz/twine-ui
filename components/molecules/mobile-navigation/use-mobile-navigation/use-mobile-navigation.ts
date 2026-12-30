@@ -12,6 +12,10 @@ type UseMobileNavigationOptions = {
     containerRef?: RefObject<HTMLElement | null>;
 };
 
+/**
+ * All behaviour of MobileNavigation: keeps whether it's open, closes it when the user leaves it, and blocks the page
+ * behind it while it's open. Put `triggerRef` on the button that opens it and `navigationRef` on its `<nav>`.
+ */
 export function useMobileNavigation(options: UseMobileNavigationOptions) {
     const { controlledOpen, defaultOpen = false, onOpenChange, containerRef } = options;
     const pathname = usePathname();
@@ -31,6 +35,7 @@ export function useMobileNavigation(options: UseMobileNavigationOptions) {
         if (isOpen) setOpen(false);
     });
 
+    // Closes the navigation when the user goes to another page.
     useLayoutEffect(() => {
         if (pathname === previousPathnameRef.current) return;
 
@@ -38,6 +43,7 @@ export function useMobileNavigation(options: UseMobileNavigationOptions) {
         close();
     }, [pathname]);
 
+    // While open: closes on a click or focus outside it, on Escape, and on a resize that hides its trigger.
     useEffect(() => {
         if (!isOpen) return;
 
@@ -81,7 +87,7 @@ export function useMobileNavigation(options: UseMobileNavigationOptions) {
         };
     }, [isOpen, containerRef]);
 
-    // From isOpen itself, not from onOpenChange: a parent that controls open can change it, or not follow a click.
+    // While open: makes Main and Footer inert through the LayoutProvider, so they can't be clicked or focused.
     useEffect(() => {
         if (!isOpen) return;
 
@@ -90,6 +96,7 @@ export function useMobileNavigation(options: UseMobileNavigationOptions) {
         return () => setMobileNavigationOpen(false);
     }, [isOpen, setMobileNavigationOpen]);
 
+    // While open: stops the page from scrolling.
     useScrollLock(isOpen);
 
     return { isOpen, setOpen, triggerRef, navigationRef };
