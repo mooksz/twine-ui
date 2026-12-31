@@ -267,8 +267,8 @@ export const WithFieldErrors: Story = {
             <StoryExplanation>
                 Each field&apos;s own error prop: a message passed straight to the field. It needs no Form or name, so
                 it also works for a controlled input outside a form. It stays until the app clears it. The Checkbox is a
-                field of its own, without a FormField, so it takes the error itself. CheckboxGroup and RadioGroup do
-                too.
+                field of its own, without a FormField, so it takes the error itself. CheckboxGroup, RadioGroup and
+                OptionCardGroup do too.
             </StoryExplanation>
             <Form {...args} />
         </>

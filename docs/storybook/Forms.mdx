@@ -40,7 +40,7 @@ Less work, but you can't choose the text: the browser's own message shows under 
 ```
 
 - **Put the checks on the fields**: `required`, `minLength`, … For an email address, set the `nativeValidation` prop on EmailInput.
-- **A CheckboxGroup can't be required this way.** You can check it in `onSubmit`, but that only runs once all the other fields are correct, so its message shows later than theirs. To show all messages at once, let your app check the whole form.
+- **A CheckboxGroup, or an OptionCardGroup with checkboxes, can't be required this way.** You can check it in `onSubmit`, but that only runs once all the other fields are correct, so its message shows later than theirs. To show all messages at once, let your app check the whole form.
 
 **Side note:** you can set `noValidate={false}` on the Form. A failed check still blocks the submit, but the message shows in the browser's own popup, without the styling of our ErrorMessage.
 
@@ -104,7 +104,7 @@ While a field still shows an error, a new submit stops at that field and the app
 
 - **[Form](?path=/docs/atoms-form--docs)** is the `<form>`. It checks every field on submit and hands errors to its fields by name.
 - **[FormField](?path=/docs/atoms-formfield--docs)** is one question: a label, its control, an optional description and the field's errors, linked together so a screen reader reads them with the control. Lay a form's fields out with `FormFieldRow` and a `FormFieldColumn` per field.
-- **Checkbox, CheckboxGroup and RadioGroup** are a field of their own, with a label and errors built in. They take `error` and show Form's errors without a FormField, so they can't be a FormField's `control`. They can sit beside it, through `wrapControl`.
+- **Checkbox, CheckboxGroup, RadioGroup and OptionCardGroup** are a field of their own, with a label and errors built in. They take `error` and show Form's errors without a FormField, so they can't be a FormField's `control`. They can sit beside it, through `wrapControl`.
 - **A native `<input>`, `<textarea>` or `<select>` can be a FormField's `control` too.** FormField links it to the label, description and errors.
 - **Your own component can be a FormField's `control`** if it renders one of our controls or a Base UI `Field.Control`. With only a native `<input>` inside, the label, description and errors aren't linked to it.
 - **A bare control**, like an `Input` without a FormField, has no label, description or errors. Give it a name with your own `<label htmlFor>` or an `aria-label`, and show its errors yourself, or put it in a FormField.
@@ -151,8 +151,13 @@ Gets the browser's submit event. Read the values from it with `FormData`: entrie
                 <code>'on'</code>, or no entry when unchecked
             </>,
         ],
-        ['CheckboxGroup', 'one entry per checked value, or none'],
-        ['RadioGroup', 'the chosen value, or no entry'],
+        ['CheckboxGroup, OptionCardGroup', 'one entry per checked value, or none'],
+        [
+            <>
+                RadioGroup, OptionCardGroup with <code>type="radio"</code>
+            </>,
+            'the chosen value, or no entry',
+        ],
         [
             'Select, TimeInput',
             <>
@@ -220,9 +225,11 @@ Gets an object with one value per `name`, not always text: a NumberInput gives a
                 <code>true</code> or <code>false</code>
             </>,
         ],
-        ['CheckboxGroup', 'an array of the checked values'],
+        ['CheckboxGroup, OptionCardGroup', 'an array of the checked values'],
         [
-            'RadioGroup',
+            <>
+                RadioGroup, OptionCardGroup with <code>type="radio"</code>
+            </>,
             <>
                 the chosen value, or <code>null</code>
             </>,
