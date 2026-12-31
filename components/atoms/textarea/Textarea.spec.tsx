@@ -305,7 +305,7 @@ describe('Textarea', () => {
         expect(textarea).toHaveAccessibleDescription(`${HINT} 0/10`);
     });
 
-    it('puts its count right after the textarea, where the stylesheet dims it while disabled', () => {
+    it('puts its count right after the textarea, where the stylesheet dims it while disabled or read-only', () => {
         render(<FormField label={LABEL} disabled control={<Textarea maxLength={10} defaultValue="Hey" />} />);
 
         const textarea = screen.getByRole('textbox');

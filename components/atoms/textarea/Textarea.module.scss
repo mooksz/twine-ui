@@ -42,8 +42,8 @@
         color: var(--clr-destructive);
     }
 
-    // A disabled textarea's text can't change, so its count is dimmed and never red.
-    .textarea:disabled + .character-count {
+    // A disabled or read-only textarea's text can't change, so its count is dimmed and never red.
+    .textarea:is(:disabled, [readonly]) + .character-count {
         color: var(--clr-disabled-foreground);
     }
 }

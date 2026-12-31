@@ -84,6 +84,9 @@ export const MaxLength: Story = {
                 <LabeledExample label="disabled" formControl>
                     <Textarea aria-label="Message" maxLength={50} defaultValue={MESSAGE} disabled />
                 </LabeledExample>
+                <LabeledExample label="read-only" formControl>
+                    <Textarea aria-label="Message" maxLength={50} defaultValue={MESSAGE} readOnly />
+                </LabeledExample>
             </ExampleGroup>
         </>
     ),
