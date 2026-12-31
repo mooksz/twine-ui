@@ -20,7 +20,7 @@ type FormProps = FormBaseUIProps & {
 export function Form(props: Readonly<FormProps>) {
     const { errors, ...rest } = props;
 
-    /*
+    /**
      * An empty string is an error without a text (ADR 0001): React Hook Form gives one for an invalid field whose rule
      * has no message. Base UI sees `''` as no error, but `['']` as one, so every error is passed on as a list.
      * It's memoized because Base UI shows cleared errors again when it gets a new object.
