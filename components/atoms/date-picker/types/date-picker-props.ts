@@ -22,8 +22,8 @@ export type DatePickerCalendarProps = Pick<
      * Dropdowns for the month, the year or both, instead of text: for a date far away, like a birth date.
      *
      * With a year dropdown, the calendar starts at `minDate`, or 100 years ago without one. It ends at `maxDate`.
-     * Without a `maxDate` it ends 10 years after a `minDate` of today or later, and otherwise at the end of this year.
-     * So without a `minDate`, dates after this year need a `maxDate`.
+     * Without a `maxDate`, it ends this year, or 10 years after `minDate` if that's later. So without a `minDate`,
+     * dates after this year need a `maxDate`.
      */
     captionLayout?: DayPickerProps['captionLayout'];
 };

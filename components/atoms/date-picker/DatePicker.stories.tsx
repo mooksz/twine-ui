@@ -268,9 +268,15 @@ export const CaptionLayout: Story = {
     render: args => (
         <>
             <StoryExplanation>
-                captionLayout=&quot;dropdown&quot; turns the month and year into dropdowns, so a date far away, like a
-                birth date, takes a few clicks. The years start at minDate, or 100 years ago without one. They end at
-                maxDate. Without a maxDate they end 10 years after a minDate of today or later, and otherwise this year.
+                With captionLayout=&quot;dropdown&quot;, users choose the month and year from dropdowns.
+                <br />
+                <br />
+                minDate is the first date users can choose. Its year is the first in the year list. Without minDate, the
+                list starts 100 years ago.
+                <br />
+                <br />
+                maxDate is the last date users can choose. Its year is the last in the year list. Without maxDate, the
+                list ends this year, or 10 years after minDate if that&apos;s later.
             </StoryExplanation>
             <FormControlWrapper>
                 <DatePicker {...args} />

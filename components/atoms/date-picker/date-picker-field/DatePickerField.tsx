@@ -184,8 +184,7 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
 
     /**
      * The last month the user can go to. Without a maxDate, a calendar with a year dropdown stops at the end of this
-     * year. That's right for a birth date, but not for a date in the future: with a minDate of today or later, the
-     * calendar goes on for 10 more years.
+     * year, or 10 years after minDate if that's later.
      */
     function getLastMonth() {
         const hasYearDropdown =
@@ -193,12 +192,10 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
 
         if (endMonth || !startMonth || !hasYearDropdown) return endMonth;
 
-        const startOfToday = new Date();
-        startOfToday.setHours(0, 0, 0, 0);
+        const thisYear = new Date().getFullYear();
+        const lastYear = Math.max(thisYear, startMonth.getFullYear() + YEARS_AFTER_MIN_DATE);
 
-        if (startMonth < startOfToday) return undefined;
-
-        return new Date(startMonth.getFullYear() + YEARS_AFTER_MIN_DATE, 11);
+        return new Date(lastYear, 11);
     }
 
     // A failed submit focuses the first invalid input: here the hidden one, so focus moves on to the trigger.
