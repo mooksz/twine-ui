@@ -39,7 +39,7 @@ Less work, but you can't choose the text: the browser's own message shows under 
 ```
 
 - **Put the checks on the fields**: `required`, `minLength`, … For an email address, set the `nativeValidation` prop on EmailInput.
-- **A CheckboxGroup can't be required this way.** To check that at least one is selected, let your app check the form.
+- **A CheckboxGroup can't be required this way.** You can check it in `onSubmit`, but that only runs once all the other fields are correct, so its message shows later than theirs. To show all messages at once, let your app check the whole form.
 
 **Side note:** you can set `noValidate={false}` on the Form. A failed check still blocks the submit, but the message shows in the browser's own popup, without the styling of our ErrorMessage.
 
