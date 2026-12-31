@@ -151,7 +151,7 @@ This is what a submit does with an empty `required` field:
 
 - **`disabled` on a FormField or on its control** disables the whole field: its label dims with the control.
 
-Either way, a disabled control submits nothing and isn't checked: a required, empty one doesn't block the submit. FormField's `error` still shows, but Form's errors don't.
+Either way, a disabled control submits nothing and isn't checked: a required, empty one doesn't block the submit. It shows no errors either, wherever they come from, and isn't marked invalid.
 
 ## What a submit gives you
 

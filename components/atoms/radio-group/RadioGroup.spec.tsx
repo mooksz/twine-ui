@@ -260,6 +260,16 @@ describe('RadioGroup', () => {
         expect(standardRadio).toHaveAttribute('aria-invalid', 'true');
     });
 
+    it('shows no error while disabled', () => {
+        render(<RadioGroup legend={LEGEND} options={OPTIONS} disabled error={ERROR} />);
+
+        const group = screen.getByRole('radiogroup', { name: LEGEND });
+        const standardRadio = screen.getByRole('radio', { name: 'Standard' });
+
+        expect(group).not.toHaveAccessibleDescription();
+        expect(standardRadio).not.toHaveAttribute('aria-invalid');
+    });
+
     it("shows its Form's error for its name", () => {
         render(
             <Form errors={{ delivery: ERROR }}>

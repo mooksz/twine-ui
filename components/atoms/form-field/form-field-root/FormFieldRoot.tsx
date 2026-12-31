@@ -8,9 +8,9 @@ type FormFieldRootProps = Field.Root.Props;
 
 /** Keeps the errors its controls find themselves, so FormField can stay a Server Component. */
 export function FormFieldRoot(props: Readonly<FormFieldRootProps>) {
-    const { invalid, ...rest } = props;
+    const { invalid, disabled, ...rest } = props;
     const [errorsByControlId, setErrorsByControlId] = useState<Record<string, string | undefined>>({});
-    const controlErrors = Object.values(errorsByControlId).filter(error => error !== undefined);
+    const controlErrors = disabled ? [] : Object.values(errorsByControlId).filter(error => error !== undefined);
 
     function setControlError(controlError: ControlError) {
         const { id, error } = controlError;
@@ -20,7 +20,7 @@ export function FormFieldRoot(props: Readonly<FormFieldRootProps>) {
 
     return (
         <ControlErrorContext value={{ controlErrors, setControlError }}>
-            <Field.Root invalid={invalid || controlErrors.length > 0} {...rest} />
+            <Field.Root invalid={!disabled && (invalid || controlErrors.length > 0)} disabled={disabled} {...rest} />
         </ControlErrorContext>
     );
 }

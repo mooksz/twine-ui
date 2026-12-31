@@ -58,6 +58,16 @@ describe('CheckboxGroup', () => {
         expect(giftWrapCheckbox).toHaveAttribute('aria-invalid', 'true');
     });
 
+    it('shows no error while disabled', () => {
+        render(<CheckboxGroup legend={LEGEND} options={OPTIONS} disabled error={ERROR} />);
+
+        const group = screen.getByRole('group', { name: LEGEND });
+        const giftWrapCheckbox = screen.getByRole('checkbox', { name: 'Gift wrap' });
+
+        expect(group).not.toHaveAccessibleDescription();
+        expect(giftWrapCheckbox).not.toHaveAttribute('aria-invalid');
+    });
+
     it('shows every checkbox invalid while invalid', () => {
         render(<CheckboxGroup legend={LEGEND} options={OPTIONS} invalid />);
 

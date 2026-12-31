@@ -141,6 +141,15 @@ describe('Checkbox', () => {
         expect(checkbox).toHaveAccessibleDescription(ERROR);
     });
 
+    it('shows no error while disabled', () => {
+        render(<Checkbox label={LABEL} disabled error={ERROR} />);
+
+        const checkbox = screen.getByRole('checkbox', { name: LABEL });
+
+        expect(checkbox).not.toHaveAttribute('aria-invalid');
+        expect(checkbox).not.toHaveAccessibleDescription();
+    });
+
     it("shows its Form's error for its name", () => {
         render(
             <Form errors={{ terms: ERROR }}>
