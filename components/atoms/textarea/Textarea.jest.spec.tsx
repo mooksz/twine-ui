@@ -305,13 +305,23 @@ describe('Textarea', () => {
         expect(textarea).toHaveAccessibleDescription(`${HINT} 0/10`);
     });
 
-    it('puts its count right after the textarea, where the stylesheet dims it while disabled or read-only', () => {
+    it('puts its count right after the textarea, where the stylesheet dims it while disabled', () => {
         render(<FormField label={LABEL} disabled control={<Textarea maxLength={10} defaultValue="Hey" />} />);
 
         const textarea = screen.getByRole('textbox');
         const count = screen.getByText('3/10');
 
         expect(textarea).toBeDisabled();
+        expect(textarea.nextElementSibling).toBe(count);
+    });
+
+    it('puts its count right after the textarea, where the stylesheet dims it while read-only', () => {
+        render(<FormField label={LABEL} control={<Textarea readOnly maxLength={10} defaultValue="Hey" />} />);
+
+        const textarea = screen.getByRole('textbox');
+        const count = screen.getByText('3/10');
+
+        expect(textarea).toHaveAttribute('readonly');
         expect(textarea.nextElementSibling).toBe(count);
     });
 

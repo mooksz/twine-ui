@@ -61,7 +61,8 @@ export const MaxLength: Story = {
             <StoryExplanation>
                 The visitor can type or paste past maxLength: nothing is cut off, and the count shows the real length,
                 in red. The red count is only a hint: the message comes from the app&apos;s own validation, through
-                FormField&apos;s error.
+                FormField&apos;s error. The text of a disabled or read-only one can&apos;t change, so its count is
+                dimmed and never red.
             </StoryExplanation>
             <ExampleGroup>
                 <LabeledExample label="with maxLength" formControl>
