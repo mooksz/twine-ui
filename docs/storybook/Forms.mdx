@@ -22,15 +22,16 @@ Checkbox, CheckboxGroup and RadioGroup are the exception: they're already a fiel
 
 ## Where an error comes from
 
-A field shows a message from three sources, all set by the app or by the control itself:
+A field shows a message from four sources:
 
 1. **Form's `errors[name]`**: `<Form errors={{ email: '…' }}>` reaches the field whose control has `name="email"`. It's cleared as soon as the visitor edits that field, so it suits the app's validation on submit and errors from the server.
 2. **FormField's `error`**: a message, or a list of them, passed straight to the field. It needs no Form and no `name`, and it stays until the app clears it, so it suits a field outside a form.
 3. **The control's own error**: a check only the control can make, in the control's own words, like a DatePicker whose chosen day is one of its `disabledDays`. In a FormField the message shows by itself and blocks the submit, until another day is chosen or the date is cleared. Outside a FormField the message doesn't show. The DatePicker does pass it to its `onErrorChange` prop, so you can show it yourself and link it to the control with `aria-describedby`.
+4. **The browser**: in our `Form`, a failed native check like `required` shows the browser's message under the field, in the browser's language. You can't change that text (see Native validation below).
 
-Checkbox, CheckboxGroup and RadioGroup are a field of their own: they take `error` and read Form's errors themselves, the same way a FormField does.
+Checkbox, CheckboxGroup and RadioGroup are a field of their own: they take `error` and show Form's errors and the browser's message themselves, the same way a FormField does.
 
-If a field has more than one error, they all show, in this order: FormField's `error`, the control's own error, then Form's errors. An error that comes from more than one source shows only once.
+If a field has more than one error, they all show, in this order: FormField's `error`, the control's own error, then Form's errors. The browser's message comes last, and only shows if Form has no error for that field. The same text from two sources shows only once.
 
 <Canvas of={FormStories.WithFormErrors} />
 
@@ -40,7 +41,7 @@ If a field has more than one error, they all show, in this order: FormField's `e
 
 ## Validation
 
-**The app validates and gives the messages**, in `onSubmit` or with React Hook Form. Don't use native checks on its fields, like `required`, `type="email"` or `minLength`: a failed one blocks the submit before the app's validation runs, and no message shows.
+**The app validates and gives the messages**, in `onSubmit` or with React Hook Form. Don't use native checks on its fields, like `required`, `type="email"` or `minLength`: a failed one blocks the submit before the app's validation runs, and shows the browser's message instead of yours.
 
 ### In `onSubmit`
 
@@ -98,11 +99,51 @@ A field doesn't show whether it's required or optional. To show it, add it to th
 
 Native checks are the ones the browser can do itself: `required`, `type="email"`, `minLength`, … To leave the validation to the browser, put `noValidate={false}` on the Form and the checks on its fields. An EmailInput gets its check with `nativeValidation`. The browser then blocks the submit and shows its own popup, in its own words and without our styling.
 
-**Use the two together.** `noValidate` is on by default in our `Form`, but it only turns off the browser's popup, not the check. A `required` field that's empty then still blocks the submit, turns invalid and gets the focus, but no message shows and `onSubmit` doesn't run. The same goes for an incomplete address in an EmailInput with `nativeValidation`, or a value outside a NumberInput's `min` or `max`.
+**In our `Form`, `noValidate` is on by default**, but it only turns off the browser's popup, not the check. A `required` field that's empty then still blocks the submit, turns invalid and gets the focus, and `onSubmit` doesn't run. The browser's message shows under the field instead of in a popup. The same goes for an incomplete address in an EmailInput with `nativeValidation`, or a value outside a NumberInput's `min` or `max`. A `required` range DatePicker with only a start date gets the browser's message about the format, which doesn't say that the end date is missing.
 
 A CheckboxGroup can't be required natively. To check that at least one is selected, validate it in the app.
 
-**On a native `<form>`, `noValidate` is off by default.** With `noValidate`, the check on submit is off too and the form is always submitted, so check the values in the submit handler, show your own messages, and move the focus to the first invalid field.
+**On a native `<form>`, `noValidate` is off by default**, so the browser shows its popup. With `noValidate`, the check on submit is off too and the form is always submitted, so check the values in the submit handler, show your own messages, and move the focus to the first invalid field.
+
+This is what a submit does with an empty `required` field:
+
+<Table
+    headers={['Form', 'Submit', 'Field', 'Message']}
+    rows={[
+        [
+            <>
+                Our <code>Form</code>
+            </>,
+            'blocked',
+            'invalid',
+            "the browser's, under the field",
+        ],
+        [
+            <>
+                Our <code>Form</code> with <code>{'noValidate={false}'}</code>
+            </>,
+            'blocked',
+            'not marked',
+            "the browser's popup",
+        ],
+        [
+            <>
+                Native <code>{'<form>'}</code>
+            </>,
+            'blocked',
+            'not marked',
+            "the browser's popup",
+        ],
+        [
+            <>
+                Native <code>{'<form noValidate>'}</code>
+            </>,
+            'goes through',
+            'not marked',
+            'none',
+        ],
+    ]}
+/>
 
 <Canvas of={FormStories.WithNativeValidation} />
 
@@ -110,7 +151,7 @@ A CheckboxGroup can't be required natively. To check that at least one is select
 
 - **`disabled` on a FormField or on its control** disables the whole field: its label dims with the control.
 
-Either way, a disabled control submits nothing and isn't checked: a required, empty one doesn't block the submit. If you pass any errors, they still show.
+Either way, a disabled control submits nothing and isn't checked: a required, empty one doesn't block the submit. FormField's `error` still shows, but Form's errors don't.
 
 ## What a submit gives you
 

@@ -33,7 +33,7 @@ describe('RadioGroup', () => {
         expect(group).toHaveAccessibleDescription(DESCRIPTION);
     });
 
-    it("doesn't submit a required radio group's Form with no option chosen, and marks it invalid", async () => {
+    it("doesn't submit a required radio group's Form with no option chosen, and shows the browser's message", async () => {
         const user = userEvent.setup();
         const onFormSubmit = jest.fn();
         render(
@@ -52,7 +52,7 @@ describe('RadioGroup', () => {
         expect(onFormSubmit).not.toHaveBeenCalled();
         expect(standardRadio).toHaveAttribute('aria-invalid', 'true');
         expect(standardRadio).toHaveAttribute('data-invalid');
-        expect(group).not.toHaveAccessibleDescription();
+        expect(group).toHaveAccessibleDescription();
     });
 
     it('submits its Form with no option chosen without required', async () => {

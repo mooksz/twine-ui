@@ -1,10 +1,8 @@
 'use client';
 
 import { Field } from '@base-ui/react/field';
-import { useFieldRootContext } from '@base-ui/react/internals/field-root-context';
-import { useFormContext } from '@base-ui/react/internals/form-context';
 import { clsx } from 'clsx';
-import type { ComponentProps } from 'react';
+import { Children, type ComponentProps, isValidElement, type PropsWithChildren, type ReactNode } from 'react';
 import css from './FormFieldErrors.module.scss';
 import { ErrorMessage } from '../error-message/ErrorMessage';
 import type { OmitStrict } from '@/types/omit-strict';
@@ -13,31 +11,39 @@ type FormFieldErrorsProps = OmitStrict<ComponentProps<'div'>, 'children'> & {
     error?: string | string[];
 };
 
+/** The texts in what Field.Error renders itself: one text, or a `<ul>` with an `<li>` per message. */
+function getMessages(children: ReactNode): string[] {
+    return Children.toArray(children).flatMap(child =>
+        isValidElement<PropsWithChildren>(child) ? getMessages(child.props.children) : String(child),
+    );
+}
+
 /**
- * All of a field's messages: its error (FormField's own and its control's), then Base UI Form's
- * errors for the surrounding Field, by the name its control registers. Base UI only
- * shows Form's errors through a Field.Error without match, which also shows the
- * browser's own message, so they're read here and always shown. Base UI drops one
- * when the visitor edits its field. One Field.Error holds them all: Base UI adds
- * each Field.Error to the control's description when it mounts, so one per
- * message would be read in the order they arrived, not the order shown.
+ * All of a field's messages: its error (FormField's own and its control's), then what Base UI's
+ * Field.Error shows itself, as its children: Form's errors for the field, or else the browser's
+ * message for a failed native check. The same text shows once.
+ * One Field.Error holds them all: Base UI adds each Field.Error to the control's description
+ * when it mounts, so one per message would be read in the order they arrived, not the order shown.
  */
 export function FormFieldErrors(props: Readonly<FormFieldErrorsProps>) {
     const { error, className, ...rest } = props;
-    const { errors } = useFormContext();
-    const { name } = useFieldRootContext();
-    const formError = name && Object.hasOwn(errors, name) ? errors[name] : [];
-
-    // Deduped, across both sources too: each message is its own key.
-    const messages = [...new Set([error, formError].flat())].filter((message): message is string => !!message);
-
-    if (messages.length === 0) return null;
+    const ownMessages = [error].flat().filter((message): message is string => !!message);
 
     return (
-        <Field.Error match className={clsx(css['form-field-errors'], className)} {...rest}>
-            {messages.map(message => (
-                <ErrorMessage key={message}>{message}</ErrorMessage>
-            ))}
-        </Field.Error>
+        <Field.Error
+            // Without match, Field.Error only shows when it has a message itself.
+            match={ownMessages.length > 0 || undefined}
+            className={clsx(css['form-field-errors'], className)}
+            render={({ children, ...errorProps }) => (
+                <div {...errorProps}>
+                    {[...new Set([...ownMessages, ...getMessages(children)])]
+                        .filter(message => !!message)
+                        .map(message => (
+                            <ErrorMessage key={message}>{message}</ErrorMessage>
+                        ))}
+                </div>
+            )}
+            {...rest}
+        />
     );
 }
