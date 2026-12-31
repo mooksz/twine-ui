@@ -284,8 +284,8 @@ export const MonthAndYearDropdowns: Story = {
                 <LabeledExample label="no minDate or maxDate" formControl>
                     <DatePicker placeholder="Choose a date" captionLayout="dropdown" />
                 </LabeledExample>
-                <LabeledExample label="minDate: 1 January 2000" formControl>
-                    <DatePicker placeholder="Choose a date" captionLayout="dropdown" minDate={new Date(2000, 0, 1)} />
+                <LabeledExample label="minDate: 1 January 2010" formControl>
+                    <DatePicker placeholder="Choose a date" captionLayout="dropdown" minDate={new Date(2010, 0, 1)} />
                 </LabeledExample>
                 <LabeledExample label="minDate: 1 January 2030" formControl>
                     <DatePicker placeholder="Choose a date" captionLayout="dropdown" minDate={new Date(2030, 0, 1)} />
