@@ -132,6 +132,54 @@
         font-weight: var(--font-weight-bold);
     }
 
+    .dropdowns {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--spacing-xs);
+        font-weight: var(--font-weight-bold);
+    }
+
+    .dropdown-root {
+        position: relative;
+    }
+
+    // DayPicker shows the chosen month or year as text, with an invisible native <select> on top of it.
+    .dropdown-root .caption-label {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--spacing-xs);
+        padding: var(--spacing-xs);
+        border-radius: var(--radius-md);
+    }
+
+    .dropdown-root .chevron {
+        color: var(--clr-control-icon);
+    }
+
+    .dropdown {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: var(--clr-popover);
+        color: var(--clr-popover-foreground);
+        font: inherit;
+        opacity: 0;
+        cursor: pointer;
+    }
+
+    .dropdown:hover ~ .caption-label {
+        background-color: var(--clr-primary-soft);
+        color: var(--clr-primary);
+    }
+
+    .dropdown:focus-visible ~ .caption-label {
+        outline: var(--focus-ring-width) solid var(--clr-ring);
+        outline-offset: var(--focus-ring-offset-text);
+    }
+
     .month-button {
         display: inline-flex;
         align-items: center;
