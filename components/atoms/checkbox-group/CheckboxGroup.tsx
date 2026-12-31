@@ -11,8 +11,6 @@ import { FieldDescription } from '../field-description/FieldDescription';
 import { FormFieldErrors } from '../form-field-errors/FormFieldErrors';
 import { Label } from '../label/Label';
 import { resolveStateClassName } from '@/utils/resolve-state-class-name';
-import { toErrorList } from '@/utils/to-error-list';
-import type { FieldError } from '@/types/field-error';
 
 type CheckboxGroupOption = {
     value: string;
@@ -41,7 +39,7 @@ type CheckboxGroupProps = CheckboxGroupBaseUIProps & {
     readOnly?: boolean;
     description?: ReactNode;
     options: CheckboxGroupOption[];
-    error?: FieldError;
+    error?: string | string[];
     orientation?: 'vertical' | 'horizontal';
 };
 
@@ -66,7 +64,7 @@ export function CheckboxGroup(props: Readonly<CheckboxGroupProps>) {
 
     return (
         <Field.Root
-            invalid={!disabled && (invalid || toErrorList(error).length > 0)}
+            invalid={!disabled && (invalid || !!error?.length)}
             disabled={disabled}
             className={state => clsx(css['checkbox-group'], resolveStateClassName({ className, state }))}
             {...rest}

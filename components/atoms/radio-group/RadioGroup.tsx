@@ -11,8 +11,6 @@ import { FormFieldErrors } from '../form-field-errors/FormFieldErrors';
 import { Radio } from './radio/Radio';
 import { Label } from '../label/Label';
 import { resolveStateClassName } from '@/utils/resolve-state-class-name';
-import { toErrorList } from '@/utils/to-error-list';
-import type { FieldError } from '@/types/field-error';
 
 type RadioGroupOption = {
     value: string;
@@ -44,7 +42,7 @@ type RadioGroupProps = RadioGroupBaseUIProps & {
     required?: boolean;
     description?: ReactNode;
     options: RadioGroupOption[];
-    error?: FieldError;
+    error?: string | string[];
     orientation?: 'vertical' | 'horizontal';
 };
 
@@ -69,7 +67,7 @@ export function RadioGroup(props: Readonly<RadioGroupProps>) {
 
     return (
         <Field.Root
-            invalid={!disabled && (invalid || toErrorList(error).length > 0)}
+            invalid={!disabled && (invalid || !!error?.length)}
             disabled={disabled}
             className={state => clsx(css['radio-group'], resolveStateClassName({ className, state }))}
             {...rest}

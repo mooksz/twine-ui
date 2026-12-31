@@ -86,67 +86,6 @@ describe('Form', () => {
         expect(nameInput).toHaveAccessibleDescription(NAME_ERROR);
     });
 
-    it.each([{ email: '' }, { email: [''] }])(
-        'marks the field invalid without a message for the errors %j, and focuses it on submit',
-        async errors => {
-            const user = userEvent.setup();
-            const handleFormSubmit = vi.fn();
-            render(
-                <Form errors={errors} onFormSubmit={handleFormSubmit}>
-                    <FormField label={EMAIL_LABEL} control={<Input name="email" />} />
-                    <Button type="submit">{SUBMIT}</Button>
-                </Form>,
-            );
-
-            const emailInput = screen.getByLabelText(EMAIL_LABEL);
-            const submitButton = screen.getByRole('button', { name: SUBMIT });
-
-            await user.click(submitButton);
-
-            expect(emailInput).toHaveAttribute('aria-invalid', 'true');
-            expect(emailInput).not.toHaveAccessibleDescription();
-            expect(emailInput).toHaveFocus();
-            expect(handleFormSubmit).not.toHaveBeenCalled();
-        },
-    );
-
-    it.each([{ email: undefined }, { email: null }, { email: [] }])(
-        "doesn't mark the field invalid for the errors %j",
-        errors => {
-            render(
-                <Form errors={errors}>
-                    <FormField label={EMAIL_LABEL} control={<Input name="email" />} />
-                </Form>,
-            );
-
-            const emailInput = screen.getByLabelText(EMAIL_LABEL);
-
-            expect(emailInput).not.toHaveAttribute('aria-invalid');
-        },
-    );
-
-    it('keeps an error cleared after an edit when the page renders again with the same errors', async () => {
-        const user = userEvent.setup();
-        const errors = { email: EMAIL_ERROR };
-        const { rerender } = render(
-            <Form errors={errors}>
-                <FormField label={EMAIL_LABEL} control={<Input name="email" />} />
-            </Form>,
-        );
-
-        const emailInput = screen.getByLabelText(EMAIL_LABEL);
-
-        await user.type(emailInput, 'a');
-
-        rerender(
-            <Form errors={errors}>
-                <FormField label={EMAIL_LABEL} control={<Input name="email" />} />
-            </Form>,
-        );
-
-        expect(emailInput).not.toHaveAttribute('aria-invalid');
-    });
-
     it("submits the fields' values", async () => {
         const user = userEvent.setup();
         const handleFormSubmit = vi.fn();

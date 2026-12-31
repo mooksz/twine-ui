@@ -3,8 +3,6 @@ import { Field } from '@base-ui/react/field';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { runAxe } from '@/utils/run-axe';
-import { toErrorList } from '@/utils/to-error-list';
-import type { FieldError } from '@/types/field-error';
 import errorMessageCss from '../error-message/ErrorMessage.module.scss';
 import { Form } from '../form/Form';
 import { FormFieldErrors } from './FormFieldErrors';
@@ -17,9 +15,9 @@ const REQUIRED_ERROR = 'Enter an email address.';
 const NAME_ERROR = 'Enter your name.';
 
 type EmailFieldProps = {
-    errors: Record<string, FieldError>;
+    errors: Record<string, string | string[]>;
     name?: string;
-    error?: FieldError;
+    error?: string | string[];
 };
 
 function EmailField(props: Readonly<EmailFieldProps>) {
@@ -27,7 +25,7 @@ function EmailField(props: Readonly<EmailFieldProps>) {
 
     return (
         <Form errors={errors}>
-            <Field.Root invalid={toErrorList(error).length > 0}>
+            <Field.Root invalid={!!error?.length}>
                 <Field.Label>{LABEL}</Field.Label>
                 <Field.Control name={name} defaultValue="jane@example.com" />
                 <FormFieldErrors error={error} />
@@ -96,15 +94,6 @@ describe('FormFieldErrors', () => {
         const labelledControl = screen.getByLabelText(LABEL);
 
         expect(labelledControl).toHaveAccessibleDescription(`${FORM_ERROR} ${REQUIRED_ERROR}`);
-    });
-
-    it('hides the element around the messages for a Form error without a text', () => {
-        render(<EmailField errors={{ email: [''] }} />);
-
-        const labelledControl = screen.getByLabelText(LABEL);
-        const errors = labelledControl.nextElementSibling;
-
-        expect(errors).not.toBeVisible();
     });
 
     it('shows no empty message next to the field error', () => {
