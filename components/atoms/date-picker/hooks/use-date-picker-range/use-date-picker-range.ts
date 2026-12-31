@@ -37,6 +37,7 @@ export function useDatePickerRange(props: Readonly<DatePickerRangeProps>): DateP
         fixedWeeks,
         showOutsideDays,
         numberOfMonths,
+        captionLayout,
         footer,
         ...triggerProps
     } = props;
@@ -195,7 +196,7 @@ export function useDatePickerRange(props: Readonly<DatePickerRangeProps>): DateP
         endMonth,
         disabledDays: [...unavailableDays, ...getDisabledDaysForRangeLength(selected)],
         dayPickerProps,
-        calendarProps: { showWeekNumber, fixedWeeks, showOutsideDays, numberOfMonths, footer },
+        calendarProps: { showWeekNumber, fixedWeeks, showOutsideDays, numberOfMonths, captionLayout, footer },
         triggerProps,
     };
 }

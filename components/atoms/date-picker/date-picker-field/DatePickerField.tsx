@@ -23,6 +23,7 @@ import { t } from '@/dictionary/dictionary';
 import { Chevron } from '../../chevron/Chevron';
 import { ClearButton } from '../../clear-button/ClearButton';
 import { DAY_PICKER_LOCALES } from '../consts/day-picker-locales';
+import { YEARS_AHEAD } from '../consts/years-ahead';
 import css from './DatePickerField.module.scss';
 import type { DatePickerCalendarProps, DatePickerTriggerProps } from '../types/date-picker-props';
 import type { ValueInput } from '../types/value-input';
@@ -33,6 +34,9 @@ const CALENDAR_CLASS_NAMES: Partial<ClassNames> = {
     month: css.month,
     month_caption: css['month-caption'],
     caption_label: css['caption-label'],
+    dropdowns: css.dropdowns,
+    dropdown_root: css['dropdown-root'],
+    dropdown: css.dropdown,
     button_previous: css['month-button'],
     button_next: css['month-button'],
     chevron: css.chevron,
@@ -53,7 +57,7 @@ const CALENDAR_CLASS_NAMES: Partial<ClassNames> = {
     footer: css.footer,
 };
 
-// The month arrows use our Chevron Atom instead of DayPicker's own icon.
+// The month arrows and dropdowns use our Chevron Atom instead of DayPicker's own icon.
 const CALENDAR_COMPONENTS = { Chevron };
 
 export type DatePickerFieldProps = {
@@ -178,6 +182,24 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
         return describedBy ? `${describedBy} ${readOnlyId}` : readOnlyId;
     }
 
+    /**
+     * The month the calendar ends at. With a year dropdown and no maxDate, it ends in December, 10 years from
+     * now or 10 years after minDate, whichever is later.
+     */
+    function getEndMonth() {
+        const hasYearDropdown =
+            calendarProps?.captionLayout === 'dropdown' || calendarProps?.captionLayout === 'dropdown-years';
+
+        if (endMonth || !hasYearDropdown) return endMonth;
+
+        const currentYear = new Date().getFullYear();
+        const startYear = startMonth?.getFullYear() ?? currentYear;
+        const endYear = Math.max(currentYear, startYear) + YEARS_AHEAD;
+        const december = 11;
+
+        return new Date(endYear, december);
+    }
+
     // A failed submit focuses the first invalid input: here the hidden one, so focus moves on to the trigger.
     function onFocusInput() {
         triggerRef.current?.focus();
@@ -288,7 +310,7 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
                             {...dayPickerProps}
                             {...calendarProps}
                             startMonth={startMonth}
-                            endMonth={endMonth}
+                            endMonth={getEndMonth()}
                             disabled={disabledDays}
                             defaultMonth={defaultMonth}
                             locale={DAY_PICKER_LOCALES[locale]}
