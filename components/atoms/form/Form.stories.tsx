@@ -267,8 +267,8 @@ export const WithFieldErrors: Story = {
             <StoryExplanation>
                 Each field&apos;s own error prop: a message passed straight to the field. It needs no Form or name, so
                 it also works for a controlled input outside a form. It stays until the app clears it. The Checkbox is a
-                field of its own, without a FormField, so it takes the error itself. CheckboxGroup and RadioGroup do
-                too.
+                field of its own, without a FormField, so it takes the error itself. CheckboxGroup, RadioGroup and
+                OptionCardGroup do too.
             </StoryExplanation>
             <Form {...args} />
         </>
@@ -329,15 +329,14 @@ export const WithNativeValidation: Story = {
     render: args => (
         <>
             <StoryExplanation>
-                Press Send with the field empty, or with john@ in it. With noValidate={'{false}'} on the Form, the
-                browser checks the field&apos;s required and nativeValidation (its type=email) itself and shows its own
-                popup, in the browser&apos;s language and without our styling.
+                Press Send with the field empty, or with john@ in it. The browser checks the field&apos;s required and
+                nativeValidation (its type=email), and its message shows under the field, in the browser&apos;s
+                language.
             </StoryExplanation>
             <Form {...args} />
         </>
     ),
     args: {
-        noValidate: false,
         children: (
             <>
                 <FormFieldRow>

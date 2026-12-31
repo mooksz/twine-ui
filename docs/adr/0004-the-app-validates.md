@@ -4,7 +4,7 @@ Replaces [ADR 0002](0002-fields-are-required-by-default.md), where every require
 
 - **The app validates and gives the messages**, in `onSubmit` or with a `useForm` resolver (React Hook Form). Its fields don't use `required` or another native check.
 - **The library shows no marker.** An app that wants one adds it itself, for instance in the `label`, which takes any React node.
-- **Native validation is a choice per form**: `noValidate={false}` on the Form, together with `required` or another native check on its fields. The browser then shows its own popup.
+- **Native validation is a choice per form**: put `required` or another native check on its fields. The browser's message then shows under the field. With `noValidate={false}` on the Form, the browser shows its own popup instead.
 
 ## Why
 
@@ -16,7 +16,7 @@ Replaces [ADR 0002](0002-fields-are-required-by-default.md), where every require
 
 ## Consequences
 
-- `required` without `noValidate={false}` blocks the submit too, with the browser's message under the field instead of in a popup.
-- A CheckboxGroup has no `required`: natively, "at least one checked" can't be required, so the app checks it.
+- A native check in a form the app validates blocks the submit before the app's validation runs, so a form uses one or the other.
+- A CheckboxGroup, or an OptionCardGroup with checkboxes, has no `required`: natively, "at least one checked" can't be required, so the app checks it.
 - `EmailInput` is a text input with the email keyboard and autofill, because `type="email"` is a native check. Its `nativeValidation` prop makes it a `type="email"` again, for a form with native validation.
 - A NumberInput's `min` and `max` are native checks too. A value outside them blocks the submit, with the browser's message.

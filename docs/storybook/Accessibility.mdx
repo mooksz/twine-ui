@@ -8,7 +8,7 @@ What every component takes care of, and what's still up to the page that uses it
 
 ## What the components guarantee
 
-- **Labels and errors are linked.** A FormField's label, description and errors are linked to its control, so a screen reader reads them together and the control is announced invalid when it has an error. Checkbox, CheckboxGroup and RadioGroup do the same for their own label (a legend for a group).
+- **Labels and errors are linked.** A FormField's label, description and errors are linked to its control, so a screen reader reads them together and the control is announced invalid when it has an error. Checkbox, CheckboxGroup, RadioGroup and OptionCardGroup do the same for their own label (a legend for a group).
 - **Keyboard first.** Everything that can be clicked can be reached with Tab and used with the keyboard: Enter and Space on buttons, the arrow keys in a select, a radio group, tabs and the date picker's calendar.
 - **Focus is visible.** A control focused with the keyboard gets a ring in the primary colour (`--clr-ring`); a text field gets a soft halo around its border. Clicking with the mouse doesn't show the ring.
 - **Overlays hold focus.** A Dialog, AlertDialog or Drawer moves focus inside when it opens, keeps Tab inside, closes on Escape and returns focus to what opened it. The page behind it is made inert: it can't be clicked, tabbed to or read by a screen reader until the overlay closes.
