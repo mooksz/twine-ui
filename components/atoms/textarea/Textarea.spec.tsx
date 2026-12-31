@@ -19,7 +19,7 @@ function ControlledTextarea() {
         <>
             <FormField
                 label={LABEL}
-                control={<Textarea required maxLength={10} value={message} onValueChange={setMessage} />}
+                control={<Textarea required characterLimit={10} value={message} onValueChange={setMessage} />}
             />
             <button type="button" onClick={() => setMessage('')}>
                 Clear
@@ -39,7 +39,7 @@ describe('Textarea', () => {
 
     describe('uncontrolled', () => {
         it('counts the default value', () => {
-            render(<FormField label={LABEL} control={<Textarea required maxLength={10} defaultValue="Hey" />} />);
+            render(<FormField label={LABEL} control={<Textarea required characterLimit={10} defaultValue="Hey" />} />);
 
             const textarea = screen.getByLabelText(LABEL);
 
@@ -48,7 +48,7 @@ describe('Textarea', () => {
 
         it('counts what the visitor types', async () => {
             const user = userEvent.setup();
-            render(<FormField label={LABEL} control={<Textarea required maxLength={10} />} />);
+            render(<FormField label={LABEL} control={<Textarea required characterLimit={10} />} />);
 
             const textarea = screen.getByLabelText(LABEL);
 
@@ -59,7 +59,7 @@ describe('Textarea', () => {
 
         it('lowers its own count when the visitor deletes', async () => {
             const user = userEvent.setup();
-            render(<FormField label={LABEL} control={<Textarea required maxLength={10} />} />);
+            render(<FormField label={LABEL} control={<Textarea required characterLimit={10} />} />);
 
             const textarea = screen.getByLabelText(LABEL);
 
@@ -69,9 +69,9 @@ describe('Textarea', () => {
             expect(textarea).toHaveAccessibleDescription('3/10');
         });
 
-        it('keeps typing past maxLength and counts every character', async () => {
+        it('keeps typing past characterLimit and counts every character', async () => {
             const user = userEvent.setup();
-            render(<FormField label={LABEL} control={<Textarea required maxLength={10} />} />);
+            render(<FormField label={LABEL} control={<Textarea required characterLimit={10} />} />);
 
             const textarea = screen.getByLabelText(LABEL);
 
@@ -81,9 +81,9 @@ describe('Textarea', () => {
             expect(textarea).toHaveAccessibleDescription('12/10');
         });
 
-        it('keeps a paste past maxLength and counts every character', async () => {
+        it('keeps a paste past characterLimit and counts every character', async () => {
             const user = userEvent.setup();
-            render(<FormField label={LABEL} control={<Textarea required maxLength={10} />} />);
+            render(<FormField label={LABEL} control={<Textarea required characterLimit={10} />} />);
 
             const textarea = screen.getByLabelText(LABEL);
 
@@ -94,9 +94,12 @@ describe('Textarea', () => {
             expect(textarea).toHaveAccessibleDescription('12/10');
         });
 
-        it('turns the count red past maxLength', () => {
+        it('turns the count red past characterLimit', () => {
             render(
-                <FormField label={LABEL} control={<Textarea required maxLength={10} defaultValue="Hello world!" />} />,
+                <FormField
+                    label={LABEL}
+                    control={<Textarea required characterLimit={10} defaultValue="Hello world!" />}
+                />,
             );
 
             const count = screen.getByText('12/10');
@@ -104,9 +107,12 @@ describe('Textarea', () => {
             expect(count).toHaveClass(css['over-limit']);
         });
 
-        it('keeps the count as it is at maxLength', () => {
+        it('keeps the count as it is at characterLimit', () => {
             render(
-                <FormField label={LABEL} control={<Textarea required maxLength={10} defaultValue="Hello all!" />} />,
+                <FormField
+                    label={LABEL}
+                    control={<Textarea required characterLimit={10} defaultValue="Hello all!" />}
+                />,
             );
 
             const count = screen.getByText('10/10');
@@ -117,7 +123,9 @@ describe('Textarea', () => {
 
     describe('controlled', () => {
         it('counts the value', () => {
-            render(<FormField label={LABEL} control={<Textarea required maxLength={10} value="Hey" readOnly />} />);
+            render(
+                <FormField label={LABEL} control={<Textarea required characterLimit={10} value="Hey" readOnly />} />,
+            );
 
             const textarea = screen.getByLabelText(LABEL);
 
@@ -150,7 +158,7 @@ describe('Textarea', () => {
             expect(textarea).toHaveAccessibleDescription('3/10');
         });
 
-        it('keeps typing past maxLength and counts every character', async () => {
+        it('keeps typing past characterLimit and counts every character', async () => {
             const user = userEvent.setup();
             render(<ControlledTextarea />);
 
@@ -162,11 +170,11 @@ describe('Textarea', () => {
             expect(textarea).toHaveAccessibleDescription('12/10');
         });
 
-        it('turns the count red past maxLength', () => {
+        it('turns the count red past characterLimit', () => {
             render(
                 <FormField
                     label={LABEL}
-                    control={<Textarea required maxLength={10} value="Hello world!" readOnly />}
+                    control={<Textarea required characterLimit={10} value="Hello world!" readOnly />}
                 />,
             );
 
@@ -175,9 +183,12 @@ describe('Textarea', () => {
             expect(count).toHaveClass(css['over-limit']);
         });
 
-        it('keeps the count as it is at maxLength', () => {
+        it('keeps the count as it is at characterLimit', () => {
             render(
-                <FormField label={LABEL} control={<Textarea required maxLength={10} value="Hello all!" readOnly />} />,
+                <FormField
+                    label={LABEL}
+                    control={<Textarea required characterLimit={10} value="Hello all!" readOnly />}
+                />,
             );
 
             const count = screen.getByText('10/10');
@@ -224,20 +235,96 @@ describe('Textarea', () => {
         expect(onValueChange).not.toHaveBeenCalled();
     });
 
-    it('adds the trailing text to the count', () => {
+    it('shows the count its own characterCount returns', async () => {
+        const user = userEvent.setup();
         render(
             <FormField
                 label={LABEL}
-                control={<Textarea required maxLength={10} characterCountTrailingText="characters" />}
+                control={
+                    <Textarea
+                        characterLimit={10}
+                        characterCount={({ count, limit }) => `${count} of ${limit} characters`}
+                    />
+                }
             />,
         );
 
         const textarea = screen.getByLabelText(LABEL);
 
-        expect(textarea).toHaveAccessibleDescription('0/10 characters');
+        await user.type(textarea, 'Hey');
+
+        expect(textarea).toHaveAccessibleDescription('3 of 10 characters');
     });
 
-    it('shows no count without maxLength', () => {
+    it('shows its own characterCount without a limit', () => {
+        render(<Textarea defaultValue="Hey" characterCount={({ count }) => `${count} characters`} />);
+
+        const textarea = screen.getByRole('textbox');
+
+        expect(textarea).toHaveAccessibleDescription('3 characters');
+    });
+
+    it('shows no count while its own characterCount returns an empty text', () => {
+        render(<Textarea characterLimit={10} characterCount={() => ''} />);
+
+        const textarea = screen.getByRole('textbox');
+
+        expect(textarea).not.toHaveAttribute('aria-describedby');
+    });
+
+    it('turns its own characterCount red past characterLimit', () => {
+        render(
+            <Textarea
+                characterLimit={10}
+                defaultValue="Hello world!"
+                characterCount={({ count }) => `${count} typed`}
+            />,
+        );
+
+        const count = screen.getByText('12 typed');
+
+        expect(count).toHaveClass(css['over-limit']);
+    });
+
+    it('leaves checking characterLimit to the app', () => {
+        render(<Textarea characterLimit={10} />);
+
+        const textarea = screen.getByRole('textbox');
+
+        expect(textarea).not.toHaveAttribute('maxlength');
+    });
+
+    it('stops typing and cuts off a paste at maxLength, like a native textarea', async () => {
+        const user = userEvent.setup();
+        render(<Textarea maxLength={10} />);
+
+        const textarea = screen.getByRole('textbox');
+
+        await user.type(textarea, 'Hello');
+        await user.paste(' world!');
+
+        expect(textarea).toHaveValue('Hello worl');
+        expect(textarea).toHaveAccessibleDescription('10/10');
+    });
+
+    it('counts up to maxLength with a characterLimit of 0', () => {
+        render(<Textarea characterLimit={0} maxLength={10} defaultValue="Hey" />);
+
+        const textarea = screen.getByRole('textbox');
+
+        expect(textarea).toHaveAccessibleDescription('3/10');
+    });
+
+    it('counts up to characterLimit when it also has a maxLength', () => {
+        render(<Textarea characterLimit={5} maxLength={10} defaultValue="Hey" />);
+
+        const textarea = screen.getByRole('textbox');
+
+        expect(textarea).toHaveAttribute('maxlength', '10');
+        expect(textarea).toHaveAccessibleDescription('3/5');
+    });
+
+    it('shows no count without a limit', () => {
         render(<FormField label={LABEL} control={<Textarea required defaultValue="Hey" />} />);
 
         const textarea = screen.getByLabelText(LABEL);
@@ -247,8 +334,8 @@ describe('Textarea', () => {
         expect(textarea).not.toHaveAccessibleDescription();
     });
 
-    it('treats a maxLength of 0 as no maxLength', () => {
-        render(<FormField label={LABEL} control={<Textarea required maxLength={0} defaultValue="Hey" />} />);
+    it('treats a characterLimit of 0 as no limit', () => {
+        render(<FormField label={LABEL} control={<Textarea required characterLimit={0} defaultValue="Hey" />} />);
 
         const textarea = screen.getByLabelText(LABEL);
         const count = screen.queryByText(/^\d+\//);
@@ -261,7 +348,7 @@ describe('Textarea', () => {
         render(
             <FormField
                 label={LABEL}
-                control={<Textarea required maxLength={10} defaultValue="Hey" hideCharacterCount />}
+                control={<Textarea required characterLimit={10} defaultValue="Hey" characterCount={false} />}
             />,
         );
 
@@ -274,7 +361,7 @@ describe('Textarea', () => {
     });
 
     it('describes the textarea with the element holding the count', () => {
-        render(<FormField label={LABEL} control={<Textarea required maxLength={10} />} />);
+        render(<FormField label={LABEL} control={<Textarea required characterLimit={10} />} />);
 
         const textarea = screen.getByLabelText(LABEL);
         const count = screen.getByText('0/10');
@@ -283,7 +370,7 @@ describe('Textarea', () => {
     });
 
     it('shows its count and is described by it without a FormField', () => {
-        render(<Textarea maxLength={10} defaultValue="Hey" />);
+        render(<Textarea characterLimit={10} defaultValue="Hey" />);
 
         const textarea = screen.getByRole('textbox');
         const count = screen.getByText('3/10');
@@ -296,7 +383,7 @@ describe('Textarea', () => {
         render(
             <>
                 <p id="hint">{HINT}</p>
-                <Textarea maxLength={10} aria-describedby="hint" />
+                <Textarea characterLimit={10} aria-describedby="hint" />
             </>,
         );
 
@@ -306,7 +393,7 @@ describe('Textarea', () => {
     });
 
     it('puts its count right after the textarea, where the stylesheet dims it while disabled', () => {
-        render(<FormField label={LABEL} disabled control={<Textarea maxLength={10} defaultValue="Hey" />} />);
+        render(<FormField label={LABEL} disabled control={<Textarea characterLimit={10} defaultValue="Hey" />} />);
 
         const textarea = screen.getByRole('textbox');
         const count = screen.getByText('3/10');
@@ -315,8 +402,18 @@ describe('Textarea', () => {
         expect(textarea.nextElementSibling).toBe(count);
     });
 
+    it('puts its count right after the textarea, where the stylesheet dims it while read-only', () => {
+        render(<FormField label={LABEL} control={<Textarea readOnly characterLimit={10} defaultValue="Hey" />} />);
+
+        const textarea = screen.getByRole('textbox');
+        const count = screen.getByText('3/10');
+
+        expect(textarea).toHaveAttribute('readonly');
+        expect(textarea.nextElementSibling).toBe(count);
+    });
+
     it('keeps the count as it is while its FormField is invalid', () => {
-        render(<FormField label={LABEL} invalid control={<Textarea maxLength={10} defaultValue="Hey" />} />);
+        render(<FormField label={LABEL} invalid control={<Textarea characterLimit={10} defaultValue="Hey" />} />);
 
         const count = screen.getByText('3/10');
 
@@ -406,7 +503,7 @@ describe('Textarea', () => {
     it('has no accessibility violations', async () => {
         render(
             <>
-                <Textarea aria-label={LABEL} maxLength={10} />
+                <Textarea aria-label={LABEL} characterLimit={10} />
                 <Textarea aria-label={LABEL} disabled />
                 <Field.Root invalid>
                     <Textarea aria-label={LABEL} />

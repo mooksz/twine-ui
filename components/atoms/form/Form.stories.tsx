@@ -99,7 +99,7 @@ function ContactFormFields() {
                 <FormFieldColumn>
                     <FormField
                         label="Message"
-                        control={<Textarea name="message" maxLength={500} placeholder="Type your message" />}
+                        control={<Textarea name="message" characterLimit={500} placeholder="Type your message" />}
                     />
                 </FormFieldColumn>
                 <FormFieldColumn>
