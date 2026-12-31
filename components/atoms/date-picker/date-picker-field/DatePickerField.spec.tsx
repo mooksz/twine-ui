@@ -37,7 +37,7 @@ describe('DatePickerField', () => {
     it('shows its formatted value in the trigger', () => {
         render(<TestField formattedValue="June 15, 2030" />);
 
-        const trigger = screen.getByRole('button', { name: LABEL });
+        const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
 
         expect(trigger).toHaveTextContent('June 15, 2030');
     });
