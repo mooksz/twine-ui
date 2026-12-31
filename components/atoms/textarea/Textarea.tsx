@@ -9,10 +9,9 @@ import { clsx } from 'clsx';
 
 type TextareaCharacterCountState = { count: number; limit?: number };
 
-// Like Input, changes come through both the native onChange and Base UI's onValueChange.
 export type TextareaProps = ComponentProps<'textarea'> & {
     onValueChange?: BaseInput.Props['onValueChange'];
-    // Only for the count: the visitor can type past it, and the app checks it. The native maxLength stops the typing.
+    /** Only for the count: the visitor can type past it, and the app checks it. The native `maxLength` stops the typing. */
     characterLimit?: number;
     /**
      * `true` by default: shows "72/500" when there's a `characterLimit` or `maxLength`. A callback returns its own
