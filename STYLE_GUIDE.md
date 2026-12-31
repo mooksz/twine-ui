@@ -224,7 +224,7 @@ export function MyComponent();
 export function myFunction();
 export type MyType = {};
 export const MINUTES_PER_HOUR = 60;
-export const listFormatter = new Intl.ListFormat('en', { type: 'conjunction' });
+export const longDateFormatter = new Intl.DateTimeFormat('en', { dateStyle: 'long' });
 ```
 
 ## 🧩 Props & Component Typing

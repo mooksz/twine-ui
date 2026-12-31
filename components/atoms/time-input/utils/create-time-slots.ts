@@ -1,12 +1,24 @@
 import type { Option } from '../../select/types/options';
-import { toMinutes } from './to-minutes';
-import { toTime } from './to-time';
+import { MINUTES_PER_HOUR } from '../consts/minutes-per-hour';
 
 type CreateTimeSlotsOptions = {
     min: string;
     max: string;
     step: number;
 };
+
+function toMinutes(time: string) {
+    const [hours, minutes] = time.split(':').map(Number);
+
+    return hours * MINUTES_PER_HOUR + minutes;
+}
+
+function toTime(totalMinutes: number) {
+    const hours = String(Math.floor(totalMinutes / MINUTES_PER_HOUR)).padStart(2, '0');
+    const minutes = String(totalMinutes % MINUTES_PER_HOUR).padStart(2, '0');
+
+    return `${hours}:${minutes}`;
+}
 
 export function createTimeSlots(options: CreateTimeSlotsOptions) {
     const { min, max, step } = options;
