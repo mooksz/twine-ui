@@ -269,8 +269,8 @@ export const CaptionLayout: Story = {
         <>
             <StoryExplanation>
                 captionLayout=&quot;dropdown&quot; turns the month and year into dropdowns, so a date far away, like a
-                birth date, takes a few clicks. The years go from minDate to maxDate. Without them, they go from 100
-                years ago to the end of this year.
+                birth date, takes a few clicks. The years start at minDate, or 100 years ago without one. They end at
+                maxDate. Without a maxDate they end 10 years after a minDate of today or later, and otherwise this year.
             </StoryExplanation>
             <FormControlWrapper>
                 <DatePicker {...args} />

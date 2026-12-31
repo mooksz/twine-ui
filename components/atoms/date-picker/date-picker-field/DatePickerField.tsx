@@ -23,6 +23,7 @@ import { t } from '@/dictionary/dictionary';
 import { Chevron } from '../../chevron/Chevron';
 import { ClearButton } from '../../clear-button/ClearButton';
 import { DAY_PICKER_LOCALES } from '../consts/day-picker-locales';
+import { YEARS_AFTER_MIN_DATE } from '../consts/years-after-min-date';
 import css from './DatePickerField.module.scss';
 import type { DatePickerCalendarProps, DatePickerTriggerProps } from '../types/date-picker-props';
 import type { ValueInput } from '../types/value-input';
@@ -182,8 +183,9 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
     }
 
     /**
-     * With a year dropdown and no endMonth, DayPicker ends at this year. A startMonth after that would leave the
-     * calendar empty, so it then ends at the end of the startMonth's year.
+     * The last month the user can go to. Without a maxDate, a calendar with a year dropdown stops at the end of this
+     * year. That's right for a birth date, but not for a date in the future: with a minDate of today or later, the
+     * calendar goes on for 10 more years.
      */
     function getLastMonth() {
         const hasYearDropdown =
@@ -191,10 +193,12 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
 
         if (endMonth || !startMonth || !hasYearDropdown) return endMonth;
 
-        const startYear = startMonth.getFullYear();
-        const startsAfterThisYear = startYear > new Date().getFullYear();
+        const startOfToday = new Date();
+        startOfToday.setHours(0, 0, 0, 0);
 
-        return startsAfterThisYear ? new Date(startYear, 11) : undefined;
+        if (startMonth < startOfToday) return undefined;
+
+        return new Date(startMonth.getFullYear() + YEARS_AFTER_MIN_DATE, 11);
     }
 
     // A failed submit focuses the first invalid input: here the hidden one, so focus moves on to the trigger.

@@ -319,7 +319,30 @@ describe('DatePickerField', () => {
             expect(years).toEqual(['2029', '2030', '2031']);
         });
 
-        it('offers the whole year of a startMonth after this year in the year dropdown, without an endMonth', () => {
+        it('ends the year dropdown 10 years after a startMonth of today, without an endMonth', () => {
+            const today = new Date();
+            const thisYear = today.getFullYear();
+            const startOfToday = new Date(thisYear, today.getMonth(), today.getDate());
+            render(
+                <TestField
+                    open
+                    defaultMonth={startOfToday}
+                    startMonth={startOfToday}
+                    calendarProps={{ captionLayout: 'dropdown-years' }}
+                />,
+            );
+
+            const yearSelect = screen.getByRole('combobox', { name: 'Choose the Year' });
+            const years = within(yearSelect)
+                .getAllByRole('option')
+                .map(option => option.textContent);
+
+            expect(years).toHaveLength(11);
+            expect(years[0]).toBe(String(thisYear));
+            expect(years[10]).toBe(String(thisYear + 10));
+        });
+
+        it('ends the year dropdown 10 years after a startMonth in a later year, without an endMonth', () => {
             const nextYear = new Date().getFullYear() + 1;
             const startMonth = new Date(nextYear, 5, 1);
             render(
@@ -335,9 +358,14 @@ describe('DatePickerField', () => {
             const yearSelect = screen.getByRole('combobox', { name: 'Choose the Year' });
             const monthSelect = screen.getByRole('combobox', { name: 'Choose the Month' });
             const december = within(monthSelect).getByRole('option', { name: 'December' });
+            const years = within(yearSelect)
+                .getAllByRole('option')
+                .map(option => option.textContent);
 
             expect(calendar).toBeInTheDocument();
             expect(yearSelect).toHaveValue(String(nextYear));
+            expect(years).toHaveLength(11);
+            expect(years[10]).toBe(String(nextYear + 10));
             expect(december).toBeEnabled();
         });
 

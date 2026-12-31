@@ -19,9 +19,11 @@ export type DatePickerCalendarProps = Pick<
     'showWeekNumber' | 'fixedWeeks' | 'showOutsideDays' | 'numberOfMonths' | 'footer'
 > & {
     /**
-     * Dropdowns for the month, the year or both, instead of text: for a date far away, like a birth date. The years go
-     * from `minDate` to `maxDate`. A year dropdown without them goes from 100 years ago to the end of this year, or of
-     * `minDate`'s year if that's later. So a date after that needs a `maxDate`.
+     * Dropdowns for the month, the year or both, instead of text: for a date far away, like a birth date.
+     *
+     * With a year dropdown, the calendar starts at `minDate`, or 100 years ago without one. It ends at `maxDate`.
+     * Without a `maxDate` it ends 10 years after a `minDate` of today or later, and otherwise at the end of this year.
+     * So without a `minDate`, dates after this year need a `maxDate`.
      */
     captionLayout?: DayPickerProps['captionLayout'];
 };
