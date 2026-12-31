@@ -2,13 +2,11 @@
 
 import { Form as BaseForm } from '@base-ui/react/form';
 import { type ReactNode, useMemo } from 'react';
-import { toErrorList } from '@/utils/to-error-list';
-import type { FieldError } from '@/types/field-error';
 
 type FormBaseUIProps = Omit<BaseForm.Props, 'errors'>;
 
 type FormProps = FormBaseUIProps & {
-    errors?: Record<string, FieldError | undefined>;
+    errors?: Record<string, string | string[] | null | undefined>;
     className?: string;
     children: ReactNode;
 };
@@ -26,7 +24,7 @@ export function Form(props: Readonly<FormProps>) {
      * It's memoized because Base UI shows cleared errors again when it gets a new object.
      */
     const errorLists = useMemo(
-        () => errors && Object.fromEntries(Object.entries(errors).map(([name, error]) => [name, toErrorList(error)])),
+        () => errors && Object.fromEntries(Object.entries(errors).map(([name, error]) => [name, [error ?? []].flat()])),
         [errors],
     );
 

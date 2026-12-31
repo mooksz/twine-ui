@@ -6,11 +6,9 @@ import { Children, type ComponentProps, isValidElement, type PropsWithChildren, 
 import css from './FormFieldErrors.module.scss';
 import { ErrorMessage } from '../error-message/ErrorMessage';
 import type { OmitStrict } from '@/types/omit-strict';
-import { toErrorList } from '@/utils/to-error-list';
-import type { FieldError } from '@/types/field-error';
 
 type FormFieldErrorsProps = OmitStrict<ComponentProps<'div'>, 'children'> & {
-    error?: FieldError;
+    error?: string | string[] | null;
 };
 
 /** The texts in what Field.Error renders itself: one text, or a `<ul>` with an `<li>` per message. */
@@ -29,7 +27,7 @@ function getMessages(children: ReactNode): string[] {
  */
 export function FormFieldErrors(props: Readonly<FormFieldErrorsProps>) {
     const { error, className, ...rest } = props;
-    const ownMessages = toErrorList(error).filter(message => !!message);
+    const ownMessages = [error ?? []].flat().filter(message => !!message);
 
     return (
         <Field.Error
