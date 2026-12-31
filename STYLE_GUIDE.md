@@ -189,7 +189,7 @@ expect(emailInput).toHaveAttribute('data-disabled');
 
 ## 📋 Forms
 
-- **Show the app's own error messages, never the browser's.** The app's fields don't use native checks (`required`, `minLength` etc.), unless the form leaves the checks to the browser (see [ADR 0004](docs/adr/0004-the-app-validates.md)).
+- **Let the app validate.** Error messages live in the dictionary, also when they come through a resolver like Zod's.
 - **General error messages** (a required field, an invalid e-mail address, a failed submit) live in `dictionary/errors.ts`. Reuse one before writing a new message.
 
 ## 📦 Exporting
