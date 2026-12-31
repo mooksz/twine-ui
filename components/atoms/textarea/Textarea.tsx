@@ -7,11 +7,18 @@ import { mergeProps } from '@base-ui/react/merge-props';
 import { FieldDescription } from '../field-description/FieldDescription';
 import { clsx } from 'clsx';
 
+type TextareaCharacterCountState = { count: number; limit?: number };
+
 // Like Input, changes come through both the native onChange and Base UI's onValueChange.
 export type TextareaProps = ComponentProps<'textarea'> & {
     onValueChange?: BaseInput.Props['onValueChange'];
-    hideCharacterCount?: boolean;
-    characterCountTrailingText?: string;
+    // Only for the count: the visitor can type past it, and the app checks it. The native maxLength stops the typing.
+    characterLimit?: number;
+    /**
+     * `true` by default: shows "72/500" when there's a `characterLimit` or `maxLength`. A callback returns its own
+     * text, also without a limit. An empty text shows nothing.
+     */
+    characterCount?: boolean | ((state: TextareaCharacterCountState) => string);
 };
 
 export function Textarea(props: Readonly<TextareaProps>) {
@@ -23,12 +30,12 @@ export function Textarea(props: Readonly<TextareaProps>) {
         defaultValue,
         onChange,
         onValueChange,
-        characterCountTrailingText,
-        hideCharacterCount,
+        characterLimit,
+        characterCount = true,
         ...rest
     } = props;
     // Track the character count of an uncontrolled textarea
-    const [characterCount, setCharacterCount] = useState(defaultValue?.toString().length ?? 0);
+    const [typedCharacterCount, setTypedCharacterCount] = useState(defaultValue?.toString().length ?? 0);
     const characterCountId = useId();
 
     /**
@@ -36,12 +43,12 @@ export function Textarea(props: Readonly<TextareaProps>) {
      * Both set the same count, which React batches into one render.
      */
     function onChangeTextarea(event: ChangeEvent<HTMLTextAreaElement>) {
-        setCharacterCount(event.target.value.length);
+        setTypedCharacterCount(event.target.value.length);
         onChange?.(event);
     }
 
     function onValueChangeTextarea(value: string, event: BaseInput.ChangeEventDetails) {
-        setCharacterCount(value.length);
+        setTypedCharacterCount(value.length);
         onValueChange?.(value, event);
     }
 
@@ -50,17 +57,24 @@ export function Textarea(props: Readonly<TextareaProps>) {
      * an uncontrolled one counts what was typed.
      */
     const isControlled = value !== undefined;
-    const displayedCharacterCount = isControlled ? value.toString().length : characterCount;
+    const displayedCharacterCount = isControlled ? value.toString().length : typedCharacterCount;
     /**
-     * The count goes past maxLength (the textarea doesn't stop typing at it) and turns red there:
-     * a hint only, the message comes from the app's validation (ADR 0001).
-     * A maxLength of 0 is never useful, so it counts as none: no count, never red.
+     * The count goes past characterLimit and turns red there: a hint only, the message comes from the app's validation
+     * (ADR 0001). A limit of 0 is never useful, so it counts as none: no count, never red.
      */
-    const isOverMaxLength = !!maxLength && displayedCharacterCount > maxLength;
-    const showCharacterCount = !!maxLength && !hideCharacterCount;
+    const limit = characterLimit ?? maxLength;
+    const isOverLimit = !!limit && displayedCharacterCount > limit;
+
+    function getCharacterCountText() {
+        if (typeof characterCount === 'function') return characterCount({ count: displayedCharacterCount, limit });
+
+        return characterCount && limit ? `${displayedCharacterCount}/${limit}` : '';
+    }
+
+    const characterCountText = getCharacterCountText();
 
     function describedByWithCharacterCount(describedBy: string | undefined) {
-        if (!showCharacterCount) return describedBy;
+        if (!characterCountText) return describedBy;
 
         return describedBy ? `${describedBy} ${characterCountId}` : characterCountId;
     }
@@ -85,18 +99,19 @@ export function Textarea(props: Readonly<TextareaProps>) {
                 )}
                 onValueChange={onValueChangeTextarea}
                 disabled={disabled}
+                maxLength={maxLength}
                 className={clsx(css.textarea, className)}
                 value={value}
                 defaultValue={defaultValue}
             />
 
-            {showCharacterCount && (
+            {characterCountText && (
                 <FieldDescription
                     id={characterCountId}
                     align="end"
-                    className={clsx(css['character-count'], isOverMaxLength && css['over-limit'])}
+                    className={clsx(css['character-count'], isOverLimit && css['over-limit'])}
                 >
-                    {displayedCharacterCount}/{maxLength} {characterCountTrailingText}
+                    {characterCountText}
                 </FieldDescription>
             )}
         </>
