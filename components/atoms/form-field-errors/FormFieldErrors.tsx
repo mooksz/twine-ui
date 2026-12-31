@@ -33,13 +33,16 @@ export function FormFieldErrors(props: Readonly<FormFieldErrorsProps>) {
         <Field.Error
             // Without match, Field.Error only shows when it has a message itself.
             match={ownMessages.length > 0 || undefined}
-            className={clsx(css['form-field-errors'], className)}
             render={({ children, ...errorProps }) => {
                 const messages = [...new Set([...ownMessages, ...getMessages(children)])].filter(message => !!message);
 
                 return (
-                    // Hidden for an error without a text, or its margin would show.
-                    <div hidden={messages.length === 0} {...errorProps}>
+                    // Without a message, its margin would leave a gap.
+                    <div
+                        hidden={messages.length === 0}
+                        className={clsx(css['form-field-errors'], className)}
+                        {...errorProps}
+                    >
                         {messages.map(message => (
                             <ErrorMessage key={message}>{message}</ErrorMessage>
                         ))}
