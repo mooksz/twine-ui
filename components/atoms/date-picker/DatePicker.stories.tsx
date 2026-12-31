@@ -268,15 +268,14 @@ export const CaptionLayout: Story = {
     render: args => (
         <>
             <StoryExplanation>
-                With captionLayout=&quot;dropdown&quot;, users choose the month and year from dropdowns.
+                With captionLayout=&quot;dropdown&quot;, users can choose a month or a year from dropdowns.
                 <br />
                 <br />
-                minDate is the first date users can choose. Its year is the first in the year list. Without minDate, the
-                list starts 100 years ago.
+                minDate is the first month/year a user can choose. Without minDate, the list starts 100 years ago.
                 <br />
                 <br />
-                maxDate is the last date users can choose. Its year is the last in the year list. Without maxDate, the
-                list ends this year, or 10 years after minDate if that&apos;s later.
+                maxDate is the last month/year a user can choose. Without maxDate, the list ends this year, or 10 years
+                after minDate if that&apos;s later.
             </StoryExplanation>
             <FormControlWrapper>
                 <DatePicker {...args} />
