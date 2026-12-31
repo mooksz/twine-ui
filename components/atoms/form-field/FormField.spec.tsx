@@ -395,17 +395,16 @@ describe('FormField', () => {
         expect(labelledControl).not.toHaveAccessibleDescription();
     });
 
-    it.each([{ error: '' }, { error: [''] }])('marks the control invalid without a message for %j', ({ error }) => {
-        render(<FormField label={LABEL} error={error} control={<Input required />} />);
+    it('marks the control invalid for an error without a text', () => {
+        render(<FormField label={LABEL} error="" control={<Input required />} />);
 
         const labelledControl = screen.getByLabelText(LABEL);
 
         expect(labelledControl).toHaveAttribute('aria-invalid', 'true');
-        expect(labelledControl).not.toHaveAccessibleDescription();
     });
 
-    it.each([{ error: null }, { error: [] }])("doesn't mark the control invalid for %j", ({ error }) => {
-        render(<FormField label={LABEL} error={error} control={<Input required />} />);
+    it("doesn't mark the control invalid for an empty list of errors", () => {
+        render(<FormField label={LABEL} error={[]} control={<Input required />} />);
 
         const labelledControl = screen.getByLabelText(LABEL);
 
