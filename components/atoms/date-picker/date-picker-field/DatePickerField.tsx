@@ -183,19 +183,20 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
     }
 
     /**
-     * The last month the user can go to. Without a maxDate, a calendar with a year dropdown stops at the end of this
-     * year, or 10 years after minDate if that's later.
+     * The month the calendar ends at. With a year dropdown and no maxDate, that's December of this year, or of the
+     * year 10 years after minDate if that's later.
      */
-    function getLastMonth() {
+    function getEndMonth() {
         const hasYearDropdown =
             calendarProps?.captionLayout === 'dropdown' || calendarProps?.captionLayout === 'dropdown-years';
 
         if (endMonth || !startMonth || !hasYearDropdown) return endMonth;
 
-        const thisYear = new Date().getFullYear();
-        const lastYear = Math.max(thisYear, startMonth.getFullYear() + YEARS_AFTER_MIN_DATE);
+        const currentYear = new Date().getFullYear();
+        const endYear = Math.max(currentYear, startMonth.getFullYear() + YEARS_AFTER_MIN_DATE);
+        const december = 11;
 
-        return new Date(lastYear, 11);
+        return new Date(endYear, december);
     }
 
     // A failed submit focuses the first invalid input: here the hidden one, so focus moves on to the trigger.
@@ -308,7 +309,7 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
                             {...dayPickerProps}
                             {...calendarProps}
                             startMonth={startMonth}
-                            endMonth={getLastMonth()}
+                            endMonth={getEndMonth()}
                             disabled={disabledDays}
                             defaultMonth={defaultMonth}
                             locale={DAY_PICKER_LOCALES[locale]}
