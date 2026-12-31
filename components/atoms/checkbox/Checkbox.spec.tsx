@@ -141,6 +141,23 @@ describe('Checkbox', () => {
         expect(checkbox).toHaveAccessibleDescription(ERROR);
     });
 
+    it.each([{ error: '' }, { error: [''] }])('is invalid without a message for %j', ({ error }) => {
+        render(<Checkbox label={LABEL} error={error} />);
+
+        const checkbox = screen.getByRole('checkbox', { name: LABEL });
+
+        expect(checkbox).toHaveAttribute('aria-invalid', 'true');
+        expect(checkbox).not.toHaveAccessibleDescription();
+    });
+
+    it.each([{ error: null }, { error: [] }])("isn't invalid for %j", ({ error }) => {
+        render(<Checkbox label={LABEL} error={error} />);
+
+        const checkbox = screen.getByRole('checkbox', { name: LABEL });
+
+        expect(checkbox).not.toHaveAttribute('aria-invalid');
+    });
+
     it('shows no error while disabled', () => {
         render(<Checkbox label={LABEL} disabled error={ERROR} />);
 

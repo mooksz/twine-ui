@@ -7,6 +7,8 @@ import { clsx } from 'clsx';
 import { FormFieldRoot } from './form-field-root/FormFieldRoot';
 import { FormFieldRootErrors } from './form-field-root-errors/FormFieldRootErrors';
 import { isObject } from '@/utils/is-object';
+import { toErrorList } from '@/utils/to-error-list';
+import type { FieldError } from '@/types/field-error';
 
 type FormFieldBaseUIProps = Pick<
     Field.Root.Props,
@@ -25,7 +27,7 @@ type FormFieldProps = FormFieldBaseUIProps & {
     control: ReactElement;
     wrapControl?: (control: ReactElement) => ReactElement;
     // One field's message or messages: the same value as Form's errors[name].
-    error?: string | string[];
+    error?: FieldError;
     description?: ReactNode;
     alignDescription?: 'start' | 'center' | 'end';
     className?: string;
@@ -59,7 +61,7 @@ export function FormField(props: Readonly<FormFieldProps>) {
      * description and the errors. Our own controls already do that themselves, so they're rendered as they are.
      */
     const needsFieldControl = typeof control.type === 'string';
-    const hasError = [error ?? []].flat().length > 0;
+    const hasError = toErrorList(error).length > 0;
     const isFieldDisabled = disabled || isDisabled(control);
 
     return (

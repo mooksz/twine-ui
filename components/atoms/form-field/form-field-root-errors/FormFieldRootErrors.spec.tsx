@@ -4,13 +4,14 @@ import { describe, expect, it } from 'vitest';
 import { Form } from '../../form/Form';
 import { ControlErrorContext } from '../form-field-root/control-error-context';
 import { FormFieldRootErrors } from './FormFieldRootErrors';
+import type { FieldError } from '@/types/field-error';
 
 const FIELD_ERROR = 'Choose a date in June.';
 const CONTROL_ERROR = 'This date is not available.';
 const FORM_ERROR = 'This date is already booked.';
 
 type DateFieldProps = {
-    error?: string | string[];
+    error?: FieldError;
     controlErrors?: string[];
 };
 
