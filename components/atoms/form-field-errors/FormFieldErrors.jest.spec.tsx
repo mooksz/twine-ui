@@ -15,9 +15,9 @@ const REQUIRED_ERROR = 'Enter an email address.';
 const NAME_ERROR = 'Enter your name.';
 
 type EmailFieldProps = {
-    errors: Record<string, string | string[]>;
+    errors: Record<string, string | string[] | null>;
     name?: string;
-    error?: string | string[];
+    error?: string | string[] | null;
 };
 
 function EmailField(props: Readonly<EmailFieldProps>) {
@@ -25,7 +25,7 @@ function EmailField(props: Readonly<EmailFieldProps>) {
 
     return (
         <Form errors={errors}>
-            <Field.Root invalid={!!error?.length}>
+            <Field.Root invalid={[error ?? []].flat().length > 0}>
                 <Field.Label>{LABEL}</Field.Label>
                 <Field.Control name={name} defaultValue="jane@example.com" />
                 <FormFieldErrors error={error} />
@@ -94,6 +94,15 @@ describe('FormFieldErrors', () => {
         const labelledControl = screen.getByLabelText(LABEL);
 
         expect(labelledControl).toHaveAccessibleDescription(`${FORM_ERROR} ${REQUIRED_ERROR}`);
+    });
+
+    it('hides the element around the messages for a Form error without a text', () => {
+        render(<EmailField errors={{ email: [''] }} />);
+
+        const labelledControl = screen.getByLabelText(LABEL);
+        const errors = labelledControl.nextElementSibling;
+
+        expect(errors).not.toBeVisible();
     });
 
     it('shows no empty message next to the field error', () => {

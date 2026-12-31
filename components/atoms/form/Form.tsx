@@ -1,7 +1,12 @@
-import { Form as BaseForm } from '@base-ui/react/form';
-import type { ReactNode } from 'react';
+'use client';
 
-type FormProps = BaseForm.Props & {
+import { Form as BaseForm } from '@base-ui/react/form';
+import { type ReactNode, useMemo } from 'react';
+
+type FormBaseUIProps = Omit<BaseForm.Props, 'errors'>;
+
+type FormProps = FormBaseUIProps & {
+    errors?: Record<string, string | string[] | null | undefined>;
     className?: string;
     children: ReactNode;
 };
@@ -11,5 +16,17 @@ type FormProps = BaseForm.Props & {
  * A control outside a `Field.Root` gets no message.
  */
 export function Form(props: Readonly<FormProps>) {
-    return <BaseForm {...props} />;
+    const { errors, ...rest } = props;
+
+    /**
+     * An empty string is an error without a text (ADR 0001): React Hook Form gives one for an invalid field whose rule
+     * has no message. Base UI sees `''` as no error, but `['']` as one, so every error is passed on as a list.
+     * It's memoized because Base UI shows cleared errors again when it gets a new object.
+     */
+    const errorLists = useMemo(
+        () => errors && Object.fromEntries(Object.entries(errors).map(([name, error]) => [name, [error ?? []].flat()])),
+        [errors],
+    );
+
+    return <BaseForm errors={errorLists} {...rest} />;
 }

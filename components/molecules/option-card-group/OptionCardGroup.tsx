@@ -10,7 +10,7 @@ import { FormFieldErrors } from '@/components/atoms/form-field-errors/FormFieldE
 import { Column } from '@/components/atoms/grid/column/Column';
 import { Row } from '@/components/atoms/grid/row/Row';
 import { Label } from '@/components/atoms/label/Label';
-import { OptionCard } from '../option-card/OptionCard';
+import { OptionCard } from './option-card/OptionCard';
 import css from './OptionCardGroup.module.scss';
 
 const ONE_TWO_THREE_FOUR_ACROSS_SIZES =
@@ -55,7 +55,7 @@ type OptionCardGroupProps = OptionCardGroupBaseUIProps &
         readOnly?: boolean;
         description?: ReactNode;
         options: OptionCardGroupOption[];
-        error?: string | string[];
+        error?: string | string[] | null;
         className?: string;
     };
 
@@ -81,7 +81,7 @@ export function OptionCardGroup(props: Readonly<OptionCardGroupProps>) {
 
     return (
         <Field.Root
-            invalid={!disabled && (invalid || !!error?.length)}
+            invalid={!disabled && (invalid || [error ?? []].flat().length > 0)}
             disabled={disabled}
             className={clsx(css['option-card-group'], className)}
             {...rest}

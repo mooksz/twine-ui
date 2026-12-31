@@ -8,7 +8,7 @@ import { ErrorMessage } from '../error-message/ErrorMessage';
 import type { OmitStrict } from '@/types/omit-strict';
 
 type FormFieldErrorsProps = OmitStrict<ComponentProps<'div'>, 'children'> & {
-    error?: string | string[];
+    error?: string | string[] | null;
 };
 
 /** The texts in what Field.Error renders itself: one text, or a `<ul>` with an `<li>` per message. */
@@ -27,22 +27,25 @@ function getMessages(children: ReactNode): string[] {
  */
 export function FormFieldErrors(props: Readonly<FormFieldErrorsProps>) {
     const { error, className, ...rest } = props;
-    const ownMessages = [error].flat().filter((message): message is string => !!message);
+    const ownMessages = [error ?? []].flat().filter(message => !!message);
 
     return (
         <Field.Error
             // Without match, Field.Error only shows when it has a message itself.
             match={ownMessages.length > 0 || undefined}
             className={clsx(css['form-field-errors'], className)}
-            render={({ children, ...errorProps }) => (
-                <div {...errorProps}>
-                    {[...new Set([...ownMessages, ...getMessages(children)])]
-                        .filter(message => !!message)
-                        .map(message => (
+            render={({ children, ...errorProps }) => {
+                const messages = [...new Set([...ownMessages, ...getMessages(children)])].filter(message => !!message);
+
+                return (
+                    // Without a message, the margin from Field.Error's class would leave a gap.
+                    <div hidden={messages.length === 0} {...errorProps}>
+                        {messages.map(message => (
                             <ErrorMessage key={message}>{message}</ErrorMessage>
                         ))}
-                </div>
-            )}
+                    </div>
+                );
+            }}
             {...rest}
         />
     );

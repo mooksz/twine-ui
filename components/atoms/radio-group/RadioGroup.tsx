@@ -42,7 +42,7 @@ type RadioGroupProps = RadioGroupBaseUIProps & {
     required?: boolean;
     description?: ReactNode;
     options: RadioGroupOption[];
-    error?: string | string[];
+    error?: string | string[] | null;
     orientation?: 'vertical' | 'horizontal';
 };
 
@@ -67,7 +67,7 @@ export function RadioGroup(props: Readonly<RadioGroupProps>) {
 
     return (
         <Field.Root
-            invalid={!disabled && (invalid || !!error?.length)}
+            invalid={!disabled && (invalid || [error ?? []].flat().length > 0)}
             disabled={disabled}
             className={state => clsx(css['radio-group'], resolveStateClassName({ className, state }))}
             {...rest}

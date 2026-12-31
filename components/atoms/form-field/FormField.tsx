@@ -25,7 +25,7 @@ type FormFieldProps = FormFieldBaseUIProps & {
     control: ReactElement;
     wrapControl?: (control: ReactElement) => ReactElement;
     // One field's message or messages: the same value as Form's errors[name].
-    error?: string | string[];
+    error?: string | string[] | null;
     description?: ReactNode;
     alignDescription?: 'start' | 'center' | 'end';
     className?: string;

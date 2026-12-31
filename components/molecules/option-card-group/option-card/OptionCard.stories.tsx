@@ -41,7 +41,7 @@ function RadioCard(props: Readonly<RadioCardProps>) {
 }
 
 const meta = {
-    title: 'Molecules/OptionCard',
+    title: 'Internals/OptionCard',
     component: OptionCard,
     args: GIFT_WRAP,
     argTypes: {

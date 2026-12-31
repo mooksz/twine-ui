@@ -10,7 +10,7 @@ const CONTROL_ERROR = 'This date is not available.';
 const FORM_ERROR = 'This date is already booked.';
 
 type DateFieldProps = {
-    error?: string | string[];
+    error?: string | string[] | null;
     controlErrors?: string[];
 };
 

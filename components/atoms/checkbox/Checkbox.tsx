@@ -14,7 +14,7 @@ type CheckboxBaseUIProps = OmitStrict<Omit<BaseCheckbox.Root.Props, 'className'>
 
 type CheckboxProps = CheckboxBaseUIProps & {
     label: ReactNode;
-    error?: string | string[];
+    error?: string | string[] | null;
     className?: string;
 };
 
@@ -40,7 +40,7 @@ export function Checkbox(props: Readonly<CheckboxProps>) {
             name={name}
             validationMode={validationMode}
             validationDebounceTime={validationDebounceTime}
-            invalid={!disabled && (invalid || !!error?.length)}
+            invalid={!disabled && (invalid || [error ?? []].flat().length > 0)}
             disabled={disabled}
             dirty={dirty}
             touched={touched}

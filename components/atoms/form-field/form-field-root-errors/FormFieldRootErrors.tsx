@@ -5,7 +5,7 @@ import { FormFieldErrors } from '../../form-field-errors/FormFieldErrors';
 import { ControlErrorContext } from '../form-field-root/control-error-context';
 
 type FormFieldRootErrorsProps = {
-    error?: string | string[];
+    error?: string | string[] | null;
 };
 
 /** FormField's errors: its `error` and those its controls found themselves, like a DatePicker's unavailable date. */

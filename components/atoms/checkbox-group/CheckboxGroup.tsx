@@ -39,7 +39,7 @@ type CheckboxGroupProps = CheckboxGroupBaseUIProps & {
     readOnly?: boolean;
     description?: ReactNode;
     options: CheckboxGroupOption[];
-    error?: string | string[];
+    error?: string | string[] | null;
     orientation?: 'vertical' | 'horizontal';
 };
 
@@ -64,7 +64,7 @@ export function CheckboxGroup(props: Readonly<CheckboxGroupProps>) {
 
     return (
         <Field.Root
-            invalid={!disabled && (invalid || !!error?.length)}
+            invalid={!disabled && (invalid || [error ?? []].flat().length > 0)}
             disabled={disabled}
             className={state => clsx(css['checkbox-group'], resolveStateClassName({ className, state }))}
             {...rest}
