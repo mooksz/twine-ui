@@ -23,7 +23,7 @@ import { t } from '@/dictionary/dictionary';
 import { Chevron } from '../../chevron/Chevron';
 import { ClearButton } from '../../clear-button/ClearButton';
 import { DAY_PICKER_LOCALES } from '../consts/day-picker-locales';
-import { YEARS_AFTER_MIN_DATE } from '../consts/years-after-min-date';
+import { YEARS_AHEAD } from '../consts/years-ahead';
 import css from './DatePickerField.module.scss';
 import type { DatePickerCalendarProps, DatePickerTriggerProps } from '../types/date-picker-props';
 import type { ValueInput } from '../types/value-input';
@@ -183,17 +183,18 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
     }
 
     /**
-     * The month the calendar ends at. With a year dropdown and no maxDate, that's December of this year, or of the
-     * year 10 years after minDate if that's later.
+     * The month the calendar ends at. With a year dropdown and no maxDate, it ends in December, 10 years from
+     * now or 10 years after minDate, whichever is later.
      */
     function getEndMonth() {
         const hasYearDropdown =
             calendarProps?.captionLayout === 'dropdown' || calendarProps?.captionLayout === 'dropdown-years';
 
-        if (endMonth || !startMonth || !hasYearDropdown) return endMonth;
+        if (endMonth || !hasYearDropdown) return endMonth;
 
         const currentYear = new Date().getFullYear();
-        const endYear = Math.max(currentYear, startMonth.getFullYear() + YEARS_AFTER_MIN_DATE);
+        const startYear = startMonth?.getFullYear() ?? currentYear;
+        const endYear = Math.max(currentYear, startYear) + YEARS_AHEAD;
         const december = 11;
 
         return new Date(endYear, december);

@@ -319,14 +319,12 @@ describe('DatePickerField', () => {
             expect(years).toEqual(['2029', '2030', '2031']);
         });
 
-        it('ends the year dropdown 10 years after a startMonth in a recent year, without an endMonth', () => {
+        it('goes from 100 years ago to 10 years from now in the year dropdown, without a startMonth and endMonth', () => {
             const thisYear = new Date().getFullYear();
-            const lastYear = thisYear - 1;
             render(
                 <TestField
                     open
                     defaultMonth={new Date(thisYear, 0, 1)}
-                    startMonth={new Date(lastYear, 0, 1)}
                     calendarProps={{ captionLayout: 'dropdown-years' }}
                 />,
             );
@@ -336,9 +334,28 @@ describe('DatePickerField', () => {
                 .getAllByRole('option')
                 .map(option => option.textContent);
 
-            expect(years).toHaveLength(11);
-            expect(years[0]).toBe(String(lastYear));
-            expect(years[10]).toBe(String(lastYear + 10));
+            expect(years[0]).toBe(String(thisYear - 100));
+            expect(years.at(-1)).toBe(String(thisYear + 10));
+        });
+
+        it('ends the year dropdown 10 years from now with a startMonth in the past, without an endMonth', () => {
+            const thisYear = new Date().getFullYear();
+            render(
+                <TestField
+                    open
+                    defaultMonth={new Date(thisYear, 0, 1)}
+                    startMonth={new Date(thisYear - 2, 0, 1)}
+                    calendarProps={{ captionLayout: 'dropdown-years' }}
+                />,
+            );
+
+            const yearSelect = screen.getByRole('combobox', { name: 'Choose the Year' });
+            const years = within(yearSelect)
+                .getAllByRole('option')
+                .map(option => option.textContent);
+
+            expect(years[0]).toBe(String(thisYear - 2));
+            expect(years.at(-1)).toBe(String(thisYear + 10));
         });
 
         it('ends the year dropdown 10 years after a startMonth in a later year, without an endMonth', () => {
@@ -366,27 +383,6 @@ describe('DatePickerField', () => {
             expect(years).toHaveLength(11);
             expect(years[10]).toBe(String(nextYear + 10));
             expect(december).toBeEnabled();
-        });
-
-        it('ends the year dropdown at this year with a startMonth over 10 years ago, without an endMonth', () => {
-            const thisYear = new Date().getFullYear();
-            render(
-                <TestField
-                    open
-                    defaultMonth={new Date(thisYear, 0, 1)}
-                    startMonth={new Date(thisYear - 12, 0, 1)}
-                    calendarProps={{ captionLayout: 'dropdown-years' }}
-                />,
-            );
-
-            const yearSelect = screen.getByRole('combobox', { name: 'Choose the Year' });
-            const years = within(yearSelect)
-                .getAllByRole('option')
-                .map(option => option.textContent);
-
-            expect(years).toHaveLength(13);
-            expect(years[0]).toBe(String(thisYear - 12));
-            expect(years[12]).toBe(String(thisYear));
         });
 
         it('shows the footer under the calendar', () => {

@@ -277,8 +277,8 @@ export const MonthAndYearDropdowns: Story = {
                 minDate is the first month/year a user can choose. Without minDate, the list starts 100 years ago.
                 <br />
                 <br />
-                maxDate is the last month/year a user can choose. Without maxDate, the list ends this year, or 10 years
-                after minDate if that&apos;s later.
+                maxDate is the last month/year a user can choose. Without maxDate, the list ends 10 years from now, or
+                10 years after minDate if that&apos;s later.
             </StoryExplanation>
             <ExampleGroup>
                 <LabeledExample label="no minDate or maxDate" formControl>
