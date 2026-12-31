@@ -264,8 +264,11 @@ export const NumberOfMonths: Story = {
     ),
 };
 
-export const CaptionLayout: Story = {
-    render: args => (
+export const MonthAndYearDropdowns: Story = {
+    parameters: {
+        docs: { story: { inline: false, iframeHeight: 800 } },
+    },
+    render: () => (
         <>
             <StoryExplanation>
                 With captionLayout=&quot;dropdown&quot;, users can choose a month or a year from dropdowns.
@@ -277,18 +280,30 @@ export const CaptionLayout: Story = {
                 maxDate is the last month/year a user can choose. Without maxDate, the list ends this year, or 10 years
                 after minDate if that&apos;s later.
             </StoryExplanation>
-            <FormControlWrapper>
-                <DatePicker {...args} />
-            </FormControlWrapper>
+            <ExampleGroup>
+                <LabeledExample label="no minDate or maxDate" formControl>
+                    <DatePicker placeholder="Choose a date" captionLayout="dropdown" />
+                </LabeledExample>
+                <LabeledExample label="minDate: 1 January 2000" formControl>
+                    <DatePicker placeholder="Choose a date" captionLayout="dropdown" minDate={new Date(2000, 0, 1)} />
+                </LabeledExample>
+                <LabeledExample label="minDate: 1 January 2030" formControl>
+                    <DatePicker placeholder="Choose a date" captionLayout="dropdown" minDate={new Date(2030, 0, 1)} />
+                </LabeledExample>
+                <LabeledExample label="maxDate: 31 December 2035" formControl>
+                    <DatePicker placeholder="Choose a date" captionLayout="dropdown" maxDate={new Date(2035, 11, 31)} />
+                </LabeledExample>
+                <LabeledExample label="minDate: 1 January 2030, maxDate: 31 December 2035" formControl>
+                    <DatePicker
+                        placeholder="Choose a date"
+                        captionLayout="dropdown"
+                        minDate={new Date(2030, 0, 1)}
+                        maxDate={new Date(2035, 11, 31)}
+                    />
+                </LabeledExample>
+            </ExampleGroup>
         </>
     ),
-    args: {
-        'aria-label': 'Date of birth',
-        captionLayout: 'dropdown',
-        defaultValue: new Date(1990, 5, 15),
-        maxDate: new Date(2030, 5, 15),
-        defaultOpen: true,
-    },
 };
 
 export const Footer: Story = {
