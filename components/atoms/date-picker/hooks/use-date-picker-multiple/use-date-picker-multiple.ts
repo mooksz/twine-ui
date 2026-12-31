@@ -41,6 +41,7 @@ export function useDatePickerMultiple(props: Readonly<DatePickerMultipleProps>):
         fixedWeeks,
         showOutsideDays,
         numberOfMonths,
+        captionLayout,
         footer,
         ...triggerProps
     } = props;
@@ -146,7 +147,7 @@ export function useDatePickerMultiple(props: Readonly<DatePickerMultipleProps>):
         endMonth,
         disabledDays: [...unavailableDays, ...unchosenDays],
         dayPickerProps,
-        calendarProps: { showWeekNumber, fixedWeeks, showOutsideDays, numberOfMonths, footer },
+        calendarProps: { showWeekNumber, fixedWeeks, showOutsideDays, numberOfMonths, captionLayout, footer },
         triggerProps,
     };
 }

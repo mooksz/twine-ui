@@ -2,7 +2,7 @@
 
 import { Field } from '@base-ui/react/field';
 import { clsx } from 'clsx';
-import type { ComponentProps } from 'react';
+import { Children, type ComponentProps, isValidElement, type PropsWithChildren, type ReactNode } from 'react';
 import css from './FormFieldErrors.module.scss';
 import { ErrorMessage } from '../error-message/ErrorMessage';
 import type { OmitStrict } from '@/types/omit-strict';
@@ -11,10 +11,17 @@ type FormFieldErrorsProps = OmitStrict<ComponentProps<'div'>, 'children'> & {
     error?: string | string[];
 };
 
+/** The texts in what Field.Error renders itself: one text, or a `<ul>` with an `<li>` per message. */
+function getMessages(children: ReactNode): string[] {
+    return Children.toArray(children).flatMap(child =>
+        isValidElement<PropsWithChildren>(child) ? getMessages(child.props.children) : String(child),
+    );
+}
+
 /**
  * All of a field's messages: its error (FormField's own and its control's), then what Base UI's
  * Field.Error shows itself, as its children: Form's errors for the field, or else the browser's
- * message for a failed native check. One message is a text, several are a `<ul>`.
+ * message for a failed native check. The same text shows once.
  * One Field.Error holds them all: Base UI adds each Field.Error to the control's description
  * when it mounts, so one per message would be read in the order they arrived, not the order shown.
  */
@@ -29,10 +36,11 @@ export function FormFieldErrors(props: Readonly<FormFieldErrorsProps>) {
             className={clsx(css['form-field-errors'], className)}
             render={({ children, ...errorProps }) => (
                 <div {...errorProps}>
-                    {ownMessages.map((message, index) => (
-                        <ErrorMessage key={index}>{message}</ErrorMessage>
-                    ))}
-                    {children && typeof children === 'string' ? <ErrorMessage>{children}</ErrorMessage> : children}
+                    {[...new Set([...ownMessages, ...getMessages(children)])]
+                        .filter(message => !!message)
+                        .map(message => (
+                            <ErrorMessage key={message}>{message}</ErrorMessage>
+                        ))}
                 </div>
             )}
             {...rest}
