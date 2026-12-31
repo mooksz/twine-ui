@@ -389,6 +389,7 @@ describe('useDatePickerRange', () => {
             fixedWeeks: true,
             showOutsideDays: true,
             numberOfMonths: 2,
+            captionLayout: 'dropdown' as const,
             footer: 'Weekends are not available.',
         };
         const { result } = renderHook(() => useDatePickerRange({ ...OPTIONS, ...calendarProps }));

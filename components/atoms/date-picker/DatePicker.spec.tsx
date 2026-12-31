@@ -21,7 +21,7 @@ const JULY_2_2030 = new Date(2030, 6, 2);
 const UNAVAILABLE_DATE = t('datePicker.unavailableDate');
 const FULLY_BOOKED = 'This day is fully booked.';
 
-type CalendarOptions = DatePickerCalendarProps & { calendarLabel?: string };
+type CalendarOptions = DatePickerCalendarProps & { calendarLabel?: string; maxDate?: Date };
 
 const CALENDAR_OPTION_MODES = [
     {
@@ -807,6 +807,21 @@ describe('DatePicker', () => {
             const months = await screen.findAllByRole('grid');
 
             expect(months).toHaveLength(2);
+        });
+
+        it('goes to the month and year chosen in its dropdowns', async () => {
+            const user = userEvent.setup();
+            render(renderDatePicker({ captionLayout: 'dropdown', maxDate: new Date(2030, 11, 31) }));
+
+            const monthSelect = await screen.findByRole('combobox', { name: 'Choose the Month' });
+            const yearSelect = screen.getByRole('combobox', { name: 'Choose the Year' });
+
+            await user.selectOptions(yearSelect, '2000');
+            await user.selectOptions(monthSelect, 'March');
+
+            const calendar = screen.getByRole('grid', { name: 'March 2000' });
+
+            expect(calendar).toBeInTheDocument();
         });
 
         it('names the calendar popup after calendarLabel', async () => {
@@ -2362,4 +2377,12 @@ describe('DatePicker', () => {
             expect(results).toHaveNoViolations();
         },
     );
+
+    it('has no accessibility violations while open with dropdowns', async () => {
+        render(<DatePicker aria-label={LABEL} captionLayout="dropdown" defaultOpen />);
+
+        const results = await runAxe();
+
+        expect(results).toHaveNoViolations();
+    });
 });
