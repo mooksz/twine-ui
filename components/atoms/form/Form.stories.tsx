@@ -329,15 +329,14 @@ export const WithNativeValidation: Story = {
     render: args => (
         <>
             <StoryExplanation>
-                Press Send with the field empty, or with john@ in it. With noValidate={'{false}'} on the Form, the
-                browser checks the field&apos;s required and nativeValidation (its type=email) itself and shows its own
-                popup, in the browser&apos;s language and without our styling.
+                Press Send with the field empty, or with john@ in it. The browser checks the field&apos;s required and
+                nativeValidation (its type=email), and its message shows under the field, in the browser&apos;s
+                language.
             </StoryExplanation>
             <Form {...args} />
         </>
     ),
     args: {
-        noValidate: false,
         children: (
             <>
                 <FormFieldRow>

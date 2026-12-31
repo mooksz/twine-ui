@@ -30,16 +30,18 @@ You write the messages, and they show under the fields in our style.
 
 ### 2. The browser checks it
 
-Less work, but the browser shows its own popup, in its own words and without our styling.
+Less work, but you can't choose the text: the browser's own message shows under the field, in the browser's language.
 
 ```tsx
-<Form noValidate={false}>
+<Form>
     <FormField label="Name" control={<Input name="name" required />} />
 </Form>
 ```
 
-- **Put `noValidate={false}` on the Form and the checks on its fields**: `required`, `minLength`, … For an email address, set the `nativeValidation` prop on EmailInput.
+- **Put the checks on the fields**: `required`, `minLength`, … For an email address, set the `nativeValidation` prop on EmailInput.
 - **A CheckboxGroup can't be required this way.** To check that at least one is selected, let your app check the form.
+
+**Side note:** you can set `noValidate={false}` on the Form. A failed check still blocks the submit, but the message shows in the browser's own popup, without the styling of our ErrorMessage.
 
 <Canvas of={FormStories.WithNativeValidation} />
 
@@ -281,13 +283,11 @@ A control is uncontrolled by default: give it a `defaultValue` (or `defaultCheck
 
 You don't need this part if you keep to one of the two ways above. It's here for when a form does something you didn't expect.
 
-**More than one error on a field.** They all show: the field's `error` first, then a DatePicker's own error, then Form's errors. The same text from two sources shows only once.
+**More than one error on a field.** They all show: the field's `error` first, then a DatePicker's own error, then Form's errors. The browser's message comes last, and only shows if Form has no error for that field. The same text from two sources shows only once.
 
 <Canvas of={FormStories.WithFieldAndFormError} />
 
-**`required` without `noValidate={false}`.** `noValidate` is on by default in our Form, but that only turns off the browser's popup, not its checks. An empty `required` field still blocks the submit, and the browser's message shows under the field, after the field's own `error`. If Form has an error for that field, that shows instead. You can't change the browser's text.
-
-**A native `<form>`.** It works the other way around: `noValidate` is off by default, and turning it on turns off the checks too. It has no `errors`, doesn't stop for a field's `error`, and doesn't move the focus to it, so do that in your submit handler.
+**A native `<form>`.** Unlike in our Form, `noValidate` is off by default there, and turning it on turns off the checks too. It has no `errors`, doesn't stop for a field's `error`, and doesn't move the focus to it, so do that in your submit handler.
 
 This is what a submit does with an empty `required` field:
 

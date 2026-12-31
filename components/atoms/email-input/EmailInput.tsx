@@ -4,7 +4,7 @@ import { Input } from '../input/Input';
 import type { OmitStrict } from '@/types/omit-strict';
 
 type EmailInputProps = OmitStrict<ComponentProps<typeof Input>, 'type' | 'icon' | 'alignIcon'> & {
-    // Lets the browser check the address. Use it with noValidate={false} on the Form.
+    // Lets the browser check the address, for a form that the browser checks.
     nativeValidation?: boolean;
 };
 
