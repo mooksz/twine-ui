@@ -17,7 +17,15 @@ export type DatePickerTriggerProps = OmitStrict<
 export type DatePickerCalendarProps = Pick<
     DayPickerProps,
     'showWeekNumber' | 'fixedWeeks' | 'showOutsideDays' | 'numberOfMonths' | 'footer'
->;
+> & {
+    /**
+     * Dropdowns for the month, the year or both, instead of text: for a date far away, like a birth date.
+     *
+     * With a year dropdown, the calendar starts at `minDate`, or 100 years ago without one. It ends at `maxDate`.
+     * Without a `maxDate`, it ends 10 years from now, or 10 years after `minDate` if that's later.
+     */
+    captionLayout?: DayPickerProps['captionLayout'];
+};
 
 type DatePickerBaseProps = DatePickerTriggerProps &
     DatePickerCalendarProps & {

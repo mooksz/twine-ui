@@ -264,6 +264,48 @@ export const NumberOfMonths: Story = {
     ),
 };
 
+export const MonthAndYearDropdowns: Story = {
+    parameters: {
+        docs: { story: { inline: false, iframeHeight: 800 } },
+    },
+    render: () => (
+        <>
+            <StoryExplanation>
+                With captionLayout=&quot;dropdown&quot;, users can choose a month or a year from dropdowns.
+                <br />
+                <br />
+                minDate is the first month/year a user can choose. Without minDate, the list starts 100 years ago.
+                <br />
+                <br />
+                maxDate is the last month/year a user can choose. Without maxDate, the list ends 10 years from now, or
+                10 years after minDate if that&apos;s later.
+            </StoryExplanation>
+            <ExampleGroup>
+                <LabeledExample label="no minDate or maxDate" formControl>
+                    <DatePicker placeholder="Choose a date" captionLayout="dropdown" />
+                </LabeledExample>
+                <LabeledExample label="minDate: 1 January 2010" formControl>
+                    <DatePicker placeholder="Choose a date" captionLayout="dropdown" minDate={new Date(2010, 0, 1)} />
+                </LabeledExample>
+                <LabeledExample label="minDate: 1 January 2030" formControl>
+                    <DatePicker placeholder="Choose a date" captionLayout="dropdown" minDate={new Date(2030, 0, 1)} />
+                </LabeledExample>
+                <LabeledExample label="maxDate: 31 December 2035" formControl>
+                    <DatePicker placeholder="Choose a date" captionLayout="dropdown" maxDate={new Date(2035, 11, 31)} />
+                </LabeledExample>
+                <LabeledExample label="minDate: 1 January 2030, maxDate: 31 December 2035" formControl>
+                    <DatePicker
+                        placeholder="Choose a date"
+                        captionLayout="dropdown"
+                        minDate={new Date(2030, 0, 1)}
+                        maxDate={new Date(2035, 11, 31)}
+                    />
+                </LabeledExample>
+            </ExampleGroup>
+        </>
+    ),
+};
+
 export const Footer: Story = {
     parameters: {
         docs: { story: { inline: false, iframeHeight: 540 } },

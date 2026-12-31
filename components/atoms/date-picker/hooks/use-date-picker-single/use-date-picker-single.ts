@@ -31,6 +31,7 @@ export function useDatePickerSingle(props: Readonly<DatePickerSingleProps>): Dat
         fixedWeeks,
         showOutsideDays,
         numberOfMonths,
+        captionLayout,
         footer,
         ...triggerProps
     } = props;
@@ -116,7 +117,7 @@ export function useDatePickerSingle(props: Readonly<DatePickerSingleProps>): Dat
         endMonth,
         disabledDays: unavailableDays,
         dayPickerProps,
-        calendarProps: { showWeekNumber, fixedWeeks, showOutsideDays, numberOfMonths, footer },
+        calendarProps: { showWeekNumber, fixedWeeks, showOutsideDays, numberOfMonths, captionLayout, footer },
         triggerProps,
     };
 }
