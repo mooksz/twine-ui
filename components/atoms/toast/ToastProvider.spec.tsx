@@ -11,7 +11,9 @@ const TITLE = 'Message sent';
 const DESCRIPTION = "We'll reply within two working days.";
 const SHOW = 'Show toast';
 
-function ShowToastButton(props: Readonly<{ toast: ShowToastOptions }>) {
+type ShowToastButtonProps = { toast: ShowToastOptions };
+
+function ShowToastButton(props: Readonly<ShowToastButtonProps>) {
     const { toast } = props;
     const { showToast } = useToast();
 

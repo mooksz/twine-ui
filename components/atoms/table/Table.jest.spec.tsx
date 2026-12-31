@@ -2175,7 +2175,9 @@ describe('Table', () => {
     it('keeps a row open when the rows are sorted, also after loading', async () => {
         const user = userEvent.setup();
 
-        function People(props: Readonly<{ rows: Person[]; loading?: boolean }>) {
+        type PeopleProps = { rows: Person[]; loading?: boolean };
+
+        function People(props: Readonly<PeopleProps>) {
             const { rows, loading } = props;
 
             return (

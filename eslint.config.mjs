@@ -26,6 +26,12 @@ const NAMED_UNIONS = {
     message: 'Name the union as its own type (STYLE_GUIDE.md → Props & Component Typing).',
 };
 
+// STYLE_GUIDE.md → Props & Component Typing: an object type isn't written inline as a type argument.
+const NAMED_TYPE_ARGUMENTS = {
+    selector: 'TSTypeParameterInstantiation > TSTypeLiteral',
+    message: 'Name the object type as its own type (STYLE_GUIDE.md → Props & Component Typing).',
+};
+
 // STYLE_GUIDE.md → Props & Component Typing: a component takes a `render` element, never an `as` prop.
 const NO_AS_PROP = [
     {
@@ -161,7 +167,7 @@ const eslintConfig = defineConfig([
             'jsx-a11y/no-interactive-element-to-noninteractive-role': ['error', { td: ['cell'] }],
         },
     },
-    // Flat config replaces a rule's options per file: the stories and spec blocks re-add REST_PROPS_LAST, DESTRUCTURE_IN_BODY, NAMED_UNIONS, NO_AS_PROP, CLSX_CLASS_NAMES and READONLY_PROPS, and the stories block NO_STYLE_ATTRIBUTE too.
+    // Flat config replaces a rule's options per file: the stories and spec blocks re-add REST_PROPS_LAST, DESTRUCTURE_IN_BODY, NAMED_UNIONS, NAMED_TYPE_ARGUMENTS, NO_AS_PROP, CLSX_CLASS_NAMES and READONLY_PROPS, and the stories block NO_STYLE_ATTRIBUTE too.
     {
         files: ['**/*.{js,mjs,ts,tsx}'],
         rules: {
@@ -170,6 +176,7 @@ const eslintConfig = defineConfig([
                 REST_PROPS_LAST,
                 DESTRUCTURE_IN_BODY,
                 NAMED_UNIONS,
+                NAMED_TYPE_ARGUMENTS,
                 ...NO_AS_PROP,
                 CLSX_CLASS_NAMES,
                 READONLY_PROPS,
@@ -185,6 +192,7 @@ const eslintConfig = defineConfig([
                 REST_PROPS_LAST,
                 DESTRUCTURE_IN_BODY,
                 NAMED_UNIONS,
+                NAMED_TYPE_ARGUMENTS,
                 ...NO_AS_PROP,
                 CLSX_CLASS_NAMES,
                 READONLY_PROPS,
@@ -252,6 +260,7 @@ const eslintConfig = defineConfig([
                 REST_PROPS_LAST,
                 DESTRUCTURE_IN_BODY,
                 NAMED_UNIONS,
+                NAMED_TYPE_ARGUMENTS,
                 ...NO_AS_PROP,
                 CLSX_CLASS_NAMES,
                 READONLY_PROPS,
