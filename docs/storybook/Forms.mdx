@@ -23,6 +23,7 @@ You write the messages, and they show under the fields in our style.
 ```
 
 - **Pass the messages to Form's `errors`**, by field name: `{ name: 'Enter your name.' }`.
+- **An empty text is an error too**, one without a message: `{ name: '' }` turns the field red. For no error, use `null` or `undefined`, or leave the name out.
 - **Don't use the browser's checks on the fields**, like `required`, `type="email"`, `minLength`, or a NumberInput's `min` and `max`. They stop the submit before your app can check anything.
 - **Our Form does the rest.** After a failed submit it focuses the first invalid field, and editing a field clears its message.
 
@@ -104,7 +105,8 @@ While a field still shows an error, a new submit stops at that field and the app
 - **[Form](?path=/docs/atoms-form--docs)** is the `<form>`. It checks every field on submit and hands errors to its fields by name.
 - **[FormField](?path=/docs/atoms-formfield--docs)** is one question: a label, its control, an optional description and the field's errors, linked together so a screen reader reads them with the control. Lay a form's fields out with `FormFieldRow` and a `FormFieldColumn` per field.
 - **Checkbox, CheckboxGroup and RadioGroup** are a field of their own, with a label and errors built in. They take `error` and show Form's errors without a FormField, so they can't be a FormField's `control`. They can sit beside it, through `wrapControl`.
-- **Your own component can be a FormField's `control`** if it renders one of our controls or a Base UI `Field.Control`. Otherwise the field's label, description and errors aren't linked to it.
+- **A native `<input>`, `<textarea>` or `<select>` can be a FormField's `control` too.** FormField links it to the label, description and errors.
+- **Your own component can be a FormField's `control`** if it renders one of our controls or a Base UI `Field.Control`. With only a native `<input>` inside, the label, description and errors aren't linked to it.
 - **A bare control**, like an `Input` without a FormField, has no label, description or errors. Give it a name with your own `<label htmlFor>` or an `aria-label`, and show its errors yourself, or put it in a FormField.
 
 ## Required and optional fields
