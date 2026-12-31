@@ -245,16 +245,24 @@ type MyComponentProps = { title: string } & MyComponentElementProps;
 // not: type MyComponentProps = { title: string } & (MyComponentLinkProps | MyComponentButtonProps);
 ```
 
-- **An object type is never written inline as a type argument**: use an existing type, like React's `PropsWithChildren`, or give it its own `type`.
+- **Type arguments and parameters take a named type**: use an existing type, like React's `PropsWithChildren`, or give it its own `type`.
+    - As a type argument, name an object, a tuple, an intersection, a mapped or conditional type, and a union of literals. A union of keys in `Pick`, `Omit`, `OmitStrict`, `Extract` or `Exclude` stays inline.
+    - As a parameter, of a function or of a callback in a type, name an object.
 
 ```tsx
 // ❌ Avoid
-function MyComponent(props: Readonly<{ title: string }>) {}
+const [status, setStatus] = useState<'open' | 'closed'>('open');
+
+type MyComponentProps = { onSort: (change: { key: string }) => void };
 
 // ✅ Allowed
-type MyComponentProps = { title: string };
+type Status = 'open' | 'closed';
 
-function MyComponent(props: Readonly<MyComponentProps>) {}
+const [status, setStatus] = useState<Status>('open');
+
+type SortChange = { key: string };
+
+type MyComponentProps = { onSort: (change: SortChange) => void };
 ```
 
 - **The Base UI props a component takes are one named type**, `{ComponentName}BaseUIProps`: every `Pick`, `Omit` and `OmitStrict` from Base UI, intersected there, and the props type intersects the name. One from anything else stays inline.

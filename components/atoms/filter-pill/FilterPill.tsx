@@ -3,13 +3,16 @@
 import { type ComponentProps, use } from 'react';
 import css from './FilterPill.module.scss';
 import { clsx } from 'clsx';
-import { FilterPillGroupContext } from '@/components/atoms/filter-pill-group/filter-pill-group-context';
+import {
+    type FilterPillCountLabelState,
+    FilterPillGroupContext,
+} from '@/components/atoms/filter-pill-group/filter-pill-group-context';
 import { Pill } from '@/components/atoms/pill/Pill';
 import { t } from '@/dictionary/dictionary';
 
 type FilterPillProps = ComponentProps<typeof Pill> & {
     count?: number;
-    countLabel?: (state: { count: number }) => string;
+    countLabel?: (state: FilterPillCountLabelState) => string;
 };
 
 type GetCountTextOptions = {

@@ -58,13 +58,15 @@ type TableSortWithoutUrlStateProps<K extends string> = {
 
 type TableSortHandlingProps<K extends string> = TableSortWithUrlStateProps<K> | TableSortWithoutUrlStateProps<K>;
 
+type TableSortButtonState<R extends Row, K extends string> = { column: TableColumn<R, K> };
+
 export type TableSortConfig<R extends Row, K extends string = string> = TableSortHandlingProps<K> & {
     /** `null` when the table isn't sorted by a column yet. */
     activeSortKey: K | null;
     activeSortDirection: SortDirection | null;
     /** For the sort buttons in the header. An object goes to every button, so give an `id` with a callback. */
     sortButtonAttributes?:
-        TableSortButtonAttributes | ((state: { column: TableColumn<R, K> }) => TableSortButtonAttributes);
+        TableSortButtonAttributes | ((state: TableSortButtonState<R, K>) => TableSortButtonAttributes);
     /** The label of the Select above stacked rows: "Sort by" by default. Its options have `sortLabels` on the column. */
     sortSelectLabel?: string;
     /** For the "Sort by" Select above stacked rows. */

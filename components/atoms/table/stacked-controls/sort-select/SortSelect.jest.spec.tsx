@@ -10,7 +10,9 @@ jest.mock('next/navigation', () => ({ __esModule: true, useRouter: () => ({ repl
 
 type Person = { id: number; name: string; age: number; city: string };
 
-const COLUMNS: TableColumn<Person, 'name' | 'age'>[] = [
+type PersonSortKey = 'name' | 'age';
+
+const COLUMNS: TableColumn<Person, PersonSortKey>[] = [
     { header: 'Name', sortableKey: 'name', renderer: ({ row }) => row.name },
     { header: 'Age', sortableKey: 'age', renderer: ({ row }) => row.age },
     { header: 'City', renderer: ({ row }) => row.city },

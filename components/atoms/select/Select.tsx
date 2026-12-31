@@ -33,6 +33,8 @@ type SelectBaseUIProps<Value, Multiple extends boolean | undefined = false> = Om
         'nativeButton' | 'render' | 'role' | 'tabIndex' | 'type'
     >;
 
+type SelectCountLabelState = { count: number };
+
 type SelectProps<TOption extends Option, Value, Multiple extends boolean | undefined = false> = SelectBaseUIProps<
     Value,
     Multiple
@@ -45,7 +47,7 @@ type SelectProps<TOption extends Option, Value, Multiple extends boolean | undef
     // Only for multiple: shows "3 options" instead of the list. Ignored without multiple.
     showCount?: boolean;
     // The text for showCount ("3 options" from the dictionary by default). Ignored without multiple.
-    countLabel?: (state: { count: number }) => string;
+    countLabel?: (state: SelectCountLabelState) => string;
     /**
      * Shows the X once something is chosen. With false, a multiple Select also can't deselect its last option.
      * By default Base UI's single select does not deselect its value when clicking it again.

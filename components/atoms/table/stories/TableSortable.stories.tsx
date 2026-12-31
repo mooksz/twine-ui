@@ -10,6 +10,7 @@ import { ORDERS_META } from './story-examples/orders-meta';
 import { type OrderSortKey, SORTABLE_COLUMNS, sortOrders } from './story-examples/sort-orders';
 import { SortableOrders } from './story-examples/sortable-orders/SortableOrders';
 import { Table } from '../Table';
+import type { TableSortChange } from '../types/table-sort-config';
 
 function isOrderSortKey(value: string | null): value is OrderSortKey {
     return value !== null && ['number', 'customer', 'date', 'total'].includes(value);
@@ -52,7 +53,7 @@ function OrdersSortedByServer() {
     const [direction, setDirection] = useState<SortDirection | null>(null);
 
     // Storybook has no server, so the story waits a second and then sorts the rows itself.
-    function onSortOrders(change: { sortKey: OrderSortKey; direction: SortDirection }) {
+    function onSortOrders(change: TableSortChange<OrderSortKey>) {
         setTimeout(() => {
             setSortKey(change.sortKey);
             setDirection(change.direction);

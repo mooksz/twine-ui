@@ -55,13 +55,15 @@ export type DatePickerSingleProps = DatePickerBaseProps & {
     onValueChange?: (value: Date | null) => void;
 };
 
+type DatePickerCountLabelState = { count: number };
+
 export type DatePickerMultipleProps = DatePickerBaseProps & {
     mode: 'multiple';
     value?: Date[];
     defaultValue?: Date[];
     onValueChange?: (value: Date[]) => void;
     showCount?: boolean;
-    countLabel?: (state: { count: number }) => string;
+    countLabel?: (state: DatePickerCountLabelState) => string;
     // The fewest dates that stay chosen: clicking a chosen date doesn't take it off below this.
     minDays?: number;
     // The most dates: once chosen, the other days are disabled until a date is taken off.

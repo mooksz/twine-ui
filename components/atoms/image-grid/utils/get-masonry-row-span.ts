@@ -3,7 +3,9 @@ const ROWS_PER_COLUMN_WIDTH = 100;
 
 const GAP_ROWS = 5;
 
-export function getMasonryRowSpan(size: { width: number; height: number }) {
+type ImageSize = { width: number; height: number };
+
+export function getMasonryRowSpan(size: ImageSize) {
     const { width, height } = size;
 
     return Math.round((height / width) * ROWS_PER_COLUMN_WIDTH) + GAP_ROWS;

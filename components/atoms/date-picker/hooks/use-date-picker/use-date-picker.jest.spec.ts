@@ -1,6 +1,6 @@
 // Generated from use-date-picker.spec.ts by `pnpm jest:sync`: edit that file, not this one.
 import { act, renderHook } from '@testing-library/react';
-import { createElement, type ReactNode } from 'react';
+import { createElement, type PropsWithChildren } from 'react';
 import { t } from '@/dictionary/dictionary';
 import { ControlErrorContext } from '../../../form-field/form-field-root/control-error-context';
 import { useDatePicker } from './use-date-picker';
@@ -199,7 +199,7 @@ describe('useDatePicker', () => {
         const { result } = renderHook(
             () => useDatePicker({ ...OPTIONS, defaultValue: JUNE_15_2030, disabledDays: JUNE_15_2030 }),
             {
-                wrapper: ({ children }: { children: ReactNode }) =>
+                wrapper: ({ children }: PropsWithChildren) =>
                     createElement(ControlErrorContext, { value: { setControlError } }, children),
             },
         );

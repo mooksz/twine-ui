@@ -53,6 +53,8 @@ const DUPLICATE_LABEL_OPTIONS = [
     { label: 'Other', value: 'other-vegetable' },
 ];
 
+type CancelableEventDetails = { cancel: () => void };
+
 describe('Select', () => {
     afterEach(() => {
         jest.restoreAllMocks();
@@ -84,7 +86,7 @@ describe('Select', () => {
 
         it('stays closed when onOpenChange cancels opening', async () => {
             const user = userEvent.setup();
-            const onOpenChange = jest.fn((_open: boolean, eventDetails: { cancel: () => void }) => {
+            const onOpenChange = jest.fn((_open: boolean, eventDetails: CancelableEventDetails) => {
                 eventDetails.cancel();
             });
             render(<Select options={OPTIONS} onOpenChange={onOpenChange} />);

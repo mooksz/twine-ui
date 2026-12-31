@@ -6,6 +6,7 @@ import type { Order } from '../orders';
 import { type OrderSortKey, SORTABLE_COLUMNS, sortOrders } from '../sort-orders';
 import { Table, type TableProps } from '../../../Table';
 import type { TableColumn } from '../../../types/table-column';
+import type { TableSortChange } from '../../../types/table-sort-config';
 
 type SortableOrdersProps = {
     initialSortKey: OrderSortKey | null;
@@ -34,7 +35,7 @@ export function SortableOrders(props: Readonly<SortableOrdersProps>) {
 
     const sortedOrders = sortOrders({ sortKey, direction });
 
-    function onSortOrders(change: { sortKey: OrderSortKey; direction: SortDirection }) {
+    function onSortOrders(change: TableSortChange<OrderSortKey>) {
         setSortKey(change.sortKey);
         setDirection(change.direction);
 

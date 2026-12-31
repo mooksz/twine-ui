@@ -22,8 +22,10 @@ import { Textarea } from '../textarea/Textarea';
 import { TimeInput } from '../time-input/TimeInput';
 import { Form } from './Form';
 
+type ErrorExampleFieldName = 'name' | 'email' | 'terms';
+
 type ErrorExampleFieldsProps = {
-    fieldErrors?: Partial<Record<'name' | 'email' | 'terms', string>>;
+    fieldErrors?: Partial<Record<ErrorExampleFieldName, string>>;
 };
 
 const CONTACT_BY_OPTIONS = [
