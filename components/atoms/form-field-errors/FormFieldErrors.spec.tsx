@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { runAxe } from '@/utils/run-axe';
+import errorMessageCss from '../error-message/ErrorMessage.module.scss';
 import { Form } from '../form/Form';
 import { FormFieldErrors } from './FormFieldErrors';
 import css from './FormFieldErrors.module.scss';
@@ -74,23 +75,33 @@ describe('FormFieldErrors', () => {
         expect(labelledControl).not.toHaveAttribute('aria-describedby');
     });
 
-    it('shows several Form errors as a list, after the field error', () => {
+    it('shows each of several Form errors as a message of its own, after the field error', () => {
         render(<EmailField errors={{ email: [FORM_ERROR, REQUIRED_ERROR] }} error={FIELD_ERROR} />);
 
         const fieldErrorMessage = screen.getByText(FIELD_ERROR);
-        const formErrorList = screen.getByRole('list');
-        const formErrorMessages = screen.getAllByRole('listitem').map(item => item.textContent);
+        const formErrorMessage = screen.getByText(FORM_ERROR);
+        const requiredErrorMessage = screen.getByText(REQUIRED_ERROR);
 
-        expect(formErrorMessages).toEqual([FORM_ERROR, REQUIRED_ERROR]);
-        expect(fieldErrorMessage.nextElementSibling).toBe(formErrorList);
+        expect(formErrorMessage).toHaveClass(errorMessageCss['error-message']);
+        expect(requiredErrorMessage).toHaveClass(errorMessageCss['error-message']);
+        expect(fieldErrorMessage.nextElementSibling).toBe(formErrorMessage);
+        expect(formErrorMessage.nextElementSibling).toBe(requiredErrorMessage);
     });
 
-    it("shows a field error that's also Form's error twice", () => {
-        render(<EmailField errors={{ email: FORM_ERROR }} error={FORM_ERROR} />);
+    it("shows a field error that's also one of Form's errors once", () => {
+        render(<EmailField errors={{ email: [FORM_ERROR, REQUIRED_ERROR] }} error={FORM_ERROR} />);
 
-        const messages = screen.getAllByText(FORM_ERROR);
+        const labelledControl = screen.getByLabelText(LABEL);
 
-        expect(messages).toHaveLength(2);
+        expect(labelledControl).toHaveAccessibleDescription(`${FORM_ERROR} ${REQUIRED_ERROR}`);
+    });
+
+    it('shows no empty message next to the field error', () => {
+        render(<EmailField errors={{}} error={FIELD_ERROR} />);
+
+        const fieldErrorMessage = screen.getByText(FIELD_ERROR);
+
+        expect(fieldErrorMessage.nextElementSibling).toBeNull();
     });
 
     it("shows the browser's message for a failed native check, after the field error", async () => {
