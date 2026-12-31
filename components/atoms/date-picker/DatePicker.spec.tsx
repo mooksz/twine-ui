@@ -827,14 +827,16 @@ describe('DatePicker', () => {
         it.each(['Choose the Month', 'Choose the Year'])(
             'closes on the first click outside after its "%s" dropdown was used',
             async name => {
+                const pressingUser = userEvent.setup();
+                const clickingUser = userEvent.setup();
                 render(renderDatePicker({ captionLayout: 'dropdown', maxDate: new Date(2030, 11, 31) }));
 
                 const dropdown = await screen.findByRole('combobox', { name });
                 const calendar = screen.getByRole('dialog');
 
-                // The browser's list swallows the release, so the press never ends. The next click is a press of its own.
-                await userEvent.setup().pointer({ keys: '[MouseLeft>]', target: dropdown });
-                await userEvent.setup().click(document.body);
+                // The browser's list swallows the release, so the press never ends. So the next click comes from another user.
+                await pressingUser.pointer({ keys: '[MouseLeft>]', target: dropdown });
+                await clickingUser.click(document.body);
 
                 await waitFor(() => expect(calendar).not.toBeInTheDocument());
             },
