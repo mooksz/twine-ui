@@ -26,12 +26,12 @@ const NAMED_UNIONS = {
     message: 'Name the union as its own type (STYLE_GUIDE.md → Props & Component Typing).',
 };
 
-// STYLE_GUIDE.md → Props & Component Typing: a type argument or a parameter's object type is a named type.
+// STYLE_GUIDE.md → Props & Component Typing: a type argument and a parameter take a named type.
 const NAMED_TYPES = [
     {
         selector:
-            'TSTypeParameterInstantiation :matches(TSTypeLiteral, TSTupleType, TSIntersectionType, TSMappedType, TSConditionalType)',
-        message: 'Name the type argument as its own type (STYLE_GUIDE.md → Props & Component Typing).',
+            ':matches(TSTypeParameterInstantiation, :matches(:function, TSFunctionType) > .params) :matches(TSTypeLiteral, TSTupleType, TSIntersectionType, TSMappedType, TSConditionalType)',
+        message: 'Name the type as its own type (STYLE_GUIDE.md → Props & Component Typing).',
     },
     {
         selector:
@@ -39,8 +39,9 @@ const NAMED_TYPES = [
         message: 'Name the union as its own type (STYLE_GUIDE.md → Props & Component Typing).',
     },
     {
-        selector: ':matches(:function, TSFunctionType) > .params TSTypeLiteral',
-        message: "Name the parameter's object type as its own type (STYLE_GUIDE.md → Props & Component Typing).",
+        selector:
+            ':matches(:function, TSFunctionType) > .params :not(TSTypeParameterInstantiation) > TSUnionType:has(> TSLiteralType)',
+        message: 'Name the union as its own type (STYLE_GUIDE.md → Props & Component Typing).',
     },
 ];
 

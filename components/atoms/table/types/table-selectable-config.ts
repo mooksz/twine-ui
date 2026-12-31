@@ -25,6 +25,8 @@ type TableSelectAllState = {
     position: TableSelectAllPosition;
 };
 
+type TableSelectAllLabelState = TableSelectionState & TableSelectAllState;
+
 type TableSelectChange<R extends Row, F extends StringOrNumberPropertyValues<R>> = {
     selectedItems: R[F][];
     changedItem: R[F];
@@ -56,7 +58,7 @@ type TableSelectableFieldConfig<R extends Row, F extends StringOrNumberPropertyV
      * The label of the "select all" checkbox, "Select all" by default: hidden in the header, visible everywhere else.
      * It's inside a `<label>`, so don't put a link or button in it.
      */
-    selectAllLabel?: ReactNode | ((state: TableSelectionState & TableSelectAllState) => ReactNode);
+    selectAllLabel?: ReactNode | ((state: TableSelectAllLabelState) => ReactNode);
     /**
      * Has a screen reader read out how many items are selected when the selection changes, `true` by default.
      * Turn it off when the page announces the count itself, or it's read out twice.

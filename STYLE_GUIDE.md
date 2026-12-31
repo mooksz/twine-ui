@@ -246,8 +246,8 @@ type MyComponentProps = { title: string } & MyComponentElementProps;
 ```
 
 - **Type arguments and parameters take a named type**: use an existing type, like React's `PropsWithChildren`, or give it its own `type`.
-    - As a type argument, name an object, a tuple, an intersection, a mapped or conditional type, and a union of literals. A union of keys in `Pick`, `Omit`, `OmitStrict`, `Extract` or `Exclude` stays inline.
-    - As a parameter, of a function or of a callback in a type, name an object.
+    - This goes for an object, a tuple, an intersection, a mapped or conditional type, and a union of literals. The parameter can be a function's, or a callback's in a type.
+    - A union of keys in `Pick`, `Omit`, `OmitStrict`, `Extract` or `Exclude` stays inline.
 
 ```tsx
 // ❌ Avoid
