@@ -12,6 +12,8 @@ import { Row } from '@/components/atoms/grid/row/Row';
 import { Label } from '@/components/atoms/label/Label';
 import { OptionCard } from '../option-card/OptionCard';
 import css from './OptionCardGroup.module.scss';
+import { toErrorList } from '@/utils/to-error-list';
+import type { FieldError } from '@/types/field-error';
 
 const ONE_TWO_THREE_FOUR_ACROSS_SIZES =
     '(min-width: 992px) 25vw, (min-width: 768px) 33vw, (min-width: 576px) 50vw, 100vw';
@@ -55,7 +57,7 @@ type OptionCardGroupProps = OptionCardGroupBaseUIProps &
         readOnly?: boolean;
         description?: ReactNode;
         options: OptionCardGroupOption[];
-        error?: string | string[];
+        error?: FieldError;
         className?: string;
     };
 
@@ -81,7 +83,7 @@ export function OptionCardGroup(props: Readonly<OptionCardGroupProps>) {
 
     return (
         <Field.Root
-            invalid={!disabled && (invalid || !!error?.length)}
+            invalid={!disabled && (invalid || toErrorList(error).length > 0)}
             disabled={disabled}
             className={clsx(css['option-card-group'], className)}
             {...rest}

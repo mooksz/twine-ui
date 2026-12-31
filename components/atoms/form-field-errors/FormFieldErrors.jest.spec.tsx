@@ -96,6 +96,15 @@ describe('FormFieldErrors', () => {
         expect(labelledControl).toHaveAccessibleDescription(`${FORM_ERROR} ${REQUIRED_ERROR}`);
     });
 
+    it('hides the element around the messages for a Form error without a text', () => {
+        render(<EmailField errors={{ email: [''] }} />);
+
+        const labelledControl = screen.getByLabelText(LABEL);
+        const errors = labelledControl.nextElementSibling;
+
+        expect(errors).not.toBeVisible();
+    });
+
     it('shows no empty message next to the field error', () => {
         render(<EmailField errors={{}} error={FIELD_ERROR} />);
 
