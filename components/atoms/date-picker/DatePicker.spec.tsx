@@ -824,6 +824,37 @@ describe('DatePicker', () => {
             expect(calendar).toBeInTheDocument();
         });
 
+        it.each(['Choose the Month', 'Choose the Year'])(
+            'closes on the first click outside after its "%s" dropdown was used',
+            async name => {
+                render(renderDatePicker({ captionLayout: 'dropdown', maxDate: new Date(2030, 11, 31) }));
+
+                const dropdown = await screen.findByRole('combobox', { name });
+                const calendar = screen.getByRole('dialog');
+
+                // The browser's list swallows the release, so the press never ends. The next click is a press of its own.
+                await userEvent.setup().pointer({ keys: '[MouseLeft>]', target: dropdown });
+                await userEvent.setup().click(document.body);
+
+                await waitFor(() => expect(calendar).not.toBeInTheDocument());
+            },
+        );
+
+        it('stays open when the mouse is dragged from inside to outside', async () => {
+            const user = userEvent.setup();
+            render(renderDatePicker({ captionLayout: 'dropdown' }));
+
+            const calendar = await screen.findByRole('dialog');
+
+            await user.pointer([
+                { keys: '[MouseLeft>]', target: calendar },
+                { target: document.body },
+                { keys: '[/MouseLeft]', target: document.body },
+            ]);
+
+            expect(calendar).toBeVisible();
+        });
+
         it('names the calendar popup after calendarLabel', async () => {
             render(renderDatePicker({ calendarLabel: 'Choose a delivery date' }));
 
