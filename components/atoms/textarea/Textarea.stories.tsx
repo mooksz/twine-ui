@@ -95,8 +95,8 @@ export const MaxLength: Story = {
     render: () => (
         <>
             <StoryExplanation>
-                maxLength is the native one, which the browser guards: typing stops there, and a paste is cut off. Try
-                it in Message.
+                Unlike characterLimit, maxLength is the native one, which the browser guards: typing stops there, and a
+                paste is cut off. The count looks the same. Try it in Message.
                 <br />
                 <br />
                 Only a text that was too long from the start can still be over it, like in Notes. Remove one character
