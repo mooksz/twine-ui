@@ -1,5 +1,4 @@
 import { t } from '@/dictionary/dictionary';
-import { resolveStateProps } from '@/utils/resolve-state-props';
 import type { Row } from '../types/row';
 import type { TableSelectableConfig } from '../types/table-selectable-config';
 
@@ -20,7 +19,9 @@ export function SelectedCount<R extends Row>(props: Readonly<SelectedCountProps<
 
     return (
         <div role="status" className="sr-only">
-            {resolveStateProps({ props: selectedCountLabel, state: { selectedCount: selectedItems.length } })}
+            {typeof selectedCountLabel === 'function'
+                ? selectedCountLabel({ selectedCount: selectedItems.length })
+                : selectedCountLabel}
         </div>
     );
 }

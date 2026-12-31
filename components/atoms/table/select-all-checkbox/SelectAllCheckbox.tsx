@@ -1,6 +1,5 @@
 import { clsx } from 'clsx';
 import { t } from '@/dictionary/dictionary';
-import { isFunc } from '@/utils/is-func';
 import { resolveStateProps } from '@/utils/resolve-state-props';
 import { Checkbox } from '../../checkbox/Checkbox';
 import type { Row } from '../types/row';
@@ -50,7 +49,8 @@ export function SelectAllCheckbox<R extends Row>(props: Readonly<SelectAllCheckb
      */
     const uniqueAttributes = { id, name, ref, actionsRef };
     const hasUniqueAttributes =
-        isInHeader || (location === 'bottom' && (selectAllPosition === 'bottom' || isFunc(checkAllCheckboxAttributes)));
+        isInHeader ||
+        (location === 'bottom' && (selectAllPosition === 'bottom' || typeof checkAllCheckboxAttributes === 'function'));
 
     const rowKeys = rows.map(row => row[referenceField]);
     const selectableRowKeys = rowKeys.filter(rowKey => !disabledItems.includes(rowKey));
@@ -67,10 +67,9 @@ export function SelectAllCheckbox<R extends Row>(props: Readonly<SelectAllCheckb
         <Checkbox
             label={
                 <span className={clsx(isInHeader && 'sr-only')}>
-                    {resolveStateProps({
-                        props: selectAllLabel,
-                        state: { selectedCount: selectedItems.length, position },
-                    })}
+                    {typeof selectAllLabel === 'function'
+                        ? selectAllLabel({ selectedCount: selectedItems.length, position })
+                        : selectAllLabel}
                 </span>
             }
             className={clsx(isInHeader && css.checkbox, className)}

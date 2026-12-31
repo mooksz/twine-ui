@@ -1,5 +1,4 @@
 import { clsx } from 'clsx';
-import { isFunc } from '@/utils/is-func';
 import { resolveStateProps } from '@/utils/resolve-state-props';
 import type { TableFooterCell } from '../../types/table-footer-config';
 import css from './FootCell.module.scss';
@@ -16,7 +15,7 @@ export function FootCell(props: Readonly<FootCellProps>) {
 
     return (
         <td role="cell" className={clsx(css.cell, className)} {...attributes}>
-            {isFunc(renderer) ? renderer({ columnCount }) : renderer}
+            {typeof renderer === 'function' ? renderer({ columnCount }) : renderer}
         </td>
     );
 }
