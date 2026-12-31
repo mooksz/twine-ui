@@ -10,7 +10,7 @@ import { FormFieldErrors } from '@/components/atoms/form-field-errors/FormFieldE
 import { Column } from '@/components/atoms/grid/column/Column';
 import { Row } from '@/components/atoms/grid/row/Row';
 import { Label } from '@/components/atoms/label/Label';
-import { OptionCard } from '../option-card/OptionCard';
+import { OptionCard } from './option-card/OptionCard';
 import css from './OptionCardGroup.module.scss';
 import { toErrorList } from '@/utils/to-error-list';
 import type { FieldError } from '@/types/field-error';
