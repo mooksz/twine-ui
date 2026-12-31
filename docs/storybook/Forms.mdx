@@ -22,7 +22,7 @@ You write the messages, and they show under the fields in our style.
 </Form>
 ```
 
-- **Pass the messages to Form's `errors`**, by field name: `{ name: 'Enter your name.' }`. Errors from the server go there too.
+- **Pass the messages to Form's `errors`**, by field name: `{ name: 'Enter your name.' }`.
 - **Don't use the browser's checks on the fields**, like `required`, `type="email"`, `minLength`, or a NumberInput's `min` and `max`. They stop the submit before your app can check anything.
 - **Our Form does the rest.** After a failed submit it focuses the first invalid field, and editing a field clears its message.
 
