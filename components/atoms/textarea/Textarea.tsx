@@ -58,8 +58,8 @@ export function Textarea(props: Readonly<TextareaProps>) {
     const isControlled = value !== undefined;
     const displayedCharacterCount = isControlled ? value.toString().length : uncontrolledCharacterCount;
     /**
-     * The count goes past characterLimit and turns red there: a hint only, the message comes from the app's validation
-     * (ADR 0001). A limit of 0 is never useful, so it counts as none.
+     * The count goes past characterLimit and turns red there: a hint only, the message comes from the app's validation.
+     * A limit of 0 is never useful, so it counts as none.
      */
     const limit = characterLimit || maxLength || undefined;
     const isOverLimit = !!limit && displayedCharacterCount > limit;
