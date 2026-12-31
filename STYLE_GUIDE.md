@@ -189,8 +189,8 @@ expect(emailInput).toHaveAttribute('data-disabled');
 
 ## 📋 Forms
 
-- **Let the app validate.** Error messages live in the dictionary, also when they come through a resolver like Zod's.
-- **General error messages** (a required field, an invalid e-mail address, a failed submit) live in `dictionary/errors.ts`. Reuse one before writing a new message.
+- **Let the app validate**, not the browser.
+- **Error messages live in the dictionary**, also when they come through a resolver like Zod's. General ones (a required field, an invalid e-mail address, a failed submit) are in `dictionary/errors.ts`: reuse one before writing a new message.
 
 ## 📦 Exporting
 
