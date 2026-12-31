@@ -1,7 +1,7 @@
 import '@/styles/layers.css';
 import type { Metadata, Viewport } from 'next';
+import { DEFAULT_LOCALE } from '@consts/locales';
 import { WEB_APP } from '@consts/web-app';
-import { getLocale } from '@utils/get-locale';
 import { SkipLink } from '@/components/atoms/skip-link/SkipLink';
 import { Footer } from '@/features/layout/components/footer/Footer';
 import { Header } from '@/features/layout/components/header/Header';
@@ -30,7 +30,7 @@ export default function RootLayout(props: Readonly<LayoutProps<'/'>>) {
     const { children } = props;
 
     return (
-        <html lang={getLocale()} className={clsx(FONT_VARIABLES)}>
+        <html lang={DEFAULT_LOCALE} className={clsx(FONT_VARIABLES)}>
             <body>
                 <LayoutProvider>
                     <SkipLink />

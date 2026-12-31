@@ -1,6 +1,6 @@
+import { DEFAULT_LOCALE } from '@consts/locales';
 import type { Locale } from '@/types/locale';
-import { getLocale } from '@/utils/get-locale';
 
 export function useLocale(): Locale {
-    return getLocale();
+    return DEFAULT_LOCALE;
 }
