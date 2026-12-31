@@ -35,7 +35,7 @@ export function Textarea(props: Readonly<TextareaProps>) {
         ...rest
     } = props;
     // Track the character count of an uncontrolled textarea
-    const [typedCharacterCount, setTypedCharacterCount] = useState(defaultValue?.toString().length ?? 0);
+    const [uncontrolledCharacterCount, setUncontrolledCharacterCount] = useState(defaultValue?.toString().length ?? 0);
     const characterCountId = useId();
 
     /**
@@ -43,12 +43,12 @@ export function Textarea(props: Readonly<TextareaProps>) {
      * Both set the same count, which React batches into one render.
      */
     function onChangeTextarea(event: ChangeEvent<HTMLTextAreaElement>) {
-        setTypedCharacterCount(event.target.value.length);
+        setUncontrolledCharacterCount(event.target.value.length);
         onChange?.(event);
     }
 
     function onValueChangeTextarea(value: string, event: BaseInput.ChangeEventDetails) {
-        setTypedCharacterCount(value.length);
+        setUncontrolledCharacterCount(value.length);
         onValueChange?.(value, event);
     }
 
@@ -57,12 +57,12 @@ export function Textarea(props: Readonly<TextareaProps>) {
      * an uncontrolled one counts what was typed.
      */
     const isControlled = value !== undefined;
-    const displayedCharacterCount = isControlled ? value.toString().length : typedCharacterCount;
+    const displayedCharacterCount = isControlled ? value.toString().length : uncontrolledCharacterCount;
     /**
      * The count goes past characterLimit and turns red there: a hint only, the message comes from the app's validation
-     * (ADR 0001). A limit of 0 is never useful, so it counts as none: no count, never red.
+     * (ADR 0001). A limit of 0 is never useful, so it counts as none.
      */
-    const limit = characterLimit ?? maxLength;
+    const limit = characterLimit || maxLength || undefined;
     const isOverLimit = !!limit && displayedCharacterCount > limit;
 
     function getCharacterCountText() {

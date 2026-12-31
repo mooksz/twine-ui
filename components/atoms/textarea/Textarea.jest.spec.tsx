@@ -307,6 +307,14 @@ describe('Textarea', () => {
         expect(textarea).toHaveAccessibleDescription('10/10');
     });
 
+    it('counts up to maxLength with a characterLimit of 0', () => {
+        render(<Textarea characterLimit={0} maxLength={10} defaultValue="Hey" />);
+
+        const textarea = screen.getByRole('textbox');
+
+        expect(textarea).toHaveAccessibleDescription('3/10');
+    });
+
     it('counts up to characterLimit when it also has a maxLength', () => {
         render(<Textarea characterLimit={5} maxLength={10} defaultValue="Hey" />);
 
