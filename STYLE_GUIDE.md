@@ -246,8 +246,8 @@ type MyComponentProps = { title: string } & MyComponentElementProps;
 ```
 
 - **Type arguments and parameters take a named type**: use an existing type, like React's `PropsWithChildren`, or give it its own `type`.
-    - This goes for an object, a tuple, an intersection, a mapped or conditional type, and a union of literals. The parameter can be a function's, or a callback's in a type.
-    - A union of keys in `Pick`, `Omit`, `OmitStrict`, `Extract` or `Exclude` stays inline.
+    - This goes for an object, a tuple, an intersection, a mapped or conditional type, and a union with a literal in it, like `'open' | 'closed'`. The parameter can be a function's, or a callback's in a type.
+    - Simple types stay inline, like `Date | null` and `string[]`, and so do a function type and the keys in `Pick`, `Omit`, `OmitStrict`, `Extract` or `Exclude`.
 
 ```tsx
 // ❌ Avoid

@@ -6,7 +6,7 @@ import { BottomSelectAllRow } from './BottomSelectAllRow';
 
 type Person = { id: number; name: string };
 
-type SelectionState = { selectedCount: number };
+type SelectAllLabelState = { selectedCount: number };
 
 const PEOPLE: Person[] = [
     { id: 1, name: 'Jane Doe' },
@@ -56,7 +56,7 @@ describe('BottomSelectAllRow', () => {
         { type: 'a string', selectAllLabel: 'Invite 0 people' },
         {
             type: 'a callback',
-            selectAllLabel: ({ selectedCount }: SelectionState) => `Invite ${selectedCount} people`,
+            selectAllLabel: ({ selectedCount }: SelectAllLabelState) => `Invite ${selectedCount} people`,
         },
     ])('shows selectAllLabel as $type', ({ selectAllLabel }) => {
         render(

@@ -26,21 +26,27 @@ const NAMED_UNIONS = {
     message: 'Name the union as its own type (STYLE_GUIDE.md → Props & Component Typing).',
 };
 
+// Where a type is named: in a type argument, and in a parameter of a function or of a callback in a type.
+const NAMED_TYPE_PLACES =
+    ':matches(TSTypeParameterInstantiation, :matches(:function, TSFunctionType, TSMethodSignature, TSCallSignatureDeclaration, TSDeclareFunction) > .params)';
+
+// What a function type returns can stay inline.
+const NOT_RETURNED = ':not(TSFunctionType > .returnType *)';
+
+const KEY_PICKERS = '/^(Pick|Omit|OmitStrict|Extract|Exclude)$/';
+
 // STYLE_GUIDE.md → Props & Component Typing: a type argument and a parameter take a named type.
 const NAMED_TYPES = [
     {
-        selector:
-            ':matches(TSTypeParameterInstantiation, :matches(:function, TSFunctionType) > .params) :matches(TSTypeLiteral, TSTupleType, TSIntersectionType, TSMappedType, TSConditionalType)',
+        selector: `${NAMED_TYPE_PLACES} :matches(TSTypeLiteral, TSTupleType, TSIntersectionType, TSMappedType, TSConditionalType)${NOT_RETURNED}`,
         message: 'Name the type as its own type (STYLE_GUIDE.md → Props & Component Typing).',
     },
     {
-        selector:
-            ':not(TSTypeReference[typeName.name=/^(Pick|Omit|OmitStrict|Extract|Exclude)$/]) > TSTypeParameterInstantiation > TSUnionType:has(> TSLiteralType)',
+        selector: `:not(:matches(TSTypeReference[typeName.name=${KEY_PICKERS}], TSInterfaceHeritage[expression.name=${KEY_PICKERS}])) > TSTypeParameterInstantiation > TSUnionType:has(> TSLiteralType)`,
         message: 'Name the union as its own type (STYLE_GUIDE.md → Props & Component Typing).',
     },
     {
-        selector:
-            ':matches(:function, TSFunctionType) > .params :not(TSTypeParameterInstantiation) > TSUnionType:has(> TSLiteralType)',
+        selector: `${NAMED_TYPE_PLACES} :not(:matches(TSTypeParameterInstantiation, TSIndexedAccessType)) > TSUnionType:has(> TSLiteralType)${NOT_RETURNED}`,
         message: 'Name the union as its own type (STYLE_GUIDE.md → Props & Component Typing).',
     },
 ];
