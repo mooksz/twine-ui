@@ -7,7 +7,9 @@ const WEB_PROTOCOLS = new Set(['http:', 'https:']);
  * addresses of a site compare equal.
  */
 function getHostWithoutWww(url: URL) {
-    return url.host.replace(/^www\./, '');
+    const { host } = url;
+
+    return host.replace(/^www\./, '');
 }
 
 /**
