@@ -106,5 +106,5 @@ For a site with, say, `/en` and `/nl`:
 
 Two ways:
 
-- **Keep `useLocale` and `getLocale`**, and let both return your locale. They already do: change `DEFAULT_LOCALE`, or return a hardcoded locale.
-- **Or don't use them**: put a hardcoded locale or `DEFAULT_LOCALE` in every place that calls `useLocale` or `getLocale`.
+- **Don't use `useLocale` and `getLocale`**: put a hardcoded locale or a `LOCALE` const in all places where they're used.
+- **Or keep them**, and let both return a hardcoded locale.
