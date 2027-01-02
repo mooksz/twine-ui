@@ -62,7 +62,7 @@ type TableSortButtonState<R extends Row, K extends string> = { column: TableColu
 
 export type TableSortConfig<R extends Row, K extends string = string> = TableSortHandlingProps<K> & {
     /** `null` when the table isn't sorted by a column yet. */
-    activeSortKey: K | null;
+    activeSortKey: string | null;
     activeSortDirection: SortDirection | null;
     /** For the sort buttons in the header. An object goes to every button, so give an `id` with a callback. */
     sortButtonAttributes?:
