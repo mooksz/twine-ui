@@ -1,0 +1,86 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Table } from '@/.storybook/components/table/Table';
+
+<Meta title="Docs/Localization" />
+
+# Localization
+
+Where the language of your site is set, and what to change for another language, for several languages, or if you only ever need one.
+
+## How it works now
+
+The library has one language: English. A few places decide that:
+
+<Table
+    headers={['Place', 'What it sets']}
+    rows={[
+        [<code>consts/locales.ts</code>, 'the languages you have, and the default one'],
+        [<code>dictionary/</code>, "the components' own texts, like the label of a close button"],
+        [<code>useLocale</code>, 'the language in which components format dates, numbers and lists'],
+        [
+            <code>getLocale</code>,
+            <>
+                <code>{'<html lang>'}</code> in <code>app/layout.tsx</code>, and what <code>useLocale</code> returns
+            </>,
+        ],
+        [<code>DAY_PICKER_LOCALES</code>, "the month and day names in the DatePicker's calendar"],
+    ]}
+/>
+
+`getLocale` and `useLocale` are **placeholders**: they always return `DEFAULT_LOCALE`. They mark the places that have to change once a site gets several languages.
+
+### Why components use `useLocale`
+
+A component can only read the current language, for example from the URL, with a hook. Because components already call `useLocale`, you add languages in that one hook and not in every component.
+
+### NumberInput
+
+A NumberInput doesn't use `useLocale`: it follows the language of the visitor's browser. Pass it a `locale` for a fixed one.
+
+## Use another language
+
+For a site in, say, only Dutch:
+
+1. Set `LOCALES` and `DEFAULT_LOCALE` in `consts/locales.ts` to `'nl'`.
+2. Set the calendar's language in `DAY_PICKER_LOCALES`. TypeScript reports it until you do.
+3. Translate the texts in `dictionary/` and `features/*/dictionary/`.
+
+## Add several languages
+
+For a site with, say, `/en` and `/nl`:
+
+1. **Add the languages** to `LOCALES`, and to `DAY_PICKER_LOCALES`.
+2. **Put the language in the URL**: move the pages and the root layout to `app/[locale]/`.
+3. **Read it in the root layout**, from the route's `params`:
+
+    ```tsx
+    const { locale } = await props.params;
+
+    return <html lang={locale}>…</html>;
+    ```
+
+4. **Read it in `useLocale`**, with a hook:
+
+    ```tsx
+    'use client';
+
+    type LocaleParams = { locale: Locale };
+
+    export function useLocale(): Locale {
+        const { locale } = useParams<LocaleParams>();
+
+        return locale;
+    }
+    ```
+
+    It then only works in Client Components, so Rating needs `'use client'` too.
+
+5. **Remove `getLocale`**: nothing uses it anymore.
+6. **Translate the texts.** This is the most work: `t()` has one set of messages and doesn't know the current language. A library like [next-intl](https://next-intl.dev) can do this part, and has its own `useLocale`.
+
+## Stay with one language
+
+You can leave the placeholders as they are. To remove them:
+
+1. **`useLocale`**: use `DEFAULT_LOCALE` in the components that call it, and delete `hooks/use-locale/`.
+2. **`getLocale`**: use `DEFAULT_LOCALE` for `<html lang>` in `app/layout.tsx`, and delete `utils/get-locale.ts` with its specs.
