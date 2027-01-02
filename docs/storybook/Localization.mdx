@@ -5,36 +5,37 @@ import { Table } from '@/.storybook/components/table/Table';
 
 # Localization
 
-Where the language of your site is set, and what to change for another language, for several languages, or if you only ever need one.
+Twine UI helps with localization where it can. Components format dates, numbers and lists with JavaScript's `Intl` API, in the locale that `useLocale` gives them.
+
+`useLocale` (for components) and `getLocale` (for the server) are kept minimal on purpose, so they work together with most i18n libraries. Don't need localization? See [Stay with one language](#stay-with-one-language).
 
 ## How it works now
 
-The library has one language: English. A few places decide that:
+The library starts with one locale: English.
 
 <Table
     headers={['Place', 'What it sets']}
     rows={[
-        [<code>consts/locales.ts</code>, 'the languages you have, and the default one'],
+        [<code>consts/locales.ts</code>, 'the locales you support, and the default one'],
         [<code>dictionary/</code>, "the components' own texts, like the label of a close button"],
-        [<code>useLocale</code>, 'the language in which components format dates, numbers and lists'],
+        [<code>useLocale</code>, 'the current locale, for components'],
         [
             <code>getLocale</code>,
             <>
-                <code>{'<html lang>'}</code> in <code>app/layout.tsx</code>, and what <code>useLocale</code> returns
+                the current locale, for the server, like <code>{'<html lang>'}</code> in <code>app/layout.tsx</code>
             </>,
         ],
-        [<code>DAY_PICKER_LOCALES</code>, "the month and day names in the DatePicker's calendar"],
+        [
+            <code>DAY_PICKER_LOCALES</code>,
+            <>
+                the month and day names in the DatePicker's calendar. TypeScript checks that it has every locale in{' '}
+                <code>consts/locales.ts</code>
+            </>,
+        ],
     ]}
 />
 
-Two of these are **placeholders**: they always return `DEFAULT_LOCALE`, until your site has several languages.
-
-- **`useLocale`** is a hook to get the current locale in components.
-- **`getLocale`** is a function to get the current locale on the server.
-
-### Why components use `useLocale`
-
-A component can only read the current language, for example from the URL, with a hook. Because components already call `useLocale`, you add languages in that one hook and not in every component.
+`useLocale` and `getLocale` are **placeholders**: they always return `DEFAULT_LOCALE`, until your site has several languages.
 
 ## Use another language
 
@@ -46,40 +47,64 @@ For a site in, say, only Dutch:
 
 ## Add several languages
 
+First add the languages to `LOCALES` and `DAY_PICKER_LOCALES`. Then make `useLocale` and `getLocale` return the current one. Every component then follows, and you never have to pass the locale down as a prop.
+
+### With an i18n library
+
+Let `useLocale` and `getLocale` return the library's locale. [next-intl](https://next-intl.dev), for example, has two functions with the same names.
+
+The library can translate your texts too. `t()` has one set of messages and doesn't know the current language, so let it get its messages from the library.
+
+### Without a library
+
 For a site with, say, `/en` and `/nl`:
 
-1. **Add the languages** to `LOCALES`, and to `DAY_PICKER_LOCALES`.
-2. **Put the language in the URL**: move the pages and the root layout to `app/[locale]/`.
-3. **Read it in the root layout**, from the route's `params`:
+1. **Put the language in the URL**: move the pages and the root layout to `app/[locale]/`. Links then need the language too: `/en` instead of `/`.
+2. **Read it on the server**, in `getLocale`. Next.js makes the `locale` function from the folder's name:
 
-    ```tsx
-    const { locale } = await props.params;
+    ```ts
+    import { locale } from 'next/root-params';
 
-    return <html lang={locale}>…</html>;
+    export async function getLocale() {
+        return (await locale()) as Locale;
+    }
     ```
 
-4. **Read it in `useLocale`**, with a hook:
+3. **Use it in the root layout**, and tell Next.js which languages there are. Any other language gives a 404:
 
     ```tsx
+    export const dynamicParams = false;
+
+    export function generateStaticParams() {
+        return LOCALES.map(locale => ({ locale }));
+    }
+
+    export default async function RootLayout(props: Readonly<LayoutProps<'/[locale]'>>) {
+        return <html lang={await getLocale()}>…</html>;
+    }
+    ```
+
+4. **Read it in components**, in `useLocale`:
+
+    ```ts
     'use client';
 
     type LocaleParams = { locale: Locale };
 
-    export function useLocale(): Locale {
+    export function useLocale() {
         const { locale } = useParams<LocaleParams>();
 
         return locale;
     }
     ```
 
-    It then only works in Client Components, so Rating and NumberInput need `'use client'` too.
+    It then only works in Client Components, so add `'use client'` to Rating and NumberInput.
 
-5. **Change or remove `getLocale`**: the root layout and `useLocale` don't use it anymore. Does other code on the server need the locale? Then read it there, or else delete it.
-6. **Translate the texts.** This is the most work: `t()` has one set of messages and doesn't know the current language. A library like [next-intl](https://next-intl.dev) can do this part, and has its own `useLocale` and `getLocale`.
+5. **Translate the texts.** `t()` has one set of messages and doesn't know the current language, so you have to add both. This is the most work, and the main reason to use a library.
 
 ## Stay with one language
 
-You can leave the placeholders as they are. To remove them:
+Two ways:
 
-1. **`useLocale`**: use `DEFAULT_LOCALE` in the components that call it, and delete `hooks/use-locale/`.
-2. **`getLocale`**: use `DEFAULT_LOCALE` for `<html lang>` in `app/layout.tsx`, and delete `utils/get-locale.ts` with its specs.
+- **Keep `useLocale` and `getLocale`**, and let both return your locale. They already do: change `DEFAULT_LOCALE`, or return a hardcoded locale.
+- **Or don't use them**: put a hardcoded locale or `DEFAULT_LOCALE` in every place that calls `useLocale` or `getLocale`.
