@@ -3,14 +3,15 @@
 import { useState } from 'react';
 import type { SortDirection } from '@/types/sort-direction';
 import type { Order } from '../orders';
-import { type OrderSortKey, SORTABLE_COLUMNS, sortOrders } from '../sort-orders';
+import { SORTABLE_COLUMNS, sortOrders } from '../sort-orders';
 import { Table, type TableProps } from '../../../Table';
 import type { TableColumn } from '../../../types/table-column';
+import type { TableSortChange } from '../../../types/table-sort-config';
 
 type SortableOrdersProps = {
-    initialSortKey: OrderSortKey | null;
+    initialSortKey: string | null;
     sortSelectLabel?: string;
-    columns?: TableColumn<Order, OrderSortKey>[];
+    columns?: TableColumn<Order>[];
     isSelectable?: boolean;
     isSlow?: boolean;
     initialIsLoading?: boolean;
@@ -28,13 +29,13 @@ export function SortableOrders(props: Readonly<SortableOrdersProps>) {
         stacked,
     } = props;
     const [sortKey, setSortKey] = useState(initialSortKey);
-    const [direction, setDirection] = useState<SortDirection | null>(initialSortKey && 'ascending');
+    const [direction, setDirection] = useState<SortDirection | null>(initialSortKey ? 'ascending' : null);
     const [selectedItems, setSelectedItems] = useState([1]);
     const [isLoading, setIsLoading] = useState(initialIsLoading);
 
     const sortedOrders = sortOrders({ sortKey, direction });
 
-    function onSortOrders(change: { sortKey: OrderSortKey; direction: SortDirection }) {
+    function onSortOrders(change: TableSortChange) {
         setSortKey(change.sortKey);
         setDirection(change.direction);
 

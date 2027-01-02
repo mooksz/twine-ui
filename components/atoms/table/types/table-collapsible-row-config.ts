@@ -50,16 +50,20 @@ type TableUnwrappedContent = {
 
 type TableContentCellConfig<R extends Row> = TableWrappedContent<R> | TableUnwrappedContent;
 
+type TableCollapsibleContentState<R extends Row> = TableRowState<R> & { columnCount: number };
+
+type TableCollapsibleRowToggleChange<R extends Row> = TableRowState<R> & { open: boolean };
+
 export type TableCollapsibleRowConfig<R extends Row> = TableContentCellConfig<R> & {
     /** The content of the row that opens. `columnCount` includes the columns the table adds itself. */
-    renderer: ReactNode | ((state: TableRowState<R> & { columnCount: number }) => ReactNode);
+    renderer: ReactNode | ((state: TableCollapsibleContentState<R>) => ReactNode);
     /** Lets several rows be open at once. By default, opening a row closes the other one. */
     multiple?: boolean;
     /**
      * Called when a visitor opens or closes a row, e.g. to fetch its content. With `hiddenUntilFound`, also when
      * the page search opens one. The row that closes because another opens isn't reported.
      */
-    onToggle?: (change: TableRowState<R> & { open: boolean }) => void;
+    onToggle?: (change: TableCollapsibleRowToggleChange<R>) => void;
     /** The hidden text of the button, before the row's name: "More info about" by default. */
     label?: string;
     /** The hidden header of the column with the buttons: "More info" by default. */

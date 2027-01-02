@@ -25,16 +25,30 @@ type TableSelectAllState = {
     position: TableSelectAllPosition;
 };
 
+type TableSelectAllLabelState = TableSelectionState & TableSelectAllState;
+
+type TableSelectChange<R extends Row, F extends StringOrNumberPropertyValues<R>> = {
+    selectedItems: R[F][];
+    changedItem: R[F];
+    checked: boolean;
+};
+
+type TableSelectAllChange<R extends Row, F extends StringOrNumberPropertyValues<R>> = {
+    selectedItems: R[F][];
+    changedItems: R[F][];
+    checked: boolean;
+};
+
 type TableSelectableFieldConfig<R extends Row, F extends StringOrNumberPropertyValues<R>> = {
     /** The row field whose value identifies a row in `selectedItems` and `disabledItems`. */
     referenceField: F;
     selectedItems: R[F][];
-    onSelect: (change: { selectedItems: R[F][]; changedItem: R[F]; checked: boolean }) => void;
+    onSelect: (change: TableSelectChange<R, F>) => void;
     /**
      * Shows the "select all" checkbox where `selectAllPosition` puts it, unless none of the rows shown can be selected.
      * `changedItems` are the rows it just ticked or cleared, without disabled rows.
      */
-    onSelectAll?: (change: { selectedItems: R[F][]; changedItems: R[F][]; checked: boolean }) => void;
+    onSelectAll?: (change: TableSelectAllChange<R, F>) => void;
     /**
      * Where the "select all" checkbox shows, `'top'` by default: in the header, or above the rows while they're stacked.
      * `'bottom'` is the first row of the footer, also while the rows are stacked.
@@ -44,7 +58,7 @@ type TableSelectableFieldConfig<R extends Row, F extends StringOrNumberPropertyV
      * The label of the "select all" checkbox, "Select all" by default: hidden in the header, visible everywhere else.
      * It's inside a `<label>`, so don't put a link or button in it.
      */
-    selectAllLabel?: ReactNode | ((state: TableSelectionState & TableSelectAllState) => ReactNode);
+    selectAllLabel?: ReactNode | ((state: TableSelectAllLabelState) => ReactNode);
     /**
      * Has a screen reader read out how many items are selected when the selection changes, `true` by default.
      * Turn it off when the page announces the count itself, or it's read out twice.

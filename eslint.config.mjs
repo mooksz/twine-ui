@@ -26,6 +26,31 @@ const NAMED_UNIONS = {
     message: 'Name the union as its own type (STYLE_GUIDE.md → Props & Component Typing).',
 };
 
+// Where a type is named: in a type argument, and in a parameter of a function or of a callback in a type.
+const NAMED_TYPE_PLACES =
+    ':matches(TSTypeParameterInstantiation, :matches(:function, TSFunctionType, TSMethodSignature, TSCallSignatureDeclaration, TSDeclareFunction) > .params)';
+
+// What a function type returns can stay inline.
+const NOT_RETURNED = ':not(TSFunctionType > .returnType *)';
+
+const KEY_PICKERS = '/^(Pick|Omit|OmitStrict|Extract|Exclude)$/';
+
+// STYLE_GUIDE.md → Props & Component Typing: a type argument and a parameter take a named type.
+const NAMED_TYPES = [
+    {
+        selector: `${NAMED_TYPE_PLACES} :matches(TSTypeLiteral, TSTupleType, TSIntersectionType, TSMappedType, TSConditionalType)${NOT_RETURNED}`,
+        message: 'Name the type as its own type (STYLE_GUIDE.md → Props & Component Typing).',
+    },
+    {
+        selector: `:not(:matches(TSTypeReference[typeName.name=${KEY_PICKERS}], TSInterfaceHeritage[expression.name=${KEY_PICKERS}])) > TSTypeParameterInstantiation > TSUnionType:has(> TSLiteralType)`,
+        message: 'Name the union as its own type (STYLE_GUIDE.md → Props & Component Typing).',
+    },
+    {
+        selector: `${NAMED_TYPE_PLACES} :not(:matches(TSTypeParameterInstantiation, TSIndexedAccessType)) > TSUnionType:has(> TSLiteralType)${NOT_RETURNED}`,
+        message: 'Name the union as its own type (STYLE_GUIDE.md → Props & Component Typing).',
+    },
+];
+
 // STYLE_GUIDE.md → Props & Component Typing: a component takes a `render` element, never an `as` prop.
 const NO_AS_PROP = [
     {
@@ -161,7 +186,7 @@ const eslintConfig = defineConfig([
             'jsx-a11y/no-interactive-element-to-noninteractive-role': ['error', { td: ['cell'] }],
         },
     },
-    // Flat config replaces a rule's options per file: the stories and spec blocks re-add REST_PROPS_LAST, DESTRUCTURE_IN_BODY, NAMED_UNIONS, NO_AS_PROP, CLSX_CLASS_NAMES and READONLY_PROPS, and the stories block NO_STYLE_ATTRIBUTE too.
+    // Flat config replaces a rule's options per file: the stories and spec blocks re-add REST_PROPS_LAST, DESTRUCTURE_IN_BODY, NAMED_UNIONS, NAMED_TYPES, NO_AS_PROP, CLSX_CLASS_NAMES and READONLY_PROPS, and the stories block NO_STYLE_ATTRIBUTE too.
     {
         files: ['**/*.{js,mjs,ts,tsx}'],
         rules: {
@@ -170,6 +195,7 @@ const eslintConfig = defineConfig([
                 REST_PROPS_LAST,
                 DESTRUCTURE_IN_BODY,
                 NAMED_UNIONS,
+                ...NAMED_TYPES,
                 ...NO_AS_PROP,
                 CLSX_CLASS_NAMES,
                 READONLY_PROPS,
@@ -185,6 +211,7 @@ const eslintConfig = defineConfig([
                 REST_PROPS_LAST,
                 DESTRUCTURE_IN_BODY,
                 NAMED_UNIONS,
+                ...NAMED_TYPES,
                 ...NO_AS_PROP,
                 CLSX_CLASS_NAMES,
                 READONLY_PROPS,
@@ -252,6 +279,7 @@ const eslintConfig = defineConfig([
                 REST_PROPS_LAST,
                 DESTRUCTURE_IN_BODY,
                 NAMED_UNIONS,
+                ...NAMED_TYPES,
                 ...NO_AS_PROP,
                 CLSX_CLASS_NAMES,
                 READONLY_PROPS,

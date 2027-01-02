@@ -1,5 +1,5 @@
 import { act, renderHook, screen } from '@testing-library/react';
-import type { ReactNode } from 'react';
+import type { PropsWithChildren } from 'react';
 import { describe, expect, it } from 'vitest';
 import { ToastProvider } from '@/components/atoms/toast/ToastProvider';
 import { useToast } from './use-toast';
@@ -8,7 +8,7 @@ const TITLE = 'Message sent';
 
 function renderUseToast() {
     return renderHook(() => useToast(), {
-        wrapper: ({ children }: { children: ReactNode }) => <ToastProvider>{children}</ToastProvider>,
+        wrapper: ({ children }: PropsWithChildren) => <ToastProvider>{children}</ToastProvider>,
     });
 }
 

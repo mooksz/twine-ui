@@ -17,7 +17,7 @@ type CollapsibleOrdersProps = {
 
 export function CollapsibleOrders(props: Readonly<CollapsibleOrdersProps>) {
     const { rowAction, multiple, hiddenUntilFound, isSelectable, stacked } = props;
-    const [sortKey, setSortKey] = useState<'number' | 'customer'>('number');
+    const [sortKey, setSortKey] = useState('number');
     const [direction, setDirection] = useState<SortDirection>('ascending');
     const [selectedItems, setSelectedItems] = useState<number[]>([]);
 

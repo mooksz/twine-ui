@@ -13,7 +13,7 @@ const SORT_DIRECTIONS: SortDirection[] = ['ascending', 'descending'];
 
 type SortSelectProps<K extends string> = {
     columns: Pick<TableColumn<Row, K>, 'header' | 'sortableKey' | 'sortLabels'>[];
-    activeSortKey: K | null;
+    activeSortKey: string | null;
     activeSortDirection: SortDirection | null;
     urlState?: TableSortUrlState;
     onSort?: (change: TableSortChange<K>) => void;

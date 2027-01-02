@@ -15,12 +15,14 @@ afterEach(() => {
     cleanup();
 });
 
+type FontOptions = { variable: string };
+
 /*
  * next/font loaders only work under Next's compiler, which swaps each call for
  * the font it downloaded. In tests a font is just its CSS variable's class.
  */
 vi.mock('next/font/google', () => {
-    function loadFont(options: { variable: string }) {
+    function loadFont(options: FontOptions) {
         return { className: options.variable, variable: options.variable, style: {} };
     }
 

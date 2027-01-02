@@ -1,5 +1,5 @@
 import { act, renderHook } from '@testing-library/react';
-import { createElement, type ReactNode } from 'react';
+import { createElement, type PropsWithChildren } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { t } from '@/dictionary/dictionary';
 import { ControlErrorContext } from '../../../form-field/form-field-root/control-error-context';
@@ -199,7 +199,7 @@ describe('useDatePicker', () => {
         const { result } = renderHook(
             () => useDatePicker({ ...OPTIONS, defaultValue: JUNE_15_2030, disabledDays: JUNE_15_2030 }),
             {
-                wrapper: ({ children }: { children: ReactNode }) =>
+                wrapper: ({ children }: PropsWithChildren) =>
                     createElement(ControlErrorContext, { value: { setControlError } }, children),
             },
         );
