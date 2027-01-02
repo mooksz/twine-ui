@@ -1,7 +1,6 @@
 import { dateMatchModifiers, type DayPickerProps, type Matcher } from 'react-day-picker';
 import { t } from '@/dictionary/dictionary';
 import { useLocale } from '@/hooks/use-locale/use-locale';
-import { listFormatter } from '@/utils/list-formatter';
 import { longDateFormatter } from '@/utils/long-date-formatter';
 import { toIsoDate } from '@/utils/to-iso-date';
 import { useDatePicker } from '../use-date-picker/use-date-picker';
@@ -92,7 +91,9 @@ export function useDatePickerMultiple(props: Readonly<DatePickerMultipleProps>):
 
         if (showCount) return countLabel({ count: dates.length });
 
-        return listFormatter(locale).format(dates.map(date => longDateFormatter(locale).format(date)));
+        const formattedDates = dates.map(date => longDateFormatter(locale).format(date));
+
+        return new Intl.ListFormat(locale, { type: 'conjunction' }).format(formattedDates);
     }
 
     /**

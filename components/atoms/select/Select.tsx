@@ -10,7 +10,6 @@ import { t } from '@/dictionary/dictionary';
 import { useLocale } from '@/hooks/use-locale/use-locale';
 import { useMergeRefs } from '@/hooks/use-merge-refs/use-merge-refs';
 import { useStopOwnPress } from '@/hooks/use-stop-own-press/use-stop-own-press';
-import { listFormatter } from '@/utils/list-formatter';
 import { resolveStateClassName } from '@/utils/resolve-state-class-name';
 import { GroupedOptions } from './grouped-options/GroupedOptions';
 import { Options } from './options/Options';
@@ -149,7 +148,7 @@ export function Select<TOption extends Option, Value, Multiple extends boolean |
             .filter(item => selectedValues.some(selectedValue => selectedValue === item.value)) // NOSONAR
             .map(item => item.label);
 
-        return listFormatter(locale).format(labels);
+        return new Intl.ListFormat(locale, { type: 'conjunction' }).format(labels);
     }
 
     const showClearButton = clearable && hasValue && isEditable;

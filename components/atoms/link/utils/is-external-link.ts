@@ -1,7 +1,16 @@
-import { getHostWithoutWww } from '@utils/get-host-without-www';
 import { parseUrl } from '@utils/parse-url';
 
 const WEB_PROTOCOLS = new Set(['http:', 'https:']);
+
+/**
+ * The host (with its port) minus a leading www, so the apex and www
+ * addresses of a site compare equal.
+ */
+function getHostWithoutWww(url: URL) {
+    const { host } = url;
+
+    return host.replace(/^www\./, '');
+}
 
 /**
  * External means: leads to another website. Relative hrefs resolve against

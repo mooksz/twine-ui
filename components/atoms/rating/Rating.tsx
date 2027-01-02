@@ -3,7 +3,6 @@ import { Star } from 'lucide-react';
 import type { ComponentProps } from 'react';
 import { t } from '@/dictionary/dictionary';
 import { useLocale } from '@/hooks/use-locale/use-locale';
-import { numberFormatter } from '@/utils/number-formatter';
 import css from './Rating.module.scss';
 
 const STARS = [1, 2, 3, 4, 5];
@@ -16,7 +15,7 @@ export function Rating(props: Readonly<RatingProps>) {
     const { value, className, ...rest } = props;
     const locale = useLocale();
     const label = t('rating.label', {
-        value: numberFormatter(locale).format(value),
+        value: new Intl.NumberFormat(locale).format(value),
         max: STARS.length,
     });
 

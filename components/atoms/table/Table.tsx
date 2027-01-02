@@ -1,7 +1,6 @@
 import { clsx } from 'clsx';
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 import { t } from '@/dictionary/dictionary';
-import { isProd } from '@/utils/is-prod';
 import { toAttributeSelector } from '@/utils/to-attribute-selector';
 import { ErrorMessage } from '../error-message/ErrorMessage';
 import { Style } from '../style/Style';
@@ -126,7 +125,7 @@ export function Table<R extends Row, K extends string = string, H extends string
     const unknownRowNameHeaders = rowNameHeaders.filter(header => !headers.includes(header));
     const duplicateHeaders = new Set(headers.filter((header, index) => headers.indexOf(header) !== index));
 
-    if (!isProd()) {
+    if (process.env.NODE_ENV !== 'production') {
         unknownRowNameHeaders.forEach(header =>
             console.error(`Table "${caption}": rowName "${header}" doesn't match the header of any column.`),
         );

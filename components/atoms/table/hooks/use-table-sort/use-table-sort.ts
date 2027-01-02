@@ -1,6 +1,5 @@
 import type { Route } from 'next';
 import { useRouter } from 'next/navigation';
-import { isObject } from '@/utils/is-object';
 import type { TableSortChange, TableSortUrlState } from '../../types/table-sort-config';
 
 type UseTableSortOptions<K extends string> = {
@@ -17,7 +16,7 @@ export function useTableSort<K extends string>(options: UseTableSortOptions<K>) 
             refreshPage,
             sortByParam = 'sortBy',
             sortDirectionParam = 'sortDirection',
-        } = isObject(urlState) ? urlState : {};
+        } = typeof urlState === 'object' ? urlState : {};
         const url = new URL(window.location.href);
 
         url.searchParams.set(sortByParam, change.sortKey);

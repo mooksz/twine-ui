@@ -1,7 +1,7 @@
 // Generated from FormField.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { cloneElement, type ComponentProps, type FormEvent, type ReactElement } from 'react';
+import { cloneElement, type ComponentProps, type ComponentType, type FormEvent, lazy, type ReactElement } from 'react';
 import { runAxe } from '@/utils/run-axe';
 import { FormField } from './FormField';
 import css from './FormField.module.scss';
@@ -372,6 +372,16 @@ describe('FormField', () => {
         const label = screen.getByText(LABEL);
 
         expect(label).toHaveClass(labelCss['read-only']);
+    });
+
+    it('links a control that is still loading, like one from a Server Component', async () => {
+        const loadedControl: unknown = <Input required />;
+        const loadingControl: unknown = lazy(async () => ({ default: loadedControl as ComponentType }));
+        render(<FormField label={LABEL} control={loadingControl as ReactElement} />);
+
+        const labelledControl = await screen.findByLabelText(LABEL);
+
+        expect(labelledControl).toBeRequired();
     });
 
     it('shows each of several errors', () => {

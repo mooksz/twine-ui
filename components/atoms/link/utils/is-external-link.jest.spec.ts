@@ -59,6 +59,13 @@ describe('isExternalLink', () => {
         expect(isExternalLink('https://example.com/contact')).toBe(true);
     });
 
+    it('treats an absolute URL to another port as external', () => {
+        jest.replaceProperty(process, 'env', { ...process.env, NEXT_PUBLIC_SITE_URL: 'http://localhost:3000' });
+
+        expect(isExternalLink('http://localhost:3000/contact')).toBe(false);
+        expect(isExternalLink('http://localhost:6006/contact')).toBe(true);
+    });
+
     it('names the missing variable when the site URL is not set', () => {
         jest.replaceProperty(process, 'env', { ...process.env, NEXT_PUBLIC_SITE_URL: undefined });
 
