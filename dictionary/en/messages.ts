@@ -22,7 +22,7 @@ import { TOAST } from './toast';
  * Every namespace t() can look up, the shared ones (dictionary/en/) and each
  * feature's (features/<feature>/dictionary/en/). The only root file that imports from features.
  */
-export const MESSAGES = {
+export const EN_DICTIONARY = {
     alert: ALERT,
     clearButton: CLEAR_BUTTON,
     closeButton: CLOSE_BUTTON,

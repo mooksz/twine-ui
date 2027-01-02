@@ -68,20 +68,20 @@ For a site in, say, only Dutch:
 1. In `consts/locales.ts`, set `LOCALES` to `['nl']` and `DEFAULT_LOCALE` to `'nl'`.
 2. Set the calendar's language in `DAY_PICKER_LOCALES`. TypeScript reports it until you do.
 3. Translate the texts in `dictionary/en/` and `features/*/dictionary/en/`, and rename those folders to `nl`.
-4. Change `en` to `nl` in `dictionary/dictionaries.ts`, and in the import from `features/` in `messages.ts`.
+4. Change `en` to `nl` in `dictionary/dictionaries.ts`, and in `messages.ts`: the import from `features/`, and the name `EN_DICTIONARY`.
 
 ## Add several languages
 
 Add the languages and their texts first:
 
 1. Add them to `LOCALES` and `DAY_PICKER_LOCALES`.
-2. Copy `dictionary/en/` and `features/*/dictionary/en/` to a folder for the new language, like `nl/`, and translate the texts. In `dictionary/nl/messages.ts`, change the import from `features/` to `nl` too.
+2. Copy `dictionary/en/` and `features/*/dictionary/en/` to a folder for the new language, like `nl/`, and translate the texts. In `dictionary/nl/messages.ts`, change the import from `features/` to `nl` too, and rename `EN_DICTIONARY` to `NL_DICTIONARY`.
 3. Add the language to `dictionary/dictionaries.ts`. TypeScript reports a text that's missing:
 
     ```ts
     export const DICTIONARIES: Record<Locale, Dictionary> = {
-        en: { t: createDictionary<Messages>(EN_MESSAGES) },
-        nl: { t: createDictionary<Messages>(NL_MESSAGES) },
+        en: { t: createDictionary<Messages>(EN_DICTIONARY) },
+        nl: { t: createDictionary<Messages>(NL_DICTIONARY) },
     };
     ```
 
