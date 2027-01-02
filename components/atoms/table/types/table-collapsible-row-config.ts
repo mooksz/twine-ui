@@ -52,7 +52,7 @@ type TableContentCellConfig<R extends Row> = TableWrappedContent<R> | TableUnwra
 
 type TableCollapsibleContentState<R extends Row> = TableRowState<R> & { columnCount: number };
 
-type TableCollapsibleRowChange<R extends Row> = TableRowState<R> & { open: boolean };
+type TableCollapsibleRowToggleChange<R extends Row> = TableRowState<R> & { open: boolean };
 
 export type TableCollapsibleRowConfig<R extends Row> = TableContentCellConfig<R> & {
     /** The content of the row that opens. `columnCount` includes the columns the table adds itself. */
@@ -63,7 +63,7 @@ export type TableCollapsibleRowConfig<R extends Row> = TableContentCellConfig<R>
      * Called when a visitor opens or closes a row, e.g. to fetch its content. With `hiddenUntilFound`, also when
      * the page search opens one. The row that closes because another opens isn't reported.
      */
-    onToggle?: (change: TableCollapsibleRowChange<R>) => void;
+    onToggle?: (change: TableCollapsibleRowToggleChange<R>) => void;
     /** The hidden text of the button, before the row's name: "More info about" by default. */
     label?: string;
     /** The hidden header of the column with the buttons: "More info" by default. */
