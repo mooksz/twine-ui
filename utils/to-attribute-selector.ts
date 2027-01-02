@@ -9,9 +9,8 @@ export function toAttributeSelector(options: AttributeSelectorOptions) {
     if (value === undefined) return undefined;
 
     /**
-     * A quote, backslash or line break in the value would break the selector, and its styles wouldn't apply. So each
-     * is written as its CSS code: `"` becomes `\22 `. The browser has `CSS.escape` for this, but this also runs on the
-     * server, which doesn't.
+     * A quote, backslash or line break in the value would break the selector, so each is replaced by its CSS code:
+     * `"` becomes `\22 `. We can't use `CSS.escape`, because it doesn't exist on the server.
      */
     const escapedValue = String(value).replace(
         /["\\\n\r\f]/g,
