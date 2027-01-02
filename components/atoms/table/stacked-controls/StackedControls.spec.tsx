@@ -1,11 +1,11 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { getDictionary } from '@/utils/get-dictionary';
+import { DICTIONARIES } from '@/dictionary/dictionaries';
 import type { TableColumn } from '../types/table-column';
 import { StackedControls } from './StackedControls';
 
-const { t } = getDictionary();
+const { t } = DICTIONARIES.en;
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ replace: vi.fn() }) }));
 

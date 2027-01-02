@@ -1,10 +1,10 @@
 // Generated from SkipLink.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
 import { runAxe } from '@/utils/run-axe';
-import { getDictionary } from '@/utils/get-dictionary';
+import { DICTIONARIES } from '@/dictionary/dictionaries';
 import { SkipLink } from './SkipLink';
 
-const { t } = getDictionary();
+const { t } = DICTIONARIES.en;
 
 describe('SkipLink', () => {
     it('links to the main content', () => {

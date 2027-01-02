@@ -80,7 +80,7 @@ Take the components you want from `components/atoms/` and `components/molecules/
 | `providers/`                               | The `LayoutProvider`, which the navigation, Main and the Footer read, and the `CSPProvider`, whose nonce `Style` reads                              |
 | `features/layout/`                         | The main navigation's dictionary namespace always (`messages.ts` imports it); the Header, Footer and MainNavigation if you want the site layout too |
 
-The components import each other and these files through the `@/` alias (`tsconfig.json`'s `paths`), and their stylesheets sit in the cascade layers declared in `styles/layers.css`, which the root layout imports first. Links read `NEXT_PUBLIC_SITE_URL` to tell internal links from external ones, so add it to your environment (see `.env.example`). The copy is English: translate the dictionary namespaces into your site's language, and set the locale in `consts/locales.ts`.
+The components import each other and these files through the `@/` alias (`tsconfig.json`'s `paths`), and their stylesheets sit in the cascade layers declared in `styles/layers.css`, which the root layout imports first. Links read `NEXT_PUBLIC_SITE_URL` to tell internal links from external ones, so add it to your environment (see `.env.example`). The copy is English: the Localization page in Storybook (`docs/storybook/Localization.mdx`) says how to use another language, or several.
 
 #### Vitest or Jest
 

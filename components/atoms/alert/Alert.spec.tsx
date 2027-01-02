@@ -2,11 +2,11 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { runAxe } from '@/utils/run-axe';
-import { getDictionary } from '@/utils/get-dictionary';
+import { DICTIONARIES } from '@/dictionary/dictionaries';
 import { Alert } from './Alert';
 import textCss from '../text/Text.module.scss';
 
-const { t } = getDictionary();
+const { t } = DICTIONARIES.en;
 
 const TITLE = 'Delivery time';
 const DESCRIPTION = 'We deliver between 10:00 and 14:00.';

@@ -1,9 +1,9 @@
 // Generated from PaginationContent.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
-import { getDictionary } from '@/utils/get-dictionary';
+import { DICTIONARIES } from '@/dictionary/dictionaries';
 import { PaginationContent } from './PaginationContent';
 
-const { t } = getDictionary();
+const { t } = DICTIONARIES.en;
 
 jest.mock('next/navigation', () => ({
     __esModule: true,

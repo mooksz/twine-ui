@@ -1,9 +1,9 @@
 import { render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { getDictionary } from '@/utils/get-dictionary';
+import { DICTIONARIES } from '@/dictionary/dictionaries';
 import { PaginationContent } from './PaginationContent';
 
-const { t } = getDictionary();
+const { t } = DICTIONARIES.en;
 
 vi.mock('next/navigation', () => ({
     usePathname: () => '/products',

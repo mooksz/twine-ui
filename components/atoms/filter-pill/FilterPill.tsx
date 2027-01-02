@@ -8,7 +8,6 @@ import {
     FilterPillGroupContext,
 } from '@/components/atoms/filter-pill-group/filter-pill-group-context';
 import { Pill } from '@/components/atoms/pill/Pill';
-import type { Dictionary } from '@/dictionary/dictionaries';
 import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';
 
 type FilterPillProps = ComponentProps<typeof Pill> & {
@@ -17,7 +16,7 @@ type FilterPillProps = ComponentProps<typeof Pill> & {
 };
 
 type GetCountTextOptions = {
-    t: Dictionary['t'];
+    t: ReturnType<typeof useDictionary>['t'];
     count: number;
     countLabel: FilterPillProps['countLabel'];
     groupCountLabel: FilterPillProps['countLabel'];

@@ -5,16 +5,16 @@ import userEvent from '@testing-library/user-event';
 import { type ComponentProps, createRef } from 'react';
 import { Field } from '@base-ui/react/field';
 import { runAxe } from '@/utils/run-axe';
-import { getDictionary } from '@/utils/get-dictionary';
+import { DICTIONARIES } from '@/dictionary/dictionaries';
 import { NumberInput } from './NumberInput';
 
-const { t } = getDictionary();
+const { t } = DICTIONARIES.en;
 
 jest.mock('../../../hooks/use-locale/use-locale', () => ({ __esModule: true, useLocale: () => 'de' }));
 // There are no German texts.
 jest.mock('../../../hooks/use-dictionary/use-dictionary', () => ({
     __esModule: true,
-    useDictionary: () => getDictionary('en'),
+    useDictionary: () => DICTIONARIES.en,
 }));
 
 const LABEL = 'Quantity';

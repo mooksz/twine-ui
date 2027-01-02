@@ -2,11 +2,11 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { runAxe } from '@/utils/run-axe';
-import { getDictionary } from '@/utils/get-dictionary';
+import { DICTIONARIES } from '@/dictionary/dictionaries';
 import { ClearButton } from './ClearButton';
 import css from './ClearButton.module.scss';
 
-const { t } = getDictionary();
+const { t } = DICTIONARIES.en;
 
 describe('ClearButton', () => {
     it('renders a button named by the dictionary', () => {

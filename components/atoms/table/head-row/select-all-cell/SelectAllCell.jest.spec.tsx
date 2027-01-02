@@ -1,11 +1,11 @@
 // Generated from SelectAllCell.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { getDictionary } from '@/utils/get-dictionary';
+import { DICTIONARIES } from '@/dictionary/dictionaries';
 import { SelectAllCell } from './SelectAllCell';
 import css from './SelectAllCell.module.scss';
 
-const { t } = getDictionary();
+const { t } = DICTIONARIES.en;
 
 type Person = { id: number; name: string };
 

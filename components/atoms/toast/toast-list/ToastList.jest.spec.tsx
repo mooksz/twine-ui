@@ -1,12 +1,12 @@
 // Generated from ToastList.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { act, render, screen } from '@testing-library/react';
 import { Toast } from '@base-ui/react/toast';
-import { getDictionary } from '@/utils/get-dictionary';
+import { DICTIONARIES } from '@/dictionary/dictionaries';
 import headingCss from '../../heading/Heading.module.scss';
 import { ToastList } from './ToastList';
 import css from './ToastList.module.scss';
 
-const { t } = getDictionary();
+const { t } = DICTIONARIES.en;
 
 const TITLE = 'Sending failed';
 const DESCRIPTION = 'Check your connection and try again.';

@@ -3,6 +3,7 @@ import { Spinner } from '../../spinner/Spinner';
 
 export function LoadingIndicator() {
     const { t } = useDictionary();
+
     return (
         <>
             <Spinner size="md" />

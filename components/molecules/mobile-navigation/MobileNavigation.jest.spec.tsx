@@ -4,13 +4,13 @@ import userEvent from '@testing-library/user-event';
 import type { Route } from 'next';
 import { useRef } from 'react';
 import { runAxe } from '@/utils/run-axe';
-import { getDictionary } from '@/utils/get-dictionary';
+import { DICTIONARIES } from '@/dictionary/dictionaries';
 import type { NavigationItem } from '@/types/navigation';
 import { Main } from '@/components/atoms/main/Main';
 import { LayoutProvider } from '@/providers/layout-provider/LayoutProvider';
 import { MobileNavigation } from './MobileNavigation';
 
-const { t } = getDictionary();
+const { t } = DICTIONARIES.en;
 
 const navigation = { pathname: '/' };
 

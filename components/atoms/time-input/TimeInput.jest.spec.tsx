@@ -4,10 +4,10 @@ import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
 import { Field } from '@base-ui/react/field';
 import { runAxe } from '@/utils/run-axe';
-import { getDictionary } from '@/utils/get-dictionary';
+import { DICTIONARIES } from '@/dictionary/dictionaries';
 import { TimeInput } from './TimeInput';
 
-const { t } = getDictionary();
+const { t } = DICTIONARIES.en;
 
 const PLACEHOLDER = 'Choose a time';
 

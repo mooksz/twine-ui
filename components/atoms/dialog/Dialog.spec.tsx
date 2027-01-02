@@ -3,12 +3,12 @@ import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { runAxe } from '@/utils/run-axe';
-import { getDictionary } from '@/utils/get-dictionary';
+import { DICTIONARIES } from '@/dictionary/dictionaries';
 import headingCss from '../heading/Heading.module.scss';
 import { Dialog } from './Dialog';
 import css from './Dialog.module.scss';
 
-const { t } = getDictionary();
+const { t } = DICTIONARIES.en;
 
 const TRIGGER = 'Open dialog';
 const TITLE = 'Skip this step?';

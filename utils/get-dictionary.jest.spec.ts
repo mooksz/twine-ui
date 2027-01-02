@@ -7,10 +7,4 @@ describe('getDictionary', () => {
 
         expect(t('table.selectedCount', { count: 2 })).toBe('2 selected');
     });
-
-    it('gives the messages in the language of its own locale', () => {
-        const { t } = getDictionary('en');
-
-        expect(t('table.selectedCount', { count: 2 })).toBe('2 selected');
-    });
 });

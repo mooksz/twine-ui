@@ -1,9 +1,9 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { getDictionary } from '@/utils/get-dictionary';
+import { DICTIONARIES } from '@/dictionary/dictionaries';
 import { SelectedCount } from './SelectedCount';
 
-const { t } = getDictionary();
+const { t } = DICTIONARIES.en;
 
 type Person = { id: number; name: string };
 

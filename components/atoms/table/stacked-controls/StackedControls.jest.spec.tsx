@@ -1,11 +1,11 @@
 // Generated from StackedControls.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { getDictionary } from '@/utils/get-dictionary';
+import { DICTIONARIES } from '@/dictionary/dictionaries';
 import type { TableColumn } from '../types/table-column';
 import { StackedControls } from './StackedControls';
 
-const { t } = getDictionary();
+const { t } = DICTIONARIES.en;
 
 jest.mock('next/navigation', () => ({ __esModule: true, useRouter: () => ({ replace: jest.fn() }) }));
 
