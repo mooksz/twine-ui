@@ -6,7 +6,6 @@ import { Field } from '@base-ui/react/field';
 import { clsx } from 'clsx';
 import { FormFieldRoot } from './form-field-root/FormFieldRoot';
 import { FormFieldRootErrors } from './form-field-root-errors/FormFieldRootErrors';
-import { isObject } from '@/utils/is-object';
 
 type FormFieldBaseUIProps = Pick<
     Field.Root.Props,
@@ -30,6 +29,10 @@ type FormFieldProps = FormFieldBaseUIProps & {
     alignDescription?: 'start' | 'center' | 'end';
     className?: string;
 };
+
+function isObject(value: unknown): value is Record<PropertyKey, unknown> {
+    return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
 
 function isDisabled(control: ReactElement) {
     return isObject(control.props) && control.props.disabled === true;
