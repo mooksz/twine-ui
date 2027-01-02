@@ -2,8 +2,10 @@ import { screen } from '@testing-library/react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { WEB_APP } from '@consts/web-app';
-import { t } from '@/dictionary/dictionary';
+import { getDictionary } from '@/utils/get-dictionary';
 import RootLayout, { metadata, viewport } from './layout';
+
+const { t } = getDictionary();
 
 describe('RootLayout metadata', () => {
     it('titles pages as "page | site", and the home page with the site name alone', () => {

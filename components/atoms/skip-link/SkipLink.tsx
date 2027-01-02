@@ -1,7 +1,8 @@
 import css from './SkipLink.module.scss';
-import { t } from '@/dictionary/dictionary';
+import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';
 
 export function SkipLink() {
+    const { t } = useDictionary();
     return (
         <a href="#main" className={css['skip-link']}>
             {t('skipLink.label')}

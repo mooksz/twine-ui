@@ -2,9 +2,11 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { runAxe } from '@/utils/run-axe';
-import { t } from '@/dictionary/dictionary';
+import { getDictionary } from '@/utils/get-dictionary';
 import { CloseButton } from './CloseButton';
 import css from './CloseButton.module.scss';
+
+const { t } = getDictionary();
 
 describe('CloseButton', () => {
     it('renders a button named by the dictionary', () => {

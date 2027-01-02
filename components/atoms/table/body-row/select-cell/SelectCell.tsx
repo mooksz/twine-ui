@@ -1,6 +1,6 @@
 import { clsx } from 'clsx';
 import { useId } from 'react';
-import { t } from '@/dictionary/dictionary';
+import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';
 import { resolveStateClassName } from '@/utils/resolve-state-class-name';
 import { resolveStateProps } from '@/utils/resolve-state-props';
 import { Checkbox } from '../../../checkbox/Checkbox';
@@ -19,6 +19,7 @@ type SelectCellProps<R extends Row> = {
 };
 
 export function SelectCell<R extends Row>(props: Readonly<SelectCellProps<R>>) {
+    const { t } = useDictionary();
     const { row, rowIndex, selectableConfig, rowNameIds, isOnOwnLine } = props;
     const {
         referenceField,

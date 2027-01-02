@@ -5,7 +5,7 @@ import css from './ToastList.module.scss';
 import { clsx } from 'clsx';
 import { CircleAlert, CircleCheckBig, Info, TriangleAlert } from 'lucide-react';
 import type { ToastType } from '@/hooks/use-toast/use-toast';
-import { t } from '@/dictionary/dictionary';
+import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';
 import { CloseButton } from '../../close-button/CloseButton';
 import { Heading } from '../../heading/Heading';
 import { Text } from '../../text/Text';
@@ -18,6 +18,7 @@ const ICONS = {
 };
 
 export function ToastList() {
+    const { t } = useDictionary();
     const { toasts } = Toast.useToastManager();
 
     return toasts.map(toast => {

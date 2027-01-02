@@ -3,9 +3,11 @@ import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { runAxe } from '@/utils/run-axe';
-import { t } from '@/dictionary/dictionary';
+import { getDictionary } from '@/utils/get-dictionary';
 import { Drawer } from './Drawer';
 import css from './Drawer.module.scss';
+
+const { t } = getDictionary();
 
 const TRIGGER = 'Open menu';
 const TITLE = 'Menu';

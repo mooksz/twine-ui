@@ -1,7 +1,9 @@
 // Generated from SelectedCount.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
-import { t } from '@/dictionary/dictionary';
+import { getDictionary } from '@/utils/get-dictionary';
 import { SelectedCount } from './SelectedCount';
+
+const { t } = getDictionary();
 
 type Person = { id: number; name: string };
 

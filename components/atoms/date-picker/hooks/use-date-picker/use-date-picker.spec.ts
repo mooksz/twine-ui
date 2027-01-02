@@ -1,9 +1,11 @@
 import { act, renderHook } from '@testing-library/react';
 import { createElement, type PropsWithChildren } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { t } from '@/dictionary/dictionary';
+import { getDictionary } from '@/utils/get-dictionary';
 import { ControlErrorContext } from '../../../form-field/form-field-root/control-error-context';
 import { useDatePicker } from './use-date-picker';
+
+const { t } = getDictionary();
 
 const JUNE_10_2030 = new Date(2030, 5, 10);
 const JUNE_15_2030 = new Date(2030, 5, 15);

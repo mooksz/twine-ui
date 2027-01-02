@@ -1,9 +1,11 @@
 // Generated from MainNavigation.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { t } from '@/dictionary/dictionary';
+import { getDictionary } from '@/utils/get-dictionary';
 import { LayoutProvider } from '@/providers/layout-provider/LayoutProvider';
 import { MainNavigation } from './MainNavigation';
+
+const { t } = getDictionary();
 
 jest.mock('next/navigation', () => ({ __esModule: true, usePathname: () => '/' }));
 

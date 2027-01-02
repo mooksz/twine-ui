@@ -18,8 +18,10 @@ import { SearchInput } from '../search-input/SearchInput';
 import { Select } from '../select/Select';
 import { Textarea } from '../textarea/Textarea';
 import { TimeInput } from '../time-input/TimeInput';
-import { t } from '@/dictionary/dictionary';
+import { getDictionary } from '@/utils/get-dictionary';
 import labelCss from '@/components/atoms/label/Label.module.scss';
+
+const { t } = getDictionary();
 
 const LABEL = 'Category';
 const DESCRIPTION = 'We only use this for your confirmation.';

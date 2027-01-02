@@ -1,4 +1,4 @@
-import { t } from '@/dictionary/dictionary';
+import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';
 import type { TableCollapsibleRowConfig } from '../types/table-collapsible-row-config';
 import type { TableColumn } from '../types/table-column';
 import type { TableRowActionConfig } from '../types/table-row-action-config';
@@ -20,6 +20,7 @@ type HeadRowProps<R extends Row, K extends string> = {
 };
 
 export function HeadRow<R extends Row, K extends string = string>(props: Readonly<HeadRowProps<R, K>>) {
+    const { t } = useDictionary();
     const { columns, rows, sortable, selectableConfig, loading, collapsibleRowConfig, rowActionConfig } = props;
 
     return (

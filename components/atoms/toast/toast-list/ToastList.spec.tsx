@@ -1,10 +1,12 @@
 import { act, render, screen } from '@testing-library/react';
 import { Toast } from '@base-ui/react/toast';
 import { describe, expect, it } from 'vitest';
-import { t } from '@/dictionary/dictionary';
+import { getDictionary } from '@/utils/get-dictionary';
 import headingCss from '../../heading/Heading.module.scss';
 import { ToastList } from './ToastList';
 import css from './ToastList.module.scss';
+
+const { t } = getDictionary();
 
 const TITLE = 'Sending failed';
 const DESCRIPTION = 'Check your connection and try again.';

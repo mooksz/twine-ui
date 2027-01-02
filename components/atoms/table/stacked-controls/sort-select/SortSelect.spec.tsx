@@ -1,10 +1,12 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { t } from '@/dictionary/dictionary';
+import { getDictionary } from '@/utils/get-dictionary';
 import selectCss from '../../../select/Select.module.scss';
 import type { TableColumn } from '../../types/table-column';
 import { SortSelect } from './SortSelect';
+
+const { t } = getDictionary();
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ replace: vi.fn() }) }));
 

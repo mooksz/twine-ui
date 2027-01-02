@@ -3,7 +3,7 @@
 import type { RefObject } from 'react';
 import { DesktopNavigation } from '@/components/molecules/desktop-navigation/DesktopNavigation';
 import { MobileNavigation } from '@/components/molecules/mobile-navigation/MobileNavigation';
-import { t } from '@/dictionary/dictionary';
+import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';
 import type { NavigationItem } from '@/types/navigation';
 import css from './MainNavigation.module.scss';
 
@@ -15,6 +15,7 @@ type MainNavigationProps = {
 const items: NavigationItem[] = [];
 
 export function MainNavigation(props: Readonly<MainNavigationProps>) {
+    const { t } = useDictionary();
     const { containerRef } = props;
 
     return (

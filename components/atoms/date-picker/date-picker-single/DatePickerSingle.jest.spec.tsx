@@ -1,7 +1,9 @@
 // Generated from DatePickerSingle.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
-import { t } from '@/dictionary/dictionary';
+import { getDictionary } from '@/utils/get-dictionary';
 import { DatePickerSingle } from './DatePickerSingle';
+
+const { t } = getDictionary();
 
 const LABEL = 'Date';
 const JUNE_15_2030 = new Date(2030, 5, 15);

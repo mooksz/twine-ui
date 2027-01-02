@@ -1,6 +1,6 @@
 import { use, useEffect, useEffectEvent, useId, useRef, useState } from 'react';
 import { dateMatchModifiers, type Matcher } from 'react-day-picker';
-import { t } from '@/dictionary/dictionary';
+import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';
 import { ControlErrorContext } from '../../../form-field/form-field-root/control-error-context';
 import type { DatePickerMessages, OnErrorChange } from '../../types/date-picker-props';
 
@@ -29,6 +29,7 @@ type UseDatePickerOptions<Value> = {
  * The mode hooks build on it; Value is Date | null, Date[] or DateRange | null.
  */
 export function useDatePicker<Value>(options: UseDatePickerOptions<Value>) {
+    const { t } = useDictionary();
     const {
         value,
         defaultValue,

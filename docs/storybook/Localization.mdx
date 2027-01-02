@@ -17,7 +17,14 @@ The library starts with one locale: English.
     headers={['Place', 'What it sets']}
     rows={[
         [<code>consts/locales.ts</code>, 'the locales you support, and the default one'],
-        [<code>dictionary/</code>, "the components' own texts, like the label of a close button"],
+        [
+            <>
+                <code>dictionary/en/</code>, <code>features/*/dictionary/en/</code>
+            </>,
+            "the components' own texts, like the label of a close button",
+        ],
+        [<code>useDictionary</code>, "the texts in the current locale's language, for components"],
+        [<code>getDictionary</code>, "the texts in the current locale's language, for the server"],
         [<code>useLocale</code>, 'the current locale, for components'],
         [
             <code>getLocale</code>,
@@ -37,23 +44,54 @@ The library starts with one locale: English.
 
 `useLocale` and `getLocale` are **placeholders**: they always return `DEFAULT_LOCALE`, until your site has several languages.
 
+## Get a text
+
+In a component:
+
+```tsx
+const { t } = useDictionary();
+
+t('table.selectedCount', { count: 2 }); // '2 selected'
+```
+
+On the server, outside a component. Without a locale, it takes the current one:
+
+```ts
+const { t } = getDictionary();
+const { t: tEnglish } = getDictionary('en');
+```
+
 ## Use another language
 
 For a site in, say, only Dutch:
 
 1. Set `LOCALES` and `DEFAULT_LOCALE` in `consts/locales.ts` to `'nl'`.
 2. Set the calendar's language in `DAY_PICKER_LOCALES`. TypeScript reports it until you do.
-3. Translate the texts in `dictionary/` and `features/*/dictionary/`.
+3. Translate the texts in `dictionary/en/` and `features/*/dictionary/en/`, and rename those folders to `nl`.
+4. Change `en` to `nl` in `dictionary/dictionaries.ts` too.
 
 ## Add several languages
 
-First add the languages to `LOCALES` and `DAY_PICKER_LOCALES`. Then make `useLocale` and `getLocale` return the current one. Every component then follows, and you never have to pass the locale down as a prop.
+Add the languages and their texts first:
+
+1. Add them to `LOCALES` and `DAY_PICKER_LOCALES`.
+2. Copy `dictionary/en/` and `features/*/dictionary/en/` to a folder for the new language, like `nl/`, and translate the texts.
+3. Add the language to `dictionary/dictionaries.ts`. TypeScript reports a text that's missing:
+
+    ```ts
+    export const DICTIONARIES: Record<Locale, Dictionary> = {
+        en: { t: createDictionary<Messages>(EN_MESSAGES) },
+        nl: { t: createDictionary<Messages>(NL_MESSAGES) },
+    };
+    ```
+
+Then make `useLocale` and `getLocale` return the current locale. Every component then follows, and you never have to pass the locale down as a prop.
 
 ### With an i18n library
 
 Let `useLocale` and `getLocale` return the library's locale. [next-intl](https://next-intl.dev), for example, has two functions with the same names.
 
-The library can translate your texts too. `t()` has one set of messages and doesn't know the current language, so let it get its messages from the library.
+The texts can stay in `dictionary/`. To keep them in the library instead, let `useDictionary` and `getDictionary` return the library's `t`, as long as it takes the same keys.
 
 ### Without a library
 
@@ -84,11 +122,25 @@ For a site with, say, `/en` and `/nl`:
     }
     ```
 
-4. **Read it in components**, in `useLocale`:
+4. **Wait for the locale in `getDictionary`** too:
 
     ```ts
-    'use client';
+    export async function getDictionary(locale?: Locale) {
+        return DICTIONARIES[locale ?? (await getLocale())];
+    }
+    ```
 
+5. **Read it in components**, in `useLocale`. Components render on the server and in the browser, and each reads the URL in its own way, so it needs two versions:
+
+    ```ts
+    // hooks/use-locale/use-locale.server.ts
+    export function useLocale() {
+        return use(getLocale());
+    }
+    ```
+
+    ```ts
+    // hooks/use-locale/use-locale.client.ts
     type LocaleParams = { locale: Locale };
 
     export function useLocale() {
@@ -98,9 +150,22 @@ For a site with, say, `/en` and `/nl`:
     }
     ```
 
-    It then only works in Client Components, so add `'use client'` to Rating and NumberInput.
+    In `package.json`, say which one is for the server:
 
-5. **Translate the texts.** `t()` has one set of messages and doesn't know the current language, so you have to add both. This is the most work, and the main reason to use a library.
+    ```json
+    "imports": {
+        "#use-locale": {
+            "react-server": "./hooks/use-locale/use-locale.server.ts",
+            "default": "./hooks/use-locale/use-locale.client.ts"
+        }
+    }
+    ```
+
+    Then `use-locale.ts` only passes on the right one, and no component has to change:
+
+    ```ts
+    export { useLocale } from '#use-locale';
+    ```
 
 ## Stay with one language
 

@@ -3,7 +3,7 @@ import css from './NumberInput.module.scss';
 import type { Ref } from 'react';
 import { clsx } from 'clsx';
 import { Minus, Plus } from 'lucide-react';
-import { t } from '@/dictionary/dictionary';
+import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';
 import { useLocale } from '@/hooks/use-locale/use-locale';
 import { splitAriaProps } from '@/utils/split-aria-props';
 import type { OmitStrict } from '@/types/omit-strict';
@@ -17,6 +17,7 @@ type NumberInputProps = NumberInputBaseUIProps & {
 };
 
 export function NumberInput(props: Readonly<NumberInputProps>) {
+    const { t } = useDictionary();
     const {
         ref,
         decrementLabel = t('numberInput.decrement'),

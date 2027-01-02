@@ -1,7 +1,7 @@
 import { clsx } from 'clsx';
 import { Star } from 'lucide-react';
 import type { ComponentProps } from 'react';
-import { t } from '@/dictionary/dictionary';
+import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';
 import { useLocale } from '@/hooks/use-locale/use-locale';
 import css from './Rating.module.scss';
 
@@ -12,6 +12,7 @@ export type RatingProps = ComponentProps<'span'> & {
 };
 
 export function Rating(props: Readonly<RatingProps>) {
+    const { t } = useDictionary();
     const { value, className, ...rest } = props;
     const locale = useLocale();
     const label = t('rating.label', {

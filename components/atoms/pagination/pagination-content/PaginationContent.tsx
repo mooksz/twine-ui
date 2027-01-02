@@ -6,7 +6,7 @@ import { usePathname, useSearchParams } from 'next/navigation';
 import { ChevronLeft, ChevronRight, Ellipsis } from 'lucide-react';
 import { clsx } from 'clsx';
 import { Link } from '@/components/atoms/link/Link';
-import { t } from '@/dictionary/dictionary';
+import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';
 import { getPaginationItems } from '../utils/get-pagination-items';
 import css from './PaginationContent.module.scss';
 import type { OmitStrict } from '@/types/omit-strict';
@@ -19,6 +19,7 @@ type PaginationContentProps = OmitStrict<ComponentProps<'nav'>, 'children'> & {
 };
 
 export function PaginationContent(props: Readonly<PaginationContentProps>) {
+    const { t } = useDictionary();
     const {
         pageSize,
         totalItems,

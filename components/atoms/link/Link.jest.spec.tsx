@@ -3,9 +3,11 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ComponentProps } from 'react';
 import { runAxe } from '@/utils/run-axe';
-import { t } from '@/dictionary/dictionary';
+import { getDictionary } from '@/utils/get-dictionary';
 import { Link } from './Link';
 import css from './Link.module.scss';
+
+const { t } = getDictionary();
 
 /*
  * Next's Link renders a plain <a> too, so from the DOM alone there's no telling

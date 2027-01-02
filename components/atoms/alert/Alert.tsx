@@ -2,7 +2,7 @@ import css from './Alert.module.scss';
 import type { ComponentProps, ReactNode } from 'react';
 import { clsx } from 'clsx';
 import { CircleAlert, CircleCheckBig, Info, TriangleAlert } from 'lucide-react';
-import { t } from '@/dictionary/dictionary';
+import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';
 import { CloseButton } from '../close-button/CloseButton';
 import { Heading, type HeadingProps } from '../heading/Heading';
 import { Text } from '../text/Text';
@@ -44,6 +44,7 @@ const ROLES = {
 };
 
 export function Alert(props: Readonly<AlertProps>) {
+    const { t } = useDictionary();
     const { type = 'info', title, titleLevel = 2, description, children, onClose, className, ...rest } = props;
     const Icon = ICONS[type];
 

@@ -1,7 +1,9 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { t } from '@/dictionary/dictionary';
+import { getDictionary } from '@/utils/get-dictionary';
 import { DatePickerMultiple } from './DatePickerMultiple';
+
+const { t } = getDictionary();
 
 const LABEL = 'Dates';
 const JUNE_10_2030 = new Date(2030, 5, 10);

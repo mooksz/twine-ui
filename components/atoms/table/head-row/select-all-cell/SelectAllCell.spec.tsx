@@ -1,9 +1,11 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { t } from '@/dictionary/dictionary';
+import { getDictionary } from '@/utils/get-dictionary';
 import { SelectAllCell } from './SelectAllCell';
 import css from './SelectAllCell.module.scss';
+
+const { t } = getDictionary();
 
 type Person = { id: number; name: string };
 

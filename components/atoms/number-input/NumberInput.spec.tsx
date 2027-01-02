@@ -5,10 +5,14 @@ import { type ComponentProps, createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { Field } from '@base-ui/react/field';
 import { runAxe } from '@/utils/run-axe';
-import { t } from '@/dictionary/dictionary';
+import { getDictionary } from '@/utils/get-dictionary';
 import { NumberInput } from './NumberInput';
 
+const { t } = getDictionary();
+
 vi.mock('../../../hooks/use-locale/use-locale', () => ({ useLocale: () => 'de' }));
+// There are no German texts.
+vi.mock('../../../hooks/use-dictionary/use-dictionary', () => ({ useDictionary: () => getDictionary('en') }));
 
 const LABEL = 'Quantity';
 const INPUT_ID = 'quantity';

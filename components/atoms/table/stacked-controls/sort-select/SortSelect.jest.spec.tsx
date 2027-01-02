@@ -1,10 +1,12 @@
 // Generated from SortSelect.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { t } from '@/dictionary/dictionary';
+import { getDictionary } from '@/utils/get-dictionary';
 import selectCss from '../../../select/Select.module.scss';
 import type { TableColumn } from '../../types/table-column';
 import { SortSelect } from './SortSelect';
+
+const { t } = getDictionary();
 
 jest.mock('next/navigation', () => ({ __esModule: true, useRouter: () => ({ replace: jest.fn() }) }));
 

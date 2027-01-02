@@ -4,7 +4,7 @@ import type { Route } from 'next';
 import { useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { runAxe } from '@/utils/run-axe';
-import { t } from '@/dictionary/dictionary';
+import { getDictionary } from '@/utils/get-dictionary';
 import { Table } from './Table';
 import css from './Table.module.scss';
 import collapsibleButtonCellCss from './body-row/collapsible-button-cell/CollapsibleButtonCell.module.scss';
@@ -16,6 +16,8 @@ import type { TableRowActionConfig } from './types/table-row-action-config';
 import type { TableSelectableConfig } from './types/table-selectable-config';
 import type { TableSortChange, TableSortConfig } from './types/table-sort-config';
 import type { TableStackedConfig } from './types/table-stacked-config';
+
+const { t } = getDictionary();
 
 const router = vi.hoisted(() => ({ replace: vi.fn() }));
 

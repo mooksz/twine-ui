@@ -1,8 +1,10 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { runAxe } from '@/utils/run-axe';
-import { t } from '@/dictionary/dictionary';
+import { getDictionary } from '@/utils/get-dictionary';
 import { SkipLink } from './SkipLink';
+
+const { t } = getDictionary();
 
 describe('SkipLink', () => {
     it('links to the main content', () => {

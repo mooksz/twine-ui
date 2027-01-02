@@ -2,7 +2,7 @@ import { Drawer as BaseDrawer } from '@base-ui/react/drawer';
 import css from './Drawer.module.scss';
 import type { ReactElement, ReactNode } from 'react';
 import { clsx } from 'clsx';
-import { t } from '@/dictionary/dictionary';
+import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';
 import type { DialogPopupProps } from '@/types/dialog';
 import { CloseButton } from '../close-button/CloseButton';
 import { Heading } from '../heading/Heading';
@@ -33,6 +33,7 @@ type DrawerProps = DrawerBaseUIProps &
     };
 
 export function Drawer(props: Readonly<DrawerProps>) {
+    const { t } = useDictionary();
     const {
         open,
         defaultOpen,

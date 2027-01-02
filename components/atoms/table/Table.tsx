@@ -1,6 +1,6 @@
 import { clsx } from 'clsx';
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
-import { t } from '@/dictionary/dictionary';
+import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';
 import { toAttributeSelector } from '@/utils/to-attribute-selector';
 import { ErrorMessage } from '../error-message/ErrorMessage';
 import { Style } from '../style/Style';
@@ -90,6 +90,7 @@ export type TableProps<R extends Row, K extends string = string, H extends strin
 export function Table<R extends Row, K extends string = string, H extends string = string>(
     props: Readonly<TableProps<R, K, H>>,
 ) {
+    const { t } = useDictionary();
     const {
         caption,
         showCaption,

@@ -1,5 +1,3 @@
-import { MESSAGES } from './messages';
-
 type MessageTree = { readonly [key: string]: string | MessageTree };
 
 // Every dot-notation path to a message, e.g. 'errors.required'.
@@ -29,11 +27,16 @@ type DictionaryValues<Messages, Key> = [Placeholders<MessageAt<Messages, Key>>] 
     ? []
     : [values: Record<Placeholders<MessageAt<Messages, Key>>, string | number>];
 
+// The same messages in another language: every key has to be there, with a text of its own.
+type Translation<Messages> = {
+    readonly [K in keyof Messages]: Messages[K] extends string ? string : Translation<Messages[K]>;
+};
+
 /**
- * Builds a t() function for the given messages. The app only uses the one
- * below, for MESSAGES; the spec builds its own, so it doesn't depend on the copy.
+ * Builds a t() function for the given messages. t() gives the message for a key, with its {placeholders} filled in:
+ * t('errors.tooShort', { minLength: 10 }) → 'Use at least 10 characters.'
  */
-export function createDictionary<const Messages extends MessageTree>(messages: Messages) {
+export function createDictionary<const Messages extends MessageTree>(messages: Messages | Translation<Messages>) {
     return function t<Key extends MessageKey<Messages>>(key: Key, ...[values]: DictionaryValues<Messages, Key>) {
         const message = key
             .split('.')
@@ -48,9 +51,3 @@ export function createDictionary<const Messages extends MessageTree>(messages: M
         );
     };
 }
-
-/**
- * The message for a key, with its {placeholders} filled in:
- * t('errors.tooShort', { minLength: 10 }) → 'Use at least 10 characters.'
- */
-export const t = createDictionary(MESSAGES);

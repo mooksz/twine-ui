@@ -1,5 +1,5 @@
 import { clsx } from 'clsx';
-import { t } from '@/dictionary/dictionary';
+import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';
 import { resolveStateProps } from '@/utils/resolve-state-props';
 import { Checkbox } from '../../checkbox/Checkbox';
 import type { Row } from '../types/row';
@@ -18,6 +18,7 @@ type SelectAllCheckboxProps<R extends Row> = {
 };
 
 export function SelectAllCheckbox<R extends Row>(props: Readonly<SelectAllCheckboxProps<R>>) {
+    const { t } = useDictionary();
     const { rows, selectableConfig, location } = props;
     const {
         referenceField,

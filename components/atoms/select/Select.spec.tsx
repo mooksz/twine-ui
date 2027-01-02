@@ -4,9 +4,11 @@ import { createRef } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Field } from '@base-ui/react/field';
 import { runAxe } from '@/utils/run-axe';
-import { t } from '@/dictionary/dictionary';
+import { getDictionary } from '@/utils/get-dictionary';
 import { Select } from './Select';
 import css from './Select.module.scss';
+
+const { t } = getDictionary();
 
 const LABEL = 'Food';
 const HINT = 'You can change this later.';

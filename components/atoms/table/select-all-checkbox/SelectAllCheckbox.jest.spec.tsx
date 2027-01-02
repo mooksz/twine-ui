@@ -2,10 +2,12 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
-import { t } from '@/dictionary/dictionary';
+import { getDictionary } from '@/utils/get-dictionary';
 import type { TableSelectableConfig } from '../types/table-selectable-config';
 import { SelectAllCheckbox } from './SelectAllCheckbox';
 import css from './SelectAllCheckbox.module.scss';
+
+const { t } = getDictionary();
 
 type Person = { id: number; name: string };
 
