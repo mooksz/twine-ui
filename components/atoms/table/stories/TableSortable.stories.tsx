@@ -7,21 +7,16 @@ import type { SortDirection } from '@/types/sort-direction';
 import { Text } from '../../text/Text';
 import type { Order } from './story-examples/orders';
 import { ORDERS_META } from './story-examples/orders-meta';
-import { type OrderSortKey, SORTABLE_COLUMNS, sortOrders } from './story-examples/sort-orders';
+import { SORTABLE_COLUMNS, sortOrders } from './story-examples/sort-orders';
 import { SortableOrders } from './story-examples/sortable-orders/SortableOrders';
 import { Table } from '../Table';
 import type { TableSortChange } from '../types/table-sort-config';
-
-function isOrderSortKey(value: string | null): value is OrderSortKey {
-    return value !== null && ['number', 'customer', 'date', 'total'].includes(value);
-}
 
 function OrdersSortedByUrl() {
     // Storybook has no page that follows the URL, so the story reads it again after each sort.
     const [search, setSearch] = useState(() => window.location.search);
     const searchParams = new URLSearchParams(search);
-    const sortBy = searchParams.get('sortBy');
-    const sortKey = isOrderSortKey(sortBy) ? sortBy : null;
+    const sortKey = searchParams.get('sortBy');
     const direction = searchParams.get('sortDirection') === 'descending' ? 'descending' : 'ascending';
 
     const sortedOrders = sortOrders({ sortKey, direction });
@@ -35,25 +30,25 @@ function OrdersSortedByUrl() {
                 rows={sortedOrders}
                 sortable={{
                     activeSortKey: sortKey,
-                    activeSortDirection: sortKey && direction,
+                    activeSortDirection: direction,
                     urlState: true,
                     onSort: () => setSearch(window.location.search),
                 }}
                 columns={SORTABLE_COLUMNS}
             />
             <Text>
-                In the URL: sortBy={sortBy ?? 'none'}, sortDirection={searchParams.get('sortDirection') ?? 'none'}
+                In the URL: sortBy={sortKey ?? 'none'}, sortDirection={searchParams.get('sortDirection') ?? 'none'}
             </Text>
         </>
     );
 }
 
 function OrdersSortedByServer() {
-    const [sortKey, setSortKey] = useState<OrderSortKey | null>(null);
+    const [sortKey, setSortKey] = useState<string | null>(null);
     const [direction, setDirection] = useState<SortDirection | null>(null);
 
     // Storybook has no server, so the story waits a second and then sorts the rows itself.
-    function onSortOrders(change: TableSortChange<OrderSortKey>) {
+    function onSortOrders(change: TableSortChange) {
         setTimeout(() => {
             setSortKey(change.sortKey);
             setDirection(change.direction);
@@ -81,14 +76,11 @@ function OrdersSortedByServer() {
 const URL_STATE_IN_BROWSER_CODE = `
 'use client';
 
-const SORT_KEYS = ['number', 'customer'] as const;
-
 // Render it inside <Suspense>: a static page needs that for useSearchParams.
 export function Orders(props: Readonly<OrdersProps>) {
     const { orders } = props;
     const searchParams = useSearchParams();
-    // Anyone can edit the URL, so only accept a column that can be sorted.
-    const sortKey = SORT_KEYS.find(key => key === searchParams.get('sortBy')) ?? null;
+    const sortKey = searchParams.get('sortBy');
     const direction = searchParams.get('sortDirection') === 'descending' ? 'descending' : 'ascending';
 
     return (
@@ -98,7 +90,7 @@ export function Orders(props: Readonly<OrdersProps>) {
             rows={sortOrders({ orders, sortKey, direction })}
             sortable={{
                 activeSortKey: sortKey,
-                activeSortDirection: sortKey && direction,
+                activeSortDirection: direction,
                 urlState: true,
             }}
             columns={[
@@ -112,12 +104,9 @@ export function Orders(props: Readonly<OrdersProps>) {
 
 const URL_STATE_ON_SERVER_CODE = `
 // app/orders/page.tsx
-const SORT_KEYS = ['number', 'customer'] as const;
-
 export default async function OrdersPage(props: Readonly<PageProps<'/orders'>>) {
     const { sortBy, sortDirection } = await props.searchParams;
-    // Anyone can edit the URL, so only accept a column that can be sorted.
-    const sortKey = SORT_KEYS.find(key => key === sortBy) ?? null;
+    const sortKey = sortBy?.toString() ?? null;
     const direction = sortDirection === 'descending' ? 'descending' : 'ascending';
     const orders = await getOrders({ sortKey, direction });
 
@@ -128,7 +117,7 @@ export default async function OrdersPage(props: Readonly<PageProps<'/orders'>>) 
             rows={orders}
             sortable={{
                 activeSortKey: sortKey,
-                activeSortDirection: sortKey && direction,
+                activeSortDirection: direction,
                 urlState: { refreshPage: true },
             }}
             columns={[

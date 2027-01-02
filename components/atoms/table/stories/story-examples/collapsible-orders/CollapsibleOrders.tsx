@@ -7,8 +7,6 @@ import type { Order } from '../orders';
 import { sortOrders } from '../sort-orders';
 import { Table, type TableProps } from '../../../Table';
 
-type CollapsibleOrdersSortKey = 'number' | 'customer';
-
 type CollapsibleOrdersProps = {
     rowAction?: TableProps<Order>['rowAction'];
     multiple?: boolean;
@@ -19,7 +17,7 @@ type CollapsibleOrdersProps = {
 
 export function CollapsibleOrders(props: Readonly<CollapsibleOrdersProps>) {
     const { rowAction, multiple, hiddenUntilFound, isSelectable, stacked } = props;
-    const [sortKey, setSortKey] = useState<CollapsibleOrdersSortKey>('number');
+    const [sortKey, setSortKey] = useState('number');
     const [direction, setDirection] = useState<SortDirection>('ascending');
     const [selectedItems, setSelectedItems] = useState<number[]>([]);
 
