@@ -92,11 +92,11 @@ my-project/
 └── consts/
     └── my-relevantly-grouped-consts.ts
 └── dictionary/
+    ├── create-dictionary.ts
+    ├── create-dictionary.spec.ts
     ├── dictionaries.ts
-    ├── dictionary.ts
-    ├── dictionary.spec.ts
     └── en/
-        ├── messages.ts
+        ├── en-dictionary.ts
         └── errors.ts
 └── features/
     └── my-feature/

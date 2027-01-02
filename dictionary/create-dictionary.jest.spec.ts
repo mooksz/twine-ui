@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { createDictionary } from './dictionary';
+// Generated from create-dictionary.spec.ts by `pnpm jest:sync`: edit that file, not this one.
+import { createDictionary } from './create-dictionary';
 
 // Its own messages, so the spec doesn't change with the site's copy.
 const t = createDictionary({
@@ -10,7 +10,7 @@ const t = createDictionary({
     },
 });
 
-describe('t', () => {
+describe('createDictionary', () => {
     it("returns the key's message", () => {
         expect(t('greeting')).toBe('Hello');
     });

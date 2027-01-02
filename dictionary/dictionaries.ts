@@ -1,6 +1,6 @@
 import type { Locale } from '@/types/locale';
-import { createDictionary } from './dictionary';
-import { EN_DICTIONARY } from './en/messages';
+import { createDictionary } from './create-dictionary';
+import { EN_DICTIONARY } from './en/en-dictionary';
 
 // The English messages decide which keys there are: TypeScript reports one that another language doesn't have.
 type Messages = typeof EN_DICTIONARY;
