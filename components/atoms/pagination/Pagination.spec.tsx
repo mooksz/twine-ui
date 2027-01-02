@@ -1,9 +1,11 @@
 import { render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { runAxe } from '@/utils/run-axe';
-import { t } from '@/dictionary/dictionary';
+import { DICTIONARIES } from '@/dictionary/dictionaries';
 import { Pagination } from './Pagination';
 import css from './pagination-content/PaginationContent.module.scss';
+
+const { t } = DICTIONARIES.en;
 
 const navigation = vi.hoisted(() => ({ pathname: '/products', search: '' }));
 

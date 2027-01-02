@@ -1,7 +1,9 @@
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { t } from '@/dictionary/dictionary';
+import { DICTIONARIES } from '@/dictionary/dictionaries';
 import { useDatePickerSingle } from './use-date-picker-single';
+
+const { t } = DICTIONARIES.en;
 
 const JUNE_15_2030 = new Date(2030, 5, 15);
 const JUNE_20_2030 = new Date(2030, 5, 20);

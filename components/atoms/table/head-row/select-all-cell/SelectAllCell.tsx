@@ -1,5 +1,7 @@
+'use client';
+
 import { clsx } from 'clsx';
-import { t } from '@/dictionary/dictionary';
+import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';
 import { SelectAllCheckbox } from '../../select-all-checkbox/SelectAllCheckbox';
 import type { Row } from '../../types/row';
 import type { TableSelectableConfig } from '../../types/table-selectable-config';
@@ -11,6 +13,7 @@ type SelectAllCellProps<R extends Row> = {
 };
 
 export function SelectAllCell<R extends Row>(props: Readonly<SelectAllCellProps<R>>) {
+    const { t } = useDictionary();
     const { rows, selectableConfig } = props;
     const { className, ...cellAttributes } = selectableConfig.headerCellAttributes ?? {};
 

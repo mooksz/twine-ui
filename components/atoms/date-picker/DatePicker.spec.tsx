@@ -4,11 +4,13 @@ import { createRef, type RefObject } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { Field } from '@base-ui/react/field';
 import { runAxe } from '@/utils/run-axe';
-import { t } from '@/dictionary/dictionary';
+import { DICTIONARIES } from '@/dictionary/dictionaries';
 import { DatePicker } from './DatePicker';
 import { Form } from '../form/Form';
 import { FormField } from '../form-field/FormField';
 import type { DatePickerCalendarProps } from './types/date-picker-props';
+
+const { t } = DICTIONARIES.en;
 
 const LABEL = 'Date';
 const PLACEHOLDER = 'Choose a date';

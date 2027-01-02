@@ -12,7 +12,7 @@ const config: StorybookConfig = {
         {
             order: [
                 'Docs',
-                ['Introduction', 'Tiers', 'Forms', 'Accessibility', 'Writing stories', 'Testing'],
+                ['Introduction', 'Tiers', 'Forms', 'Accessibility', 'Localization', 'Writing stories', 'Testing'],
                 'Foundations',
                 ['Colors', 'Typography', 'Spacing & Breakpoints', 'Scrollbar'],
                 'Atoms',

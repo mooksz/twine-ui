@@ -1,11 +1,13 @@
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { t } from '@/dictionary/dictionary';
+import { DICTIONARIES } from '@/dictionary/dictionaries';
 import { LayoutProvider } from '@/providers/layout-provider/LayoutProvider';
 import { MainNavigation } from '../main-navigation/MainNavigation';
 import { Header } from './Header';
 import css from './Header.module.scss';
+
+const { t } = DICTIONARIES.en;
 
 vi.mock('next/navigation', () => ({ usePathname: () => '/' }));
 

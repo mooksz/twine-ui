@@ -1,10 +1,10 @@
-import { t } from '@/dictionary/dictionary';
 import type { TableCollapsibleRowConfig } from '../types/table-collapsible-row-config';
 import type { TableColumn } from '../types/table-column';
 import type { TableRowActionConfig } from '../types/table-row-action-config';
 import type { TableSelectableConfig } from '../types/table-selectable-config';
 import type { TableSortConfig } from '../types/table-sort-config';
 import type { Row } from '../types/row';
+import { DictionaryText } from '../dictionary-text/DictionaryText';
 import { HeadCell } from './head-cell/HeadCell';
 import { SelectAllCell } from './select-all-cell/SelectAllCell';
 import { SrOnlyHeadCell } from './sr-only-head-cell/SrOnlyHeadCell';
@@ -32,14 +32,14 @@ export function HeadRow<R extends Row, K extends string = string>(props: Readonl
 
             {collapsibleRowConfig && (
                 <SrOnlyHeadCell
-                    header={collapsibleRowConfig.header ?? t('table.moreInfo')}
+                    header={collapsibleRowConfig.header ?? <DictionaryText messageKey="table.moreInfo" />}
                     attributes={collapsibleRowConfig.headerCellAttributes}
                 />
             )}
 
             {rowActionConfig && (
                 <SrOnlyHeadCell
-                    header={rowActionConfig.header ?? t('table.view')}
+                    header={rowActionConfig.header ?? <DictionaryText messageKey="table.view" />}
                     attributes={rowActionConfig.headerCellAttributes}
                 />
             )}

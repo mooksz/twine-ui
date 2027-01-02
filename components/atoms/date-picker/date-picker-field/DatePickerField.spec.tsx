@@ -2,9 +2,11 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { type ComponentProps, createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
-import { t } from '@/dictionary/dictionary';
+import { DICTIONARIES } from '@/dictionary/dictionaries';
 import { DatePickerField } from './DatePickerField';
 import css from './DatePickerField.module.scss';
+
+const { t } = DICTIONARIES.en;
 
 const LABEL = 'Date';
 const PLACEHOLDER = 'Choose a date';

@@ -3,9 +3,11 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
 import { runAxe } from '@/utils/run-axe';
-import { t } from '@/dictionary/dictionary';
+import { DICTIONARIES } from '@/dictionary/dictionaries';
 import { Drawer } from './Drawer';
 import css from './Drawer.module.scss';
+
+const { t } = DICTIONARIES.en;
 
 const TRIGGER = 'Open menu';
 const TITLE = 'Menu';

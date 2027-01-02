@@ -2,10 +2,12 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { runAxe } from '@/utils/run-axe';
-import { t } from '@/dictionary/dictionary';
+import { DICTIONARIES } from '@/dictionary/dictionaries';
 import { useToast, type ShowToastOptions } from '@/hooks/use-toast/use-toast';
 import { ToastProvider } from './ToastProvider';
 import toastCss from './toast-list/ToastList.module.scss';
+
+const { t } = DICTIONARIES.en;
 
 const TITLE = 'Message sent';
 const DESCRIPTION = "We'll reply within two working days.";

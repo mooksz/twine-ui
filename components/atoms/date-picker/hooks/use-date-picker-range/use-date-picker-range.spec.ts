@@ -1,8 +1,10 @@
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { dateMatchModifiers } from 'react-day-picker';
-import { t } from '@/dictionary/dictionary';
+import { DICTIONARIES } from '@/dictionary/dictionaries';
 import { useDatePickerRange } from './use-date-picker-range';
+
+const { t } = DICTIONARIES.en;
 
 const JUNE_10_2030 = new Date(2030, 5, 10);
 const JUNE_15_2030 = new Date(2030, 5, 15);

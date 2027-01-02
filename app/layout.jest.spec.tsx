@@ -2,8 +2,10 @@
 import { screen } from '@testing-library/react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { WEB_APP } from '@consts/web-app';
-import { t } from '@/dictionary/dictionary';
+import { DICTIONARIES } from '@/dictionary/dictionaries';
 import RootLayout, { metadata, viewport } from './layout';
+
+const { t } = DICTIONARIES.en;
 
 describe('RootLayout metadata', () => {
     it('titles pages as "page | site", and the home page with the site name alone', () => {

@@ -3,10 +3,12 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
 import { runAxe } from '@/utils/run-axe';
-import { t } from '@/dictionary/dictionary';
+import { DICTIONARIES } from '@/dictionary/dictionaries';
 import headingCss from '../heading/Heading.module.scss';
 import { Dialog } from './Dialog';
 import css from './Dialog.module.scss';
+
+const { t } = DICTIONARIES.en;
 
 const TRIGGER = 'Open dialog';
 const TITLE = 'Skip this step?';

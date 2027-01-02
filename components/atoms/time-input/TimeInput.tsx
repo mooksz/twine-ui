@@ -2,7 +2,7 @@
 
 import type { ComponentProps } from 'react';
 import { Clock } from 'lucide-react';
-import { t } from '@/dictionary/dictionary';
+import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';
 import { Select } from '../select/Select';
 import type { Option } from '../select/types/options';
 import { createTimeSlots } from './utils/create-time-slots';
@@ -18,6 +18,7 @@ type TimeInputProps<Multiple extends boolean | undefined = false> = OmitStrict<
 };
 
 export function TimeInput<Multiple extends boolean | undefined = false>(props: Readonly<TimeInputProps<Multiple>>) {
+    const { t } = useDictionary();
     const {
         min = '00:00',
         max = '23:59',

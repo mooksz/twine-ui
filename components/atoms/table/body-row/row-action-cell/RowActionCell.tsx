@@ -1,5 +1,4 @@
 import { clsx } from 'clsx';
-import { t } from '@/dictionary/dictionary';
 import { resolveStateClassName } from '@/utils/resolve-state-class-name';
 import { resolveStateProps } from '@/utils/resolve-state-props';
 import type { Row } from '../../types/row';
@@ -20,7 +19,7 @@ type RowActionCellProps<R extends Row> = {
 
 export function RowActionCell<R extends Row>(props: Readonly<RowActionCellProps<R>>) {
     const { row, rowIndex, rowNameIds, rowActionConfig, isOnOwnLine } = props;
-    const { label = t('table.view'), cellAttributes } = rowActionConfig;
+    const { label, cellAttributes } = rowActionConfig;
 
     const { className, ...attributes } = resolveStateProps({ props: cellAttributes, state: { row, rowIndex } }) ?? {};
 

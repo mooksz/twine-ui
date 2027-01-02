@@ -1,6 +1,6 @@
 'use client';
 
-import { t } from '@/dictionary/dictionary';
+import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';
 import type { SortDirection } from '@/types/sort-direction';
 import { FormField } from '../../../form-field/FormField';
 import { Select } from '../../../select/Select';
@@ -23,6 +23,7 @@ type SortSelectProps<K extends string> = {
 };
 
 export function SortSelect<K extends string>(props: Readonly<SortSelectProps<K>>) {
+    const { t } = useDictionary();
     const {
         columns,
         activeSortKey,

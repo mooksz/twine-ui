@@ -6,7 +6,7 @@ import { useRef, type ReactElement, type ReactNode } from 'react';
 import { clsx } from 'clsx';
 import type { DialogPopupProps, DialogSize } from '@/types/dialog';
 import { useMergeRefs } from '@/hooks/use-merge-refs/use-merge-refs';
-import { t } from '@/dictionary/dictionary';
+import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';
 import { CloseButton } from '../close-button/CloseButton';
 import { Heading } from '../heading/Heading';
 import { Text } from '../text/Text';
@@ -26,6 +26,7 @@ type DialogProps = DialogBaseUIProps &
     };
 
 export function Dialog(props: Readonly<DialogProps>) {
+    const { t } = useDictionary();
     const {
         ref,
         open,

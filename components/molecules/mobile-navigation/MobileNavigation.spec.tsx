@@ -4,11 +4,13 @@ import type { Route } from 'next';
 import { useRef } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { runAxe } from '@/utils/run-axe';
-import { t } from '@/dictionary/dictionary';
+import { DICTIONARIES } from '@/dictionary/dictionaries';
 import type { NavigationItem } from '@/types/navigation';
 import { Main } from '@/components/atoms/main/Main';
 import { LayoutProvider } from '@/providers/layout-provider/LayoutProvider';
 import { MobileNavigation } from './MobileNavigation';
+
+const { t } = DICTIONARIES.en;
 
 const navigation = vi.hoisted(() => ({ pathname: '/' }));
 

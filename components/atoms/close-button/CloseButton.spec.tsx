@@ -2,9 +2,11 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { runAxe } from '@/utils/run-axe';
-import { t } from '@/dictionary/dictionary';
+import { DICTIONARIES } from '@/dictionary/dictionaries';
 import { CloseButton } from './CloseButton';
 import css from './CloseButton.module.scss';
+
+const { t } = DICTIONARIES.en;
 
 describe('CloseButton', () => {
     it('renders a button named by the dictionary', () => {

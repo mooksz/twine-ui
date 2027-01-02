@@ -1,9 +1,11 @@
 // Generated from use-date-picker.spec.ts by `pnpm jest:sync`: edit that file, not this one.
 import { act, renderHook } from '@testing-library/react';
 import { createElement, type PropsWithChildren } from 'react';
-import { t } from '@/dictionary/dictionary';
+import { DICTIONARIES } from '@/dictionary/dictionaries';
 import { ControlErrorContext } from '../../../form-field/form-field-root/control-error-context';
 import { useDatePicker } from './use-date-picker';
+
+const { t } = DICTIONARIES.en;
 
 const JUNE_10_2030 = new Date(2030, 5, 10);
 const JUNE_15_2030 = new Date(2030, 5, 15);

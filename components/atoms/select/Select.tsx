@@ -6,7 +6,7 @@ import { type ReactElement, type ReactNode, useId, useRef, useState } from 'reac
 import { clsx } from 'clsx';
 import { Chevron } from '../chevron/Chevron';
 import { ClearButton } from '../clear-button/ClearButton';
-import { t } from '@/dictionary/dictionary';
+import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';
 import { useLocale } from '@/hooks/use-locale/use-locale';
 import { useMergeRefs } from '@/hooks/use-merge-refs/use-merge-refs';
 import { useStopOwnPress } from '@/hooks/use-stop-own-press/use-stop-own-press';
@@ -58,6 +58,7 @@ type SelectProps<TOption extends Option, Value, Multiple extends boolean | undef
 export function Select<TOption extends Option, Value, Multiple extends boolean | undefined = false>(
     props: Readonly<SelectProps<TOption, Value, Multiple>>,
 ) {
+    const { t } = useDictionary();
     const {
         ref,
         placeholder = t('select.placeholder'),

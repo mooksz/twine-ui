@@ -2,6 +2,7 @@
 
 import { clsx } from 'clsx';
 import { useId } from 'react';
+import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';
 import { useContextOrDie } from '@/hooks/use-context-or-die/use-context-or-die';
 import { resolveStateClassName } from '@/utils/resolve-state-class-name';
 import { Button } from '../../../../button/Button';
@@ -12,7 +13,7 @@ import css from './CollapsibleButton.module.scss';
 
 type CollapsibleButtonProps = {
     rowKey: string;
-    label: string;
+    label?: string;
     /** The ids of the elements that name the row. */
     rowNameIds: string;
     collapsibleRowId: string;
@@ -21,7 +22,8 @@ type CollapsibleButtonProps = {
 };
 
 export function CollapsibleButton(props: Readonly<CollapsibleButtonProps>) {
-    const { rowKey, label, rowNameIds, collapsibleRowId, attributes, onToggle } = props;
+    const { t } = useDictionary();
+    const { rowKey, label = t('table.moreInfoAbout'), rowNameIds, collapsibleRowId, attributes, onToggle } = props;
     const buttonId = useId();
     const { id = buttonId, className, ...buttonAttributes } = attributes ?? {};
     const { openRowKeys, toggleRow } = useContextOrDie(CollapsibleRowsContext);

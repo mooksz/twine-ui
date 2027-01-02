@@ -1,5 +1,5 @@
 import { dateMatchModifiers, type DayPickerProps, type Matcher } from 'react-day-picker';
-import { t } from '@/dictionary/dictionary';
+import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';
 import { useLocale } from '@/hooks/use-locale/use-locale';
 import { longDateFormatter } from '@/utils/long-date-formatter';
 import { toIsoDate } from '@/utils/to-iso-date';
@@ -13,6 +13,7 @@ import type { DatePickerFieldProps } from '../../date-picker-field/DatePickerFie
  * them as an array.
  */
 export function useDatePickerMultiple(props: Readonly<DatePickerMultipleProps>): DatePickerFieldProps {
+    const { t } = useDictionary();
     const {
         mode,
         value,

@@ -1,4 +1,6 @@
-import { t } from '@/dictionary/dictionary';
+'use client';
+
+import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';
 import type { Row } from '../types/row';
 import type { TableSelectableConfig } from '../types/table-selectable-config';
 
@@ -8,6 +10,7 @@ type SelectedCountProps<R extends Row> = {
 
 /** Also rendered at "0 selected": a screen reader can miss a status that's added together with its text. */
 export function SelectedCount<R extends Row>(props: Readonly<SelectedCountProps<R>>) {
+    const { t } = useDictionary();
     const { selectableConfig } = props;
     const {
         selectedItems,

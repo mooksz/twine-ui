@@ -8,7 +8,7 @@ import {
     FilterPillGroupContext,
 } from '@/components/atoms/filter-pill-group/filter-pill-group-context';
 import { Pill } from '@/components/atoms/pill/Pill';
-import { t } from '@/dictionary/dictionary';
+import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';
 
 type FilterPillProps = ComponentProps<typeof Pill> & {
     count?: number;
@@ -16,13 +16,14 @@ type FilterPillProps = ComponentProps<typeof Pill> & {
 };
 
 type GetCountTextOptions = {
+    t: ReturnType<typeof useDictionary>['t'];
     count: number;
     countLabel: FilterPillProps['countLabel'];
     groupCountLabel: FilterPillProps['countLabel'];
 };
 
 function getCountText(options: GetCountTextOptions) {
-    const { count, countLabel, groupCountLabel } = options;
+    const { t, count, countLabel, groupCountLabel } = options;
 
     if (countLabel) return countLabel({ count });
     if (groupCountLabel) return groupCountLabel({ count });
@@ -31,6 +32,7 @@ function getCountText(options: GetCountTextOptions) {
 }
 
 export function FilterPill(props: Readonly<FilterPillProps>) {
+    const { t } = useDictionary();
     const { children, className, count, countLabel, ...rest } = props;
     const { countLabel: groupCountLabel } = use(FilterPillGroupContext);
 
@@ -40,7 +42,7 @@ export function FilterPill(props: Readonly<FilterPillProps>) {
             {count !== undefined && (
                 <span className={css.count}>
                     <span aria-hidden="true">{count}</span>
-                    <span className="sr-only">, {getCountText({ count, countLabel, groupCountLabel })}</span>
+                    <span className="sr-only">, {getCountText({ t, count, countLabel, groupCountLabel })}</span>
                 </span>
             )}
         </Pill>

@@ -5,8 +5,14 @@ import { type ComponentProps, createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { Field } from '@base-ui/react/field';
 import { runAxe } from '@/utils/run-axe';
-import { t } from '@/dictionary/dictionary';
+import { DICTIONARIES } from '@/dictionary/dictionaries';
 import { NumberInput } from './NumberInput';
+
+const { t } = DICTIONARIES.en;
+
+vi.mock('../../../hooks/use-locale/use-locale', () => ({ useLocale: () => 'de' }));
+// There are no German texts.
+vi.mock('../../../hooks/use-dictionary/use-dictionary', () => ({ useDictionary: () => DICTIONARIES.en }));
 
 const LABEL = 'Quantity';
 const INPUT_ID = 'quantity';
@@ -35,6 +41,22 @@ describe('NumberInput', () => {
         await user.type(input, '42');
 
         expect(input).toHaveValue('42');
+    });
+
+    it("writes its number in the site's language", () => {
+        renderNumberInput({ defaultValue: 1234 });
+
+        const input = screen.getByRole('textbox', { name: LABEL });
+
+        expect(input).toHaveValue('1.234');
+    });
+
+    it('writes its number in its own locale', () => {
+        renderNumberInput({ defaultValue: 1234, locale: 'en' });
+
+        const input = screen.getByRole('textbox', { name: LABEL });
+
+        expect(input).toHaveValue('1,234');
     });
 
     it('clamps a typed number to min and max when it loses focus', async () => {

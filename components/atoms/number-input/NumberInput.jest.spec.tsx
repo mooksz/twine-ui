@@ -5,8 +5,17 @@ import userEvent from '@testing-library/user-event';
 import { type ComponentProps, createRef } from 'react';
 import { Field } from '@base-ui/react/field';
 import { runAxe } from '@/utils/run-axe';
-import { t } from '@/dictionary/dictionary';
+import { DICTIONARIES } from '@/dictionary/dictionaries';
 import { NumberInput } from './NumberInput';
+
+const { t } = DICTIONARIES.en;
+
+jest.mock('../../../hooks/use-locale/use-locale', () => ({ __esModule: true, useLocale: () => 'de' }));
+// There are no German texts.
+jest.mock('../../../hooks/use-dictionary/use-dictionary', () => ({
+    __esModule: true,
+    useDictionary: () => DICTIONARIES.en,
+}));
 
 const LABEL = 'Quantity';
 const INPUT_ID = 'quantity';
@@ -35,6 +44,22 @@ describe('NumberInput', () => {
         await user.type(input, '42');
 
         expect(input).toHaveValue('42');
+    });
+
+    it("writes its number in the site's language", () => {
+        renderNumberInput({ defaultValue: 1234 });
+
+        const input = screen.getByRole('textbox', { name: LABEL });
+
+        expect(input).toHaveValue('1.234');
+    });
+
+    it('writes its number in its own locale', () => {
+        renderNumberInput({ defaultValue: 1234, locale: 'en' });
+
+        const input = screen.getByRole('textbox', { name: LABEL });
+
+        expect(input).toHaveValue('1,234');
     });
 
     it('clamps a typed number to min and max when it loses focus', async () => {

@@ -3,7 +3,7 @@
 import { clsx } from 'clsx';
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
 import { type ReactNode, useId } from 'react';
-import { t } from '@/dictionary/dictionary';
+import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';
 import type { SortDirection } from '@/types/sort-direction';
 import { resolveStateClassName } from '@/utils/resolve-state-class-name';
 import { Button } from '../../../../button/Button';
@@ -26,6 +26,7 @@ type SortButtonProps<K extends string> = {
 };
 
 export function SortButton<K extends string>(props: Readonly<SortButtonProps<K>>) {
+    const { t } = useDictionary();
     const { sortKey, activeDirection, sortLabels, urlState, onSort, loading, attributes, children } = props;
     const { className, 'aria-describedby': describedBy, ...buttonAttributes } = attributes ?? {};
     const descriptionId = useId();

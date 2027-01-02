@@ -1,0 +1,165 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Table } from '@/.storybook/components/table/Table';
+
+<Meta title="Docs/Localization" />
+
+# Localization
+
+Twine UI helps with localization where it can. Components format dates, numbers and lists with JavaScript's `Intl` API, in the locale that `useLocale` gives them.
+
+`useLocale` (for components) and `getLocale` (for the server) are kept minimal on purpose, so they work together with most i18n libraries. Don't need localization? See [Stay with one language](#stay-with-one-language).
+
+## How it works now
+
+The library starts with one locale: English.
+
+<Table
+    headers={['Place', 'What it sets']}
+    rows={[
+        [<code>consts/locales.ts</code>, 'the locales you support, and the default one'],
+        [
+            <>
+                <code>dictionary/en/</code>, <code>features/*/dictionary/en/</code>
+            </>,
+            "the components' own texts, like the label of a close button",
+        ],
+        [<code>useDictionary</code>, "the texts in the current locale's language, for components"],
+        [<code>getDictionary</code>, "the texts in the current locale's language, for the server"],
+        [<code>useLocale</code>, 'the current locale, for components'],
+        [
+            <code>getLocale</code>,
+            <>
+                the current locale, for the server, like <code>{'<html lang>'}</code> in <code>app/layout.tsx</code>
+            </>,
+        ],
+        [
+            <code>DAY_PICKER_LOCALES</code>,
+            <>
+                the month and day names in the DatePicker's calendar. TypeScript checks that it has every locale in{' '}
+                <code>consts/locales.ts</code>
+            </>,
+        ],
+    ]}
+/>
+
+`useLocale` and `getLocale` are **placeholders**: they always return `DEFAULT_LOCALE`, until your site has several languages.
+
+## Get a text
+
+In a component. `useDictionary` and `useLocale` only work in Client Components (`'use client'`):
+
+```tsx
+const { t } = useDictionary();
+
+t('table.selectedCount', { count: 2 }); // '2 selected'
+```
+
+On the server, like in a page or the root layout. Without a locale, it takes the current one:
+
+```ts
+const { t } = getDictionary();
+const { t: tEnglish } = getDictionary('en');
+```
+
+## Use another language
+
+For a site in, say, only Dutch:
+
+1. In `consts/locales.ts`, set `LOCALES` to `['nl']` and `DEFAULT_LOCALE` to `'nl'`.
+2. Set the calendar's language in `DAY_PICKER_LOCALES`. TypeScript reports it until you do.
+3. Translate the texts in `dictionary/en/` and `features/*/dictionary/en/`, and rename those folders to `nl`.
+4. Change `en` to `nl` in `dictionary/dictionaries.ts`, and in `en-dictionary.ts`: its file name, the name `EN_DICTIONARY` and the import from `features/`.
+
+## Add several languages
+
+Add the languages and their texts first:
+
+1. Add them to `LOCALES` and `DAY_PICKER_LOCALES`.
+2. Copy `dictionary/en/` and `features/*/dictionary/en/` to a folder for the new language, like `nl/`, and translate the texts. Rename `en-dictionary.ts` to `nl-dictionary.ts` and `EN_DICTIONARY` to `NL_DICTIONARY`, and change its import from `features/` to `nl`.
+3. Add the language to `dictionary/dictionaries.ts`. TypeScript reports a text that's missing:
+
+    ```ts
+    export const DICTIONARIES: Record<Locale, Dictionary> = {
+        en: { t: createDictionary<Messages>(EN_DICTIONARY) },
+        nl: { t: createDictionary<Messages>(NL_DICTIONARY) },
+    };
+    ```
+
+Then make `useLocale` and `getLocale` return the current locale. Every component then follows, and you never have to pass the locale down as a prop.
+
+### With an i18n library
+
+Let `useLocale` and `getLocale` return the library's locale. [next-intl](https://next-intl.dev), for example, has two functions with the same names. Is the library's function for the server `async`? Then `getDictionary` and the root layout have to wait for it, as in steps 3 and 4 below.
+
+The texts can stay in `dictionary/`. To keep them in the library instead, let `useDictionary` and `getDictionary` return `{ t }` with the library's `t`, as long as it takes the same keys.
+
+### Without a library
+
+For a site with, say, `/en` and `/nl`:
+
+1. **Put the language in the URL**: move the pages and the root layout to `app/[locale]/`. Links then need the language too: `/en` instead of `/`. Nothing is left at `/` itself, so send it to a language in `next.config.ts`:
+
+    ```ts
+    redirects: async () => [{ source: '/', destination: '/en', permanent: false }],
+    ```
+
+2. **Read it on the server**, in `getLocale`. Next.js makes the `locale` function from the folder's name:
+
+    ```ts
+    import { locale } from 'next/root-params';
+
+    export async function getLocale() {
+        return ((await locale()) ?? DEFAULT_LOCALE) as Locale;
+    }
+    ```
+
+3. **Use it in the root layout**, and tell Next.js which languages there are. Any other language gives a 404:
+
+    ```tsx
+    export const dynamicParams = false;
+
+    export function generateStaticParams() {
+        return LOCALES.map(locale => ({ locale }));
+    }
+
+    export default async function RootLayout(props: Readonly<LayoutProps<'/[locale]'>>) {
+        return <html lang={await getLocale()}>…</html>;
+    }
+    ```
+
+4. **Wait for the locale in `getDictionary`** too:
+
+    ```ts
+    export async function getDictionary(locale?: Locale) {
+        return DICTIONARIES[locale ?? (await getLocale())];
+    }
+    ```
+
+5. **Read it in components**, in `useLocale`:
+
+    ```ts
+    'use client';
+
+    type LocaleParams = { locale?: Locale };
+
+    export function useLocale() {
+        const params = useParams<LocaleParams>();
+
+        return params?.locale ?? DEFAULT_LOCALE;
+    }
+    ```
+
+    `DEFAULT_LOCALE` is for where there's no language in the URL, like in Storybook.
+
+6. **Update the specs**: those of the root layout, `getLocale` and `getDictionary` have to wait for the locale too. The components' specs have no URL, so give them a fixed locale in `vitest.setup.ts`:
+
+    ```ts
+    vi.mock('@/hooks/use-locale/use-locale', () => ({ useLocale: () => 'en' }));
+    ```
+
+## Stay with one language
+
+Two ways:
+
+- **Don't use `useLocale` and `getLocale`**: put a hardcoded locale or a `LOCALE` const in all places where they're used.
+- **Or keep them**, and let both return a hardcoded locale.

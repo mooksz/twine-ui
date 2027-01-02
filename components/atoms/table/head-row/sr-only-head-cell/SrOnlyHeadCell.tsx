@@ -1,9 +1,10 @@
 import { clsx } from 'clsx';
+import type { ReactNode } from 'react';
 import type { TableHeaderCellAttributes } from '../../types/table-column';
 import css from './SrOnlyHeadCell.module.scss';
 
 type SrOnlyHeadCellProps = {
-    header: string;
+    header: ReactNode;
     attributes?: TableHeaderCellAttributes;
 };
 

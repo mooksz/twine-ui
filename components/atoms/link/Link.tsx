@@ -1,3 +1,5 @@
+'use client';
+
 import type { BaseButtonProps } from '@/types/button';
 import css from './Link.module.scss';
 import type { ComponentProps, ComponentType } from 'react';
@@ -10,7 +12,7 @@ import { omitNextLinkProps } from './utils/omit-next-link-props';
 import { Route } from 'next';
 import { clsx } from 'clsx';
 import { ExternalLink } from 'lucide-react';
-import { t } from '@/dictionary/dictionary';
+import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';
 
 type LinkProps<T extends string> = Omit<ComponentProps<typeof NextLink>, 'href'> &
     BaseButtonProps & {
@@ -20,6 +22,7 @@ type LinkProps<T extends string> = Omit<ComponentProps<typeof NextLink>, 'href'>
     };
 
 export function Link<T extends string>(props: Readonly<LinkProps<T>>) {
+    const { t } = useDictionary();
     const {
         variant = 'primary',
         className,

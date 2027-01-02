@@ -71,16 +71,16 @@ There's no sync between Twine UI and a project, and no version record. Once the 
 
 Take the components you want from `components/atoms/` and `components/molecules/`, each a directory with its component, CSS module, specs and stories (the stories also need `.storybook/`). Then the shared files they need, if your project doesn't have them yet:
 
-| Copy                                       | Why                                                                                                                                                 |
-| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `styles/`                                  | Cascade layers, reset, primitive and semantic tokens, fonts, utilities, and the shared Sass partials                                                |
-| `dictionary/` and `features/*/dictionary/` | The `t()` function, `messages.ts` and every namespace the components read their copy from                                                           |
-| `hooks/`, `utils/`, `types/`               | Helpers and types the components import                                                                                                             |
-| `consts/`                                  | The site name, locale, contact details and social accounts                                                                                          |
-| `providers/`                               | The `LayoutProvider`, which the navigation, Main and the Footer read, and the `CSPProvider`, whose nonce `Style` reads                              |
-| `features/layout/`                         | The main navigation's dictionary namespace always (`messages.ts` imports it); the Header, Footer and MainNavigation if you want the site layout too |
+| Copy                                       | Why                                                                                                                                                      |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `styles/`                                  | Cascade layers, reset, primitive and semantic tokens, fonts, utilities, and the shared Sass partials                                                     |
+| `dictionary/` and `features/*/dictionary/` | The `t()` function, and per language its dictionary and every namespace the components read their copy from                                              |
+| `hooks/`, `utils/`, `types/`               | Helpers and types the components import                                                                                                                  |
+| `consts/`                                  | The site name, locale, contact details and social accounts                                                                                               |
+| `providers/`                               | The `LayoutProvider`, which the navigation, Main and the Footer read, and the `CSPProvider`, whose nonce `Style` reads                                   |
+| `features/layout/`                         | The main navigation's dictionary namespace always (`en-dictionary.ts` imports it); the Header, Footer and MainNavigation if you want the site layout too |
 
-The components import each other and these files through the `@/` alias (`tsconfig.json`'s `paths`), and their stylesheets sit in the cascade layers declared in `styles/layers.css`, which the root layout imports first. Links read `NEXT_PUBLIC_SITE_URL` to tell internal links from external ones, so add it to your environment (see `.env.example`). The copy is English: translate the dictionary namespaces into your site's language, and set the locale in `consts/locales.ts`.
+The components import each other and these files through the `@/` alias (`tsconfig.json`'s `paths`), and their stylesheets sit in the cascade layers declared in `styles/layers.css`, which the root layout imports first. Links read `NEXT_PUBLIC_SITE_URL` to tell internal links from external ones, so add it to your environment (see `.env.example`). The copy is English: the Localization page in Storybook (`docs/storybook/Localization.mdx`) says how to use another language, or several.
 
 #### Vitest or Jest
 
@@ -152,7 +152,7 @@ components/
   molecules/            Molecules, same setup
 features/layout/        The site layout: Header, Footer and MainNavigation, as placeholders to fill in
 providers/              LayoutProvider: state the layout shares, like whether the mobile navigation is open; CSPProvider: the page's CSP nonce
-dictionary/             The t() function and the shared copy, one namespace per file
+dictionary/             The t() function and the shared copy: a folder per language, one namespace per file
 consts/                 Site name, locale, contact details, social accounts
 hooks/, utils/, types/  Shared helpers and types
 styles/                 Global CSS: layers, reset, primitive tokens, semantic theme tokens, utilities; fonts (next/font); Sass partials

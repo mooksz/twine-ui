@@ -1,9 +1,11 @@
 // Generated from Pagination.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
 import { runAxe } from '@/utils/run-axe';
-import { t } from '@/dictionary/dictionary';
+import { DICTIONARIES } from '@/dictionary/dictionaries';
 import { Pagination } from './Pagination';
 import css from './pagination-content/PaginationContent.module.scss';
+
+const { t } = DICTIONARIES.en;
 
 const navigation = { pathname: '/products', search: '' };
 

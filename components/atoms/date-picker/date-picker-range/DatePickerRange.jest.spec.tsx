@@ -1,7 +1,9 @@
 // Generated from DatePickerRange.spec.tsx by `pnpm jest:sync`: edit that file, not this one.
 import { render, screen } from '@testing-library/react';
-import { t } from '@/dictionary/dictionary';
+import { DICTIONARIES } from '@/dictionary/dictionaries';
 import { DatePickerRange } from './DatePickerRange';
+
+const { t } = DICTIONARIES.en;
 
 const LABEL = 'Period';
 const JUNE_10_2030 = new Date(2030, 5, 10);

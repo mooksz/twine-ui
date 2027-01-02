@@ -19,7 +19,7 @@ import { Calendar } from 'lucide-react';
 import { useLocale } from '@/hooks/use-locale/use-locale';
 import { useMergeRefs } from '@/hooks/use-merge-refs/use-merge-refs';
 import { useStopOwnPress } from '@/hooks/use-stop-own-press/use-stop-own-press';
-import { t } from '@/dictionary/dictionary';
+import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';
 import { Chevron } from '../../chevron/Chevron';
 import { ClearButton } from '../../clear-button/ClearButton';
 import { DAY_PICKER_LOCALES } from '../consts/day-picker-locales';
@@ -117,6 +117,7 @@ type FieldControlProps = Omit<ComponentProps<'button'>, 'ref'> & {
  * The mode hooks (use-date-picker-single/-multiple/-range) work out every prop; this component only renders.
  */
 export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
+    const { t } = useDictionary();
     const {
         validationInputName,
         validationInputInFormData,

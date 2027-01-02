@@ -59,7 +59,7 @@ Code, comments and documentation are in **English**. **User-facing** text (UI la
 - **Providers** (a component that holds shared state and the React context it fills) live in the root **`providers/`**, or in `features/*/providers/` when only that feature uses it. Each has its own directory with its context next to it: `providers/my-provider/MyProvider.tsx` and `my-context.ts`. An Atom may read a provider's context.
 - **Build an Atom on [Base UI](https://base-ui.com)** if it has the primitive, otherwise on a headless library or native HTML. Wrap the parts into one component with one props type, never re-export them. On native HTML, add the accessibility the HTML doesn't have by itself.
 - **Icons** come from **[Lucide](https://lucide.dev)**, colored through `color`, never a literal `fill` or `stroke` color. Only brand logos are inline SVGs.
-- **Copy goes in a `dictionary/`**, not in components: shared copy in the root `dictionary/`, a feature's in `features/*/dictionary/`. Values go in `{placeholders}`, and the UI's punctuation goes in the component: `'optional'`, not `'(optional)'`.
+- **Copy goes in a `dictionary/`**, not in components, with a folder per language: shared copy in the root `dictionary/en/`, a feature's in `features/*/dictionary/en/`. A Client Component gets it with `const { t } = useDictionary()`, the server with `getDictionary()`. Values go in `{placeholders}`, and the UI's punctuation goes in the component: `'optional'`, not `'(optional)'`.
 - **Copy used once is written where it's used**, not in a const that's mapped into elements. Make a const when it's reused, or when its name says what's looped over, like a story's `LEVELS = [1, 2, 3, 4, 5, 6]`.
 - **Internal links**: build a dynamic href with a template literal that matches a route (`` `/products/${slug}` ``), and type an href passed around as a prop or variable as `Route` from `next`, not `string`.
 - **Environment variables**: add every non-secret one to `.env.example`. Never commit secrets.
@@ -92,10 +92,12 @@ my-project/
 └── consts/
     └── my-relevantly-grouped-consts.ts
 └── dictionary/
-    ├── dictionary.ts
-    ├── dictionary.spec.ts
-    ├── messages.ts
-    └── errors.ts
+    ├── create-dictionary.ts
+    ├── create-dictionary.spec.ts
+    ├── dictionaries.ts
+    └── en/
+        ├── en-dictionary.ts
+        └── errors.ts
 └── features/
     └── my-feature/
         └── components/
@@ -105,7 +107,8 @@ my-project/
                 ├── MyOrganism.stories.tsx
                 └── MyOrganism.module.scss
         └── dictionary/
-            └── my-feature.ts
+            └── en/
+                └── my-feature.ts
         └── providers/
             └── my-feature-provider/
                 ├── MyFeatureProvider.tsx
@@ -190,7 +193,7 @@ expect(emailInput).toHaveAttribute('data-disabled');
 ## 📋 Forms
 
 - **Let the app validate**, not the browser.
-- **Error messages live in a dictionary**, also when they come through a resolver like Zod's. General ones (a required field, an invalid e-mail address, a failed submit) go in `dictionary/errors.ts`, a feature's own in `features/*/dictionary/`. Reuse a general one before writing a new message.
+- **Error messages live in a dictionary**, also when they come through a resolver like Zod's. General ones (a required field, an invalid e-mail address, a failed submit) go in `dictionary/en/errors.ts`, a feature's own in `features/*/dictionary/en/`. Reuse a general one before writing a new message.
 
 ## 📦 Exporting
 

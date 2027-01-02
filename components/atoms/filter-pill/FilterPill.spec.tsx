@@ -2,9 +2,11 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { runAxe } from '@/utils/run-axe';
 import pillCss from '@/components/atoms/pill/Pill.module.scss';
-import { t } from '@/dictionary/dictionary';
+import { DICTIONARIES } from '@/dictionary/dictionaries';
 import { FilterPill } from './FilterPill';
 import css from './FilterPill.module.scss';
+
+const { t } = DICTIONARIES.en;
 
 const LABEL = 'Outdoor';
 

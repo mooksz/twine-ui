@@ -1,7 +1,9 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { t } from '@/dictionary/dictionary';
+import { DICTIONARIES } from '@/dictionary/dictionaries';
 import { LoadingIndicator } from './LoadingIndicator';
+
+const { t } = DICTIONARIES.en;
 
 describe('LoadingIndicator', () => {
     it('shows an animation hidden from screen readers, with a message only they get', () => {

@@ -1,4 +1,4 @@
-import { MAIN_NAVIGATION } from '@/features/layout/dictionary/main-navigation';
+import { MAIN_NAVIGATION } from '@/features/layout/dictionary/en/main-navigation';
 import { ALERT } from './alert';
 import { CLEAR_BUTTON } from './clear-button';
 import { CLOSE_BUTTON } from './close-button';
@@ -19,10 +19,10 @@ import { TIME_INPUT } from './time-input';
 import { TOAST } from './toast';
 
 /**
- * Every namespace t() can look up, the shared ones (dictionary/) and each
- * feature's (features/<feature>/dictionary/). The only root file that imports from features.
+ * Every namespace t() can look up, the shared ones (dictionary/en/) and each
+ * feature's (features/<feature>/dictionary/en/). The only root file that imports from features.
  */
-export const MESSAGES = {
+export const EN_DICTIONARY = {
     alert: ALERT,
     clearButton: CLEAR_BUTTON,
     closeButton: CLOSE_BUTTON,

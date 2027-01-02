@@ -7,7 +7,7 @@ import type { ComponentProps, RefObject } from 'react';
 import { Button } from '@/components/atoms/button/Button';
 import { Link } from '@/components/atoms/link/Link';
 import { Separator } from '@/components/atoms/separator/Separator';
-import { t } from '@/dictionary/dictionary';
+import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';
 import type { NavigationItem } from '@/types/navigation';
 import { isCurrentPage } from '@/utils/is-current-page';
 import css from './MobileNavigation.module.scss';
@@ -28,6 +28,7 @@ type MobileNavigationProps = OmitStrict<ComponentProps<'div'>, 'children'> & {
 };
 
 export function MobileNavigation(props: Readonly<MobileNavigationProps>) {
+    const { t } = useDictionary();
     const {
         label,
         triggerLabel = t('mobileNavigation.menu'),
