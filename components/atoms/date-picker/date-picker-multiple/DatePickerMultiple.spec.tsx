@@ -13,7 +13,7 @@ describe('DatePickerMultiple', () => {
     it('lists the chosen dates in the trigger', () => {
         render(<DatePickerMultiple mode="multiple" aria-label={LABEL} defaultValue={[JUNE_10_2030, JUNE_20_2030]} />);
 
-        const trigger = screen.getByRole('button', { name: LABEL });
+        const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
 
         expect(trigger).toHaveTextContent('June 10, 2030 and June 20, 2030');
     });
@@ -28,7 +28,7 @@ describe('DatePickerMultiple', () => {
             />,
         );
 
-        const trigger = screen.getByRole('button', { name: LABEL });
+        const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
 
         expect(trigger).toHaveTextContent(new RegExp(`^${t('datePicker.countLabel.plural', { count: 2 })}$`));
     });

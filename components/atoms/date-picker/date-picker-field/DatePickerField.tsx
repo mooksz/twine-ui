@@ -149,6 +149,7 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
         id,
         onFocus,
         onBlur,
+        'aria-label': triggerLabel,
         'aria-labelledby': triggerLabelledBy,
         'aria-describedby': triggerDescribedBy,
         ...restTriggerProps
@@ -176,6 +177,9 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
 
         return `${labelledBy} ${valueId}`;
     }
+
+    // An aria-label replaces the text as the name too, so the formattedValue is added to it.
+    const triggerLabelWithText = triggerLabel && formattedValue ? `${triggerLabel}, ${formattedValue}` : triggerLabel;
 
     // A button can't be aria-readonly, so a read-only trigger is described as read-only instead.
     function describedByWithReadOnly(describedBy: string | undefined) {
@@ -240,6 +244,7 @@ export function DatePickerField(props: Readonly<DatePickerFieldProps>) {
                                     {...restFieldProps}
                                     ref={mergedTriggerRef}
                                     data-readonly={readOnly || undefined}
+                                    aria-label={triggerLabelWithText}
                                     // An aria-labelledby of the DatePicker's own wins over FormField's label.
                                     aria-labelledby={labelledByWithText(triggerLabelledBy ?? fieldLabelledBy)}
                                     aria-describedby={describedByWithReadOnly(fieldDescribedBy)}

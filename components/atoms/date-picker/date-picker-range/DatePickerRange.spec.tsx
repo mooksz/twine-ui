@@ -15,7 +15,7 @@ describe('DatePickerRange', () => {
             <DatePickerRange mode="range" aria-label={LABEL} defaultValue={{ from: JUNE_10_2030, to: JUNE_20_2030 }} />,
         );
 
-        const trigger = screen.getByRole('button', { name: LABEL });
+        const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
 
         expect(trigger).toHaveTextContent('June 10 – 20, 2030');
     });

@@ -12,7 +12,7 @@ describe('DatePickerSingle', () => {
     it('shows the chosen date in the trigger', () => {
         render(<DatePickerSingle aria-label={LABEL} defaultValue={JUNE_15_2030} />);
 
-        const trigger = screen.getByRole('button', { name: LABEL });
+        const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
 
         expect(trigger).toHaveTextContent('June 15, 2030');
     });

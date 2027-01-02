@@ -136,7 +136,7 @@ describe('DatePicker', () => {
     it('shows the chosen date in the trigger', () => {
         render(<DatePicker aria-label={LABEL} placeholder={PLACEHOLDER} defaultValue={JUNE_15_2030} />);
 
-        const trigger = screen.getByRole('button', { name: LABEL });
+        const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
 
         expect(trigger).toHaveTextContent('June 15, 2030');
     });
@@ -145,7 +145,7 @@ describe('DatePicker', () => {
         const user = userEvent.setup();
         render(<DatePicker aria-label={LABEL} defaultValue={JUNE_15_2030} />);
 
-        const trigger = screen.getByRole('button', { name: LABEL });
+        const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
         await user.click(trigger);
         const calendar = await screen.findByRole('grid');
 
@@ -168,7 +168,7 @@ describe('DatePicker', () => {
         const user = userEvent.setup();
         render(<DatePicker aria-label={LABEL} defaultValue={JUNE_15_2030} minDate={JUNE_10_2030} />);
 
-        const trigger = screen.getByRole('button', { name: LABEL });
+        const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
         await user.click(trigger);
         const dayBeforeMin = await screen.findByRole('button', { name: /June 9th, 2030/ });
 
@@ -179,7 +179,7 @@ describe('DatePicker', () => {
         const user = userEvent.setup();
         render(<DatePicker aria-label={LABEL} defaultValue={JUNE_15_2030} minDate={JUNE_10_2030} />);
 
-        const trigger = screen.getByRole('button', { name: LABEL });
+        const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
         await user.click(trigger);
         const minDate = await screen.findByRole('button', { name: /June 10th, 2030/ });
 
@@ -190,7 +190,7 @@ describe('DatePicker', () => {
         const user = userEvent.setup();
         render(<DatePicker aria-label={LABEL} defaultValue={JUNE_15_2030} maxDate={JUNE_20_2030} />);
 
-        const trigger = screen.getByRole('button', { name: LABEL });
+        const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
         await user.click(trigger);
         const dayAfterMax = await screen.findByRole('button', { name: /June 21st, 2030/ });
 
@@ -201,7 +201,7 @@ describe('DatePicker', () => {
         const user = userEvent.setup();
         render(<DatePicker aria-label={LABEL} defaultValue={JUNE_15_2030} maxDate={JUNE_20_2030} />);
 
-        const trigger = screen.getByRole('button', { name: LABEL });
+        const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
         await user.click(trigger);
         const maxDate = await screen.findByRole('button', { name: /June 20th, 2030/ });
 
@@ -214,7 +214,7 @@ describe('DatePicker', () => {
             <DatePicker aria-label={LABEL} defaultValue={JUNE_15_2030} minDate={JUNE_10_2030} maxDate={JUNE_20_2030} />,
         );
 
-        const trigger = screen.getByRole('button', { name: LABEL });
+        const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
         await user.click(trigger);
         const previousMonthButton = await screen.findByRole('button', { name: 'Go to the Previous Month' });
         const nextMonthButton = screen.getByRole('button', { name: 'Go to the Next Month' });
@@ -227,7 +227,7 @@ describe('DatePicker', () => {
         const user = userEvent.setup();
         render(<DatePicker aria-label={LABEL} defaultValue={JUNE_15_2030} disabledDays={{ dayOfWeek: [0, 6] }} />);
 
-        const trigger = screen.getByRole('button', { name: LABEL });
+        const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
         await user.click(trigger);
         const saturday = await screen.findByRole('button', { name: /June 15th, 2030/ });
 
@@ -246,7 +246,7 @@ describe('DatePicker', () => {
             />,
         );
 
-        const trigger = screen.getByRole('button', { name: LABEL });
+        const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
         await user.click(trigger);
         const disabledDay = await screen.findByRole('button', { name: /June 20th, 2030/ });
         await user.click(disabledDay);
@@ -265,7 +265,7 @@ describe('DatePicker', () => {
             />,
         );
 
-        const trigger = screen.getByRole('button', { name: LABEL });
+        const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
         await user.click(trigger);
         const dayBeforeMinDate = await screen.findByRole('button', { name: /June 9th, 2030/ });
         const disabledDay = screen.getByRole('button', { name: /June 20th, 2030/ });
@@ -300,6 +300,40 @@ describe('DatePicker', () => {
         expect(formData.get('date')).toBe('');
     });
 
+    it.each([
+        {
+            mode: 'single',
+            datePicker: <DatePicker aria-label={LABEL} defaultValue={JUNE_15_2030} />,
+            name: 'Date, June 15, 2030',
+        },
+        {
+            mode: 'multiple',
+            datePicker: <DatePicker mode="multiple" aria-label={LABEL} defaultValue={[JUNE_10_2030, JUNE_15_2030]} />,
+            name: 'Date, June 10, 2030 and June 15, 2030',
+        },
+        {
+            mode: 'range',
+            datePicker: (
+                <DatePicker mode="range" aria-label={LABEL} defaultValue={{ from: JUNE_15_2030, to: JULY_2_2030 }} />
+            ),
+            name: 'Date, June 15 – July 2, 2030',
+        },
+    ])('is named by its own aria-label and what is chosen in $mode mode', ({ datePicker, name }) => {
+        render(datePicker);
+
+        const trigger = screen.getByRole('button', { name: new RegExp(`^${LABEL}`) });
+
+        expect(trigger).toHaveAccessibleName(name);
+    });
+
+    it('is named by its own aria-label alone while nothing is chosen', () => {
+        render(<DatePicker aria-label={LABEL} placeholder={PLACEHOLDER} />);
+
+        const trigger = screen.getByRole('button');
+
+        expect(trigger).toHaveAccessibleName(LABEL);
+    });
+
     it('names the trigger after its label and the chosen date', () => {
         render(
             <>
@@ -330,7 +364,7 @@ describe('DatePicker', () => {
         const user = userEvent.setup();
         render(<DatePicker aria-label={LABEL} defaultValue={JUNE_15_2030} />);
 
-        const trigger = screen.getByRole('button', { name: LABEL });
+        const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
         await user.click(trigger);
         const previousMonthButton = await screen.findByRole('button', { name: 'Go to the Previous Month' });
         const chevron = previousMonthButton.firstElementChild;
@@ -516,7 +550,7 @@ describe('DatePicker', () => {
     it('takes a controlled value', () => {
         render(<DatePicker aria-label={LABEL} value={JUNE_20_2030} />);
 
-        const trigger = screen.getByRole('button', { name: LABEL });
+        const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
 
         expect(trigger).toHaveTextContent('June 20, 2030');
     });
@@ -544,7 +578,7 @@ describe('DatePicker', () => {
         const onValueChange = vi.fn();
         render(<DatePicker aria-label={LABEL} defaultValue={JUNE_15_2030} onValueChange={onValueChange} />);
 
-        const trigger = screen.getByRole('button', { name: LABEL });
+        const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
         await user.click(trigger);
         const day = await screen.findByRole('button', { name: /June 20th, 2030/ });
         await user.click(day);
@@ -556,7 +590,7 @@ describe('DatePicker', () => {
         const user = userEvent.setup();
         render(<DatePicker aria-label={LABEL} defaultValue={JUNE_15_2030} />);
 
-        const trigger = screen.getByRole('button', { name: LABEL });
+        const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
         await user.click(trigger);
         const day = await screen.findByRole('button', { name: /June 20th, 2030/ });
         await user.click(day);
@@ -568,7 +602,7 @@ describe('DatePicker', () => {
         const user = userEvent.setup();
         render(<DatePicker aria-label={LABEL} defaultValue={JUNE_15_2030} />);
 
-        const trigger = screen.getByRole('button', { name: LABEL });
+        const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
         await user.click(trigger);
         const day = await screen.findByRole('button', { name: /June 20th, 2030/ });
         await user.click(day);
@@ -584,7 +618,7 @@ describe('DatePicker', () => {
         const user = userEvent.setup();
         render(<DatePicker aria-label={LABEL} defaultValue={JUNE_15_2030} />);
 
-        const trigger = screen.getByRole('button', { name: LABEL });
+        const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
         await user.click(trigger);
         const day = await screen.findByRole('button', { name: /June 20th, 2030/ });
         await user.click(day);
@@ -628,7 +662,7 @@ describe('DatePicker', () => {
             const user = userEvent.setup();
             render(<DatePicker aria-label={LABEL} defaultValue={JUNE_15_2030} />);
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
             await user.click(trigger);
             await screen.findByRole('grid');
             await user.keyboard('{Escape}');
@@ -644,7 +678,7 @@ describe('DatePicker', () => {
             const user = userEvent.setup();
             render(<DatePicker aria-label={LABEL} defaultValue={JUNE_15_2030} />);
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
             await user.click(trigger);
             await screen.findByRole('grid');
             await user.keyboard('{Escape}');
@@ -746,7 +780,7 @@ describe('DatePicker', () => {
             const onValueChange = vi.fn();
             render(<DatePicker aria-label={LABEL} defaultValue={JUNE_15_2030} onValueChange={onValueChange} />);
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
             await user.click(trigger);
             const day = await screen.findByRole('button', { name: /June 15th, 2030/ });
             await user.click(day);
@@ -767,7 +801,7 @@ describe('DatePicker', () => {
                 />,
             );
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
             await user.click(trigger);
             const day = await screen.findByRole('button', { name: /June 15th, 2030/ });
             await user.click(day);
@@ -1315,7 +1349,7 @@ describe('DatePicker', () => {
                 <DatePicker mode="range" aria-label={LABEL} defaultValue={{ from: JUNE_10_2030, to: JUNE_20_2030 }} />,
             );
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
 
             expect(trigger).toHaveTextContent('June 10 – 20, 2030');
         });
@@ -1338,7 +1372,7 @@ describe('DatePicker', () => {
                 <DatePicker mode="range" aria-label={LABEL} defaultValue={{ from: JUNE_15_2030, to: JULY_2_2030 }} />,
             );
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
 
             expect(trigger).toHaveTextContent('June 15 – July 2, 2030');
         });
@@ -1346,7 +1380,7 @@ describe('DatePicker', () => {
         it('shows the start date alone in the trigger without an end date', () => {
             render(<DatePicker mode="range" aria-label={LABEL} defaultValue={{ from: JUNE_10_2030 }} />);
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
 
             expect(trigger).toHaveTextContent(/^June 10, 2030$/);
         });
@@ -1364,7 +1398,7 @@ describe('DatePicker', () => {
                 />,
             );
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
             await user.click(trigger);
             const disabledDay = await screen.findByRole('button', { name: /June 20th, 2030/ });
             await user.click(disabledDay);
@@ -1385,7 +1419,7 @@ describe('DatePicker', () => {
                 />,
             );
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
             await user.click(trigger);
             const dayAfterMaxDate = await screen.findByRole('button', { name: /June 21st, 2030/ });
             const disabledDay = screen.getByRole('button', { name: /June 15th, 2030/ });
@@ -1407,7 +1441,7 @@ describe('DatePicker', () => {
                 />,
             );
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
             await user.click(trigger);
             const day = await screen.findByRole('button', { name: /June 20th, 2030/ });
             await user.click(day);
@@ -1430,7 +1464,7 @@ describe('DatePicker', () => {
                 />,
             );
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
             await user.click(trigger);
             const day = await screen.findByRole('button', { name: /June 20th, 2030/ });
             await user.click(day);
@@ -1443,7 +1477,7 @@ describe('DatePicker', () => {
             const user = userEvent.setup();
             render(<DatePicker mode="range" aria-label={LABEL} defaultValue={{ from: JUNE_10_2030 }} maxDays={7} />);
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
             await user.click(trigger);
             const lastDay = await screen.findByRole('button', { name: /June 16th, 2030/ });
             const tooLateDay = screen.getByRole('button', { name: /June 17th, 2030/ });
@@ -1465,7 +1499,7 @@ describe('DatePicker', () => {
                 />,
             );
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
             await user.click(trigger);
             const lastDay = await screen.findByRole('button', { name: /June 16th, 2030/ });
             await user.click(lastDay);
@@ -1478,7 +1512,7 @@ describe('DatePicker', () => {
             const user = userEvent.setup();
             render(<DatePicker mode="range" aria-label={LABEL} defaultValue={{ from: JUNE_10_2030 }} minDays={3} />);
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
             await user.click(trigger);
             const tooEarlyDay = await screen.findByRole('button', { name: /June 11th, 2030/ });
             const firstDay = screen.getByRole('button', { name: /June 12th, 2030/ });
@@ -1500,7 +1534,7 @@ describe('DatePicker', () => {
                 />,
             );
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
             await user.click(trigger);
             const firstDay = await screen.findByRole('button', { name: /June 12th, 2030/ });
             await user.click(firstDay);
@@ -1522,7 +1556,7 @@ describe('DatePicker', () => {
                 />,
             );
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
             await user.click(trigger);
             const nextDay = await screen.findByRole('button', { name: /June 11th, 2030/ });
             await user.click(nextDay);
@@ -1544,7 +1578,7 @@ describe('DatePicker', () => {
                 />,
             );
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
             await user.click(trigger);
             const startDay = await screen.findByRole('button', { name: /June 10th, 2030/ });
             await user.click(startDay);
@@ -1566,7 +1600,7 @@ describe('DatePicker', () => {
                 />,
             );
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
             await user.click(trigger);
             const day = await screen.findByRole('button', { name: /June 20th, 2030/ });
             await user.click(day);
@@ -1587,7 +1621,7 @@ describe('DatePicker', () => {
                 />,
             );
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
             await user.click(trigger);
             const day = await screen.findByRole('button', { name: /June 20th, 2030/ });
             await user.click(day);
@@ -1600,7 +1634,7 @@ describe('DatePicker', () => {
             const user = userEvent.setup();
             render(<DatePicker mode="range" aria-label={LABEL} defaultValue={{ from: JUNE_10_2030 }} />);
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
             await user.click(trigger);
             const day = await screen.findByRole('button', { name: /June 20th, 2030/ });
             await user.click(day);
@@ -1655,7 +1689,7 @@ describe('DatePicker', () => {
                 />,
             );
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
             await user.click(trigger);
             const day = await screen.findByRole('button', { name: /June 10th, 2030/ });
             await user.click(day);
@@ -1880,7 +1914,7 @@ describe('DatePicker', () => {
                 />,
             );
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
 
             expect(trigger).toHaveTextContent('June 10, 2030, June 15, 2030, and June 20, 2030');
         });
@@ -1903,7 +1937,7 @@ describe('DatePicker', () => {
                 <DatePicker mode="multiple" showCount aria-label={LABEL} defaultValue={[JUNE_10_2030, JUNE_15_2030]} />,
             );
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
 
             expect(trigger).toHaveTextContent(new RegExp(`^${t('datePicker.countLabel.plural', { count: 2 })}$`));
         });
@@ -1911,7 +1945,7 @@ describe('DatePicker', () => {
         it('counts one chosen date in the singular with showCount', () => {
             render(<DatePicker mode="multiple" showCount aria-label={LABEL} defaultValue={[JUNE_10_2030]} />);
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
 
             expect(trigger).toHaveTextContent(new RegExp(`^${t('datePicker.countLabel.singular', { count: 1 })}$`));
         });
@@ -1927,7 +1961,7 @@ describe('DatePicker', () => {
                 />,
             );
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
 
             expect(trigger).toHaveTextContent(/^2 days$/);
         });
@@ -2082,7 +2116,7 @@ describe('DatePicker', () => {
                 />,
             );
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
             await user.click(trigger);
             const disabledDay = await screen.findByRole('button', { name: /June 20th, 2030/ });
             await user.click(disabledDay);
@@ -2103,7 +2137,7 @@ describe('DatePicker', () => {
                 />,
             );
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
             await user.click(trigger);
             const dayAfterMaxDate = await screen.findByRole('button', { name: /June 21st, 2030/ });
             const disabledDay = screen.getByRole('button', { name: /June 15th, 2030/ });
@@ -2123,7 +2157,7 @@ describe('DatePicker', () => {
                 />,
             );
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
             await user.click(trigger);
             const unchosenDay = await screen.findByRole('button', { name: /June 15th, 2030/ });
             const chosenDay = screen.getByRole('button', { name: /June 10th, 2030/ });
@@ -2143,7 +2177,7 @@ describe('DatePicker', () => {
                 />,
             );
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
             await user.click(trigger);
             const chosenDay = await screen.findByRole('button', { name: /June 10th, 2030/ });
             await user.click(chosenDay);
@@ -2165,7 +2199,7 @@ describe('DatePicker', () => {
                 />,
             );
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
             await user.click(trigger);
             const chosenDay = await screen.findByRole('button', { name: /June 10th, 2030/ });
             await user.click(chosenDay);
@@ -2185,7 +2219,7 @@ describe('DatePicker', () => {
                 />,
             );
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
             await user.click(trigger);
             const day = await screen.findByRole('button', { name: /June 20th, 2030/ });
             await user.click(day);
@@ -2198,7 +2232,7 @@ describe('DatePicker', () => {
             const user = userEvent.setup();
             render(<DatePicker mode="multiple" aria-label={LABEL} defaultValue={[JUNE_10_2030]} />);
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
             await user.click(trigger);
             const day = await screen.findByRole('button', { name: /June 20th, 2030/ });
             await user.click(day);
@@ -2219,7 +2253,7 @@ describe('DatePicker', () => {
                 />,
             );
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
             await user.click(trigger);
             const day = await screen.findByRole('button', { name: /June 10th, 2030/ });
             await user.click(day);
@@ -2241,7 +2275,7 @@ describe('DatePicker', () => {
                 />,
             );
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
             await user.click(trigger);
             const day = await screen.findByRole('button', { name: /June 10th, 2030/ });
             await user.click(day);
@@ -2272,7 +2306,7 @@ describe('DatePicker', () => {
             const user = userEvent.setup();
             render(<DatePicker mode="multiple" aria-label={LABEL} defaultValue={[JUNE_10_2030, JUNE_20_2030]} />);
 
-            const trigger = screen.getByRole('button', { name: LABEL });
+            const trigger = screen.getByRole('button', { name: new RegExp(LABEL) });
             await user.click(trigger);
             const days = await screen.findAllByRole('gridcell', { selected: true });
 
