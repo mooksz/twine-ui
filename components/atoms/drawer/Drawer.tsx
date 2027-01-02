@@ -1,3 +1,5 @@
+'use client';
+
 import { Drawer as BaseDrawer } from '@base-ui/react/drawer';
 import css from './Drawer.module.scss';
 import type { ReactElement, ReactNode } from 'react';

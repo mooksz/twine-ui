@@ -1,3 +1,5 @@
+'use client';
+
 import { clsx } from 'clsx';
 import { Star } from 'lucide-react';
 import type { ComponentProps } from 'react';

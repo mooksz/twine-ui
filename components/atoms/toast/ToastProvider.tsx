@@ -1,3 +1,5 @@
+'use client';
+
 import { Toast } from '@base-ui/react/toast';
 import css from './ToastProvider.module.scss';
 import type { ReactNode } from 'react';

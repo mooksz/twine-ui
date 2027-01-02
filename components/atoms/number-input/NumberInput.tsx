@@ -1,3 +1,5 @@
+'use client';
+
 import { NumberField } from '@base-ui/react/number-field';
 import css from './NumberInput.module.scss';
 import type { Ref } from 'react';

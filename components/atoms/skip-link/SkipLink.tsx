@@ -1,3 +1,5 @@
+'use client';
+
 import css from './SkipLink.module.scss';
 import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';
 

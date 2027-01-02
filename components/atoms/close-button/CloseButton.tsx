@@ -1,3 +1,5 @@
+'use client';
+
 import type { ComponentProps } from 'react';
 import css from './CloseButton.module.scss';
 import { clsx } from 'clsx';

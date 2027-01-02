@@ -1,3 +1,5 @@
+'use client';
+
 import type { BaseButtonProps } from '@/types/button';
 import css from './Link.module.scss';
 import type { ComponentProps, ComponentType } from 'react';
