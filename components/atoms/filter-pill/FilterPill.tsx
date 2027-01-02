@@ -3,12 +3,11 @@
 import { type ComponentProps, use } from 'react';
 import css from './FilterPill.module.scss';
 import { clsx } from 'clsx';
-import {
-    type FilterPillCountLabelState,
-    FilterPillGroupContext,
-} from '@/components/atoms/filter-pill-group/filter-pill-group-context';
+import { FilterPillGroupContext } from '@/components/atoms/filter-pill-group/filter-pill-group-context';
 import { Pill } from '@/components/atoms/pill/Pill';
 import { t } from '@/dictionary/dictionary';
+
+type FilterPillCountLabelState = { count: number };
 
 type FilterPillProps = ComponentProps<typeof Pill> & {
     count?: number;
