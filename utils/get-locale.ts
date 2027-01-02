@@ -2,12 +2,10 @@ import { DEFAULT_LOCALE } from '@consts/locales';
 import type { Locale } from '@/types/locale';
 
 /**
- * A placeholder for a site in several languages: for now, it always gives the default one.
+ * A placeholder function to get the current locale on the server, e.g. for `<html lang>`. Until the site has several
+ * languages, it always gives the default one. To add languages, see Docs/Localization in Storybook.
  *
- * - Adding languages: `useLocale` and `<html lang>` in `app/layout.tsx` then each read the current one, e.g. from
- *   `/en` in the URL.
- * - Staying with one language: to remove this, use `DEFAULT_LOCALE` in those two places and delete this file and its
- *   specs.
+ * Don't need it? Use `DEFAULT_LOCALE` in `app/layout.tsx` and `useLocale`, and delete this file and its specs.
  */
 export function getLocale(): Locale {
     return DEFAULT_LOCALE;

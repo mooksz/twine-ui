@@ -27,7 +27,10 @@ The library has one language: English. A few places decide that:
     ]}
 />
 
-`getLocale` and `useLocale` are **placeholders**: they always return `DEFAULT_LOCALE`. They mark the places that have to change once a site gets several languages.
+Two of these are **placeholders**: they always return `DEFAULT_LOCALE`, until your site has several languages.
+
+- **`useLocale`** is a hook to get the current locale in components.
+- **`getLocale`** is a function to get the current locale on the server.
 
 ### Why components use `useLocale`
 
@@ -75,8 +78,8 @@ For a site with, say, `/en` and `/nl`:
 
     It then only works in Client Components, so Rating needs `'use client'` too.
 
-5. **Remove `getLocale`**: nothing uses it anymore.
-6. **Translate the texts.** This is the most work: `t()` has one set of messages and doesn't know the current language. A library like [next-intl](https://next-intl.dev) can do this part, and has its own `useLocale`.
+5. **Change or remove `getLocale`**: the root layout and `useLocale` don't use it anymore. Does other code on the server need the locale? Then read it there, or else delete it.
+6. **Translate the texts.** This is the most work: `t()` has one set of messages and doesn't know the current language. A library like [next-intl](https://next-intl.dev) can do this part, and has its own `useLocale` and `getLocale`.
 
 ## Stay with one language
 
