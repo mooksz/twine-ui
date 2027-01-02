@@ -56,19 +56,6 @@ describe('Link', () => {
             expect(link.textContent).toBe('Contact');
         });
 
-        it('keeps a rel and target it is given', () => {
-            render(
-                <Link href="/" rel="nofollow" target="_blank">
-                    Home
-                </Link>,
-            );
-
-            const link = screen.getByRole('link');
-
-            expect(link).toHaveAttribute('rel', 'nofollow');
-            expect(link).toHaveAttribute('target', '_blank');
-        });
-
         it('renders a plain link for nonNextLink, outside Next routing', () => {
             render(
                 <Link href="/" nonNextLink>

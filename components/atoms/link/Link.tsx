@@ -4,6 +4,8 @@ import type { ComponentProps, ComponentType } from 'react';
 import NextLink from 'next/link';
 import { isInternalNonNextLink } from './utils/is-internal-non-next-link';
 import { isExternalLink } from './utils/is-external-link';
+import { getTarget } from './utils/get-target';
+import { getRel } from './utils/get-rel';
 import { omitNextLinkProps } from './utils/omit-next-link-props';
 import { Route } from 'next';
 import { clsx } from 'clsx';
@@ -49,9 +51,7 @@ export function Link<T extends string>(props: Readonly<LinkProps<T>>) {
 
     const showExternalIcon = isExternal && !icon;
 
-    const computedTarget = target || (isExternal ? '_blank' : undefined);
-
-    const computedRel = rel || (isExternal ? 'external noopener noreferrer' : undefined);
+    const computedTarget = getTarget(target, isExternal);
 
     const opensInNewTab = computedTarget === '_blank';
 
@@ -75,7 +75,7 @@ export function Link<T extends string>(props: Readonly<LinkProps<T>>) {
      */
     const linkProps = disabled
         ? { role: 'link', 'aria-disabled': true, 'data-disabled': '' }
-        : { href, target: computedTarget, rel: computedRel, onClick };
+        : { href, target: computedTarget, rel: getRel(rel, isExternal), onClick };
 
     return (
         <Comp

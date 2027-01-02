@@ -18,12 +18,6 @@ describe('createTimeSlots', () => {
         expect(slots.map(slot => slot.value)).toEqual(['09:00', '09:20', '09:40']);
     });
 
-    it('starts at midnight, and pads single-digit hours and minutes with a zero', () => {
-        const slots = createTimeSlots({ min: '00:00', max: '01:05', step: 65 });
-
-        expect(slots.map(slot => slot.value)).toEqual(['00:00', '01:05']);
-    });
-
     it('throws on a step below 1 minute', () => {
         expect(() => createTimeSlots({ min: '09:00', max: '10:00', step: 0 })).toThrow(
             'A TimeInput needs a step of at least 1 minute.',

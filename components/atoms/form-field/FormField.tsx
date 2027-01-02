@@ -6,6 +6,7 @@ import { Field } from '@base-ui/react/field';
 import { clsx } from 'clsx';
 import { FormFieldRoot } from './form-field-root/FormFieldRoot';
 import { FormFieldRootErrors } from './form-field-root-errors/FormFieldRootErrors';
+import { isObject } from '@/utils/is-object';
 
 type FormFieldBaseUIProps = Pick<
     Field.Root.Props,
@@ -30,8 +31,13 @@ type FormFieldProps = FormFieldBaseUIProps & {
     className?: string;
 };
 
-// A control from a Server Component can still be loading, and has no props until then.
-type ControlProps = { disabled?: boolean; readOnly?: boolean } | undefined;
+function isDisabled(control: ReactElement) {
+    return isObject(control.props) && control.props.disabled === true;
+}
+
+function isReadOnly(control: ReactElement) {
+    return isObject(control.props) && control.props.readOnly === true;
+}
 
 export function FormField(props: Readonly<FormFieldProps>) {
     const {
@@ -54,8 +60,7 @@ export function FormField(props: Readonly<FormFieldProps>) {
      */
     const needsFieldControl = typeof control.type === 'string';
     const hasError = [error ?? []].flat().length > 0;
-    const controlProps = control.props as ControlProps;
-    const isFieldDisabled = disabled || controlProps?.disabled === true;
+    const isFieldDisabled = disabled || isDisabled(control);
 
     return (
         <FormFieldRoot
@@ -66,10 +71,7 @@ export function FormField(props: Readonly<FormFieldProps>) {
         >
             <Field.Label
                 render={
-                    <Label
-                        className={clsx(css.label, labelSrOnly && 'sr-only')}
-                        readOnly={controlProps?.readOnly === true}
-                    >
+                    <Label className={clsx(css.label, labelSrOnly && 'sr-only')} readOnly={isReadOnly(control)}>
                         {label}
                     </Label>
                 }
