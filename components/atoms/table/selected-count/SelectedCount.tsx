@@ -1,3 +1,5 @@
+'use client';
+
 import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';
 import type { Row } from '../types/row';
 import type { TableSelectableConfig } from '../types/table-selectable-config';

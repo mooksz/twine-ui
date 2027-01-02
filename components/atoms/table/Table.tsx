@@ -1,12 +1,12 @@
 import { clsx } from 'clsx';
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
-import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';
 import { toAttributeSelector } from '@/utils/to-attribute-selector';
 import { ErrorMessage } from '../error-message/ErrorMessage';
 import { Style } from '../style/Style';
 import { BodyRow } from './body-row/BodyRow';
 import { BottomSelectAllRow } from './bottom-select-all-row/BottomSelectAllRow';
 import { FootRow } from './foot-row/FootRow';
+import { DictionaryText } from './dictionary-text/DictionaryText';
 import { HeadRow } from './head-row/HeadRow';
 import { CollapsibleRowsProvider } from './collapsible-rows-provider/CollapsibleRowsProvider';
 import { LoadingIndicator } from './loading-indicator/LoadingIndicator';
@@ -90,16 +90,19 @@ export type TableProps<R extends Row, K extends string = string, H extends strin
 export function Table<R extends Row, K extends string = string, H extends string = string>(
     props: Readonly<TableProps<R, K, H>>,
 ) {
-    const { t } = useDictionary();
     const {
         caption,
         showCaption,
         stacked,
-        noDataRender = t('table.noResults'),
+        noDataRender = <DictionaryText messageKey="table.noResults" />,
         loading,
         loadingRender = <LoadingIndicator />,
         error,
-        errorRender = <ErrorMessage role="alert">{t('table.error')}</ErrorMessage>,
+        errorRender = (
+            <ErrorMessage role="alert">
+                <DictionaryText messageKey="table.error" />
+            </ErrorMessage>
+        ),
         sortable,
         selectable,
         collapsibleRow: collapsibleRowConfig,

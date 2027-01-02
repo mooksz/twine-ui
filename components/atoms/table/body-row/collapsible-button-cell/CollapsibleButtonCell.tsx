@@ -1,5 +1,4 @@
 import { clsx } from 'clsx';
-import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';
 import { resolveStateClassName } from '@/utils/resolve-state-class-name';
 import { resolveStateProps } from '@/utils/resolve-state-props';
 import type { Row } from '../../types/row';
@@ -20,9 +19,8 @@ type CollapsibleButtonCellProps<R extends Row> = {
 };
 
 export function CollapsibleButtonCell<R extends Row>(props: Readonly<CollapsibleButtonCellProps<R>>) {
-    const { t } = useDictionary();
     const { row, rowIndex, rowKey, rowNameIds, collapsibleRowId, collapsibleRowConfig, isOnOwnLine } = props;
-    const { label = t('table.moreInfoAbout'), buttonAttributes, buttonCellAttributes, onToggle } = collapsibleRowConfig;
+    const { label, buttonAttributes, buttonCellAttributes, onToggle } = collapsibleRowConfig;
 
     const { className, ...cellAttributes } =
         resolveStateProps({ props: buttonCellAttributes, state: { row, rowIndex } }) ?? {};

@@ -1,3 +1,5 @@
+'use client';
+
 import { clsx } from 'clsx';
 import { useId } from 'react';
 import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';

@@ -1,3 +1,5 @@
+'use client';
+
 import { clsx } from 'clsx';
 import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';
 import { SelectAllCheckbox } from '../../select-all-checkbox/SelectAllCheckbox';

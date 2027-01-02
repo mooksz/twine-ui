@@ -1,3 +1,5 @@
+'use client';
+
 import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';
 import { Spinner } from '../../spinner/Spinner';
 

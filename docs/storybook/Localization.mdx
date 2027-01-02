@@ -46,7 +46,7 @@ The library starts with one locale: English.
 
 ## Get a text
 
-In a component:
+In a component. `useDictionary` and `useLocale` only work in Client Components (`'use client'`):
 
 ```tsx
 const { t } = useDictionary();
@@ -54,7 +54,7 @@ const { t } = useDictionary();
 t('table.selectedCount', { count: 2 }); // '2 selected'
 ```
 
-On the server, outside a component. Without a locale, it takes the current one:
+On the server, like in a page or the root layout. Without a locale, it takes the current one:
 
 ```ts
 const { t } = getDictionary();
@@ -135,17 +135,11 @@ For a site with, say, `/en` and `/nl`:
     }
     ```
 
-5. **Read it in components**, in `useLocale`. Components render on the server and in the browser, and each reads the URL in its own way, so it needs two versions:
+5. **Read it in components**, in `useLocale`:
 
     ```ts
-    // hooks/use-locale/use-locale.server.ts
-    export function useLocale() {
-        return use(getLocale());
-    }
-    ```
+    'use client';
 
-    ```ts
-    // hooks/use-locale/use-locale.client.ts
     type LocaleParams = { locale?: Locale };
 
     export function useLocale() {
@@ -155,24 +149,7 @@ For a site with, say, `/en` and `/nl`:
     }
     ```
 
-    In `package.json`, say which one is for the server:
-
-    ```json
-    "imports": {
-        "#use-locale": {
-            "react-server": "./hooks/use-locale/use-locale.server.ts",
-            "default": "./hooks/use-locale/use-locale.client.ts"
-        }
-    }
-    ```
-
     `DEFAULT_LOCALE` is for where there's no language in the URL, like in Storybook.
-
-    Then `use-locale.ts` only passes on the right version, and no component has to change:
-
-    ```ts
-    export { useLocale } from '#use-locale';
-    ```
 
 6. **Update the specs**: those of the root layout, `getLocale` and `getDictionary` have to wait for the locale too. The components' specs have no URL, so give them a fixed locale in `vitest.setup.ts`:
 

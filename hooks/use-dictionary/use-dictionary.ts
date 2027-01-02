@@ -1,3 +1,5 @@
+'use client';
+
 import { DICTIONARIES } from '@/dictionary/dictionaries';
 import { useLocale } from '@/hooks/use-locale/use-locale';
 

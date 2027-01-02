@@ -1,19 +1,23 @@
+'use client';
+
 import { clsx } from 'clsx';
 import { ArrowRight } from 'lucide-react';
 import { useId } from 'react';
+import { useDictionary } from '@/hooks/use-dictionary/use-dictionary';
 import { Link } from '../../../../link/Link';
 import type { TableRowActionLinkAttributes } from '../../../types/table-row-action-config';
 import css from './RowActionLink.module.scss';
 
 type RowActionLinkProps = {
-    label: string;
+    label?: string;
     /** The ids of the elements that name the row. */
     rowNameIds: string;
     attributes: TableRowActionLinkAttributes;
 };
 
 export function RowActionLink(props: Readonly<RowActionLinkProps>) {
-    const { label, rowNameIds, attributes } = props;
+    const { t } = useDictionary();
+    const { label = t('table.view'), rowNameIds, attributes } = props;
     const linkId = useId();
     const { id = linkId, className, ...linkAttributes } = attributes;
 
