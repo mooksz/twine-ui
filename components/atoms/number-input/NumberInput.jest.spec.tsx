@@ -8,6 +8,8 @@ import { runAxe } from '@/utils/run-axe';
 import { t } from '@/dictionary/dictionary';
 import { NumberInput } from './NumberInput';
 
+jest.mock('../../../hooks/use-locale/use-locale', () => ({ __esModule: true, useLocale: () => 'de' }));
+
 const LABEL = 'Quantity';
 const INPUT_ID = 'quantity';
 const HINT = 'At most ten.';
@@ -35,6 +37,22 @@ describe('NumberInput', () => {
         await user.type(input, '42');
 
         expect(input).toHaveValue('42');
+    });
+
+    it("writes its number in the site's language", () => {
+        renderNumberInput({ defaultValue: 1234 });
+
+        const input = screen.getByRole('textbox', { name: LABEL });
+
+        expect(input).toHaveValue('1.234');
+    });
+
+    it('writes its number in its own locale', () => {
+        renderNumberInput({ defaultValue: 1234, locale: 'en' });
+
+        const input = screen.getByRole('textbox', { name: LABEL });
+
+        expect(input).toHaveValue('1,234');
     });
 
     it('clamps a typed number to min and max when it loses focus', async () => {

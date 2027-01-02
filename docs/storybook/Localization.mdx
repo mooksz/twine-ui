@@ -36,10 +36,6 @@ Two of these are **placeholders**: they always return `DEFAULT_LOCALE`, until yo
 
 A component can only read the current language, for example from the URL, with a hook. Because components already call `useLocale`, you add languages in that one hook and not in every component.
 
-### NumberInput
-
-A NumberInput doesn't use `useLocale`: it follows the language of the visitor's browser. Pass it a `locale` for a fixed one.
-
 ## Use another language
 
 For a site in, say, only Dutch:
@@ -76,7 +72,7 @@ For a site with, say, `/en` and `/nl`:
     }
     ```
 
-    It then only works in Client Components, so Rating needs `'use client'` too.
+    It then only works in Client Components, so Rating and NumberInput need `'use client'` too.
 
 5. **Change or remove `getLocale`**: the root layout and `useLocale` don't use it anymore. Does other code on the server need the locale? Then read it there, or else delete it.
 6. **Translate the texts.** This is the most work: `t()` has one set of messages and doesn't know the current language. A library like [next-intl](https://next-intl.dev) can do this part, and has its own `useLocale` and `getLocale`.
