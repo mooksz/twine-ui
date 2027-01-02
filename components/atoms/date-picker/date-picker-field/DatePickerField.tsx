@@ -24,6 +24,7 @@ import { Chevron } from '../../chevron/Chevron';
 import { ClearButton } from '../../clear-button/ClearButton';
 import { DAY_PICKER_LOCALES } from '../consts/day-picker-locales';
 import { YEARS_AHEAD } from '../consts/years-ahead';
+import { CalendarDropdown } from './calendar-dropdown/CalendarDropdown';
 import css from './DatePickerField.module.scss';
 import type { DatePickerCalendarProps, DatePickerTriggerProps } from '../types/date-picker-props';
 import type { ValueInput } from '../types/value-input';
@@ -57,8 +58,8 @@ const CALENDAR_CLASS_NAMES: Partial<ClassNames> = {
     footer: css.footer,
 };
 
-// The month arrows and dropdowns use our Chevron Atom instead of DayPicker's own icon.
-const CALENDAR_COMPONENTS = { Chevron };
+// The month arrows and dropdowns use our Chevron Atom instead of DayPicker's own icon, and our own <select>.
+const CALENDAR_COMPONENTS = { Chevron, Select: CalendarDropdown };
 
 export type DatePickerFieldProps = {
     // The name Base UI's Field registers for the validation input: Form's errors[name] and onFormSubmit's values.
